@@ -1,0 +1,1917 @@
+{
+ "costs": "half-spread by previous month's median dollar volume (adv >= $100M: 2 bp, adv >= $20M: 4 bp, adv >= $5M: 8 bp, adv >= $0M: 15 bp; unknown 25 bp) + square-root impact 1 x sigma x sqrt(trade/adv) + 0.3 bp fees on sales; short borrow 30 bp/yr (adv >= $20M) or 100 bp/yr; impact priced at a $100,000 account; no commission (the paper broker charges none)",
+ "family": "pairs:cointegration",
+ "generated": "2026-12-14T00:17:17Z",
+ "grid_points": 12,
+ "memory_check": {
+  "blocked": false,
+  "known_mistakes": [],
+  "similar": [],
+  "why": null
+ },
+ "pairs_tried": 35,
+ "retirements": {
+  "ABT/MDT": {
+   "admitted": 4,
+   "quarters_active": 5,
+   "retired": 4,
+   "tests": 70
+  },
+  "AEP/XEL": {
+   "admitted": 4,
+   "quarters_active": 16,
+   "retired": 4,
+   "tests": 70
+  },
+  "AMAT/LRCX": {
+   "admitted": 4,
+   "quarters_active": 4,
+   "retired": 4,
+   "tests": 70
+  },
+  "CAT/DE": {
+   "admitted": 1,
+   "quarters_active": 8,
+   "retired": 1,
+   "tests": 70
+  },
+  "CL/KMB": {
+   "admitted": 4,
+   "quarters_active": 15,
+   "retired": 4,
+   "tests": 70
+  },
+  "CLX/CHD": {
+   "admitted": 4,
+   "quarters_active": 13,
+   "retired": 4,
+   "tests": 70
+  },
+  "DAL/UAL": {
+   "admitted": 3,
+   "quarters_active": 5,
+   "retired": 3,
+   "tests": 70
+  },
+  "DUK/SO": {
+   "admitted": 5,
+   "quarters_active": 12,
+   "retired": 4,
+   "tests": 70
+  },
+  "EWA/EWC": {
+   "admitted": 5,
+   "quarters_active": 17,
+   "retired": 5,
+   "tests": 70
+  },
+  "GDX/GLD": {
+   "admitted": 3,
+   "quarters_active": 8,
+   "retired": 3,
+   "tests": 70
+  },
+  "GS/MS": {
+   "admitted": 2,
+   "quarters_active": 2,
+   "retired": 2,
+   "tests": 70
+  },
+  "HD/LOW": {
+   "admitted": 2,
+   "quarters_active": 4,
+   "retired": 2,
+   "tests": 70
+  },
+  "HSY/MDLZ": {
+   "admitted": 3,
+   "quarters_active": 4,
+   "retired": 3,
+   "tests": 70
+  },
+  "JPM/BAC": {
+   "admitted": 4,
+   "quarters_active": 10,
+   "retired": 4,
+   "tests": 70
+  },
+  "KO/PEP": {
+   "admitted": 3,
+   "quarters_active": 7,
+   "retired": 3,
+   "tests": 70
+  },
+  "LMT/NOC": {
+   "admitted": 6,
+   "quarters_active": 10,
+   "retired": 6,
+   "tests": 70
+  },
+  "MCD/YUM": {
+   "admitted": 3,
+   "quarters_active": 6,
+   "retired": 3,
+   "tests": 70
+  },
+  "MRK/PFE": {
+   "admitted": 5,
+   "quarters_active": 6,
+   "retired": 5,
+   "tests": 70
+  },
+  "NSC/CSX": {
+   "admitted": 4,
+   "quarters_active": 6,
+   "retired": 4,
+   "tests": 70
+  },
+  "NUE/STLD": {
+   "admitted": 4,
+   "quarters_active": 17,
+   "retired": 4,
+   "tests": 70
+  },
+  "PG/CL": {
+   "admitted": 0,
+   "quarters_active": 0,
+   "retired": 0,
+   "tests": 70
+  },
+  "PG/KMB": {
+   "admitted": 3,
+   "quarters_active": 9,
+   "retired": 2,
+   "tests": 70
+  },
+  "PSA/EXR": {
+   "admitted": 5,
+   "quarters_active": 25,
+   "retired": 5,
+   "tests": 70
+  },
+  "SLB/HAL": {
+   "admitted": 3,
+   "quarters_active": 6,
+   "retired": 3,
+   "tests": 70
+  },
+  "T/VZ": {
+   "admitted": 2,
+   "quarters_active": 3,
+   "retired": 2,
+   "tests": 70
+  },
+  "TXN/ADI": {
+   "admitted": 4,
+   "quarters_active": 13,
+   "retired": 4,
+   "tests": 70
+  },
+  "UNH/ELV": {
+   "admitted": 3,
+   "quarters_active": 13,
+   "retired": 3,
+   "tests": 70
+  },
+  "UNP/CSX": {
+   "admitted": 3,
+   "quarters_active": 11,
+   "retired": 3,
+   "tests": 70
+  },
+  "UPS/FDX": {
+   "admitted": 3,
+   "quarters_active": 4,
+   "retired": 3,
+   "tests": 70
+  },
+  "USB/PNC": {
+   "admitted": 5,
+   "quarters_active": 17,
+   "retired": 4,
+   "tests": 70
+  },
+  "V/MA": {
+   "admitted": 8,
+   "quarters_active": 19,
+   "retired": 8,
+   "tests": 67
+  },
+  "VLO/MPC": {
+   "admitted": 3,
+   "quarters_active": 8,
+   "retired": 2,
+   "tests": 54
+  },
+  "WMT/TGT": {
+   "admitted": 4,
+   "quarters_active": 9,
+   "retired": 4,
+   "tests": 70
+  },
+  "XOM/CVX": {
+   "admitted": 2,
+   "quarters_active": 7,
+   "retired": 2,
+   "tests": 70
+  }
+ },
+ "rules": {
+  "build": {
+   "benchmark": {
+    "cagr": 0.10560051577134777,
+    "sharpe": 0.5375326153150886,
+    "sharpe_se": 0.23374780482575921,
+    "total_return": 5.332133270645355,
+    "volatility": 0.19965535818385216,
+    "worst_fall": -0.5518944168458524
+   },
+   "cost_sensitivity": {
+    "0x": {
+     "cagr": 0.017519714349197635,
+     "sharpe": 0.3321521307360743,
+     "total_return": 0.3761772525464895,
+     "worst_fall": -0.025322111345938425
+    },
+    "1x": {
+     "cagr": 0.015909471772511896,
+     "sharpe": 0.22273693143351456,
+     "total_return": 0.3366841702155843,
+     "worst_fall": -0.026865902790852103
+    },
+    "2x": {
+     "cagr": 0.014301589897522948,
+     "sharpe": 0.11329181659929188,
+     "total_return": 0.29832003411565866,
+     "worst_fall": -0.030549287536185132
+    },
+    "3x": {
+     "cagr": 0.012696065519917976,
+     "sharpe": 0.004089406403385452,
+     "total_return": 0.26105269804114384,
+     "worst_fall": -0.034360982793845585
+    }
+   },
+   "deflated_sharpe": {
+    "family": {
+     "trials": 420,
+     "value": 0.020488605638840918
+    },
+    "global": {
+     "trials": 1082,
+     "value": 0.010129776558953696
+    }
+   },
+   "frozen_params": "hedge=ols,lookback=60,k=1.5",
+   "missing": [],
+   "pbo": {
+    "n_combinations": null,
+    "pbo": 0.5634920634920635
+   },
+   "per_pair_after_build": {
+    "CL/KMB": {
+     "cost": 0.0011511114003828731,
+     "pnl": 0.002053217923826598,
+     "retired": 2,
+     "stops": 1,
+     "trades": 8,
+     "wins": 5
+    },
+    "EWA/EWC": {
+     "cost": 0.00024492946554676917,
+     "pnl": -0.004737749166453688,
+     "retired": 0,
+     "stops": 1,
+     "trades": 1,
+     "wins": 0
+    },
+    "NSC/CSX": {
+     "cost": 0.0005690387736590935,
+     "pnl": 0.0018526314314500855,
+     "retired": 0,
+     "stops": 1,
+     "trades": 4,
+     "wins": 2
+    },
+    "PSA/EXR": {
+     "cost": 0.0009546348702865364,
+     "pnl": -0.030479727622284545,
+     "retired": 1,
+     "stops": 0,
+     "trades": 5,
+     "wins": 3
+    },
+    "TXN/ADI": {
+     "cost": 0.0007566898553010797,
+     "pnl": 0.0024809615842070667,
+     "retired": 2,
+     "stops": 0,
+     "trades": 5,
+     "wins": 3
+    }
+   },
+   "per_pair_build": {
+    "CL/KMB": {
+     "cost": 0.001998718751728629,
+     "pnl": 0.008639280264426159,
+     "retired": 1,
+     "stops": 2,
+     "trades": 14,
+     "wins": 10
+    },
+    "EWA/EWC": {
+     "cost": 0.004870886294144504,
+     "pnl": 0.03609749387763377,
+     "retired": 1,
+     "stops": 2,
+     "trades": 18,
+     "wins": 15
+    },
+    "GS/MS": {
+     "cost": 0.00038209506635606706,
+     "pnl": -0.0052982641163901315,
+     "retired": 0,
+     "stops": 2,
+     "trades": 3,
+     "wins": 1
+    },
+    "NSC/CSX": {
+     "cost": 0.0007093443333292324,
+     "pnl": -0.01189341159666581,
+     "retired": 1,
+     "stops": 2,
+     "trades": 4,
+     "wins": 1
+    },
+    "NUE/STLD": {
+     "cost": 0.007446284456850729,
+     "pnl": 0.03135868827109855,
+     "retired": 3,
+     "stops": 2,
+     "trades": 33,
+     "wins": 26
+    },
+    "PSA/EXR": {
+     "cost": 0.011549479576866356,
+     "pnl": 0.055572424701374926,
+     "retired": 2,
+     "stops": 2,
+     "trades": 34,
+     "wins": 26
+    },
+    "TXN/ADI": {
+     "cost": 0.0028497844451341008,
+     "pnl": 0.004065245075115874,
+     "retired": 1,
+     "stops": 1,
+     "trades": 17,
+     "wins": 12
+    }
+   },
+   "problems": [],
+   "protocol_id": "3ca1ee85fb272d0d",
+   "reasons": [
+    "min_track_record_confidence: the track has 4633 days; its Sharpe ratio needs 13714 to be told from zero at 95% confidence",
+    "dsr_family_min: deflated Sharpe at 420 family trial(s) >= threshold (value 0.020488605638840918, threshold 0.95)",
+    "dsr_global_min: deflated Sharpe at 1082 global trial(s) >= threshold (value 0.010129776558953696, threshold 0.95)",
+    "sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.314795683881574, threshold 0.1)",
+    "sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.8418220060074224, threshold 0.0)",
+    "risk_review_must_pass: failed operational"
+   ],
+   "replay_after_last_usable": {
+    "book_return": 0.03944822167502782,
+    "days": 260,
+    "from": "2025-12-01",
+    "rule": "owner, 9 Dec 2026: replay and learn, no new rules; this period decides nothing",
+    "spy_return": 0.0431805670143206,
+    "to": "2026-12-11",
+    "trades_entered": 2
+   },
+   "risk": {
+    "avg_open_pairs": 0.631987912799482,
+    "kill_switch_daily_2pct_breached": false,
+    "kill_switch_drawdown_8pct_breached": false,
+    "max_gross": 0.8271933916170054,
+    "worst_day": -0.009588182238867534,
+    "worst_fall": -0.026865902790852103
+   },
+   "rule": "build",
+   "segments": {
+    "build 2007-2020": {
+     "book": {
+      "cagr": 0.012698300463888978,
+      "sharpe": 0.7805914797716124,
+      "total": 0.1855983947730071,
+      "vol": 0.016336365941434065,
+      "worst_fall": -0.02476474679045504
+     },
+     "excess_over_cash": {
+      "cagr": 0.006439246936255527,
+      "sharpe": 0.42996381161057623,
+      "total": 0.09046063372594415,
+      "vol": 0.015196904595585179,
+      "worst_fall": -0.02835776266933332
+     },
+     "spy": {
+      "cagr": 0.09112373231882187,
+      "sharpe": 0.5223513778189174,
+      "total": 2.2433845139465043,
+      "vol": 0.20873659135237682,
+      "worst_fall": -0.5518944168458524
+     }
+    },
+    "holdout 2023-Nov 2025": {
+     "book": {
+      "cagr": 0.04044779158391121,
+      "sharpe": 2.9242597761956586,
+      "total": 0.12171927159444551,
+      "vol": 0.013591973787044331,
+      "worst_fall": -0.018330806286245505
+     },
+     "excess_over_cash": {
+      "cagr": -0.0073329052311162934,
+      "sharpe": -0.5449971265646216,
+      "total": -0.021094738946938585,
+      "vol": 0.013341384423323346,
+      "worst_fall": -0.034450667793591294
+     },
+     "spy": {
+      "cagr": 0.2374061200196369,
+      "sharpe": 1.45169469872346,
+      "total": 0.8534968967921281,
+      "vol": 0.15501724558755603,
+      "worst_fall": -0.1875525164912808
+     }
+    },
+    "validation 2021-2022": {
+     "book": {
+      "cagr": 0.0025492221206939725,
+      "sharpe": 0.23869166931915672,
+      "total": 0.0050947881616632,
+      "vol": 0.010915562054455073,
+      "worst_fall": -0.015116702533162885
+     },
+     "excess_over_cash": {
+      "cagr": -0.003940693764155623,
+      "sharpe": -0.36470855192291163,
+      "total": -0.007850313019412636,
+      "vol": 0.010670499000965524,
+      "worst_fall": -0.014275759112215458
+     },
+     "spy": {
+      "cagr": 0.026366096071224865,
+      "sharpe": 0.2309439413615177,
+      "total": 0.053318579407128475,
+      "vol": 0.1946557234650837,
+      "worst_fall": -0.24496407121658226
+     }
+    }
+   },
+   "split": {
+    "development": {
+     "benchmark_return": 2.2433845139465043,
+     "benchmark_sharpe": 0.4906265245447531,
+     "days": 3400,
+     "first": "2007-07-03",
+     "last": "2020-12-31",
+     "strategy_return": 0.1855983947730071,
+     "strategy_sharpe": 0.4300270555340794
+    },
+    "holdout": {
+     "benchmark_return": 0.8275487178156484,
+     "benchmark_sharpe": 1.126866800516079,
+     "days": 725,
+     "first": "2023-01-10",
+     "last": "2025-11-28",
+     "strategy_return": 0.11956004305339984,
+     "strategy_sharpe": -0.5877556139549618
+    },
+    "validation": {
+     "benchmark_return": 0.03292981883332624,
+     "benchmark_sharpe": 0.14765790378664667,
+     "days": 498,
+     "first": "2021-01-11",
+     "last": "2022-12-30",
+     "strategy_return": 0.005204685190315139,
+     "strategy_sharpe": -0.36690071257073414
+    }
+   },
+   "strategy": {
+    "cagr": 0.015909471772511896,
+    "sharpe": 0.22273693143351456,
+    "sharpe_se": 0.23299794358867984,
+    "total_return": 0.3366841702155843,
+    "volatility": 0.015434829785833252,
+    "worst_fall": -0.026865902790852103
+   },
+   "surface": {
+    "hedge=kalman,lookback=20,k=1.5": 0.36981339953967773,
+    "hedge=kalman,lookback=20,k=2.0": 0.3891757631210264,
+    "hedge=kalman,lookback=20,k=2.5": 0.37089335655517397,
+    "hedge=kalman,lookback=60,k=1.5": 0.5324668097834278,
+    "hedge=kalman,lookback=60,k=2.0": 0.38561878263251426,
+    "hedge=kalman,lookback=60,k=2.5": 0.3979983004792786,
+    "hedge=ols,lookback=20,k=1.5": 0.401190855185785,
+    "hedge=ols,lookback=20,k=2.0": 0.23583607204280174,
+    "hedge=ols,lookback=20,k=2.5": 0.3098383713249378,
+    "hedge=ols,lookback=60,k=1.5": 0.5712381238030985,
+    "hedge=ols,lookback=60,k=2.0": 0.5274089995451204,
+    "hedge=ols,lookback=60,k=2.5": 0.4412908222506772
+   },
+   "surface_shape": {
+    "band": 0.1,
+    "best": 0.5712381238030985,
+    "best_at": "hedge=ols,lookback=60,k=1.5",
+    "best_minus_its_neighbourhood": 0.06316192672374055,
+    "plateau_share": 0.25,
+    "points": 12,
+    "shape": "narrow ridge",
+    "worst": 0.23583607204280174
+   },
+   "trades": {
+    "avg_days": 20.054794520547944,
+    "avg_loss": -0.00532880525721605,
+    "avg_win": 0.0030146212637539712,
+    "closed": 146,
+    "exits": {
+     "converged (z crossed 0)": 113,
+     "retired by re-test": 14,
+     "stop (spread widened)": 16,
+     "time stop": 3
+    },
+    "win_rate": 0.7123287671232876,
+    "worst": -0.025521420928748404
+   },
+   "trial_counts": {
+    "by_unit": null,
+    "complete": true,
+    "evidence_registry": 763,
+    "problems": [],
+    "research_index": 319,
+    "total": 1082
+   },
+   "verdict": "insufficient evidence",
+   "walk_forward_picks": {
+    "2011": "hedge=kalman,lookback=20,k=2.5",
+    "2012": "hedge=ols,lookback=60,k=1.5",
+    "2013": "hedge=ols,lookback=60,k=1.5",
+    "2014": "hedge=ols,lookback=60,k=1.5",
+    "2015": "hedge=ols,lookback=60,k=1.5",
+    "2016": "hedge=ols,lookback=60,k=1.5",
+    "2017": "hedge=ols,lookback=60,k=1.5",
+    "2018": "hedge=ols,lookback=60,k=1.5",
+    "2019": "hedge=ols,lookback=60,k=1.5",
+    "2020": "hedge=ols,lookback=60,k=1.5"
+   }
+  },
+  "rolling": {
+   "benchmark": {
+    "cagr": 0.10560051577134777,
+    "sharpe": 0.5375326153150886,
+    "sharpe_se": 0.23374780482575921,
+    "total_return": 5.332133270645355,
+    "volatility": 0.19965535818385216,
+    "worst_fall": -0.5518944168458524
+   },
+   "cost_sensitivity": {
+    "0x": {
+     "cagr": 0.02728840533133159,
+     "sharpe": 0.5477251965971957,
+     "total_return": 0.640452259418058,
+     "worst_fall": -0.0682431683107857
+    },
+    "1x": {
+     "cagr": 0.023200993778602408,
+     "sharpe": 0.3983858052172598,
+     "total_return": 0.5245137138739706,
+     "worst_fall": -0.08879903202435036
+    },
+    "2x": {
+     "cagr": 0.019129251074943898,
+     "sharpe": 0.24882985690318982,
+     "total_return": 0.4167539065844037,
+     "worst_fall": -0.11472320495939614
+    },
+    "3x": {
+     "cagr": 0.015073119162633875,
+     "sharpe": 0.09938468681066753,
+     "total_return": 0.31659694411537,
+     "worst_fall": -0.154657512642832
+    }
+   },
+   "deflated_sharpe": {
+    "family": {
+     "trials": 840,
+     "value": 0.06834542619621464
+    },
+    "global": {
+     "trials": 1502,
+     "value": 0.04925816012966289
+    }
+   },
+   "frozen_params": "hedge=ols,lookback=60,k=2.5",
+   "missing": [],
+   "pbo": {
+    "n_combinations": null,
+    "pbo": 0.49206349206349204
+   },
+   "per_pair_after_build": {
+    "ABT/MDT": {
+     "cost": 0.00012966505728215466,
+     "pnl": 0.0005559526107028099,
+     "retired": 0,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "AEP/XEL": {
+     "cost": 0.00012023710198731899,
+     "pnl": -0.002124502383319018,
+     "retired": 0,
+     "stops": 1,
+     "trades": 1,
+     "wins": 0
+    },
+    "AMAT/LRCX": {
+     "cost": 0.00016234163732760894,
+     "pnl": 0.0019879971450142697,
+     "retired": 0,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "CAT/DE": {
+     "cost": 0.000673239993780748,
+     "pnl": 0.02291513567489188,
+     "retired": 1,
+     "stops": 0,
+     "trades": 5,
+     "wins": 4
+    },
+    "CL/KMB": {
+     "cost": 0.00031045422900857235,
+     "pnl": -0.0037548261486753604,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    },
+    "DAL/UAL": {
+     "cost": 0.00017629375372518508,
+     "pnl": 0.0008596376441176703,
+     "retired": 0,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "DUK/SO": {
+     "cost": 0.0004942584671274561,
+     "pnl": 0.007032848094183518,
+     "retired": 1,
+     "stops": 0,
+     "trades": 4,
+     "wins": 3
+    },
+    "EWA/EWC": {
+     "cost": 0.0002405114287982743,
+     "pnl": -0.0034678894353846012,
+     "retired": 1,
+     "stops": 0,
+     "trades": 1,
+     "wins": 0
+    },
+    "LMT/NOC": {
+     "cost": 0.0002591782911138469,
+     "pnl": 0.0014031837540025459,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    },
+    "MCD/YUM": {
+     "cost": 0.00012025322266143575,
+     "pnl": 0.004813537122219271,
+     "retired": 1,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "NSC/CSX": {
+     "cost": 0.00048038789789069325,
+     "pnl": 0.0039931310381183345,
+     "retired": 0,
+     "stops": 0,
+     "trades": 3,
+     "wins": 2
+    },
+    "PG/KMB": {
+     "cost": 0.0003066648814812715,
+     "pnl": 0.015733398263718078,
+     "retired": 0,
+     "stops": 0,
+     "trades": 3,
+     "wins": 3
+    },
+    "PSA/EXR": {
+     "cost": 0.0007589947761665386,
+     "pnl": -0.020315026542636443,
+     "retired": 2,
+     "stops": 0,
+     "trades": 4,
+     "wins": 2
+    },
+    "TXN/ADI": {
+     "cost": 0.00045528132528053643,
+     "pnl": 0.004147615515194164,
+     "retired": 2,
+     "stops": 0,
+     "trades": 3,
+     "wins": 1
+    },
+    "UNH/ELV": {
+     "cost": 0.0008514398695014591,
+     "pnl": 0.01099955840461617,
+     "retired": 1,
+     "stops": 0,
+     "trades": 6,
+     "wins": 5
+    },
+    "UNP/CSX": {
+     "cost": 0.0005863619392166067,
+     "pnl": 0.010701423165353103,
+     "retired": 0,
+     "stops": 1,
+     "trades": 4,
+     "wins": 3
+    },
+    "UPS/FDX": {
+     "cost": 0.0002683777547425706,
+     "pnl": -0.00019903682501937192,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    },
+    "USB/PNC": {
+     "cost": 0.0004991142929294154,
+     "pnl": 0.0027772922696559237,
+     "retired": 1,
+     "stops": 0,
+     "trades": 4,
+     "wins": 1
+    },
+    "V/MA": {
+     "cost": 0.0004983581887849425,
+     "pnl": 0.001156799144071781,
+     "retired": 0,
+     "stops": 0,
+     "trades": 3,
+     "wins": 3
+    },
+    "VLO/MPC": {
+     "cost": 0.0006116348190047339,
+     "pnl": 0.012974781782981469,
+     "retired": 0,
+     "stops": 0,
+     "trades": 4,
+     "wins": 4
+    },
+    "WMT/TGT": {
+     "cost": 0.0005055684540180267,
+     "pnl": -0.008295108552412986,
+     "retired": 1,
+     "stops": 0,
+     "trades": 3,
+     "wins": 1
+    },
+    "XOM/CVX": {
+     "cost": 0.000352808518350408,
+     "pnl": -0.012198442831596604,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    }
+   },
+   "per_pair_build": {
+    "ABT/MDT": {
+     "cost": 0.00017266102730669302,
+     "pnl": 0.000567344826825094,
+     "retired": 0,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "AEP/XEL": {
+     "cost": 0.001760335026262627,
+     "pnl": -0.009676160027040666,
+     "retired": 3,
+     "stops": 0,
+     "trades": 11,
+     "wins": 7
+    },
+    "AMAT/LRCX": {
+     "cost": 0.00017370789143579144,
+     "pnl": 0.0006224338383675097,
+     "retired": 0,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "CAT/DE": {
+     "cost": 0.0001412711995976636,
+     "pnl": 0.008583376532787124,
+     "retired": 0,
+     "stops": 0,
+     "trades": 1,
+     "wins": 1
+    },
+    "CL/KMB": {
+     "cost": 0.0013197857607289444,
+     "pnl": 0.01564545060953646,
+     "retired": 2,
+     "stops": 0,
+     "trades": 9,
+     "wins": 6
+    },
+    "CLX/CHD": {
+     "cost": 0.0031467720697904936,
+     "pnl": 0.010389043173578251,
+     "retired": 2,
+     "stops": 0,
+     "trades": 12,
+     "wins": 7
+    },
+    "DAL/UAL": {
+     "cost": 0.0004547514593643957,
+     "pnl": -0.011639349473378378,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    },
+    "DUK/SO": {
+     "cost": 0.0007333959766759414,
+     "pnl": 0.0033647769621486913,
+     "retired": 2,
+     "stops": 0,
+     "trades": 5,
+     "wins": 3
+    },
+    "EWA/EWC": {
+     "cost": 0.00044176833420991776,
+     "pnl": 0.0012919118316920206,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    },
+    "GDX/GLD": {
+     "cost": 0.0009795128225308042,
+     "pnl": -0.0018712909876209003,
+     "retired": 3,
+     "stops": 0,
+     "trades": 7,
+     "wins": 3
+    },
+    "GS/MS": {
+     "cost": 0.00031376196030173876,
+     "pnl": 0.004345763955163298,
+     "retired": 0,
+     "stops": 0,
+     "trades": 2,
+     "wins": 2
+    },
+    "HD/LOW": {
+     "cost": 0.0005737211604218276,
+     "pnl": -0.0011813447488992004,
+     "retired": 1,
+     "stops": 0,
+     "trades": 3,
+     "wins": 2
+    },
+    "HSY/MDLZ": {
+     "cost": 0.000753796840744794,
+     "pnl": -0.03178609826770974,
+     "retired": 2,
+     "stops": 0,
+     "trades": 3,
+     "wins": 0
+    },
+    "JPM/BAC": {
+     "cost": 0.000807172089775488,
+     "pnl": 0.04883358734245419,
+     "retired": 1,
+     "stops": 0,
+     "trades": 6,
+     "wins": 5
+    },
+    "KO/PEP": {
+     "cost": 0.0005108946743647412,
+     "pnl": 0.01790333512779341,
+     "retired": 1,
+     "stops": 0,
+     "trades": 4,
+     "wins": 4
+    },
+    "LMT/NOC": {
+     "cost": 0.0007877037154894425,
+     "pnl": -0.004313686899187446,
+     "retired": 2,
+     "stops": 0,
+     "trades": 5,
+     "wins": 1
+    },
+    "MCD/YUM": {
+     "cost": 0.0008278678925697586,
+     "pnl": 0.0032198340129395257,
+     "retired": 2,
+     "stops": 0,
+     "trades": 5,
+     "wins": 3
+    },
+    "MRK/PFE": {
+     "cost": 0.00043714647133494494,
+     "pnl": -0.008218524920278547,
+     "retired": 2,
+     "stops": 0,
+     "trades": 3,
+     "wins": 0
+    },
+    "NSC/CSX": {
+     "cost": 0.00040017410302384585,
+     "pnl": -0.0006207055425961382,
+     "retired": 1,
+     "stops": 0,
+     "trades": 2,
+     "wins": 1
+    },
+    "NUE/STLD": {
+     "cost": 0.003033450313323743,
+     "pnl": 0.011810713968208163,
+     "retired": 2,
+     "stops": 0,
+     "trades": 12,
+     "wins": 9
+    },
+    "PG/KMB": {
+     "cost": 0.000870991789987675,
+     "pnl": 0.014803300494219872,
+     "retired": 1,
+     "stops": 0,
+     "trades": 6,
+     "wins": 5
+    },
+    "PSA/EXR": {
+     "cost": 0.004489686182276535,
+     "pnl": 0.03777030545763046,
+     "retired": 1,
+     "stops": 0,
+     "trades": 13,
+     "wins": 8
+    },
+    "SLB/HAL": {
+     "cost": 0.0005765422806916429,
+     "pnl": -0.014695622772789803,
+     "retired": 1,
+     "stops": 0,
+     "trades": 3,
+     "wins": 1
+    },
+    "T/VZ": {
+     "cost": 0.00012371596710012404,
+     "pnl": -0.0034521903184915083,
+     "retired": 1,
+     "stops": 0,
+     "trades": 1,
+     "wins": 0
+    },
+    "TXN/ADI": {
+     "cost": 0.001283255478487825,
+     "pnl": 0.0008620754561949259,
+     "retired": 0,
+     "stops": 0,
+     "trades": 7,
+     "wins": 5
+    },
+    "UNH/ELV": {
+     "cost": 0.00069981148728864,
+     "pnl": -0.011102174037017364,
+     "retired": 2,
+     "stops": 0,
+     "trades": 4,
+     "wins": 2
+    },
+    "UNP/CSX": {
+     "cost": 0.0008128215273646182,
+     "pnl": 0.016143985165296075,
+     "retired": 0,
+     "stops": 0,
+     "trades": 4,
+     "wins": 3
+    },
+    "USB/PNC": {
+     "cost": 0.001850859332893817,
+     "pnl": 0.022153203556521686,
+     "retired": 0,
+     "stops": 0,
+     "trades": 11,
+     "wins": 8
+    },
+    "V/MA": {
+     "cost": 0.0018087273394379246,
+     "pnl": 0.01936077370062731,
+     "retired": 2,
+     "stops": 2,
+     "trades": 12,
+     "wins": 9
+    },
+    "VLO/MPC": {
+     "cost": 0.0006441654284949661,
+     "pnl": -0.01647727071689477,
+     "retired": 1,
+     "stops": 0,
+     "trades": 3,
+     "wins": 0
+    },
+    "WMT/TGT": {
+     "cost": 0.00037085009233761633,
+     "pnl": 0.013119261914497618,
+     "retired": 1,
+     "stops": 0,
+     "trades": 3,
+     "wins": 2
+    },
+    "XOM/CVX": {
+     "cost": 0.00028005148374881614,
+     "pnl": 0.011477239051970789,
+     "retired": 0,
+     "stops": 0,
+     "trades": 2,
+     "wins": 2
+    }
+   },
+   "problems": [],
+   "protocol_id": "f4f4effc4d31c7e4",
+   "reasons": [
+    "dsr_family_min: deflated Sharpe at 840 family trial(s) >= threshold (value 0.06834542619621464, threshold 0.95)",
+    "dsr_global_min: deflated Sharpe at 1502 global trial(s) >= threshold (value 0.04925816012966289, threshold 0.95)",
+    "sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.13914681009782875, threshold 0.1)",
+    "sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.7570021172294882, threshold 0.0)",
+    "risk_review_must_pass: failed operational"
+   ],
+   "replay_after_last_usable": {
+    "book_return": 0.03973386262765799,
+    "days": 260,
+    "from": "2025-12-01",
+    "rule": "owner, 9 Dec 2026: replay and learn, no new rules; this period decides nothing",
+    "spy_return": 0.0431805670143206,
+    "to": "2026-12-11",
+    "trades_entered": 12
+   },
+   "risk": {
+    "avg_open_pairs": 1.3520397150874164,
+    "kill_switch_daily_2pct_breached": false,
+    "kill_switch_drawdown_8pct_breached": true,
+    "max_gross": 1.114621361024385,
+    "worst_day": -0.012302149464124586,
+    "worst_fall": -0.08879903202435036
+   },
+   "rule": "rolling",
+   "segments": {
+    "build 2007-2020": {
+     "book": {
+      "cagr": 0.0165901549517955,
+      "sharpe": 0.5798782152091554,
+      "total": 0.24857009838746258,
+      "vol": 0.02910563505855712,
+      "worst_fall": -0.08879903202435036
+     },
+     "excess_over_cash": {
+      "cagr": 0.010308527545130008,
+      "sharpe": 0.37491086031429055,
+      "total": 0.14840190134557374,
+      "vol": 0.0284329311283072,
+      "worst_fall": -0.08700623813023489
+     },
+     "spy": {
+      "cagr": 0.09112373231882187,
+      "sharpe": 0.5223513778189174,
+      "total": 2.2433845139465043,
+      "vol": 0.20873659135237682,
+      "worst_fall": -0.5518944168458524
+     }
+    },
+    "holdout 2023-Nov 2025": {
+     "book": {
+      "cagr": 0.05802843877188679,
+      "sharpe": 3.092460673412671,
+      "total": 0.1775097730042392,
+      "vol": 0.018296306859229124,
+      "worst_fall": -0.010157240799792633
+     },
+     "excess_over_cash": {
+      "cagr": 0.009444409033814827,
+      "sharpe": 0.5294498367412741,
+      "total": 0.02760455386795635,
+      "vol": 0.018062393011682127,
+      "worst_fall": -0.021733067079508173
+     },
+     "spy": {
+      "cagr": 0.2374061200196369,
+      "sharpe": 1.45169469872346,
+      "total": 0.8534968967921281,
+      "vol": 0.15501724558755603,
+      "worst_fall": -0.1875525164912808
+     }
+    },
+    "validation 2021-2022": {
+     "book": {
+      "cagr": 0.01833952983867726,
+      "sharpe": 0.7352779806379947,
+      "total": 0.03694061468060417,
+      "vol": 0.025146171486818858,
+      "worst_fall": -0.025289518656096854
+     },
+     "excess_over_cash": {
+      "cagr": 0.011748694269596793,
+      "sharpe": 0.4795944737543423,
+      "total": 0.023587975896327107,
+      "vol": 0.025005188509482013,
+      "worst_fall": -0.025310655089490708
+     },
+     "spy": {
+      "cagr": 0.026366096071224865,
+      "sharpe": 0.2309439413615177,
+      "total": 0.053318579407128475,
+      "vol": 0.1946557234650837,
+      "worst_fall": -0.24496407121658226
+     }
+    }
+   },
+   "split": {
+    "development": {
+     "benchmark_return": 2.2433845139465043,
+     "benchmark_sharpe": 0.4906265245447531,
+     "days": 3400,
+     "first": "2007-07-03",
+     "last": "2020-12-31",
+     "strategy_return": 0.24857009838746258,
+     "strategy_sharpe": 0.3749660064292191
+    },
+    "holdout": {
+     "benchmark_return": 0.8275487178156484,
+     "benchmark_sharpe": 1.126866800516079,
+     "days": 725,
+     "first": "2023-01-10",
+     "last": "2025-11-28",
+     "strategy_return": 0.17705763396058494,
+     "strategy_sharpe": 0.5326526714479505
+    },
+    "validation": {
+     "benchmark_return": 0.03292981883332624,
+     "benchmark_sharpe": 0.14765790378664667,
+     "days": 498,
+     "first": "2021-01-11",
+     "last": "2022-12-30",
+     "strategy_return": 0.03804314168264411,
+     "strategy_sharpe": 0.5018648186678727
+    }
+   },
+   "strategy": {
+    "cagr": 0.023200993778602408,
+    "sharpe": 0.3983858052172598,
+    "sharpe_se": 0.2320272419411161,
+    "total_return": 0.5245137138739706,
+    "volatility": 0.027267448316861106,
+    "worst_fall": -0.08879903202435036
+   },
+   "surface": {
+    "hedge=kalman,lookback=20,k=1.5": 0.403776379965849,
+    "hedge=kalman,lookback=20,k=2.0": 0.3478234458785984,
+    "hedge=kalman,lookback=20,k=2.5": 0.42788378215387823,
+    "hedge=kalman,lookback=60,k=1.5": 0.2953175618844802,
+    "hedge=kalman,lookback=60,k=2.0": 0.28040733796426315,
+    "hedge=kalman,lookback=60,k=2.5": 0.4907728003467519,
+    "hedge=ols,lookback=20,k=1.5": 0.35750080580435656,
+    "hedge=ols,lookback=20,k=2.0": 0.3191449008180326,
+    "hedge=ols,lookback=20,k=2.5": 0.49916278888901316,
+    "hedge=ols,lookback=60,k=1.5": 0.4895708220164641,
+    "hedge=ols,lookback=60,k=2.0": 0.5760329415502538,
+    "hedge=ols,lookback=60,k=2.5": 0.45208018320201104
+   },
+   "surface_shape": {
+    "band": 0.1,
+    "best": 0.5760329415502538,
+    "best_at": "hedge=ols,lookback=60,k=2.0",
+    "best_minus_its_neighbourhood": 0.15258570444004887,
+    "plateau_share": 0.3333333333333333,
+    "points": 12,
+    "shape": "broad plateau",
+    "worst": 0.28040733796426315
+   },
+   "trades": {
+    "avg_days": 27.97737556561086,
+    "avg_loss": -0.004839716032318819,
+    "avg_win": 0.004135336432727482,
+    "closed": 221,
+    "exits": {
+     "converged (z crossed 0)": 155,
+     "retired by re-test": 53,
+     "stop (spread widened)": 4,
+     "time stop": 9
+    },
+    "win_rate": 0.6380090497737556,
+    "worst": -0.02321786354042148
+   },
+   "trial_counts": {
+    "by_unit": null,
+    "complete": true,
+    "evidence_registry": 1183,
+    "problems": [],
+    "research_index": 319,
+    "total": 1502
+   },
+   "verdict": "rejected",
+   "walk_forward_picks": {
+    "2011": "hedge=ols,lookback=20,k=1.5",
+    "2012": "hedge=ols,lookback=20,k=1.5",
+    "2013": "hedge=ols,lookback=20,k=1.5",
+    "2014": "hedge=kalman,lookback=20,k=2.5",
+    "2015": "hedge=ols,lookback=60,k=2.5",
+    "2016": "hedge=ols,lookback=60,k=2.5",
+    "2017": "hedge=ols,lookback=60,k=2.5",
+    "2018": "hedge=ols,lookback=60,k=2.5",
+    "2019": "hedge=ols,lookback=60,k=2.5",
+    "2020": "hedge=ols,lookback=60,k=2.5"
+   }
+  }
+ },
+ "screen": {
+  "ABT/MDT": {
+   "beta": 1.10090572841121,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.254621394079374,
+   "eg_stat": -2.556770519062355,
+   "from": "2007-07-02",
+   "half_life": 189.60645628965116,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 7.658157047063353,
+   "pair": "ABT/MDT",
+   "qualified": false,
+   "testable": true
+  },
+  "AEP/XEL": {
+   "beta": 0.8914383974221798,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.1671026815615912,
+   "eg_stat": -2.7955562472295177,
+   "from": "2007-07-02",
+   "half_life": 132.0611445558306,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 10.816766390645462,
+   "pair": "AEP/XEL",
+   "qualified": false,
+   "testable": true
+  },
+  "AMAT/LRCX": {
+   "beta": 0.7971741442346758,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.20299170796997074,
+   "eg_stat": -2.690561359496545,
+   "from": "2007-07-02",
+   "half_life": 146.443502583558,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 7.991952491835717,
+   "pair": "AMAT/LRCX",
+   "qualified": false,
+   "testable": true
+  },
+  "AVB/EQR": {
+   "pair": "AVB/EQR",
+   "qualified": false,
+   "testable": false,
+   "why": "no prices in the window (AVB, EQR)"
+  },
+  "CAT/DE": {
+   "beta": 0.8789397907924289,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.04690156253494504,
+   "eg_stat": -3.3607436842174687,
+   "from": "2007-07-02",
+   "half_life": 104.15318532724606,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 11.71005752703754,
+   "pair": "CAT/DE",
+   "qualified": false,
+   "testable": true
+  },
+  "CL/KMB": {
+   "beta": 0.7838931121305285,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.0026214689918950818,
+   "eg_stat": -4.29342992313623,
+   "from": "2007-07-02",
+   "half_life": 61.19578319076337,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 18.878331221630912,
+   "pair": "CL/KMB",
+   "qualified": true,
+   "testable": true
+  },
+  "CLX/CHD": {
+   "beta": 0.7751809873920941,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.05149849013478308,
+   "eg_stat": -3.3241705997695066,
+   "from": "2007-07-02",
+   "half_life": 96.82810152078277,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 12.123978481011704,
+   "pair": "CLX/CHD",
+   "qualified": false,
+   "testable": true
+  },
+  "DAL/UAL": {
+   "beta": 0.957456621732134,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.4575272153299562,
+   "eg_stat": -2.1360816523078014,
+   "from": "2007-07-02",
+   "half_life": 236.47292562839934,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 11.145389894917356,
+   "pair": "DAL/UAL",
+   "qualified": false,
+   "testable": true
+  },
+  "DUK/SO": {
+   "beta": 1.1087628264443916,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.38518164084442774,
+   "eg_stat": -2.276806079460877,
+   "from": "2007-07-02",
+   "half_life": 117.75669904737289,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 9.410145072735585,
+   "pair": "DUK/SO",
+   "qualified": false,
+   "testable": true
+  },
+  "EWA/EWC": {
+   "beta": 1.313022936378313,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.017057264083866097,
+   "eg_stat": -3.724119943564421,
+   "from": "2007-07-02",
+   "half_life": 53.72358166627459,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 23.49465073213635,
+   "pair": "EWA/EWC",
+   "qualified": true,
+   "testable": true
+  },
+  "GDX/GLD": {
+   "beta": 0.4186965097776266,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.5752530922659849,
+   "eg_stat": -1.9093580341418657,
+   "from": "2007-07-02",
+   "half_life": 309.3001291243441,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 2,
+   "johansen_trace_r0": 17.138453020021906,
+   "pair": "GDX/GLD",
+   "qualified": false,
+   "testable": true
+  },
+  "GS/MS": {
+   "beta": 0.677818157847266,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.010566399493065703,
+   "eg_stat": -3.8800439260594906,
+   "from": "2007-07-02",
+   "half_life": 80.22294364528551,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 19.51424650014989,
+   "pair": "GS/MS",
+   "qualified": true,
+   "testable": true
+  },
+  "HD/LOW": {
+   "beta": 1.2270283887451883,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.1061621036215214,
+   "eg_stat": -3.0172491548117466,
+   "from": "2007-07-02",
+   "half_life": 117.96936075890387,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 14.64008227746194,
+   "pair": "HD/LOW",
+   "qualified": false,
+   "testable": true
+  },
+  "HSY/MDLZ": {
+   "beta": 1.1298643712546812,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.06016271262878886,
+   "eg_stat": -3.261959559003641,
+   "from": "2007-07-02",
+   "half_life": 89.30416518092615,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 13.127623951121288,
+   "pair": "HSY/MDLZ",
+   "qualified": false,
+   "testable": true
+  },
+  "JPM/BAC": {
+   "beta": 0.6796719364315931,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.525160816592238,
+   "eg_stat": -2.0065707704874525,
+   "from": "2007-07-02",
+   "half_life": 530.7281206138853,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 10.891336452084138,
+   "pair": "JPM/BAC",
+   "qualified": false,
+   "testable": true
+  },
+  "KO/PEP": {
+   "beta": 0.8550936682923791,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.19022179778723525,
+   "eg_stat": -2.726416712116374,
+   "from": "2007-07-02",
+   "half_life": 145.16819675501202,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 9.371779961369894,
+   "pair": "KO/PEP",
+   "qualified": false,
+   "testable": true
+  },
+  "LMT/NOC": {
+   "beta": 0.8705211685276129,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.24900322002245162,
+   "eg_stat": -2.570230832256576,
+   "from": "2007-07-02",
+   "half_life": 108.54450180960715,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 14.42758491493644,
+   "pair": "LMT/NOC",
+   "qualified": false,
+   "testable": true
+  },
+  "MCD/YUM": {
+   "beta": 0.9474538482794496,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.0786490777530705,
+   "eg_stat": -3.150250268727332,
+   "from": "2007-07-02",
+   "half_life": 87.70589828299721,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 15.422781402419478,
+   "pair": "MCD/YUM",
+   "qualified": false,
+   "testable": true
+  },
+  "MRK/PFE": {
+   "beta": 0.957525102870075,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.06634201564059661,
+   "eg_stat": -3.22189441718746,
+   "from": "2007-07-02",
+   "half_life": 109.66930156817241,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 14.188227811715866,
+   "pair": "MRK/PFE",
+   "qualified": false,
+   "testable": true
+  },
+  "NSC/CSX": {
+   "beta": 0.8543645907548967,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.008982875120401468,
+   "eg_stat": -3.931053968290454,
+   "from": "2007-07-02",
+   "half_life": 67.18145965336916,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 17.964262138428342,
+   "pair": "NSC/CSX",
+   "qualified": true,
+   "testable": true
+  },
+  "NUE/STLD": {
+   "beta": 0.48488770360299727,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.002445997781253262,
+   "eg_stat": -4.312714391369834,
+   "from": "2007-07-02",
+   "half_life": 39.55253015739791,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 34.259877586814845,
+   "pair": "NUE/STLD",
+   "qualified": true,
+   "testable": true
+  },
+  "PG/CL": {
+   "beta": 0.8427118645196134,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.867916260165961,
+   "eg_stat": -1.1606075125738686,
+   "from": "2007-07-02",
+   "half_life": 446.8786189521642,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 4.476561909773226,
+   "pair": "PG/CL",
+   "qualified": false,
+   "testable": true
+  },
+  "PG/KMB": {
+   "beta": 0.6948498212563007,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.8947228128582698,
+   "eg_stat": -1.0413360021679072,
+   "from": "2007-07-02",
+   "half_life": 427.5092918074803,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 3.4551119122004517,
+   "pair": "PG/KMB",
+   "qualified": false,
+   "testable": true
+  },
+  "PSA/EXR": {
+   "beta": 0.5559415153279973,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.02159131046264423,
+   "eg_stat": -3.6440058610955863,
+   "from": "2007-07-02",
+   "half_life": 43.90408956260736,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 24.594679559611013,
+   "pair": "PSA/EXR",
+   "qualified": true,
+   "testable": true
+  },
+  "SLB/HAL": {
+   "beta": 0.8562398089019203,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.7086018972953804,
+   "eg_stat": -1.6287540690015943,
+   "from": "2007-07-02",
+   "half_life": 231.59697465005286,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 11.168106255755514,
+   "pair": "SLB/HAL",
+   "qualified": false,
+   "testable": true
+  },
+  "T/VZ": {
+   "beta": 0.8318178087979998,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.25277825013719935,
+   "eg_stat": -2.5611679628946646,
+   "from": "2007-07-02",
+   "half_life": 115.12298097921122,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 10.339306057149363,
+   "pair": "T/VZ",
+   "qualified": false,
+   "testable": true
+  },
+  "TXN/ADI": {
+   "beta": 1.1413443027625947,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.04828787656285166,
+   "eg_stat": -3.3494140506303474,
+   "from": "2007-07-02",
+   "half_life": 73.99706080297909,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 16.220937089972487,
+   "pair": "TXN/ADI",
+   "qualified": true,
+   "testable": true
+  },
+  "UNH/ELV": {
+   "beta": 1.2546598108872749,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.12382431381787967,
+   "eg_stat": -2.945155695231278,
+   "from": "2007-07-02",
+   "half_life": 98.74978113074522,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 11.955520997131725,
+   "pair": "UNH/ELV",
+   "qualified": false,
+   "testable": true
+  },
+  "UNP/CSX": {
+   "beta": 1.0324520775148431,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.4894906480649216,
+   "eg_stat": -2.074902271736513,
+   "from": "2007-07-02",
+   "half_life": 246.66332076989025,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 5.113722262777648,
+   "pair": "UNP/CSX",
+   "qualified": false,
+   "testable": true
+  },
+  "UPS/FDX": {
+   "beta": 0.8149944128276525,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.1980207727318375,
+   "eg_stat": -2.704342394926549,
+   "from": "2007-07-02",
+   "half_life": 160.17998802457996,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 16.559460656837288,
+   "pair": "UPS/FDX",
+   "qualified": false,
+   "testable": true
+  },
+  "USB/PNC": {
+   "beta": 0.819150528906314,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.29048957837551403,
+   "eg_stat": -2.4743667261812203,
+   "from": "2007-07-02",
+   "half_life": 77.09893050749213,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 14.251072991224287,
+   "pair": "USB/PNC",
+   "qualified": false,
+   "testable": true
+  },
+  "V/MA": {
+   "beta": 0.9291021534548831,
+   "days": 3221,
+   "eg_crit_5": -3.3380282046410246,
+   "eg_p": 0.0519126991199067,
+   "eg_stat": -3.3210088118375563,
+   "from": "2008-03-19",
+   "half_life": 61.21996881623532,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 1,
+   "johansen_trace_r0": 15.735415015411597,
+   "pair": "V/MA",
+   "qualified": false,
+   "testable": true
+  },
+  "VLO/MPC": {
+   "beta": 1.1714854514209858,
+   "days": 2397,
+   "eg_crit_5": -3.3386813137156803,
+   "eg_p": 0.1582808526907707,
+   "eg_stat": -2.8236332346647868,
+   "from": "2011-06-24",
+   "half_life": 103.6251360992059,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 14.530681915687842,
+   "pair": "VLO/MPC",
+   "qualified": false,
+   "testable": true
+  },
+  "WMT/TGT": {
+   "beta": 0.8577091577989375,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.07547529939521203,
+   "eg_stat": -3.1678253345343137,
+   "from": "2007-07-02",
+   "half_life": 138.91432362429867,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 11.723640048789978,
+   "pair": "WMT/TGT",
+   "qualified": false,
+   "testable": true
+  },
+  "XOM/CVX": {
+   "beta": 0.45771429442724265,
+   "days": 3401,
+   "eg_crit_5": -3.337927678460207,
+   "eg_p": 0.9315325498040712,
+   "eg_stat": -0.8235892266487433,
+   "from": "2007-07-02",
+   "half_life": 418.58113615342177,
+   "johansen_crit_95": 15.4943,
+   "johansen_rank_95": 0,
+   "johansen_trace_r0": 4.981831581861364,
+   "pair": "XOM/CVX",
+   "qualified": false,
+   "testable": true
+  }
+ },
+ "shorting": {
+  "ABT/MDT": {
+   "ABT": true,
+   "MDT": true
+  },
+  "AEP/XEL": {
+   "AEP": true,
+   "XEL": true
+  },
+  "AMAT/LRCX": {
+   "AMAT": true,
+   "LRCX": true
+  },
+  "CAT/DE": {
+   "CAT": true,
+   "DE": true
+  },
+  "CL/KMB": {
+   "CL": true,
+   "KMB": true
+  },
+  "CLX/CHD": {
+   "CHD": true,
+   "CLX": true
+  },
+  "DAL/UAL": {
+   "DAL": true,
+   "UAL": true
+  },
+  "DUK/SO": {
+   "DUK": true,
+   "SO": true
+  },
+  "EWA/EWC": {
+   "EWA": false,
+   "EWC": true
+  },
+  "GDX/GLD": {
+   "GDX": true,
+   "GLD": true
+  },
+  "GS/MS": {
+   "GS": true,
+   "MS": true
+  },
+  "HD/LOW": {
+   "HD": true,
+   "LOW": true
+  },
+  "HSY/MDLZ": {
+   "HSY": true,
+   "MDLZ": true
+  },
+  "JPM/BAC": {
+   "BAC": true,
+   "JPM": true
+  },
+  "KO/PEP": {
+   "KO": true,
+   "PEP": true
+  },
+  "LMT/NOC": {
+   "LMT": true,
+   "NOC": true
+  },
+  "MCD/YUM": {
+   "MCD": true,
+   "YUM": true
+  },
+  "MRK/PFE": {
+   "MRK": true,
+   "PFE": true
+  },
+  "NSC/CSX": {
+   "CSX": true,
+   "NSC": true
+  },
+  "NUE/STLD": {
+   "NUE": true,
+   "STLD": true
+  },
+  "PG/CL": {
+   "CL": true,
+   "PG": true
+  },
+  "PG/KMB": {
+   "KMB": true,
+   "PG": true
+  },
+  "PSA/EXR": {
+   "EXR": true,
+   "PSA": true
+  },
+  "SLB/HAL": {
+   "HAL": true,
+   "SLB": true
+  },
+  "T/VZ": {
+   "T": true,
+   "VZ": true
+  },
+  "TXN/ADI": {
+   "ADI": true,
+   "TXN": true
+  },
+  "UNH/ELV": {
+   "ELV": true,
+   "UNH": true
+  },
+  "UNP/CSX": {
+   "CSX": true,
+   "UNP": true
+  },
+  "UPS/FDX": {
+   "FDX": true,
+   "UPS": true
+  },
+  "USB/PNC": {
+   "PNC": true,
+   "USB": true
+  },
+  "V/MA": {
+   "MA": true,
+   "V": true
+  },
+  "VLO/MPC": {
+   "MPC": true,
+   "VLO": true
+  },
+  "WMT/TGT": {
+   "TGT": true,
+   "WMT": true
+  },
+  "XOM/CVX": {
+   "CVX": true,
+   "XOM": true
+  }
+ },
+ "trials_declared": 840,
+ "windows": {
+  "build_to": "2020-12-31",
+  "holdout": [
+   "2023-01-01",
+   "2025-11-28"
+  ],
+  "replay_after": "2025-11-28",
+  "start": "2007-07-02",
+  "validation_to": "2022-12-31"
+ }
+}

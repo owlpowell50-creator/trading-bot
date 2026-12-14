@@ -1,0 +1,243 @@
+{
+ "days": [
+  "1993-01-29",
+  "2026-12-11"
+ ],
+ "usable": 429,
+ "refused": 355,
+ "usable_by_side": {
+  "added": 292,
+  "removed": 137
+ },
+ "usable_with_announcement": 404,
+ "refused_reasons": {
+  "coverage": 34,
+  "no Yahoo series": 267,
+  "name mismatch": 50,
+  "outside calendar": 4
+ },
+ "trades": {
+  "sp_add_run:entry=open,which=all": {
+   "n": 221,
+   "first": "2007-09-25"
+  },
+  "sp_add_run:entry=open,which=quarterly": {
+   "n": 75,
+   "first": "2013-12-12"
+  },
+  "sp_add_run:entry=open,which=adhoc": {
+   "n": 146,
+   "first": "2007-09-25"
+  },
+  "sp_add_run:entry=close,which=all": {
+   "n": 221,
+   "first": "2007-09-25"
+  },
+  "sp_add_run:entry=close,which=quarterly": {
+   "n": 75,
+   "first": "2013-12-12"
+  },
+  "sp_add_run:entry=close,which=adhoc": {
+   "n": 146,
+   "first": "2007-09-25"
+  },
+  "sp_del_rebound:hold=5,which=all": {
+   "n": 86,
+   "first": "2008-06-20"
+  },
+  "sp_del_rebound:hold=5,which=quarterly": {
+   "n": 62,
+   "first": "2008-06-20"
+  },
+  "sp_del_rebound:hold=5,which=adhoc": {
+   "n": 24,
+   "first": "2009-03-02"
+  },
+  "sp_del_rebound:hold=10,which=all": {
+   "n": 86,
+   "first": "2008-06-20"
+  },
+  "sp_del_rebound:hold=10,which=quarterly": {
+   "n": 62,
+   "first": "2008-06-20"
+  },
+  "sp_del_rebound:hold=10,which=adhoc": {
+   "n": 24,
+   "first": "2009-03-02"
+  },
+  "sp_del_rebound:hold=20,which=all": {
+   "n": 86,
+   "first": "2008-06-20"
+  },
+  "sp_del_rebound:hold=20,which=quarterly": {
+   "n": 62,
+   "first": "2008-06-20"
+  },
+  "sp_del_rebound:hold=20,which=adhoc": {
+   "n": 24,
+   "first": "2009-03-02"
+  }
+ },
+ "refused_sample": [
+  {
+   "id": "2026-12-04:removed:TECH",
+   "why": "TECH: series ends 2026-12-01, before 2026-12-04"
+  },
+  {
+   "id": "2026-12-02:removed:AES",
+   "why": "AES: series starts 2026-12-04, after 2026-11-23"
+  },
+  {
+   "id": "2026-10-06:removed:WBD",
+   "why": "WBD: series starts 2026-10-05, after 2026-10-01"
+  },
+  {
+   "id": "2026-08-18:removed:AVB",
+   "why": "AVB: series starts 2026-08-14, after 2026-08-13"
+  },
+  {
+   "id": "2026-08-05:removed:EA",
+   "why": "EA: series starts 2026-08-04, after 2026-07-31"
+  },
+  {
+   "id": "2026-05-07:removed:CTRA",
+   "why": "CTRA: no Yahoo series"
+  },
+  {
+   "id": "2026-04-09:removed:HOLX",
+   "why": "HOLX: no Yahoo series"
+  },
+  {
+   "id": "2026-02-09:removed:DAY",
+   "why": "DAY: no Yahoo series"
+  },
+  {
+   "id": "2025-12-11:removed:K",
+   "why": "K: no Yahoo series"
+  },
+  {
+   "id": "2025-11-28:removed:IPG",
+   "why": "IPG: no Yahoo series"
+  },
+  {
+   "id": "2025-08-28:removed:WBA",
+   "why": "WBA: no Yahoo series"
+  },
+  {
+   "id": "2025-07-23:removed:HES",
+   "why": "HES: no Yahoo series"
+  },
+  {
+   "id": "2025-07-18:removed:ANSS",
+   "why": "ANSS: Yahoo's name 'Leverage Shares 1X Short Anthropic Daily ETF' is not 'Ansys' (ticker reused or renamed)"
+  },
+  {
+   "id": "2025-07-09:removed:JNPR",
+   "why": "JNPR: no Yahoo series"
+  },
+  {
+   "id": "2025-05-19:removed:DFS",
+   "why": "DFS: no Yahoo series"
+  },
+  {
+   "id": "2024-12-23:removed:QRVO",
+   "why": "QRVO: series starts 2026-10-02, after 2024-12-06"
+  },
+  {
+   "id": "2024-12-23:removed:CTLT",
+   "why": "CTLT: no Yahoo series"
+  },
+  {
+   "id": "2024-11-26:removed:MRO",
+   "why": "MRO: no Yahoo series"
+  },
+  {
+   "id": "2024-06-24:removed:CMA",
+   "why": "CMA: no Yahoo series"
+  },
+  {
+   "id": "2024-05-08:removed:PXD",
+   "why": "PXD: no Yahoo series"
+  },
+  {
+   "id": "2023-12-18:removed:SEE",
+   "why": "SEE: no Yahoo series"
+  },
+  {
+   "id": "2023-10-18:removed:OGN",
+   "why": "OGN: series starts 2026-12-10, after 2023-10-13"
+  },
+  {
+   "id": "2023-10-18:removed:ATVI",
+   "why": "ATVI: no Yahoo series"
+  },
+  {
+   "id": "2023-10-02:added:VLTO",
+   "why": "VLTO: series starts 2023-10-04, after 2023-09-28"
+  },
+  {
+   "id": "2023-08-25:added:KVUE",
+   "why": "KVUE: series starts 2026-10-30, after 2023-08-21"
+  },
+  {
+   "id": "2023-06-20:removed:DISH",
+   "why": "DISH: no Yahoo series"
+  },
+  {
+   "id": "2023-05-04:removed:FRC",
+   "why": "FRC: no Yahoo series"
+  },
+  {
+   "id": "2023-03-15:removed:SBNY",
+   "why": "SBNY: series starts 2024-08-15, after 2023-03-13"
+  },
+  {
+   "id": "2023-03-15:removed:SIVB",
+   "why": "SIVB: no Yahoo series"
+  },
+  {
+   "id": "2022-12-22:removed:ABMD",
+   "why": "ABMD: no Yahoo series"
+  },
+  {
+   "id": "2022-12-19:removed:FBHS",
+   "why": "FBHS: no Yahoo series"
+  },
+  {
+   "id": "2022-11-01:removed:TWTR",
+   "why": "TWTR: no Yahoo series"
+  },
+  {
+   "id": "2022-10-12:removed:NLSN",
+   "why": "NLSN: no Yahoo series"
+  },
+  {
+   "id": "2022-10-03:removed:CTXS",
+   "why": "CTXS: no Yahoo series"
+  },
+  {
+   "id": "2022-10-03:removed:DRE",
+   "why": "DRE: no Yahoo series"
+  },
+  {
+   "id": "2022-06-08:removed:CERN",
+   "why": "CERN: no Yahoo series"
+  },
+  {
+   "id": "2022-04-11:added:WBD",
+   "why": "WBD: series starts 2026-10-05, after 2022-04-07"
+  },
+  {
+   "id": "2022-04-11:removed:DISCA",
+   "why": "DISCA: no Yahoo series"
+  },
+  {
+   "id": "2022-04-11:removed:DISCK",
+   "why": "DISCK: no Yahoo series"
+  },
+  {
+   "id": "2022-04-04:removed:PBCT",
+   "why": "PBCT: no Yahoo series"
+  }
+ ]
+}

@@ -17,6 +17,8 @@ on:
       - "Hypotheses/**"
       - "Research Desk/**"
       - "state/hypotheses.json"
+      - "state/risklock/**"
+      - "state/strategy_config.json"
       - "vault-kit/**"
       - ".claude/**"
       - ".github/workflows/**"
@@ -24,6 +26,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: read
+  actions: read          # the locked risk layer asks GitHub to confirm every recorded Owner decision run
 concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
@@ -39,7 +42,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: PyYAML for the base-file checks, numpy and pandas for the evolution engine's tests
-        run: pip install -q pyyaml numpy pandas
+        run: pip install -q pyyaml numpy pandas cvxpy
       - name: Re-check the shared data contracts on the bots' current outputs (offline, research only)
         # No schedule refreshes state/fb66/contracts.json, so its "checked within 7 days" row turned red by itself
         # (8 days old on 14 Dec 2026). Re-running it here makes that row judge today's outputs; nothing is committed.
@@ -48,6 +51,10 @@ jobs:
         run: |
           python tools/check_done.py all | tee checks.md
           exit ${PIPESTATUS[0]}
+      - name: Every owner record came from the owner's own Owner decision run (bot/owner.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m bot.risk_guard verify-runs
       - name: Show the checklist on the run page
         if: always()
         run: cat checks.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

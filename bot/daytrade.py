@@ -54,11 +54,23 @@ def _ny(ts: str) -> datetime:
     return t.astimezone(NY) if NY else t - timedelta(hours=5)
 
 
-def fetch_bars(http: Callable, day_from: str, day_to: str, feed: str = "iex") -> Dict[str, List[dict]]:
+SIP_DELAY = timedelta(minutes=16)   # Alpaca's free data plan serves SIP bars only once they are 15+ minutes old
+
+
+def fetch_bars(http: Callable, day_from: str, day_to: str, feed: str = "iex",
+               now: Optional[datetime] = None) -> Dict[str, List[dict]]:
     """5-minute IEX bars for SYMBOLS between two dates (inclusive), all pages."""
     out: Dict[str, List[dict]] = {s: [] for s in SYMBOLS}
+    end = f"{(date.fromisoformat(day_to) + timedelta(days=1)).isoformat()}T02:00:00Z"
+    if feed == "sip":
+        # The window ends at 02:00 UTC the next day. When a run starts after midnight UTC (the Sunday research job
+        # ran at 00:09 UTC on 14 Dec 2026) that end is in the future, and Alpaca refuses it with HTTP 403
+        # "subscription does not permit querying recent SIP data". Cap it 16 minutes before now.
+        cap = (now or datetime.now(timezone.utc)) - SIP_DELAY
+        if datetime.fromisoformat(end.replace("Z", "+00:00")) > cap:
+            end = cap.strftime("%Y-%m-%dT%H:%M:%SZ")
     q = {"symbols": ",".join(SYMBOLS), "timeframe": "5Min", "feed": feed, "adjustment": "raw",
-         "start": f"{day_from}T12:00:00Z", "end": f"{(date.fromisoformat(day_to) + timedelta(days=1)).isoformat()}T02:00:00Z",
+         "start": f"{day_from}T12:00:00Z", "end": end,
          "limit": "10000", "sort": "asc"}
     token = None
     for _ in range(50):

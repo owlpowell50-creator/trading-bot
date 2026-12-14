@@ -1,0 +1,41 @@
+# Trade lessons (tools/tradelearn, PLAYBOOK section 36): every Saturday morning, every paper trade the bots made is
+# recorded in full from the learning journal (which the bots' close job fills every day), the week's wins and losses
+# are analysed, findings become proposals that go through the experiment memory, the evidence pipeline on forward
+# trades, the overfitting audit and the version gate, and the weekly lessons note and the dashboard panel are written.
+# Research only: no keys, no broker, no orders, no strategy change. It reads only files already in the repository.
+# The owner asked for a weekly analysis on 14 Dec 2026 ("Every week, analyse wins and losses").
+name: Trade lessons
+on:
+  schedule:
+    - cron: "20 8 * * 6"
+  workflow_dispatch:
+    inputs:
+      week: { description: "ISO week to analyse (e.g. 2026-W50); empty = the week that just ended", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: trade-lessons
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests of trade learning
+        run: python -m unittest tests.test_tradelearn -v
+      - name: Record, analyse, propose, run the stages, write the note and the dashboard panel
+        run: |
+          if [ -n "${{ github.event.inputs.week }}" ]; then python -m tools.tradelearn weekly --week "${{ github.event.inputs.week }}";
+          else python -m tools.tradelearn weekly; fi
+      - name: Chains intact
+        run: python -m tools.tradelearn verify
+      - name: Playbook checks for trade learning
+        if: always()
+        run: python tools/check_done.py tradelearn
+      - name: Save
+        if: always()
+        run: |
+          bash tools/save.sh "Trade lessons $(date -u +%F)" state/tradelearn state/evidence "Trade Lessons" "Research Loop/Research Loop Dashboard.html"

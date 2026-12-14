@@ -1,0 +1,33 @@
+# Pairs-trading research data (research only, never trades): daily adjusted prices of the pre-registered pairs
+# (tools/pairs/universe.py) from Yahoo, and Alpaca's read-only shorting flags (shortable, easy to borrow) for each.
+# Writes data/pairs/prices.csv and data/pairs/shorting.json. Runs on demand and when the fetch script changes.
+name: Pairs research data
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-30p119]
+    paths: [tools/pairs/fetch.py, tools/pairs/universe.py, .github/workflows/pairs_data.yml]
+permissions:
+  contents: write
+concurrency:
+  group: pairs-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Prices (Yahoo, adjusted)
+        run: python -m tools.pairs.fetch prices
+      - name: Shorting flags (Alpaca paper asset list, read-only GET)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.pairs.fetch shorting
+      - run: bash tools/save.sh "Pairs research data $(date -u +%F)" data/pairs/prices.csv data/pairs/shorting.json

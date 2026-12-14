@@ -1,0 +1,9728 @@
+{
+ "generated": "2026-12-14T18:50:00Z",
+ "rule": "research only: the audit judges evidence, it chooses and trades nothing",
+ "settings": {
+  "draws_per_kind": 20,
+  "seed": 73,
+  "build_period": [
+   "2007-07-02",
+   "2020-12-31"
+  ],
+  "holdout": [
+   "2023-01-01",
+   "2025-11-28"
+  ],
+  "noise_p": 0.05,
+  "pbo_max": 0.5,
+  "decay": 0.5,
+  "dsr_min": 0.95,
+  "crash": 0.15,
+  "phase_days": 126
+ },
+ "data": [
+  {
+   "path": "data/history.csv"
+  },
+  {
+   "path": "data/loop/prices.csv"
+  },
+  {
+   "path": "data/universe.csv"
+  }
+ ],
+ "tries": {
+  "repository": 1761,
+  "extra_looks": 21,
+  "total": 1782,
+  "complete": true
+ },
+ "loop_wide": {
+  "rules": 343,
+  "families": 18,
+  "winner_sharpe": 1.209,
+  "winner": "loop:min_var",
+  "noise_shuffle": {
+   "winners": [
+    1.154,
+    1.143,
+    1.113,
+    1.167,
+    1.12,
+    1.183,
+    1.208,
+    1.156,
+    1.117,
+    1.221,
+    1.2,
+    1.129,
+    1.158,
+    1.233,
+    1.183,
+    1.071,
+    1.057,
+    1.216,
+    1.115,
+    1.194
+   ],
+   "p": 0.1905
+  },
+  "noise_random_walk": {
+   "winners": [
+    1.099,
+    1.132,
+    1.162,
+    1.336,
+    1.611,
+    1.378,
+    1.489,
+    1.34,
+    1.132,
+    1.556,
+    1.362,
+    1.302,
+    1.41,
+    1.077,
+    1.19,
+    1.182,
+    1.23,
+    1.117,
+    1.18,
+    1.623
+   ],
+   "p": 0.5714
+  },
+  "pbo_build": {
+   "pbo": 0.2817,
+   "combinations": 252,
+   "blocks": 10,
+   "variants": 343,
+   "days_used": 3400,
+   "median_logit": 1.6809,
+   "best_in_sample_lost_out_of_sample": 0.0
+  },
+  "histogram_real": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6,
+   19,
+   35,
+   33,
+   41,
+   77,
+   79,
+   37,
+   6,
+   2,
+   2,
+   5,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "bar_global": 1.38
+ },
+ "looks": {
+  "ok": true,
+  "detail": "intact",
+  "records": 45
+ },
+ "bar_table": [
+  {
+   "tries": 1,
+   "sharpe": 0.45
+  },
+  {
+   "tries": 10,
+   "sharpe": 0.88
+  },
+  {
+   "tries": 100,
+   "sharpe": 1.14
+  },
+  {
+   "tries": 1000,
+   "sharpe": 1.33
+  },
+  {
+   "tries": 10000,
+   "sharpe": 1.5
+  }
+ ],
+ "strategies": {
+  "loop:bll_ma": {
+   "family": "loop:bll_ma",
+   "strategy": "bll_ma",
+   "name": "Variable-length moving-average rule",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 12,
+    "extra_looks": 0,
+    "total": 12
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": false,
+    "first_at": "2026-12-12T17:13:47Z",
+    "formal_looks": 1,
+    "informal_looks": 0,
+    "history": [
+     {
+      "look_number": 1,
+      "version": 1,
+      "at": "2026-12-12T17:13:47Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:bll_ma@v1",
+      "purpose": "research loop: one evaluation of protocol 7fffa838c1e22a0a"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "bll_ma",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|short=5,long=150": 0.779,
+     "v1|short=2,long=150": 0.716,
+     "v1|short=2,long=200": 0.702,
+     "v1|short=1,long=100": 0.662,
+     "v1|short=2,long=100": 0.661,
+     "v1|short=5,long=200": 0.653,
+     "v1|short=1,long=200": 0.651,
+     "v1|short=5,long=100": 0.631,
+     "v1|short=2,long=50": 0.573,
+     "v1|short=1,long=150": 0.566,
+     "v1|short=1,long=50": 0.53,
+     "v1|short=5,long=50": 0.46
+    },
+    "winner": "v1|short=5,long=150",
+    "winner_sharpe": 0.779,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.489,
+       0.681,
+       0.272,
+       0.424,
+       0.465,
+       0.309,
+       0.511,
+       0.89,
+       0.338,
+       0.573,
+       0.424,
+       0.578,
+       0.4,
+       0.478,
+       0.472,
+       0.33,
+       0.538,
+       0.633,
+       0.334,
+       0.405
+      ],
+      "p": 0.0952,
+      "winner_median": 0.472,
+      "winner_95th": 0.89,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       10,
+       28,
+       50,
+       70,
+       47,
+       14,
+       7,
+       3,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.562,
+       0.313,
+       0.175,
+       0.832,
+       0.324,
+       0.012,
+       0.607,
+       0.086,
+       0.51,
+       0.581,
+       0.564,
+       0.684,
+       0.7,
+       0.398,
+       -0.011,
+       -0.318,
+       0.552,
+       0.504,
+       0.416,
+       0.23
+      ],
+      "p": 0.0952,
+      "winner_median": 0.504,
+      "winner_95th": 0.832,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       6,
+       3,
+       4,
+       18,
+       19,
+       19,
+       23,
+       12,
+       37,
+       50,
+       27,
+       13,
+       4,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.4841,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": 0.1542,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.9,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.6,
+   "oos_sharpe": 0.98,
+   "validation_sharpe": 0.17,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.4841,
+   "pbo_pipeline": 0.5952380952380952,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 12,
+     "value": 0.835
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.219
+    },
+    "recorded": {
+     "family": {
+      "trials": 12,
+      "value": 0.8351166543628763
+     },
+     "global": {
+      "trials": 390,
+      "value": 0.36781766206835464
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.027,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.065,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.101,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.114,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.048,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.138,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.157,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.065,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.095,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.162,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.039,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.098,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.082,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.129,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.021,
+     "crash": 0.205,
+     "after": -0.287
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 12 rules is not better than the best rule on random data in 95% of draws (p 0.10)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.22 at 1782 tries; the bar is 0.95"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "6f04958c3ecdddcc",
+   "audited_at": "2026-12-14T18:49:49Z"
+  },
+  "loop:country_mom": {
+   "family": "loop:country_mom",
+   "strategy": "country_mom",
+   "name": "Country momentum (single-country ETFs)",
+   "version": 3,
+   "tested": true,
+   "tries": {
+    "declared": 48,
+    "extra_looks": 3,
+    "total": 51
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 4,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 3,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:country_mom@v1",
+      "purpose": "research loop: one evaluation of protocol 23722dc347b02cc5"
+     },
+     {
+      "look_number": 3,
+      "version": 2,
+      "at": "2026-12-12T17:37:49Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:country_mom@v2",
+      "purpose": "research loop: one evaluation of protocol 18834e747d00a2d9"
+     },
+     {
+      "look_number": 4,
+      "version": 3,
+      "at": "2026-12-12T17:37:54Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:country_mom@v3",
+      "purpose": "research loop: one evaluation of protocol 6ec798ea71956858"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "country_mom",
+    "rules": 48,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v3|lookback_months=3,top_k=4": 0.453,
+     "v3|lookback_months=3,top_k=3": 0.435,
+     "v3|lookback_months=3,top_k=6": 0.431,
+     "v3|lookback_months=3,top_k=2": 0.394,
+     "v3|lookback_months=9,top_k=6": 0.354,
+     "v3|lookback_months=9,top_k=4": 0.35,
+     "v2|lookback_months=3,top_k=4": 0.346,
+     "v2|lookback_months=9,top_k=4": 0.344,
+     "v2|lookback_months=9,top_k=6": 0.341,
+     "v3|lookback_months=12,top_k=2": 0.339,
+     "v2|lookback_months=3,top_k=6": 0.335,
+     "v2|lookback_months=3,top_k=3": 0.327,
+     "v2|lookback_months=12,top_k=2": 0.319,
+     "v2|lookback_months=9,top_k=2": 0.302,
+     "v2|lookback_months=9,top_k=3": 0.297,
+     "v3|lookback_months=9,top_k=2": 0.28,
+     "v3|lookback_months=9,top_k=3": 0.27,
+     "v2|lookback_months=3,top_k=2": 0.261,
+     "v3|lookback_months=6,top_k=3": 0.257,
+     "v3|lookback_months=6,top_k=2": 0.255,
+     "v1|lookback_months=9,top_k=4": 0.234,
+     "v3|lookback_months=12,top_k=3": 0.231,
+     "v2|lookback_months=12,top_k=3": 0.221,
+     "v1|lookback_months=3,top_k=6": 0.221,
+     "v3|lookback_months=6,top_k=4": 0.221,
+     "v3|lookback_months=12,top_k=6": 0.22,
+     "v1|lookback_months=3,top_k=4": 0.213,
+     "v3|lookback_months=12,top_k=4": 0.212,
+     "v1|lookback_months=3,top_k=3": 0.209,
+     "v2|lookback_months=12,top_k=4": 0.205,
+     "v1|lookback_months=9,top_k=6": 0.201,
+     "v3|lookback_months=6,top_k=6": 0.201,
+     "v1|lookback_months=9,top_k=3": 0.194,
+     "v2|lookback_months=12,top_k=6": 0.191,
+     "v2|lookback_months=6,top_k=2": 0.176,
+     "v2|lookback_months=6,top_k=3": 0.176,
+     "v1|lookback_months=9,top_k=2": 0.171,
+     "v2|lookback_months=6,top_k=4": 0.169,
+     "v2|lookback_months=6,top_k=6": 0.16,
+     "v1|lookback_months=12,top_k=2": 0.158,
+     "v1|lookback_months=12,top_k=6": 0.14,
+     "v1|lookback_months=12,top_k=3": 0.128,
+     "v1|lookback_months=12,top_k=4": 0.122,
+     "v1|lookback_months=3,top_k=2": 0.109,
+     "v1|lookback_months=6,top_k=6": 0.088,
+     "v1|lookback_months=6,top_k=3": 0.085,
+     "v1|lookback_months=6,top_k=2": 0.065,
+     "v1|lookback_months=6,top_k=4": 0.061
+    },
+    "winner": "v3|lookback_months=3,top_k=4",
+    "winner_sharpe": 0.453,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     12,
+     18,
+     11,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       -0.0,
+       0.415,
+       0.458,
+       0.546,
+       0.226,
+       0.465,
+       0.586,
+       0.355,
+       0.342,
+       0.168,
+       0.432,
+       0.399,
+       0.507,
+       0.602,
+       0.648,
+       0.279,
+       0.243,
+       0.147,
+       0.303,
+       0.306
+      ],
+      "p": 0.381,
+      "winner_median": 0.399,
+      "winner_95th": 0.648,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       12,
+       4,
+       23,
+       58,
+       105,
+       199,
+       211,
+       183,
+       107,
+       41,
+       14,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.461,
+       0.866,
+       0.22,
+       0.537,
+       0.806,
+       0.612,
+       0.695,
+       0.576,
+       0.12,
+       0.361,
+       0.374,
+       0.58,
+       0.791,
+       0.348,
+       0.23,
+       0.804,
+       0.525,
+       0.381,
+       0.706,
+       0.003
+      ],
+      "p": 0.619,
+      "winner_median": 0.537,
+      "winner_95th": 0.866,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       6,
+       5,
+       19,
+       31,
+       52,
+       83,
+       79,
+       125,
+       111,
+       124,
+       122,
+       111,
+       62,
+       22,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.5476,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 48,
+     "days_used": 3400,
+     "median_logit": -0.2048,
+     "best_in_sample_lost_out_of_sample": 0.2421
+    }
+   },
+   "rules_tried": 48,
+   "bar": {
+    "family": 1.07,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.3,
+   "oos_sharpe": -0.05,
+   "validation_sharpe": -0.15,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.5476,
+   "pbo_pipeline": 0.43253968253968256,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 51,
+     "value": 0.085
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.006
+    },
+    "recorded": {
+     "family": {
+      "trials": 48,
+      "value": 0.08888128493856484
+     },
+     "global": {
+      "trials": 464,
+      "value": 0.017127722632422904
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.027,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.006,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.01,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.141,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.071,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.112,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.083,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.056,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.011,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.074,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.01,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.008,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": 0.015,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.127,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.086,
+     "crash": 0.252,
+     "after": -0.33
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 48 rules is not better than the best rule on random data in 95% of draws (p 0.62)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.55)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 55% of the splits"
+    },
+    {
+     "kind": "decay",
+     "headline": "falls apart out of sample",
+     "text": "in-sample Sharpe 0.30, holdout Sharpe -0.05"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "4 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "dbc33c913ddc3326",
+   "audited_at": "2026-12-14T18:49:49Z"
+  },
+  "loop:country_reversal": {
+   "family": "loop:country_reversal",
+   "strategy": "country_reversal",
+   "name": "Long-horizon country mean reversion",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 16,
+    "extra_looks": 1,
+    "total": 17
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:37:57Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:country_reversal@v1",
+      "purpose": "research loop: one evaluation of protocol 5a46a17e992b7bc1"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "country_reversal",
+    "rules": 16,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|lookback_months=48,top_k=3": 0.355,
+     "v1|lookback_months=48,top_k=6": 0.326,
+     "v1|lookback_months=48,top_k=4": 0.321,
+     "v1|lookback_months=24,top_k=6": 0.243,
+     "v1|lookback_months=60,top_k=6": 0.242,
+     "v1|lookback_months=60,top_k=2": 0.237,
+     "v1|lookback_months=48,top_k=2": 0.23,
+     "v1|lookback_months=60,top_k=3": 0.23,
+     "v1|lookback_months=36,top_k=6": 0.229,
+     "v1|lookback_months=36,top_k=4": 0.211,
+     "v1|lookback_months=24,top_k=3": 0.209,
+     "v1|lookback_months=60,top_k=4": 0.204,
+     "v1|lookback_months=24,top_k=4": 0.193,
+     "v1|lookback_months=36,top_k=2": 0.18,
+     "v1|lookback_months=24,top_k=2": 0.144,
+     "v1|lookback_months=36,top_k=3": 0.117
+    },
+    "winner": "v1|lookback_months=48,top_k=3",
+    "winner_sharpe": 0.355,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     9,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.336,
+       0.352,
+       0.178,
+       0.295,
+       0.335,
+       0.474,
+       0.322,
+       0.604,
+       0.205,
+       0.357,
+       0.307,
+       0.401,
+       0.239,
+       0.277,
+       0.278,
+       0.323,
+       0.332,
+       0.297,
+       0.624,
+       0.292
+      ],
+      "p": 0.2857,
+      "winner_median": 0.323,
+      "winner_95th": 0.624,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       10,
+       45,
+       82,
+       106,
+       54,
+       14,
+       6,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.272,
+       0.131,
+       -0.027,
+       0.827,
+       0.215,
+       -0.099,
+       0.21,
+       0.21,
+       0.378,
+       0.458,
+       0.579,
+       0.418,
+       0.176,
+       -0.01,
+       0.561,
+       0.707,
+       -0.111,
+       0.173,
+       0.103,
+       0.354
+      ],
+      "p": 0.381,
+      "winner_median": 0.215,
+      "winner_95th": 0.827,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       11,
+       23,
+       38,
+       57,
+       34,
+       49,
+       29,
+       16,
+       33,
+       21,
+       5,
+       3,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.4206,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 16,
+     "days_used": 3400,
+     "median_logit": 0.6061,
+     "best_in_sample_lost_out_of_sample": 0.0952
+    }
+   },
+   "rules_tried": 16,
+   "bar": {
+    "family": 0.95,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.19,
+   "oos_sharpe": 0.91,
+   "validation_sharpe": -0.06,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.4206,
+   "pbo_pipeline": 0.24603174603174602,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 17,
+     "value": 0.273
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.014
+    },
+    "recorded": {
+     "family": {
+      "trials": 16,
+      "value": 0.2819761420541883
+     },
+     "global": {
+      "trials": 480,
+      "value": 0.03462684708088942
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.027,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.0,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.047,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.085,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.144,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.137,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.349,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.299,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.044,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.117,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.208,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.076,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.122,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.461,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.083,
+     "crash": 0.174,
+     "after": -0.133
+    },
+    "lost_less_than_spy_in_crash": "4/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 16 rules is not better than the best rule on random data in 95% of draws (p 0.38)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "3b380d2bb703b97b",
+   "audited_at": "2026-12-14T18:49:50Z"
+  },
+  "loop:credit_lead": {
+   "family": "loop:credit_lead",
+   "strategy": "credit_lead",
+   "name": "Credit leads stocks (HYG vs IEF)",
+   "version": null,
+   "tested": false,
+   "tries": {
+    "declared": 0,
+    "extra_looks": 0,
+    "total": 0
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 0,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "credit_lead",
+    "rules": 8,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|lookback_days=126,off_asset=1": 0.855,
+     "v1|lookback_days=126,off_asset=0": 0.649,
+     "v1|lookback_days=42,off_asset=1": 0.595,
+     "v1|lookback_days=63,off_asset=1": 0.582,
+     "v1|lookback_days=21,off_asset=1": 0.477,
+     "v1|lookback_days=42,off_asset=0": 0.422,
+     "v1|lookback_days=63,off_asset=0": 0.412,
+     "v1|lookback_days=21,off_asset=0": 0.405
+    },
+    "winner": "v1|lookback_days=126,off_asset=1",
+    "winner_sharpe": 0.855,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     2,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.386,
+       0.821,
+       0.884,
+       0.516,
+       0.127,
+       0.367,
+       0.626,
+       0.524,
+       0.248,
+       0.348,
+       0.308,
+       0.717,
+       0.33,
+       0.341,
+       0.49,
+       0.372,
+       0.298,
+       0.544,
+       0.369,
+       0.437
+      ],
+      "p": 0.0952,
+      "winner_median": 0.386,
+      "winner_95th": 0.884,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       19,
+       15,
+       24,
+       36,
+       31,
+       16,
+       7,
+       4,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.515,
+       0.555,
+       0.668,
+       0.556,
+       0.62,
+       0.747,
+       0.351,
+       0.473,
+       0.498,
+       0.436,
+       0.404,
+       0.321,
+       0.724,
+       0.921,
+       0.442,
+       0.557,
+       0.241,
+       0.787,
+       0.475,
+       1.066
+      ],
+      "p": 0.1429,
+      "winner_median": 0.555,
+      "winner_95th": 1.066,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       0,
+       7,
+       14,
+       19,
+       24,
+       26,
+       25,
+       17,
+       11,
+       9,
+       1,
+       2,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.3016,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 8,
+     "days_used": 3400,
+     "median_logit": 1.2528,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 8,
+   "bar": {
+    "family": 0.45,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "verdict": "not tested by the pipeline yet",
+   "passed": false,
+   "flags": [
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "already looked at informally; a formal test would be a second look"
+    }
+   ],
+   "is_sharpe": null,
+   "oos_sharpe": null,
+   "validation_sharpe": null,
+   "pbo": 0.3016,
+   "deflated_sharpe": null,
+   "regime_change": null,
+   "record": "48d64574c435480c",
+   "audited_at": "2026-12-14T18:49:50Z"
+  },
+  "loop:donchian": {
+   "family": "loop:donchian",
+   "strategy": "donchian",
+   "name": "Channel (Donchian) breakout",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 12,
+    "extra_looks": 0,
+    "total": 12
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": false,
+    "first_at": "2026-12-12T17:13:50Z",
+    "formal_looks": 1,
+    "informal_looks": 0,
+    "history": [
+     {
+      "look_number": 1,
+      "version": 1,
+      "at": "2026-12-12T17:13:50Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:donchian@v1",
+      "purpose": "research loop: one evaluation of protocol ec9e5856d602a889"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "donchian",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|entry_days=20,exit_days=50": 0.686,
+     "v1|entry_days=55,exit_days=50": 0.639,
+     "v1|entry_days=20,exit_days=20": 0.552,
+     "v1|entry_days=100,exit_days=50": 0.525,
+     "v1|entry_days=55,exit_days=20": 0.466,
+     "v1|entry_days=100,exit_days=20": 0.439,
+     "v1|entry_days=20,exit_days=10": 0.406,
+     "v1|entry_days=200,exit_days=20": 0.389,
+     "v1|entry_days=200,exit_days=50": 0.386,
+     "v1|entry_days=55,exit_days=10": 0.345,
+     "v1|entry_days=100,exit_days=10": 0.278,
+     "v1|entry_days=200,exit_days=10": 0.165
+    },
+    "winner": "v1|entry_days=20,exit_days=50",
+    "winner_sharpe": 0.686,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     3,
+     3,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.666,
+       0.799,
+       0.361,
+       0.672,
+       0.595,
+       0.819,
+       0.353,
+       0.59,
+       0.875,
+       0.395,
+       0.739,
+       1.012,
+       0.6,
+       0.446,
+       0.631,
+       0.817,
+       0.479,
+       0.56,
+       0.436,
+       0.508
+      ],
+      "p": 0.3333,
+      "winner_median": 0.6,
+      "winner_95th": 1.012,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       2,
+       3,
+       6,
+       15,
+       26,
+       24,
+       26,
+       40,
+       33,
+       24,
+       18,
+       15,
+       4,
+       2,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.825,
+       0.814,
+       0.898,
+       0.203,
+       0.575,
+       0.881,
+       0.567,
+       0.89,
+       1.023,
+       1.083,
+       0.679,
+       0.116,
+       0.839,
+       0.425,
+       0.525,
+       1.085,
+       0.651,
+       0.519,
+       0.702,
+       0.731
+      ],
+      "p": 0.5714,
+      "winner_median": 0.731,
+      "winner_95th": 1.085,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       6,
+       3,
+       12,
+       21,
+       20,
+       25,
+       26,
+       24,
+       28,
+       25,
+       16,
+       24,
+       2,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.0913,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": 1.7047,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.9,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.64,
+   "oos_sharpe": 0.59,
+   "validation_sharpe": -0.48,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.0913,
+   "pbo_pipeline": 0.4722222222222222,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 12,
+     "value": 0.716
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.119
+    },
+    "recorded": {
+     "family": {
+      "trials": 12,
+      "value": 0.7155495462423718
+     },
+     "global": {
+      "trials": 403,
+      "value": 0.22584268260725215
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.07,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.003,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.002,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.0,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.074,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.041,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.002,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.066,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.013,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.123,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.068,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.041,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.02,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.105,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.093,
+     "crash": 0.288,
+     "after": -0.293
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 12 rules is not better than the best rule on random data in 95% of draws (p 0.57)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.12 at 1782 tries; the bar is 0.95"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "19c9e7b60ed73fa2",
+   "audited_at": "2026-12-14T18:49:51Z"
+  },
+  "loop:halloween": {
+   "family": "loop:halloween",
+   "strategy": "halloween",
+   "name": "Halloween indicator (sell in May)",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 1,
+    "extra_looks": 0,
+    "total": 1
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": false,
+    "first_at": "2026-12-12T17:13:58Z",
+    "formal_looks": 1,
+    "informal_looks": 0,
+    "history": [
+     {
+      "look_number": 1,
+      "version": 1,
+      "at": "2026-12-12T17:13:58Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:halloween@v1",
+      "purpose": "research loop: one evaluation of protocol a7da11e94d5cf7e9"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "halloween",
+    "rules": 1,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|out_month=5,in_month=11": 0.455
+    },
+    "winner": "v1|out_month=5,in_month=11",
+    "winner_sharpe": 0.455,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.119,
+       0.282,
+       0.077,
+       0.272,
+       0.018,
+       0.316,
+       0.418,
+       0.256,
+       0.31,
+       0.588,
+       0.579,
+       0.609,
+       0.373,
+       0.525,
+       0.415,
+       0.059,
+       0.262,
+       0.072,
+       0.593,
+       0.006
+      ],
+      "p": 0.2857,
+      "winner_median": 0.31,
+      "winner_95th": 0.609,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       1,
+       4,
+       3,
+       2,
+       4,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.202,
+       0.49,
+       0.261,
+       0.308,
+       0.265,
+       0.473,
+       0.615,
+       0.68,
+       0.21,
+       -0.027,
+       -0.012,
+       0.33,
+       0.083,
+       0.567,
+       0.221,
+       0.494,
+       -0.016,
+       0.518,
+       -0.012,
+       0.207
+      ],
+      "p": 0.381,
+      "winner_median": 0.265,
+      "winner_95th": 0.68,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       1,
+       0,
+       6,
+       2,
+       3,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": null
+   },
+   "rules_tried": 1,
+   "bar": {
+    "family": 0.45,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.46,
+   "oos_sharpe": 0.54,
+   "validation_sharpe": -0.02,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": null,
+   "pbo_pipeline": null,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 1,
+     "value": 0.967
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.057
+    },
+    "recorded": {
+     "family": {
+      "trials": 1,
+      "value": 0.9666414273866479
+     },
+     "global": {
+      "trials": 405,
+      "value": 0.12403874515215241
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.283,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.216,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.009,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.101,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.207,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.101,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.275,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.225,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.034,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.104,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.066,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.078,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.151,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.111,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.063,
+     "crash": 0.12,
+     "after": -0.191
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 1 rules is not better than the best rule on random data in 95% of draws (p 0.38)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.06 at 1782 tries; the bar is 0.95"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "2507bcf502c7d6cf",
+   "audited_at": "2026-12-14T18:49:51Z"
+  },
+  "loop:high52": {
+   "family": "loop:high52",
+   "strategy": "high52",
+   "name": "52-week-high momentum (sector ETFs)",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 16,
+    "extra_looks": 1,
+    "total": 17
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:24Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:high52@v1",
+      "purpose": "research loop: one evaluation of protocol cc2a01a8b95e6e24"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "high52",
+    "rules": 16,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|window_days=504,top_k=4": 0.824,
+     "v1|window_days=504,top_k=5": 0.8,
+     "v1|window_days=504,top_k=3": 0.774,
+     "v1|window_days=504,top_k=2": 0.689,
+     "v1|window_days=252,top_k=5": 0.575,
+     "v1|window_days=252,top_k=3": 0.57,
+     "v1|window_days=252,top_k=4": 0.554,
+     "v1|window_days=126,top_k=5": 0.552,
+     "v1|window_days=126,top_k=4": 0.53,
+     "v1|window_days=63,top_k=5": 0.502,
+     "v1|window_days=126,top_k=3": 0.466,
+     "v1|window_days=252,top_k=2": 0.45,
+     "v1|window_days=63,top_k=3": 0.45,
+     "v1|window_days=63,top_k=2": 0.449,
+     "v1|window_days=63,top_k=4": 0.44,
+     "v1|window_days=126,top_k=2": 0.389
+    },
+    "winner": "v1|window_days=504,top_k=4",
+    "winner_sharpe": 0.824,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     5,
+     6,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.587,
+       0.516,
+       0.572,
+       0.563,
+       0.643,
+       0.765,
+       0.529,
+       0.543,
+       0.56,
+       0.373,
+       0.525,
+       0.551,
+       0.502,
+       0.506,
+       0.639,
+       0.488,
+       0.55,
+       0.778,
+       0.572,
+       0.509
+      ],
+      "p": 0.0476,
+      "winner_median": 0.551,
+      "winner_95th": 0.778,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       3,
+       22,
+       58,
+       128,
+       84,
+       15,
+       9,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.802,
+       0.525,
+       0.434,
+       0.761,
+       0.291,
+       0.583,
+       0.656,
+       0.777,
+       0.533,
+       0.388,
+       0.979,
+       0.517,
+       0.671,
+       0.507,
+       0.749,
+       0.502,
+       0.381,
+       0.519,
+       0.656,
+       0.86
+      ],
+      "p": 0.1429,
+      "winner_median": 0.583,
+      "winner_95th": 0.979,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       17,
+       30,
+       58,
+       71,
+       69,
+       32,
+       20,
+       12,
+       10,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.1389,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 16,
+     "days_used": 3400,
+     "median_logit": 1.5404,
+     "best_in_sample_lost_out_of_sample": 0.0159
+    }
+   },
+   "rules_tried": 16,
+   "bar": {
+    "family": 0.95,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.56,
+   "oos_sharpe": 0.34,
+   "validation_sharpe": 0.59,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.1389,
+   "pbo_pipeline": 0.15873015873015872,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 17,
+     "value": 0.689
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.137
+    },
+    "recorded": {
+     "family": {
+      "trials": 16,
+      "value": 0.6987055920840821
+     },
+     "global": {
+      "trials": 522,
+      "value": 0.2283435171044912
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.361,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.291,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.058,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.176,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.191,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.152,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.307,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.452,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.111,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.098,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.106,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.132,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.155,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.241,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.016,
+     "crash": 0.084,
+     "after": -0.1
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 16 rules is not better than the best rule on random data in 95% of draws (p 0.14)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.14 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "6e408b4a441156cf",
+   "audited_at": "2026-12-14T18:49:52Z"
+  },
+  "loop:ibs": {
+   "family": "loop:ibs",
+   "strategy": "ibs",
+   "name": "Internal bar strength (SPY)",
+   "version": null,
+   "tested": false,
+   "tries": {
+    "declared": 0,
+    "extra_looks": 0,
+    "total": 0
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 0,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "ibs",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|buy_below=0.2,sell_above=0.9": 0.737,
+     "v1|buy_below=0.1,sell_above=0.9": 0.674,
+     "v1|buy_below=0.1,sell_above=0.8": 0.632,
+     "v1|buy_below=0.2,sell_above=0.8": 0.589,
+     "v1|buy_below=0.3,sell_above=0.9": 0.565,
+     "v1|buy_below=0.1,sell_above=0.7": 0.497,
+     "v1|buy_below=0.3,sell_above=0.8": 0.453,
+     "v1|buy_below=0.2,sell_above=0.5": 0.421,
+     "v1|buy_below=0.1,sell_above=0.5": 0.416,
+     "v1|buy_below=0.2,sell_above=0.7": 0.387,
+     "v1|buy_below=0.3,sell_above=0.5": 0.287,
+     "v1|buy_below=0.3,sell_above=0.7": 0.241
+    },
+    "winner": "v1|buy_below=0.2,sell_above=0.9",
+    "winner_sharpe": 0.737,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     4,
+     2,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.085,
+       0.251,
+       0.391,
+       0.463,
+       0.399,
+       0.405,
+       0.487,
+       0.427,
+       0.234,
+       -0.086,
+       0.1,
+       0.187,
+       0.173,
+       0.249,
+       0.15,
+       -0.007,
+       0.211,
+       -0.071,
+       0.018,
+       0.113
+      ],
+      "p": 0.0476,
+      "winner_median": 0.211,
+      "winner_95th": 0.487,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       5,
+       7,
+       12,
+       18,
+       31,
+       25,
+       33,
+       21,
+       31,
+       23,
+       19,
+       7,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.684,
+       0.026,
+       -0.056,
+       0.585,
+       0.27,
+       -0.041,
+       0.07,
+       -0.047,
+       0.174,
+       -0.129,
+       0.41,
+       -0.107,
+       0.486,
+       0.08,
+       0.326,
+       0.24,
+       0.408,
+       0.723,
+       0.541,
+       0.301
+      ],
+      "p": 0.0476,
+      "winner_median": 0.27,
+      "winner_95th": 0.723,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       3,
+       2,
+       6,
+       10,
+       4,
+       16,
+       21,
+       22,
+       40,
+       27,
+       27,
+       17,
+       15,
+       10,
+       11,
+       3,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.1825,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": 0.47,
+     "best_in_sample_lost_out_of_sample": 0.0079
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.45,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "verdict": "not tested by the pipeline yet",
+   "passed": false,
+   "flags": [
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "already looked at informally; a formal test would be a second look"
+    }
+   ],
+   "is_sharpe": null,
+   "oos_sharpe": null,
+   "validation_sharpe": null,
+   "pbo": 0.1825,
+   "deflated_sharpe": null,
+   "regime_change": null,
+   "record": "65784dfba82f0bf0",
+   "audited_at": "2026-12-14T18:49:52Z"
+  },
+  "loop:industry_lead": {
+   "family": "loop:industry_lead",
+   "strategy": "industry_lead",
+   "name": "Industries lead the stock market",
+   "version": 2,
+   "tested": true,
+   "tries": {
+    "declared": 18,
+    "extra_looks": 2,
+    "total": 20
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 3,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 2,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:37Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:industry_lead@v1",
+      "purpose": "research loop: one evaluation of protocol 36899db62fb09693"
+     },
+     {
+      "look_number": 3,
+      "version": 2,
+      "at": "2026-12-12T17:38:40Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:industry_lead@v2",
+      "purpose": "research loop: one evaluation of protocol ec60797d6cba2c7b"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "industry_lead",
+    "rules": 18,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v2|window_months=36,ridge=0.1": 0.745,
+     "v1|window_months=60,ridge=0.1": 0.716,
+     "v2|window_months=60,ridge=0.1": 0.655,
+     "v1|window_months=60,ridge=1.0": 0.649,
+     "v1|window_months=60,ridge=10.0": 0.603,
+     "v2|window_months=36,ridge=1.0": 0.593,
+     "v1|window_months=36,ridge=0.1": 0.589,
+     "v2|window_months=96,ridge=0.1": 0.565,
+     "v1|window_months=96,ridge=10.0": 0.55,
+     "v1|window_months=36,ridge=1.0": 0.545,
+     "v2|window_months=96,ridge=10.0": 0.541,
+     "v2|window_months=60,ridge=1.0": 0.534,
+     "v1|window_months=96,ridge=0.1": 0.504,
+     "v2|window_months=60,ridge=10.0": 0.486,
+     "v1|window_months=36,ridge=10.0": 0.485,
+     "v1|window_months=96,ridge=1.0": 0.453,
+     "v2|window_months=96,ridge=1.0": 0.448,
+     "v2|window_months=36,ridge=10.0": 0.389
+    },
+    "winner": "v2|window_months=36,ridge=0.1",
+    "winner_sharpe": 0.745,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     4,
+     8,
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.636,
+       0.489,
+       0.521,
+       0.546,
+       0.507,
+       0.377,
+       0.397,
+       0.445,
+       0.374,
+       0.491,
+       0.475,
+       0.362,
+       0.135,
+       0.304,
+       0.491,
+       0.448,
+       0.763,
+       0.996,
+       0.541,
+       0.574
+      ],
+      "p": 0.1429,
+      "winner_median": 0.491,
+      "winner_95th": 0.996,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       3,
+       7,
+       11,
+       25,
+       48,
+       82,
+       84,
+       54,
+       16,
+       14,
+       8,
+       2,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.308,
+       0.77,
+       0.498,
+       0.915,
+       0.462,
+       0.624,
+       0.761,
+       0.218,
+       0.519,
+       0.433,
+       0.267,
+       0.531,
+       0.621,
+       0.755,
+       0.184,
+       0.546,
+       0.927,
+       0.582,
+       0.502,
+       0.388
+      ],
+      "p": 0.2857,
+      "winner_median": 0.531,
+      "winner_95th": 0.927,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       7,
+       26,
+       38,
+       49,
+       38,
+       40,
+       33,
+       40,
+       35,
+       21,
+       22,
+       9,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.5952,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 18,
+     "days_used": 3400,
+     "median_logit": -0.1054,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 18,
+   "bar": {
+    "family": 0.97,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.68,
+   "oos_sharpe": 0.91,
+   "validation_sharpe": 0.43,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.5952,
+   "pbo_pipeline": 0.39285714285714285,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 20,
+     "value": 0.863
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.337
+    },
+    "recorded": {
+     "family": {
+      "trials": 18,
+      "value": 0.8728799849977442
+     },
+     "global": {
+      "trials": 567,
+      "value": 0.46170155273210417
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.027,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.004,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.061,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.053,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.032,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.042,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": 0.003,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.054,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.017,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": 0.006,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.046,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.024,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": 0.006,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.056,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.085,
+     "crash": 0.301,
+     "after": -0.332
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 18 rules is not better than the best rule on random data in 95% of draws (p 0.29)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.60)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 60% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.34 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "3 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "3ba90636597ed577",
+   "audited_at": "2026-12-14T18:49:53Z"
+  },
+  "loop:intermediate_mom": {
+   "family": "loop:intermediate_mom",
+   "strategy": "intermediate_mom",
+   "name": "Intermediate-horizon momentum (12 to 7 months ago)",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 9,
+    "extra_looks": 1,
+    "total": 10
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:52Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:intermediate_mom@v1",
+      "purpose": "research loop: one evaluation of protocol ef27b87ba7e8361c"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "intermediate_mom",
+    "rules": 9,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|far_months=15,top_k=3": 0.405,
+     "v1|far_months=15,top_k=6": 0.395,
+     "v1|far_months=15,top_k=9": 0.368,
+     "v1|far_months=12,top_k=9": 0.35,
+     "v1|far_months=12,top_k=3": 0.332,
+     "v1|far_months=12,top_k=6": 0.328,
+     "v1|far_months=9,top_k=9": 0.293,
+     "v1|far_months=9,top_k=6": 0.264,
+     "v1|far_months=9,top_k=3": 0.174
+    },
+    "winner": "v1|far_months=15,top_k=3",
+    "winner_sharpe": 0.405,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     5,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.268,
+       0.454,
+       0.53,
+       0.524,
+       0.355,
+       0.283,
+       0.338,
+       0.156,
+       0.389,
+       0.375,
+       0.225,
+       0.468,
+       0.298,
+       0.234,
+       0.475,
+       0.272,
+       0.321,
+       0.342,
+       0.191,
+       0.199
+      ],
+      "p": 0.2857,
+      "winner_median": 0.338,
+      "winner_95th": 0.53,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       22,
+       47,
+       56,
+       31,
+       18,
+       5,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.526,
+       0.428,
+       0.527,
+       0.078,
+       0.058,
+       0.29,
+       0.188,
+       0.552,
+       0.018,
+       0.602,
+       0.247,
+       0.256,
+       0.114,
+       0.262,
+       -0.053,
+       -0.181,
+       0.443,
+       0.321,
+       0.319,
+       0.146
+      ],
+      "p": 0.3333,
+      "winner_median": 0.262,
+      "winner_95th": 0.602,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       5,
+       11,
+       4,
+       25,
+       27,
+       29,
+       27,
+       19,
+       20,
+       11,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.6468,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 9,
+     "days_used": 3400,
+     "median_logit": 0.0,
+     "best_in_sample_lost_out_of_sample": 0.0516
+    }
+   },
+   "rules_tried": 9,
+   "bar": {
+    "family": 0.88,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.21,
+   "oos_sharpe": 0.59,
+   "validation_sharpe": 0.32,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.6468,
+   "pbo_pipeline": 0.4642857142857143,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 10,
+     "value": 0.343
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.012
+    },
+    "recorded": {
+     "family": {
+      "trials": 9,
+      "value": 0.36323455845969743
+     },
+     "global": {
+      "trials": 622,
+      "value": 0.02579040816172301
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.513,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.396,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.019,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.152,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.211,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.12,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.375,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.4,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.007,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.118,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.191,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.063,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.151,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.297,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.073,
+     "crash": 0.041,
+     "after": -0.057
+    },
+    "lost_less_than_spy_in_crash": "4/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 9 rules is not better than the best rule on random data in 95% of draws (p 0.33)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.65)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 65% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "59be339463a7f272",
+   "audited_at": "2026-12-14T18:49:54Z"
+  },
+  "loop:low_beta_sectors": {
+   "family": "loop:low_beta_sectors",
+   "strategy": "low_beta_sectors",
+   "name": "Low beta, long only (sector ETFs)",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 12,
+    "extra_looks": 1,
+    "total": 13
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:39:43Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:low_beta_sectors@v1",
+      "purpose": "research loop: one evaluation of protocol 9567ec5583e5db5f"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "low_beta_sectors",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|beta_days=504,top_k=4": 0.822,
+     "v1|beta_days=504,top_k=5": 0.82,
+     "v1|beta_days=504,top_k=3": 0.785,
+     "v1|beta_days=504,top_k=2": 0.755,
+     "v1|beta_days=126,top_k=3": 0.653,
+     "v1|beta_days=252,top_k=5": 0.636,
+     "v1|beta_days=252,top_k=3": 0.634,
+     "v1|beta_days=252,top_k=2": 0.628,
+     "v1|beta_days=126,top_k=2": 0.613,
+     "v1|beta_days=252,top_k=4": 0.602,
+     "v1|beta_days=126,top_k=5": 0.573,
+     "v1|beta_days=126,top_k=4": 0.558
+    },
+    "winner": "v1|beta_days=504,top_k=4",
+    "winner_sharpe": 0.822,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     6,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.538,
+       0.681,
+       0.734,
+       0.765,
+       0.735,
+       0.576,
+       0.671,
+       0.563,
+       0.513,
+       0.637,
+       0.733,
+       0.701,
+       0.679,
+       0.628,
+       0.62,
+       0.693,
+       0.655,
+       0.563,
+       0.917,
+       0.503
+      ],
+      "p": 0.0952,
+      "winner_median": 0.671,
+      "winner_95th": 0.917,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       5,
+       9,
+       43,
+       97,
+       61,
+       20,
+       3,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.294,
+       1.132,
+       0.73,
+       1.336,
+       0.33,
+       0.694,
+       0.601,
+       0.782,
+       1.132,
+       0.863,
+       0.92,
+       0.981,
+       0.607,
+       0.63,
+       0.932,
+       0.551,
+       1.091,
+       0.785,
+       0.772,
+       0.765
+      ],
+      "p": 0.4286,
+      "winner_median": 0.782,
+      "winner_95th": 1.336,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       11,
+       11,
+       15,
+       22,
+       31,
+       34,
+       39,
+       26,
+       20,
+       15,
+       6,
+       6,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.5357,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": -0.1542,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.91,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.58,
+   "oos_sharpe": 0.32,
+   "validation_sharpe": 0.63,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.5357,
+   "pbo_pipeline": 0.873015873015873,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 13,
+     "value": 0.749
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.149
+    },
+    "recorded": {
+     "family": {
+      "trials": 12,
+      "value": 0.7607489842893578
+     },
+     "global": {
+      "trials": 648,
+      "value": 0.22479113365828557
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.312,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.305,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.095,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.128,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.163,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.128,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.285,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.325,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.109,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.11,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.122,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.025,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.075,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.125,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.036,
+     "crash": 0.121,
+     "after": -0.148
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 12 rules is not better than the best rule on random data in 95% of draws (p 0.43)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.54)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 54% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.15 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "807a37e63c919517",
+   "audited_at": "2026-12-14T18:49:56Z"
+  },
+  "loop:min_var": {
+   "family": "loop:min_var",
+   "strategy": "min_var",
+   "name": "Volatility timing across stocks, bonds and gold",
+   "version": 3,
+   "tested": true,
+   "tries": {
+    "declared": 36,
+    "extra_looks": 3,
+    "total": 39
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 4,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 3,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:44Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:min_var@v1",
+      "purpose": "research loop: one evaluation of protocol cd8ad51302b753b3"
+     },
+     {
+      "look_number": 3,
+      "version": 2,
+      "at": "2026-12-12T17:38:46Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:min_var@v2",
+      "purpose": "research loop: one evaluation of protocol 7000a1785da24bb1"
+     },
+     {
+      "look_number": 4,
+      "version": 3,
+      "at": "2026-12-12T17:38:50Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:min_var@v3",
+      "purpose": "research loop: one evaluation of protocol 4327bdbe5ebd8e68"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "min_var",
+    "rules": 36,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|cov_days=63,min_stock=0.2": 1.209,
+     "v1|cov_days=126,min_stock=0.2": 1.157,
+     "v1|cov_days=252,min_stock=0.2": 1.133,
+     "v1|cov_days=252,min_stock=0.0": 1.132,
+     "v1|cov_days=126,min_stock=0.0": 1.111,
+     "v1|cov_days=63,min_stock=0.0": 1.105,
+     "v1|cov_days=21,min_stock=0.2": 1.053,
+     "v1|cov_days=21,min_stock=0.0": 1.007,
+     "v1|cov_days=252,min_stock=0.4": 0.97,
+     "v1|cov_days=126,min_stock=0.4": 0.951,
+     "v1|cov_days=63,min_stock=0.4": 0.898,
+     "v1|cov_days=21,min_stock=0.4": 0.853,
+     "v2|cov_days=21,min_stock=0.2": 0.78,
+     "v2|cov_days=252,min_stock=0.4": 0.778,
+     "v2|cov_days=63,min_stock=0.2": 0.758,
+     "v2|cov_days=21,min_stock=0.0": 0.751,
+     "v2|cov_days=63,min_stock=0.0": 0.729,
+     "v2|cov_days=126,min_stock=0.2": 0.723,
+     "v2|cov_days=21,min_stock=0.4": 0.717,
+     "v2|cov_days=126,min_stock=0.4": 0.715,
+     "v2|cov_days=126,min_stock=0.0": 0.712,
+     "v2|cov_days=252,min_stock=0.2": 0.709,
+     "v2|cov_days=252,min_stock=0.0": 0.705,
+     "v2|cov_days=63,min_stock=0.4": 0.697,
+     "v3|cov_days=252,min_stock=0.4": 0.683,
+     "v3|cov_days=21,min_stock=0.2": 0.68,
+     "v3|cov_days=21,min_stock=0.4": 0.678,
+     "v3|cov_days=21,min_stock=0.0": 0.636,
+     "v3|cov_days=126,min_stock=0.4": 0.636,
+     "v3|cov_days=63,min_stock=0.2": 0.635,
+     "v3|cov_days=63,min_stock=0.4": 0.629,
+     "v3|cov_days=63,min_stock=0.0": 0.626,
+     "v3|cov_days=126,min_stock=0.2": 0.611,
+     "v3|cov_days=126,min_stock=0.0": 0.61,
+     "v3|cov_days=252,min_stock=0.2": 0.589,
+     "v3|cov_days=252,min_stock=0.0": 0.581
+    },
+    "winner": "v1|cov_days=63,min_stock=0.2",
+    "winner_sharpe": 1.209,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     11,
+     11,
+     2,
+     2,
+     2,
+     5,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       1.154,
+       1.143,
+       1.113,
+       1.167,
+       1.12,
+       1.183,
+       1.208,
+       1.156,
+       1.117,
+       1.221,
+       1.2,
+       1.129,
+       1.158,
+       1.233,
+       1.183,
+       1.071,
+       1.057,
+       1.216,
+       1.115,
+       1.194
+      ],
+      "p": 0.1905,
+      "winner_median": 1.158,
+      "winner_95th": 1.233,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       7,
+       28,
+       51,
+       51,
+       76,
+       54,
+       56,
+       67,
+       56,
+       72,
+       64,
+       72,
+       59,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.612,
+       1.12,
+       0.561,
+       1.187,
+       1.611,
+       1.378,
+       1.489,
+       1.317,
+       1.036,
+       1.556,
+       1.362,
+       1.302,
+       1.41,
+       1.077,
+       1.19,
+       1.182,
+       1.23,
+       0.782,
+       0.979,
+       1.623
+      ],
+      "p": 0.5238,
+      "winner_median": 1.23,
+      "winner_95th": 1.623,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       3,
+       7,
+       8,
+       17,
+       52,
+       31,
+       31,
+       42,
+       49,
+       67,
+       61,
+       68,
+       53,
+       49,
+       43,
+       44,
+       38,
+       29,
+       11,
+       14,
+       2,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.1032,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 36,
+     "days_used": 3400,
+     "median_logit": 1.6422,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 36,
+   "bar": {
+    "family": 1.04,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.66,
+   "oos_sharpe": -0.06,
+   "validation_sharpe": 0.5,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.1032,
+   "pbo_pipeline": 0.7936507936507936,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 39,
+     "value": 0.464
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.092
+    },
+    "recorded": {
+     "family": {
+      "trials": 36,
+      "value": 0.47647753870196297
+     },
+     "global": {
+      "trials": 613,
+      "value": 0.15274608984241056
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.039,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.02,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.02,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.016,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.0,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.049,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": 0.027,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.001,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.004,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": 0.011,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.019,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.004,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": 0.025,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.05,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.093,
+     "crash": 0.32,
+     "after": -0.345
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 36 rules is not better than the best rule on random data in 95% of draws (p 0.52)"
+    },
+    {
+     "kind": "decay",
+     "headline": "falls apart out of sample",
+     "text": "in-sample Sharpe 0.66, holdout Sharpe -0.06"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.09 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "4 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "a78171d046a74b66",
+   "audited_at": "2026-12-14T18:49:57Z"
+  },
+  "loop:oil_signal": {
+   "family": "loop:oil_signal",
+   "strategy": "oil_signal",
+   "name": "Oil price changes predict stock returns",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 12,
+    "extra_looks": 1,
+    "total": 13
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:39:45Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:oil_signal@v1",
+      "purpose": "research loop: one evaluation of protocol b8bb8f5588f201f5"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "oil_signal",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|lookback_months=2,threshold=0.2": 0.488,
+     "v1|lookback_months=1,threshold=0.2": 0.469,
+     "v1|lookback_months=1,threshold=0.1": 0.426,
+     "v1|lookback_months=1,threshold=0.05": 0.42,
+     "v1|lookback_months=3,threshold=0.2": 0.352,
+     "v1|lookback_months=3,threshold=0.1": 0.319,
+     "v1|lookback_months=2,threshold=0.1": 0.287,
+     "v1|lookback_months=1,threshold=0.0": 0.245,
+     "v1|lookback_months=2,threshold=0.05": 0.228,
+     "v1|lookback_months=3,threshold=0.05": 0.191,
+     "v1|lookback_months=3,threshold=0.0": 0.098,
+     "v1|lookback_months=2,threshold=0.0": 0.071
+    },
+    "winner": "v1|lookback_months=2,threshold=0.2",
+    "winner_sharpe": 0.488,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     3,
+     2,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.542,
+       0.591,
+       0.599,
+       0.723,
+       0.421,
+       0.505,
+       0.524,
+       0.406,
+       0.394,
+       0.547,
+       0.553,
+       0.667,
+       0.461,
+       0.754,
+       0.432,
+       0.441,
+       0.553,
+       0.725,
+       0.377,
+       0.457
+      ],
+      "p": 0.619,
+      "winner_median": 0.542,
+      "winner_95th": 0.754,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       4,
+       9,
+       15,
+       54,
+       54,
+       57,
+       28,
+       13,
+       5,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.646,
+       0.473,
+       0.533,
+       0.496,
+       0.433,
+       0.844,
+       0.384,
+       1.055,
+       0.408,
+       0.709,
+       0.659,
+       0.489,
+       0.623,
+       0.471,
+       0.561,
+       0.618,
+       0.684,
+       0.702,
+       0.708,
+       -0.189
+      ],
+      "p": 0.7143,
+      "winner_median": 0.618,
+      "winner_95th": 1.055,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       5,
+       4,
+       3,
+       2,
+       10,
+       22,
+       43,
+       42,
+       42,
+       32,
+       19,
+       6,
+       5,
+       2,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.0675,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": 1.204,
+     "best_in_sample_lost_out_of_sample": 0.004
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.91,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.51,
+   "oos_sharpe": 1.12,
+   "validation_sharpe": 0.13,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.0675,
+   "pbo_pipeline": 0.4166666666666667,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 13,
+     "value": 0.749
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.149
+    },
+    "recorded": {
+     "family": {
+      "trials": 12,
+      "value": 0.7607203152862902
+     },
+     "global": {
+      "trials": 661,
+      "value": 0.22301694859660237
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.04,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.392,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.293,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.101,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.164,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.209,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.145,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.293,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.363,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.091,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.204,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.137,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.099,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.161,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.306,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.014,
+     "crash": 0.06,
+     "after": -0.094
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 12 rules is not better than the best rule on random data in 95% of draws (p 0.71)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.15 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "1c61de047bdb4bf3",
+   "audited_at": "2026-12-14T18:49:57Z"
+  },
+  "loop:risk_parity": {
+   "family": "loop:risk_parity",
+   "strategy": "risk_parity",
+   "name": "Risk parity (unlevered)",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 8,
+    "extra_looks": 0,
+    "total": 8
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": false,
+    "first_at": "2026-12-12T17:14:00Z",
+    "formal_looks": 1,
+    "informal_looks": 0,
+    "history": [
+     {
+      "look_number": 1,
+      "version": 1,
+      "at": "2026-12-12T17:14:00Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:risk_parity@v1",
+      "purpose": "research loop: one evaluation of protocol 20252b365c093de5"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "risk_parity",
+    "rules": 8,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|vol_days=21,rebalance_months=1": 0.781,
+     "v1|vol_days=21,rebalance_months=3": 0.722,
+     "v1|vol_days=63,rebalance_months=1": 0.697,
+     "v1|vol_days=252,rebalance_months=3": 0.673,
+     "v1|vol_days=126,rebalance_months=1": 0.669,
+     "v1|vol_days=126,rebalance_months=3": 0.669,
+     "v1|vol_days=63,rebalance_months=3": 0.656,
+     "v1|vol_days=252,rebalance_months=1": 0.633
+    },
+    "winner": "v1|vol_days=21,rebalance_months=1",
+    "winner_sharpe": 0.781,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.744,
+       0.75,
+       0.821,
+       0.693,
+       0.73,
+       0.678,
+       0.797,
+       0.805,
+       0.881,
+       0.848,
+       0.813,
+       0.76,
+       0.771,
+       0.715,
+       0.826,
+       0.773,
+       0.804,
+       0.776,
+       0.777,
+       0.696
+      ],
+      "p": 0.4286,
+      "winner_median": 0.776,
+      "winner_95th": 0.881,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       3,
+       72,
+       72,
+       12,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.763,
+       0.87,
+       0.649,
+       0.977,
+       0.838,
+       0.774,
+       0.922,
+       1.007,
+       0.889,
+       0.886,
+       1.038,
+       0.967,
+       0.996,
+       0.859,
+       1.06,
+       1.046,
+       0.968,
+       0.583,
+       1.18,
+       0.633
+      ],
+      "p": 0.7619,
+      "winner_median": 0.922,
+      "winner_95th": 1.18,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       8,
+       9,
+       22,
+       22,
+       48,
+       39,
+       11,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.7659,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 8,
+     "days_used": 3400,
+     "median_logit": -1.2528,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 8,
+   "bar": {
+    "family": 0.85,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.61,
+   "oos_sharpe": 0.77,
+   "validation_sharpe": -0.04,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.7659,
+   "pbo_pipeline": 0.746031746031746,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 8,
+     "value": 0.828
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.156
+    },
+    "recorded": {
+     "family": {
+      "trials": 8,
+      "value": 0.8281658715468112
+     },
+     "global": {
+      "trials": 414,
+      "value": 0.277805953728489
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.08,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.072,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.019,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.038,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.107,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.065,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.138,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.17,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.035,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.133,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.115,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.049,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.057,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.164,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.073,
+     "crash": 0.214,
+     "after": -0.23
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 8 rules is not better than the best rule on random data in 95% of draws (p 0.76)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.77)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 77% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.16 at 1782 tries; the bar is 0.95"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "d903cdb7ed3b4a20",
+   "audited_at": "2026-12-14T18:49:57Z"
+  },
+  "loop:seasonality": {
+   "family": "loop:seasonality",
+   "strategy": "seasonality",
+   "name": "Same-calendar-month seasonality",
+   "version": 2,
+   "tested": true,
+   "tries": {
+    "declared": 24,
+    "extra_looks": 2,
+    "total": 26
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 3,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 2,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:28Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:seasonality@v1",
+      "purpose": "research loop: one evaluation of protocol 51fd4d5cea7b067f"
+     },
+     {
+      "look_number": 3,
+      "version": 2,
+      "at": "2026-12-12T17:38:33Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:seasonality@v2",
+      "purpose": "research loop: one evaluation of protocol eec014de598a3b37"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "seasonality",
+    "rules": 24,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|years=8,top_k=4": 0.527,
+     "v2|years=8,top_k=4": 0.518,
+     "v2|years=15,top_k=4": 0.513,
+     "v1|years=15,top_k=4": 0.508,
+     "v2|years=10,top_k=4": 0.496,
+     "v1|years=5,top_k=4": 0.494,
+     "v1|years=10,top_k=4": 0.493,
+     "v2|years=5,top_k=4": 0.493,
+     "v1|years=8,top_k=2": 0.481,
+     "v2|years=8,top_k=2": 0.462,
+     "v1|years=8,top_k=3": 0.456,
+     "v1|years=15,top_k=2": 0.451,
+     "v2|years=15,top_k=2": 0.445,
+     "v2|years=15,top_k=3": 0.444,
+     "v2|years=8,top_k=3": 0.442,
+     "v2|years=10,top_k=3": 0.438,
+     "v1|years=10,top_k=3": 0.437,
+     "v1|years=15,top_k=3": 0.437,
+     "v1|years=10,top_k=2": 0.414,
+     "v2|years=10,top_k=2": 0.41,
+     "v1|years=5,top_k=3": 0.385,
+     "v2|years=5,top_k=3": 0.363,
+     "v1|years=5,top_k=2": 0.289,
+     "v2|years=5,top_k=2": 0.274
+    },
+    "winner": "v1|years=8,top_k=4",
+    "winner_sharpe": 0.527,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     16,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.568,
+       0.444,
+       0.121,
+       0.291,
+       0.246,
+       0.402,
+       0.488,
+       0.507,
+       0.313,
+       0.45,
+       0.148,
+       0.491,
+       0.283,
+       0.489,
+       0.314,
+       0.363,
+       0.388,
+       0.509,
+       0.239,
+       0.272
+      ],
+      "p": 0.0952,
+      "winner_median": 0.388,
+      "winner_95th": 0.568,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       23,
+       55,
+       98,
+       121,
+       90,
+       77,
+       12,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.385,
+       0.565,
+       0.427,
+       0.551,
+       0.267,
+       0.363,
+       0.498,
+       0.88,
+       0.303,
+       0.262,
+       0.342,
+       0.198,
+       0.62,
+       0.351,
+       0.576,
+       0.931,
+       0.379,
+       0.093,
+       0.07,
+       0.552
+      ],
+      "p": 0.381,
+      "winner_median": 0.385,
+      "winner_95th": 0.931,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       26,
+       63,
+       70,
+       107,
+       62,
+       58,
+       44,
+       18,
+       19,
+       11,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.5635,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 24,
+     "days_used": 3400,
+     "median_logit": -0.2412,
+     "best_in_sample_lost_out_of_sample": 0.004
+    }
+   },
+   "rules_tried": 24,
+   "bar": {
+    "family": 1.0,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.48,
+   "oos_sharpe": 0.58,
+   "validation_sharpe": 0.5,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.5635,
+   "pbo_pipeline": 0.21825396825396826,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 26,
+     "value": 0.547
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.1
+    },
+    "recorded": {
+     "family": {
+      "trials": 24,
+      "value": 0.5603396212925407
+     },
+     "global": {
+      "trials": 548,
+      "value": 0.17146922529609665
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.027,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.0,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.158,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.215,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.214,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.143,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.32,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.472,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.09,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.186,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.256,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.056,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.182,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.209,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.018,
+     "crash": 0.128,
+     "after": -0.126
+    },
+    "lost_less_than_spy_in_crash": "4/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 24 rules is not better than the best rule on random data in 95% of draws (p 0.38)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.56)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 56% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.10 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "3 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "0eb24bbc43c160b4",
+   "audited_at": "2026-12-14T18:49:57Z"
+  },
+  "loop:sector_mom_ma": {
+   "family": "loop:sector_mom_ma",
+   "strategy": "sector_mom_ma",
+   "name": "Sector momentum with a market moving-average filter (SPDRs)",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 12,
+    "extra_looks": 1,
+    "total": 13
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:57Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:sector_mom_ma@v1",
+      "purpose": "research loop: one evaluation of protocol e24ba8b416694e2f"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "sector_mom_ma",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|lookback_months=12,top_k=4": 0.722,
+     "v1|lookback_months=9,top_k=4": 0.71,
+     "v1|lookback_months=9,top_k=3": 0.69,
+     "v1|lookback_months=3,top_k=4": 0.678,
+     "v1|lookback_months=6,top_k=3": 0.665,
+     "v1|lookback_months=3,top_k=3": 0.664,
+     "v1|lookback_months=12,top_k=3": 0.655,
+     "v1|lookback_months=6,top_k=4": 0.627,
+     "v1|lookback_months=6,top_k=2": 0.574,
+     "v1|lookback_months=9,top_k=2": 0.57,
+     "v1|lookback_months=12,top_k=2": 0.537,
+     "v1|lookback_months=3,top_k=2": 0.519
+    },
+    "winner": "v1|lookback_months=12,top_k=4",
+    "winner_sharpe": 0.722,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     6,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.256,
+       0.26,
+       0.287,
+       0.842,
+       0.466,
+       0.113,
+       0.62,
+       0.569,
+       0.385,
+       0.248,
+       0.129,
+       0.415,
+       0.202,
+       0.455,
+       0.427,
+       -0.027,
+       0.287,
+       0.183,
+       0.306,
+       0.376
+      ],
+      "p": 0.0952,
+      "winner_median": 0.306,
+      "winner_95th": 0.842,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       8,
+       15,
+       27,
+       63,
+       43,
+       35,
+       28,
+       8,
+       2,
+       8,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.258,
+       0.051,
+       0.295,
+       -0.167,
+       0.243,
+       0.513,
+       0.242,
+       -0.274,
+       0.302,
+       0.662,
+       0.152,
+       0.428,
+       0.163,
+       0.903,
+       0.303,
+       0.693,
+       0.226,
+       0.576,
+       0.512,
+       0.924
+      ],
+      "p": 0.1429,
+      "winner_median": 0.302,
+      "winner_95th": 0.924,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       8,
+       9,
+       7,
+       16,
+       25,
+       44,
+       38,
+       11,
+       22,
+       21,
+       14,
+       7,
+       11,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.7103,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": -0.8109,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.91,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.7,
+   "oos_sharpe": 0.46,
+   "validation_sharpe": 0.3,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.7103,
+   "pbo_pipeline": 0.6190476190476191,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 13,
+     "value": 0.834
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.229
+    },
+    "recorded": {
+     "family": {
+      "trials": 12,
+      "value": 0.8436691574777323
+     },
+     "global": {
+      "trials": 635,
+      "value": 0.3266418919765855
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.027,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.152,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.079,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.226,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.068,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.133,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.125,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.107,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.095,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.065,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.029,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.103,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.058,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.095,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.025,
+     "crash": 0.214,
+     "after": -0.277
+    },
+    "lost_less_than_spy_in_crash": "4/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 12 rules is not better than the best rule on random data in 95% of draws (p 0.14)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.71)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 71% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.23 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "b25750010f5c94e8",
+   "audited_at": "2026-12-14T18:49:58Z"
+  },
+  "loop:term_spread": {
+   "family": "loop:term_spread",
+   "strategy": "term_spread",
+   "name": "Bond duration timing on the yield-curve slope",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 8,
+    "extra_looks": 1,
+    "total": 9
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 2,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 1,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:42Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:term_spread@v1",
+      "purpose": "research loop: one evaluation of protocol 1d260890d0f17a2b"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "term_spread",
+    "rules": 8,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|window_months=60,bond=1": 0.781,
+     "v1|window_months=120,bond=1": 0.751,
+     "v1|window_months=36,bond=1": 0.698,
+     "v1|window_months=60,bond=0": 0.521,
+     "v1|window_months=120,bond=0": 0.516,
+     "v1|window_months=24,bond=1": 0.51,
+     "v1|window_months=36,bond=0": 0.492,
+     "v1|window_months=24,bond=0": 0.334
+    },
+    "winner": "v1|window_months=60,bond=1",
+    "winner_sharpe": 0.781,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     3,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.54,
+       0.685,
+       0.636,
+       0.751,
+       0.555,
+       0.761,
+       0.657,
+       0.645,
+       0.411,
+       0.962,
+       0.745,
+       0.734,
+       0.52,
+       0.778,
+       0.866,
+       0.527,
+       0.517,
+       0.645,
+       0.557,
+       0.509
+      ],
+      "p": 0.1429,
+      "winner_median": 0.645,
+      "winner_95th": 0.962,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       4,
+       9,
+       14,
+       27,
+       28,
+       30,
+       28,
+       13,
+       3,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       1.099,
+       0.349,
+       0.455,
+       0.919,
+       0.788,
+       0.902,
+       0.943,
+       1.34,
+       0.83,
+       0.666,
+       0.744,
+       1.08,
+       0.579,
+       1.058,
+       0.758,
+       0.811,
+       0.338,
+       0.977,
+       0.978,
+       0.8
+      ],
+      "p": 0.6667,
+      "winner_median": 0.83,
+      "winner_95th": 1.34,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       1,
+       7,
+       10,
+       9,
+       16,
+       31,
+       20,
+       24,
+       17,
+       11,
+       5,
+       1,
+       1,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.0198,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 8,
+     "days_used": 3400,
+     "median_logit": 1.2528,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 8,
+   "bar": {
+    "family": 0.86,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.54,
+   "oos_sharpe": -0.07,
+   "validation_sharpe": -1.03,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.0198,
+   "pbo_pipeline": 0.0,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 9,
+     "value": 0.258
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.005
+    },
+    "recorded": {
+     "family": {
+      "trials": 8,
+      "value": 0.2779546257965424
+     },
+     "global": {
+      "trials": 575,
+      "value": 0.013067092056674279
+     }
+    }
+   },
+   "evidence_verdict": "insufficient evidence",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.016,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.076,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.014,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.005,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": 0.01,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.022,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.009,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": 0.017,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.003,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.013,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.071,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.023,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.017,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": 0.012,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.023,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.102,
+     "crash": 0.312,
+     "after": -0.339
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 8 rules is not better than the best rule on random data in 95% of draws (p 0.67)"
+    },
+    {
+     "kind": "decay",
+     "headline": "falls apart out of sample",
+     "text": "in-sample Sharpe 0.54, holdout Sharpe -0.07"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.01 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "100a6fe4b668d40c",
+   "audited_at": "2026-12-14T18:49:58Z"
+  },
+  "loop:three_ma": {
+   "family": "loop:three_ma",
+   "strategy": "three_ma",
+   "name": "Three moving averages (SPY)",
+   "version": null,
+   "tested": false,
+   "tries": {
+    "declared": 0,
+    "extra_looks": 0,
+    "total": 0
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 0,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "three_ma",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|short=10,pair=2": 0.648,
+     "v1|short=10,pair=3": 0.597,
+     "v1|short=20,pair=0": 0.566,
+     "v1|short=5,pair=2": 0.547,
+     "v1|short=5,pair=3": 0.501,
+     "v1|short=20,pair=2": 0.457,
+     "v1|short=20,pair=1": 0.456,
+     "v1|short=20,pair=3": 0.408,
+     "v1|short=10,pair=0": 0.357,
+     "v1|short=5,pair=0": 0.321,
+     "v1|short=5,pair=1": 0.297,
+     "v1|short=10,pair=1": 0.294
+    },
+    "winner": "v1|short=10,pair=2",
+    "winner_sharpe": 0.648,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     3,
+     4,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.062,
+       0.258,
+       0.234,
+       0.287,
+       0.16,
+       0.371,
+       0.376,
+       0.551,
+       0.311,
+       0.169,
+       0.6,
+       0.336,
+       0.312,
+       0.727,
+       0.417,
+       0.405,
+       0.069,
+       0.174,
+       0.226,
+       0.438
+      ],
+      "p": 0.0952,
+      "winner_median": 0.312,
+      "winner_95th": 0.727,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       10,
+       17,
+       29,
+       38,
+       49,
+       42,
+       22,
+       12,
+       12,
+       5,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.058,
+       0.191,
+       -0.157,
+       0.352,
+       0.51,
+       0.605,
+       0.667,
+       0.728,
+       0.608,
+       0.373,
+       0.381,
+       0.519,
+       0.436,
+       0.18,
+       0.137,
+       0.813,
+       0.86,
+       0.747,
+       0.743,
+       0.961
+      ],
+      "p": 0.381,
+      "winner_median": 0.519,
+      "winner_95th": 0.961,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       7,
+       10,
+       11,
+       30,
+       29,
+       15,
+       29,
+       25,
+       21,
+       28,
+       18,
+       10,
+       3,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.3611,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": 0.47,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.45,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "verdict": "not tested by the pipeline yet",
+   "passed": false,
+   "flags": [
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "already looked at informally; a formal test would be a second look"
+    }
+   ],
+   "is_sharpe": null,
+   "oos_sharpe": null,
+   "validation_sharpe": null,
+   "pbo": 0.3611,
+   "deflated_sharpe": null,
+   "regime_change": null,
+   "record": "62ca7f6c01f9f511",
+   "audited_at": "2026-12-14T18:49:58Z"
+  },
+  "loop:trend_broad": {
+   "family": "loop:trend_broad",
+   "strategy": "trend_broad",
+   "name": "Trend following on a broad ETF set",
+   "version": 2,
+   "tested": true,
+   "tries": {
+    "declared": 24,
+    "extra_looks": 2,
+    "total": 26
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 3,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 2,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     },
+     {
+      "look_number": 2,
+      "version": 1,
+      "at": "2026-12-12T17:38:00Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:trend_broad@v1",
+      "purpose": "research loop: one evaluation of protocol d897a7c0dc66b68e"
+     },
+     {
+      "look_number": 3,
+      "version": 2,
+      "at": "2026-12-12T17:38:14Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:trend_broad@v2",
+      "purpose": "research loop: one evaluation of protocol 8e91cfee18d43bd8"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "trend_broad",
+    "rules": 24,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v2|lookback_months=3,vol_days=126": 0.803,
+     "v2|lookback_months=3,vol_days=63": 0.796,
+     "v1|lookback_months=3,vol_days=126": 0.782,
+     "v2|lookback_months=3,vol_days=21": 0.777,
+     "v1|lookback_months=3,vol_days=63": 0.775,
+     "v1|lookback_months=3,vol_days=21": 0.735,
+     "v2|lookback_months=12,vol_days=63": 0.729,
+     "v2|lookback_months=12,vol_days=126": 0.725,
+     "v2|lookback_months=12,vol_days=21": 0.721,
+     "v1|lookback_months=12,vol_days=126": 0.685,
+     "v1|lookback_months=12,vol_days=21": 0.678,
+     "v1|lookback_months=12,vol_days=63": 0.666,
+     "v1|lookback_months=6,vol_days=21": 0.652,
+     "v2|lookback_months=6,vol_days=21": 0.641,
+     "v1|lookback_months=6,vol_days=63": 0.621,
+     "v1|lookback_months=6,vol_days=126": 0.621,
+     "v2|lookback_months=6,vol_days=63": 0.596,
+     "v2|lookback_months=6,vol_days=126": 0.593,
+     "v2|lookback_months=1,vol_days=21": 0.441,
+     "v1|lookback_months=1,vol_days=21": 0.422,
+     "v2|lookback_months=1,vol_days=63": 0.382,
+     "v2|lookback_months=1,vol_days=126": 0.375,
+     "v1|lookback_months=1,vol_days=63": 0.37,
+     "v1|lookback_months=1,vol_days=126": 0.353
+    },
+    "winner": "v2|lookback_months=3,vol_days=126",
+    "winner_sharpe": 0.803,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     2,
+     2,
+     7,
+     8,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.446,
+       0.46,
+       0.729,
+       0.541,
+       0.593,
+       0.661,
+       0.674,
+       0.5,
+       0.758,
+       0.746,
+       0.434,
+       0.412,
+       0.515,
+       0.368,
+       0.687,
+       0.577,
+       0.442,
+       0.813,
+       0.421,
+       0.55
+      ],
+      "p": 0.0952,
+      "winner_median": 0.55,
+      "winner_95th": 0.813,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       4,
+       5,
+       16,
+       28,
+       83,
+       96,
+       114,
+       73,
+       47,
+       11,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       1.099,
+       1.105,
+       0.526,
+       0.458,
+       0.671,
+       0.645,
+       1.383,
+       0.986,
+       0.917,
+       0.926,
+       0.7,
+       0.531,
+       0.992,
+       0.297,
+       0.513,
+       0.499,
+       0.553,
+       1.117,
+       0.737,
+       0.706
+      ],
+      "p": 0.4286,
+      "winner_median": 0.706,
+      "winner_95th": 1.383,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       18,
+       13,
+       43,
+       59,
+       58,
+       49,
+       56,
+       32,
+       27,
+       48,
+       49,
+       12,
+       7,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.2302,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 24,
+     "days_used": 3400,
+     "median_logit": 0.7538,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 24,
+   "bar": {
+    "family": 1.0,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.71,
+   "oos_sharpe": 0.5,
+   "validation_sharpe": 0.25,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.2302,
+   "pbo_pipeline": 0.19444444444444445,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 26,
+     "value": 0.735
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.219
+    },
+    "recorded": {
+     "family": {
+      "trials": 24,
+      "value": 0.7460246763959674
+     },
+     "global": {
+      "trials": 506,
+      "value": 0.33932481571930073
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.023,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.002,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.032,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.058,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.054,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.045,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.079,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.069,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.02,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": -0.022,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.012,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.034,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.042,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.121,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.081,
+     "crash": 0.267,
+     "after": -0.304
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 24 rules is not better than the best rule on random data in 95% of draws (p 0.43)"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.22 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "3 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "a1d74aec43d225ec",
+   "audited_at": "2026-12-14T18:49:59Z"
+  },
+  "loop:tsmom": {
+   "family": "loop:tsmom",
+   "strategy": "tsmom",
+   "name": "Time-series momentum across asset classes",
+   "version": 1,
+   "tested": true,
+   "tries": {
+    "declared": 15,
+    "extra_looks": 0,
+    "total": 15
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": false,
+    "first_at": "2026-12-12T17:13:38Z",
+    "formal_looks": 1,
+    "informal_looks": 0,
+    "history": [
+     {
+      "look_number": 1,
+      "version": 1,
+      "at": "2026-12-12T17:13:38Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:tsmom@v1",
+      "purpose": "research loop: one evaluation of protocol 5485cd46acfdeeaf"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "tsmom",
+    "rules": 15,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|lookback_months=6,vol_days=63": 0.78,
+     "v1|lookback_months=6,vol_days=126": 0.775,
+     "v1|lookback_months=6,vol_days=21": 0.767,
+     "v1|lookback_months=3,vol_days=63": 0.689,
+     "v1|lookback_months=3,vol_days=126": 0.677,
+     "v1|lookback_months=3,vol_days=21": 0.671,
+     "v1|lookback_months=12,vol_days=63": 0.586,
+     "v1|lookback_months=15,vol_days=21": 0.582,
+     "v1|lookback_months=12,vol_days=126": 0.572,
+     "v1|lookback_months=12,vol_days=21": 0.57,
+     "v1|lookback_months=15,vol_days=63": 0.558,
+     "v1|lookback_months=9,vol_days=126": 0.557,
+     "v1|lookback_months=9,vol_days=63": 0.537,
+     "v1|lookback_months=15,vol_days=126": 0.528,
+     "v1|lookback_months=9,vol_days=21": 0.509
+    },
+    "winner": "v1|lookback_months=6,vol_days=63",
+    "winner_sharpe": 0.78,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     3,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.389,
+       0.715,
+       0.707,
+       0.702,
+       0.593,
+       0.654,
+       0.587,
+       0.676,
+       0.633,
+       0.771,
+       0.692,
+       0.809,
+       0.251,
+       0.862,
+       0.685,
+       0.56,
+       0.412,
+       0.873,
+       0.401,
+       0.708
+      ],
+      "p": 0.1905,
+      "winner_median": 0.685,
+      "winner_95th": 0.873,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       5,
+       27,
+       20,
+       46,
+       50,
+       72,
+       50,
+       20,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.401,
+       0.73,
+       1.162,
+       0.773,
+       1.049,
+       1.146,
+       0.849,
+       0.486,
+       0.831,
+       1.068,
+       0.609,
+       0.332,
+       0.881,
+       0.751,
+       0.898,
+       0.685,
+       1.023,
+       0.599,
+       0.713,
+       0.334
+      ],
+      "p": 0.4762,
+      "winner_median": 0.773,
+      "winner_95th": 1.162,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       0,
+       4,
+       2,
+       24,
+       13,
+       24,
+       25,
+       46,
+       43,
+       41,
+       34,
+       18,
+       18,
+       5,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.5,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 15,
+     "days_used": 3400,
+     "median_logit": 0.2513,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 15,
+   "bar": {
+    "family": 0.93,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.55,
+   "oos_sharpe": 0.3,
+   "validation_sharpe": 0.86,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.5,
+   "pbo_pipeline": 0.873015873015873,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 15,
+     "value": 0.74
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.158
+    },
+    "recorded": {
+     "family": {
+      "trials": 15,
+      "value": 0.7401560207763838
+     },
+     "global": {
+      "trials": 316,
+      "value": 0.309491403079151
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.011,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": 0.052,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.031,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.023,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.18,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.086,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.053,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": -0.012,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.061,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.005,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": 0.045,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.074,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.01,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": -0.067,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.125,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.089,
+     "crash": 0.271,
+     "after": -0.293
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 15 rules is not better than the best rule on random data in 95% of draws (p 0.48)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.50)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 50% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.16 at 1782 tries; the bar is 0.95"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "d7514ea4be8818c4",
+   "audited_at": "2026-12-14T18:49:59Z"
+  },
+  "loop:vix_reversal": {
+   "family": "loop:vix_reversal",
+   "strategy": "vix_reversal",
+   "name": "Short-term reversal when the VIX is high",
+   "version": null,
+   "tested": false,
+   "tries": {
+    "declared": 0,
+    "extra_looks": 0,
+    "total": 0
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 0,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "vix_reversal",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|drop=-0.02,hold_days=10": 0.296,
+     "v1|drop=-0.02,hold_days=5": 0.265,
+     "v1|drop=-0.03,hold_days=5": 0.237,
+     "v1|drop=-0.04,hold_days=3": 0.229,
+     "v1|drop=-0.02,hold_days=3": 0.223,
+     "v1|drop=-0.03,hold_days=3": 0.221,
+     "v1|drop=-0.04,hold_days=5": 0.167,
+     "v1|drop=-0.03,hold_days=10": 0.162,
+     "v1|drop=-0.06,hold_days=3": 0.075,
+     "v1|drop=-0.06,hold_days=5": -0.005,
+     "v1|drop=-0.04,hold_days=10": -0.016,
+     "v1|drop=-0.06,hold_days=10": -0.114
+    },
+    "winner": "v1|drop=-0.02,hold_days=10",
+    "winner_sharpe": 0.296,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     2,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.552,
+       0.618,
+       0.657,
+       0.264,
+       0.292,
+       0.293,
+       0.564,
+       0.097,
+       0.52,
+       0.425,
+       0.744,
+       0.211,
+       0.541,
+       0.042,
+       0.756,
+       0.348,
+       0.452,
+       0.389,
+       0.41,
+       0.323
+      ],
+      "p": 0.7143,
+      "winner_median": 0.425,
+      "winner_95th": 0.756,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       8,
+       13,
+       29,
+       37,
+       30,
+       39,
+       37,
+       19,
+       13,
+       9,
+       3,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.657,
+       -0.266,
+       -0.012,
+       0.048,
+       0.273,
+       0.34,
+       0.772,
+       -0.027,
+       0.226,
+       0.291,
+       0.157,
+       0.259,
+       0.263,
+       0.449,
+       0.545,
+       0.355,
+       0.367,
+       0.583,
+       0.503,
+       0.905
+      ],
+      "p": 0.5238,
+      "winner_median": 0.34,
+      "winner_95th": 0.905,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       3,
+       11,
+       15,
+       17,
+       19,
+       27,
+       26,
+       33,
+       33,
+       18,
+       12,
+       12,
+       3,
+       5,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.6984,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": -0.1542,
+     "best_in_sample_lost_out_of_sample": 0.0833
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.45,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "verdict": "not tested by the pipeline yet",
+   "passed": false,
+   "flags": [
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "already looked at informally; a formal test would be a second look"
+    }
+   ],
+   "is_sharpe": null,
+   "oos_sharpe": null,
+   "validation_sharpe": null,
+   "pbo": 0.6984,
+   "deflated_sharpe": null,
+   "regime_change": null,
+   "record": "ee46acedb9442cea",
+   "audited_at": "2026-12-14T18:50:00Z"
+  },
+  "loop:vix_ts": {
+   "family": "loop:vix_ts",
+   "strategy": "vix_ts",
+   "name": "Equity timing on the VIX term structure",
+   "version": null,
+   "tested": false,
+   "tries": {
+    "declared": 0,
+    "extra_looks": 0,
+    "total": 0
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 1,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:37:45Z",
+    "formal_looks": 0,
+    "informal_looks": 1,
+    "history": [
+     {
+      "look_number": 1,
+      "version": null,
+      "at": "2026-12-12T17:37:45Z",
+      "time_known": false,
+      "formal": false,
+      "by": "strategy hunt quick check",
+      "purpose": "12 Dec 2026: quick checks before the formal tests printed full-period results, holdout years included (nothing was changed after seeing them; reported to the owner that day)"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "vix_ts",
+    "rules": 12,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v1|threshold=0.9,smooth_days=5": 0.657,
+     "v1|threshold=1.05,smooth_days=1": 0.607,
+     "v1|threshold=1.05,smooth_days=5": 0.6,
+     "v1|threshold=1.05,smooth_days=10": 0.587,
+     "v1|threshold=1.0,smooth_days=10": 0.574,
+     "v1|threshold=1.0,smooth_days=5": 0.536,
+     "v1|threshold=0.95,smooth_days=5": 0.535,
+     "v1|threshold=1.0,smooth_days=1": 0.531,
+     "v1|threshold=0.95,smooth_days=10": 0.453,
+     "v1|threshold=0.9,smooth_days=1": 0.45,
+     "v1|threshold=0.95,smooth_days=1": 0.408,
+     "v1|threshold=0.9,smooth_days=10": 0.391
+    },
+    "winner": "v1|threshold=0.9,smooth_days=5",
+    "winner_sharpe": 0.657,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     6,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.482,
+       0.406,
+       0.478,
+       0.161,
+       0.23,
+       0.495,
+       0.274,
+       0.491,
+       0.528,
+       0.344,
+       0.407,
+       0.386,
+       0.465,
+       -0.099,
+       0.202,
+       0.27,
+       0.342,
+       0.383,
+       0.056,
+       0.264
+      ],
+      "p": 0.0476,
+      "winner_median": 0.383,
+      "winner_95th": 0.528,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       6,
+       12,
+       19,
+       19,
+       26,
+       47,
+       45,
+       57,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.189,
+       0.319,
+       0.818,
+       0.004,
+       -0.156,
+       0.103,
+       0.48,
+       0.545,
+       0.785,
+       0.083,
+       0.353,
+       0.184,
+       0.184,
+       -0.117,
+       0.801,
+       0.17,
+       -0.188,
+       0.13,
+       0.171,
+       0.86
+      ],
+      "p": 0.2381,
+      "winner_median": 0.184,
+      "winner_95th": 0.86,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       5,
+       14,
+       23,
+       20,
+       23,
+       27,
+       25,
+       15,
+       11,
+       15,
+       6,
+       5,
+       30,
+       12,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.8214,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 12,
+     "days_used": 3400,
+     "median_logit": -0.8109,
+     "best_in_sample_lost_out_of_sample": 0.004
+    }
+   },
+   "rules_tried": 12,
+   "bar": {
+    "family": 0.45,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "verdict": "not tested by the pipeline yet",
+   "passed": false,
+   "flags": [
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "already looked at informally; a formal test would be a second look"
+    }
+   ],
+   "is_sharpe": null,
+   "oos_sharpe": null,
+   "validation_sharpe": null,
+   "pbo": 0.8214,
+   "deflated_sharpe": null,
+   "regime_change": null,
+   "record": "a4333bb3739dd229",
+   "audited_at": "2026-12-14T18:50:00Z"
+  },
+  "loop:volmanaged": {
+   "family": "loop:volmanaged",
+   "strategy": "volmanaged",
+   "name": "Volatility-managed stock market exposure",
+   "version": 3,
+   "tested": true,
+   "tries": {
+    "declared": 60,
+    "extra_looks": 2,
+    "total": 62
+   },
+   "tries_global": 1782,
+   "holdout": {
+    "looks": 3,
+    "used": true,
+    "burned": true,
+    "first_at": "2026-12-12T17:13:42Z",
+    "formal_looks": 3,
+    "informal_looks": 0,
+    "history": [
+     {
+      "look_number": 1,
+      "version": 1,
+      "at": "2026-12-12T17:13:42Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:volmanaged@v1",
+      "purpose": "research loop: one evaluation of protocol 7dc3ed3f405f62ba"
+     },
+     {
+      "look_number": 2,
+      "version": 2,
+      "at": "2026-12-12T17:13:44Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:volmanaged@v2",
+      "purpose": "research loop: one evaluation of protocol d0e792a821e4d2eb"
+     },
+     {
+      "look_number": 3,
+      "version": 3,
+      "at": "2026-12-12T17:13:46Z",
+      "time_known": true,
+      "formal": true,
+      "by": "loop:volmanaged@v3",
+      "purpose": "research loop: one evaluation of protocol 0d8b0c6daa357868"
+     }
+    ]
+   },
+   "noise": {
+    "strategy": "volmanaged",
+    "rules": 60,
+    "build_period": [
+     "2007-07-03",
+     "2020-12-31"
+    ],
+    "days": 3400,
+    "rules_sharpe": {
+     "v2|var_days=21,target_vol=0.18": 0.699,
+     "v2|var_days=42,target_vol=0.2": 0.694,
+     "v2|var_days=10,target_vol=0.2": 0.693,
+     "v2|var_days=10,target_vol=0.18": 0.693,
+     "v2|var_days=21,target_vol=0.15": 0.692,
+     "v2|var_days=21,target_vol=0.2": 0.691,
+     "v2|var_days=10,target_vol=0.12": 0.686,
+     "v2|var_days=10,target_vol=0.15": 0.677,
+     "v2|var_days=42,target_vol=0.18": 0.675,
+     "v2|var_days=10,target_vol=0.1": 0.675,
+     "v2|var_days=42,target_vol=0.15": 0.673,
+     "v2|var_days=63,target_vol=0.2": 0.666,
+     "v2|var_days=63,target_vol=0.18": 0.664,
+     "v2|var_days=42,target_vol=0.12": 0.663,
+     "v2|var_days=21,target_vol=0.12": 0.661,
+     "v2|var_days=21,target_vol=0.1": 0.66,
+     "v2|var_days=42,target_vol=0.1": 0.647,
+     "v2|var_days=63,target_vol=0.15": 0.646,
+     "v2|var_days=63,target_vol=0.12": 0.64,
+     "v1|var_days=10,target_vol=0.1": 0.638,
+     "v1|var_days=10,target_vol=0.12": 0.636,
+     "v2|var_days=63,target_vol=0.1": 0.617,
+     "v1|var_days=21,target_vol=0.15": 0.609,
+     "v1|var_days=21,target_vol=0.1": 0.606,
+     "v3|var_days=21,target_vol=0.18": 0.602,
+     "v3|var_days=21,target_vol=0.15": 0.601,
+     "v3|var_days=10,target_vol=0.15": 0.6,
+     "v1|var_days=10,target_vol=0.15": 0.6,
+     "v3|var_days=10,target_vol=0.18": 0.599,
+     "v1|var_days=10,target_vol=0.18": 0.599,
+     "v3|var_days=42,target_vol=0.18": 0.597,
+     "v3|var_days=21,target_vol=0.1": 0.596,
+     "v3|var_days=21,target_vol=0.2": 0.595,
+     "v3|var_days=42,target_vol=0.2": 0.594,
+     "v3|var_days=10,target_vol=0.2": 0.593,
+     "v3|var_days=10,target_vol=0.12": 0.593,
+     "v3|var_days=42,target_vol=0.15": 0.59,
+     "v3|var_days=10,target_vol=0.1": 0.587,
+     "v1|var_days=21,target_vol=0.12": 0.585,
+     "v3|var_days=21,target_vol=0.12": 0.583,
+     "v1|var_days=21,target_vol=0.18": 0.574,
+     "v3|var_days=63,target_vol=0.2": 0.573,
+     "v1|var_days=10,target_vol=0.2": 0.571,
+     "v3|var_days=63,target_vol=0.18": 0.57,
+     "v1|var_days=21,target_vol=0.2": 0.568,
+     "v3|var_days=42,target_vol=0.12": 0.565,
+     "v1|var_days=42,target_vol=0.2": 0.561,
+     "v3|var_days=63,target_vol=0.15": 0.558,
+     "v1|var_days=42,target_vol=0.1": 0.558,
+     "v1|var_days=42,target_vol=0.12": 0.554,
+     "v3|var_days=63,target_vol=0.12": 0.552,
+     "v1|var_days=42,target_vol=0.18": 0.548,
+     "v1|var_days=63,target_vol=0.2": 0.547,
+     "v3|var_days=63,target_vol=0.1": 0.545,
+     "v1|var_days=63,target_vol=0.18": 0.544,
+     "v3|var_days=42,target_vol=0.1": 0.539,
+     "v1|var_days=42,target_vol=0.15": 0.538,
+     "v1|var_days=63,target_vol=0.12": 0.523,
+     "v1|var_days=63,target_vol=0.1": 0.523,
+     "v1|var_days=63,target_vol=0.15": 0.505
+    },
+    "winner": "v2|var_days=21,target_vol=0.18",
+    "winner_sharpe": 0.699,
+    "histogram_real": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     32,
+     28,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "noise": {
+     "shuffle": {
+      "draws": 20,
+      "winners": [
+       0.581,
+       0.589,
+       0.534,
+       0.526,
+       0.587,
+       0.486,
+       0.699,
+       0.457,
+       0.464,
+       0.931,
+       0.592,
+       0.523,
+       0.503,
+       0.494,
+       0.63,
+       0.467,
+       0.548,
+       0.633,
+       0.509,
+       0.471
+      ],
+      "p": 0.1429,
+      "winner_median": 0.534,
+      "winner_95th": 0.931,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       14,
+       20,
+       17,
+       45,
+       35,
+       131,
+       188,
+       205,
+       337,
+       174,
+       12,
+       1,
+       15,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "random_walk": {
+      "draws": 20,
+      "winners": [
+       0.304,
+       0.156,
+       0.734,
+       0.433,
+       0.52,
+       0.611,
+       0.576,
+       0.09,
+       0.234,
+       0.787,
+       0.545,
+       0.241,
+       0.58,
+       0.556,
+       0.664,
+       0.393,
+       0.314,
+       0.134,
+       0.86,
+       0.335
+      ],
+      "p": 0.1905,
+      "winner_median": 0.52,
+      "winner_95th": 0.86,
+      "histogram": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       5,
+       10,
+       53,
+       59,
+       108,
+       167,
+       126,
+       124,
+       190,
+       104,
+       168,
+       35,
+       32,
+       19,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pbo_build": {
+     "pbo": 0.8968,
+     "combinations": 252,
+     "blocks": 10,
+     "variants": 60,
+     "days_used": 3400,
+     "median_logit": -1.5141,
+     "best_in_sample_lost_out_of_sample": 0.0
+    }
+   },
+   "rules_tried": 60,
+   "bar": {
+    "family": 1.09,
+    "global": 1.38,
+    "rule": "annual Sharpe needed in the build period for deflated Sharpe >= 0.95 at that many tries"
+   },
+   "is_sharpe": 0.6,
+   "oos_sharpe": 0.71,
+   "validation_sharpe": 0.77,
+   "benchmark_oos_sharpe": 1.13,
+   "pbo": 0.8968,
+   "pbo_pipeline": 0.7380952380952381,
+   "deflated_sharpe": {
+    "family": {
+     "tries": 62,
+     "value": 0.643
+    },
+    "global": {
+     "tries": 1782,
+     "value": 0.244
+    },
+    "recorded": {
+     "family": {
+      "trials": 60,
+      "value": 0.6472576909286889
+     },
+     "global": {
+      "trials": 378,
+      "value": 0.40355449807084826
+     }
+    }
+   },
+   "evidence_verdict": "rejected",
+   "regime_change": {
+    "episodes": [
+     {
+      "peak": "2007-10-09",
+      "low": "2009-03-09",
+      "recovered": "2012-08-16",
+      "spy_fall": -0.552,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 69,
+        "strategy": 0.054,
+        "spy": 0.036
+       },
+       "crash": {
+        "days": 355,
+        "strategy": -0.087,
+        "spy": -0.552
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.087,
+        "spy": 0.518
+       }
+      }
+     },
+     {
+      "peak": "2018-09-20",
+      "low": "2018-12-24",
+      "recovered": "2019-04-12",
+      "spy_fall": -0.193,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.071,
+        "spy": 0.118
+       },
+       "crash": {
+        "days": 65,
+        "strategy": -0.057,
+        "spy": -0.193
+       },
+       "after": {
+        "days": 126,
+        "strategy": -0.032,
+        "spy": 0.251
+       }
+      }
+     },
+     {
+      "peak": "2020-02-19",
+      "low": "2020-03-23",
+      "recovered": "2020-08-10",
+      "spy_fall": -0.337,
+      "window": "build",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.073,
+        "spy": 0.168
+       },
+       "crash": {
+        "days": 23,
+        "strategy": 0.003,
+        "spy": -0.337
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.003,
+        "spy": 0.479
+       }
+      }
+     },
+     {
+      "peak": "2022-01-03",
+      "low": "2022-10-12",
+      "recovered": "2023-12-13",
+      "spy_fall": -0.245,
+      "window": "validation",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": -0.014,
+        "spy": 0.111
+       },
+       "crash": {
+        "days": 195,
+        "strategy": 0.006,
+        "spy": -0.245
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.027,
+        "spy": 0.167
+       }
+      }
+     },
+     {
+      "peak": "2025-02-19",
+      "low": "2025-04-08",
+      "recovered": "2025-06-26",
+      "spy_fall": -0.188,
+      "window": "holdout",
+      "phases": {
+       "calm": {
+        "days": 126,
+        "strategy": 0.024,
+        "spy": 0.113
+       },
+       "crash": {
+        "days": 34,
+        "strategy": 0.006,
+        "spy": -0.188
+       },
+       "after": {
+        "days": 126,
+        "strategy": 0.085,
+        "spy": 0.364
+       }
+      }
+     }
+    ],
+    "average_gap_vs_spy": {
+     "calm": -0.068,
+     "crash": 0.277,
+     "after": -0.322
+    },
+    "lost_less_than_spy_in_crash": "5/5",
+    "breaks_after_change": false,
+    "rule": "reported, not judged: no threshold for regime breaks exists in the repository"
+   },
+   "flags": [
+    {
+     "kind": "noise",
+     "headline": "looks like noise",
+     "text": "the best of 60 rules is not better than the best rule on random data in 95% of draws (p 0.19)"
+    },
+    {
+     "kind": "overfit",
+     "headline": "overfit (PBO 0.90)",
+     "text": "the in-sample best rule lands at or below the median out of sample in 90% of the splits"
+    },
+    {
+     "kind": "dsr",
+     "headline": "not significant after 1782 tries",
+     "text": "deflated Sharpe 0.24 at 1782 tries; the bar is 0.95"
+    },
+    {
+     "kind": "holdout",
+     "headline": "holdout burned",
+     "text": "3 looks at the 2023-2025 holdout (0 informal): not out of sample any more"
+    }
+   ],
+   "verdict": "looks like noise",
+   "passed": false,
+   "record": "437b14854181d8f9",
+   "audited_at": "2026-12-14T18:50:00Z"
+  }
+ }
+}

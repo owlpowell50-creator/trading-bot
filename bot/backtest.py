@@ -371,7 +371,7 @@ def metrics(r: Result, cash: Optional[Result] = None) -> Dict[str, float]:
     if len(r.equity) < 30:
         return {}
     e = r.equity
-    years = len(e) / 252.0
+    years = (len(e) - 1) / 252.0             # len(e) - 1 daily returns: e[0] is the starting value
     cagr = (e[-1] / e[0]) ** (1 / years) - 1
     dr = r.daily_returns()
     mu = sum(dr) / len(dr)

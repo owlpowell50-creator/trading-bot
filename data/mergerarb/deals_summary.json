@@ -1,0 +1,70 @@
+{
+ "break_rate": 0.05878750765462339,
+ "break_rate_termination_filing_only": 0.015615431720759338,
+ "broken": 192,
+ "broken_with_termination_filing": 51,
+ "built_at": "2026-12-14T02:09:17Z",
+ "by_status": {
+  "broken": 51,
+  "broken_inferred": 76,
+  "completed": 2988,
+  "completed_late": 65,
+  "pending": 3,
+  "terminated_then_acquired": 86,
+  "unknown": 24
+ },
+ "by_type": {
+  "cash": 2392,
+  "election": 122,
+  "mixed": 277,
+  "stock": 502
+ },
+ "by_year": {
+  "2008": 202,
+  "2009": 133,
+  "2010": 227,
+  "2011": 213,
+  "2012": 170,
+  "2013": 188,
+  "2014": 179,
+  "2015": 206,
+  "2016": 216,
+  "2017": 188,
+  "2018": 196,
+  "2019": 176,
+  "2020": 113,
+  "2021": 207,
+  "2022": 161,
+  "2023": 149,
+  "2024": 180,
+  "2025": 189
+ },
+ "data_end": "2026-12-14",
+ "deal_forms": [
+  "PREM14A",
+  "DEFM14A",
+  "PREM14C",
+  "DEFM14C",
+  "SC 14D9",
+  "SC14D9C"
+ ],
+ "excluded": {
+  "acquirer-side filing": 359,
+  "blank-check company (SPAC)": 221,
+  "deal terms not parsed": 1769,
+  "hostile or unsolicited offer (board recommends rejecting)": 110,
+  "re-solicitation of an earlier open deal (counted once)": 244
+ },
+ "failure_examples": [],
+ "failures": 0,
+ "quarters": "2008Q1-2025Q4",
+ "records": 5521,
+ "renegotiated": 105,
+ "resolved": 3266,
+ "seconds": 1219,
+ "source": "SEC EDGAR form indexes, submissions files and filing documents (public US government data)",
+ "target_deals": 3293,
+ "topped_or_terminated_then_acquired": 86,
+ "with_expected_close": 2351,
+ "with_ticker": 2193
+}

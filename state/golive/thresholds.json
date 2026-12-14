@@ -1,0 +1,146 @@
+{
+ "status": "PROPOSED until approved on the owner's approval list",
+ "written": "2026-12-14",
+ "thresholds": [
+  {
+   "id": "GL-T-1",
+   "key": "quarter_days",
+   "title": "Full quarter: 63 trading days",
+   "value": {
+    "trading_days": 63
+   },
+   "unit": "NYSE trading days of paper trading by the same approved strategy version",
+   "why": "One calendar quarter is about 63 trading days. The clock starts on the approved version's first paper trade; days in cash or no-trade do not count, and a new version starts a new clock (the old version's days are not carried over).",
+   "fingerprint": "ba189d3b6f916e43",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-2",
+   "key": "min_trades",
+   "title": "Minimum trades: 50 day trades / 3 monthly rebalances",
+   "value": {
+    "day-trader": 50,
+    "long-term": 3,
+    "long-term_with_orders": 2
+   },
+   "unit": "closed trades (day trader); month-end rebalance decisions, of which at least 2 placed orders (long-term)",
+   "why": "Below about 30-50 trades an average is noise (wiki: A small sample cannot tell skill from luck). A quarter of the day trader is about 55 trades. A monthly rotation makes 3 decisions a quarter, so the long-term count is the most a quarter can give.",
+   "fingerprint": "b63383a26c6dc116",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-3",
+   "key": "oos_consistency",
+   "title": "Paper not worse than the backtest: z >= -1.96",
+   "value": {
+    "z_min": -1.96
+   },
+   "unit": "paper mean minus the frozen backtest mean, in standard errors of the backtest's own spread",
+   "why": "The backtest expectation is frozen before the quarter starts (expect command). A paper result more than 1.96 standard errors below it (5% one-sided chance by luck) means the live strategy is not the one that was tested.",
+   "fingerprint": "a6633577e8ab1cb9",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-4",
+   "key": "drawdown",
+   "title": "Drawdown inside the limits and inside the backtest's worst",
+   "value": {
+    "backtest_worst_multiple": 1.0,
+    "never_halted": true
+   },
+   "unit": "worst fall from the paper account's peak during the quarter",
+   "why": "The hard limits are unchanged (day trader 8%, long-term 25%, both bots together 10%, read from bot/risk_lock.py and bot/combined.py): touching one fails the check. Stricter for go-live: the paper fall must also stay inside the frozen backtest's own worst fall, and no kill switch may have tripped.",
+   "fingerprint": "b6ca51ef688da226",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-5",
+   "key": "runs",
+   "title": "No unexplained errors; at most 2 missed runs, each explained",
+   "value": {
+    "max_missed_days": 2,
+    "max_unexplained": 0
+   },
+   "unit": "trading days in the quarter without the bot's daily record, and runs that reported an error",
+   "why": "A bot that misses days or errors silently cannot be trusted with money. Every miss or error needs a written explanation (explain command); none may be left unexplained.",
+   "fingerprint": "8f2677175827d78f",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-6",
+   "key": "kill_drill",
+   "title": "Kill switches drilled weekly, every drill passed",
+   "value": {
+    "max_age_days": 7,
+    "min_drills_per_week": 1
+   },
+   "unit": "kill-switch drills (the real stop code against temporary files)",
+   "why": "A stop that has never been tested is a hope. The drill trips the day trader's kill switch at -2% day and -8% drawdown, refuses an order risking more than 1%, and checks the risk officer's stop and the owner's off switch block both bots, without touching the real files.",
+   "fingerprint": "cf0a1627345e8f9c",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-7",
+   "key": "costs",
+   "title": "Paper costs and slippage at most 2x the model",
+   "value": {
+    "max_multiple": 2.0,
+    "min_measured": {
+     "day-trader": 20,
+     "long-term": 6
+    }
+   },
+   "unit": "measured average round-trip cost (day trader) or slippage against the decision price (long-term), in bp",
+   "why": "Twice the modelled cost is the double-cost test every strategy already had to survive in research; paper costs above it mean the backtest's returns are not reachable.",
+   "fingerprint": "ae8ebead3b23e166",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  },
+  {
+   "id": "GL-T-8",
+   "key": "rule_following",
+   "title": "Every trade followed its strategy exactly",
+   "value": {
+    "min_share": 1.0,
+    "max_overrides": 0,
+    "max_skipped": 0,
+    "max_unverifiable": 0
+   },
+   "unit": "trades checked against the strategy's own journaled decision",
+   "why": "The owner's rule: no skipped steps, no overrides. A trade with no decision behind it, a different strategy's tag, a missing stop, a late exit, a size above plan or a signal the bot did not act on fails the check.",
+   "fingerprint": "3e0f8a9eb9e53447",
+   "approval": {
+    "state": "list unavailable",
+    "approval_id": null,
+    "text": "proposed here; not yet on the owner's approval list"
+   }
+  }
+ ]
+}

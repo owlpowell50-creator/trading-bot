@@ -6,6 +6,7 @@ missing, never filled in.
 from __future__ import annotations
 
 import json
+import re
 import statistics as st
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timedelta, timezone
@@ -29,8 +30,14 @@ RULE_HISTORY = [
 ]
 
 
+_FRACTION = re.compile(r"([T ]\d\d:\d\d:\d\d\.)(\d+)")
+
+
 def _utc(s: str) -> datetime:
-    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    # Python 3.9's fromisoformat takes only 3 or 6 fraction digits; the broker writes e.g. '.98856', and market data
+    # can carry nanoseconds. Six digits (zero-padded, or cut) is the value Python 3.11+ parses from the same text.
+    s = _FRACTION.sub(lambda m: m.group(1) + m.group(2)[:6].ljust(6, "0"), s.replace("Z", "+00:00"))
+    return datetime.fromisoformat(s)
 
 
 def ny(dt: datetime) -> datetime:

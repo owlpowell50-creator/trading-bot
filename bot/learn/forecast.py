@@ -24,6 +24,7 @@ from statistics import fmean
 from zoneinfo import ZoneInfo
 
 from .core import Log
+from .tdist import t_critical
 
 NY = ZoneInfo("America/New_York")
 CLASSES = ("target", "stop", "neither")
@@ -250,7 +251,8 @@ def opportunity_summary(J: Log) -> dict:
             return None
         m = fmean(v)
         sd = (sum((a - m) ** 2 for a in v) / (len(v) - 1)) ** 0.5
-        return [round(m - 1.96 * sd / len(v) ** 0.5, 3), round(m + 1.96 * sd / len(v) ** 0.5, 3)]
+        t = t_critical(len(v) - 1)          # Student-t: 1.96 is too narrow for small samples
+        return [round(m - t * sd / len(v) ** 0.5, 3), round(m + t * sd / len(v) ** 0.5, 3)]
     return {"skipped_replayed": len(opp), "skipped_with_outcome": len(known), "unknown": len(opp) - len(known),
             "skipped_avg_r": round(fmean([x["r"] for x in known]), 3) if known else None,
             "skipped_ci95": ci([x["r"] for x in known]), "taken_n": len(taken),
