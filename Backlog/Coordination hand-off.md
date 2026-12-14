@@ -46,9 +46,9 @@ python3 coord.py task --session claude-3 --id B-15 --status "IN REVIEW" --verifi
 python3 coord.py claim --session claude-3 --id B-16 --name "Backlog T-16: IV surface + volatility premium"
 python3 coord.py task --session claude-3 --id B-16 --status "IN REVIEW" --verification "PR 73" --notes "Backlog/Reports/T-16 IV surface and volatility premium.md"
 python3 coord.py claim --session claude-3 --id B-17 --name "Backlog T-17: Candlestick ML"
-python3 coord.py task --session claude-3 --id B-17 --status "IN PROGRESS" --verification "not finished" --notes "Backlog/00 - Backlog.md"
+python3 coord.py task --session claude-3 --id B-17 --status "IN REVIEW" --verification "PR 76" --notes "Backlog/Reports/T-17 Candlestick ML.md"
 python3 coord.py claim --session claude-3 --id B-18 --name "Backlog T-18: Convertible arb feasibility"
-python3 coord.py task --session claude-3 --id B-18 --status "AVAILABLE" --verification "not finished" --notes "Backlog/00 - Backlog.md"
+python3 coord.py task --session claude-3 --id B-18 --status "IN PROGRESS" --verification "not finished" --notes "Backlog/00 - Backlog.md"
 python3 coord.py claim --session claude-3 --id B-19 --name "Backlog T-19: Capital structure feasibility"
 python3 coord.py task --session claude-3 --id B-19 --status "AVAILABLE" --verification "not finished" --notes "Backlog/00 - Backlog.md"
 ```
