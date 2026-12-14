@@ -291,7 +291,7 @@ def control_center() -> str:
         v = r["value"]
         L.append(f"- **{k.replace(' (broker history)', '')} account**: NAV {money(v['nav_broker_view'])} at the broker"
                  + (f", {money(v['nav_economic'])} counting the distribution Alpaca paper never credits" if v["receivable_dividends"] else "")
-                 + f"; {r['reconciliation']['status'].lower()} ({a.get('checked_at', '')[:16]} UTC)")
+                 + f"; {r['reconciliation']['status'].lower()} against the broker as read {str(r.get('broker_as_of') or a.get('checked_at', ''))[:16]} UTC")
         for s, p in sorted(r["positions"].items()):
             w = r["attribution"]["weights"].get(s)
             L.append(f"  - {s}: {p['qty']:,.2f} shares, average cost {p['avg']:,.2f}" + (f", {w:.0%} of NAV" if w else ""))

@@ -60,6 +60,7 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 ## 2. Test a new trading idea
 
 - [ ] Ledger checked first: `python -c "from bot import ledger; print(ledger.check('<idea>'))"`; dead ideas and ideas out of their 5-rewrite budget are not retested
+- [ ] Precheck run: `python -m tools.autopsy precheck "<idea>"` lists similar ledger entries and failure-log patterns; read them before writing code
 - [ ] The hypothesis is written down before the test: what, why it should work, what result would kill it, how many variants will be tried
 - [ ] No look-ahead: the rule only uses what was known at the moment of entry
 - [ ] Judged on both halves of the history, then the breaker tests: last 30% alone, double costs, worst years (2020, 2022; 2008 for daily data)
@@ -251,6 +252,8 @@ The Technical Market Analyst in `bot/technical` ([[00 - Technical Analysis Comma
 - [ ] Status words are never mixed: IMPLEMENTED, TESTED WITH SYNTHETIC DATA, VALIDATED WITH HISTORICAL DATA, PROSPECTIVELY VALIDATED, OPERATIONAL, BLOCKED
 - [ ] `auto: reality` The broker client's only verb is GET; the paper orders are only READ (level 4's fill check in `bot/reality/level4.py`)
 - [ ] `auto: reality` Fresh-data checks are registered before their first data (`state/reality/forward_checks.jsonl`, judged by `daily`); a FAIL stays on record and a check is never re-registered to pass; PROSPECTIVELY VALIDATED needs that check's PASS
+- [ ] A reconciliation counts for a session only if the broker was read after that session closed: the daily accounting line carries each ledger's broker read time and lists a ledger it leaves out under `not_observed`; a status line gives the read time, never "fresh" from the time of the comparison; a wrong line is corrected by a later line (`python -m bot.reality accounting-corrections`), never edited
+- [ ] A judgment is checked against its source files, not its label; a defect found while a fresh-data check runs is recorded next to it (`forward_checks.finding`: statement and criteria unchanged) and shown in the Command Center
 - [ ] Treasury auctions come from TreasuryDirect under the owner's grant; a projected auction is labelled tentative; no auction tail without when-issued yields (market data the system does not have)
 - [ ] Level 4 runs only on the order window's SIP quotes and trade prints and says it has no depth; its pass criteria were written before its first run and are not changed after seeing results
 - [ ] A share-class change or reorganization converts every old security of one event together (a reused ticker converts once); cost is carried over, cash reduces it, a conversion into several securities without the issuer's cost fractions is refused
@@ -383,6 +386,50 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] No concept stands in for another: a missing value stays missing and is counted
 - [ ] Own tests are not called independent validation; review by BOT 2 / BOT 3 is requested through coordination
 - [ ] Consumers' data versions and rules are listed with the code line that shows them; frozen consumers are reported, not edited
+
+## 27. One-year learning simulation (owner request, 9 Dec 2026)
+
+`tools/yearsim` ([[23 - One-Year Learning Simulation]]): the current paper model replayed day by day over the last year (9 Dec 2025 onwards) on real closes, costs included, every decision scored afterwards against SPY and against keeping the old mix; the day trader's ORB rules replayed on real 5-minute bars in GitHub (Actions -> One-year simulation, data-only keys). Mistakes and wins become PROPOSED lessons in the hash-chained `state/yearsim/lessons.jsonl`. `python -m tools.yearsim run | verify | status`. The owner's rule for this data (9 Dec 2026): **replay and learn, no new rules**.
+
+- [ ] No orders, no broker calls except GET bars from the data host (the helper refuses anything else); no strategy, limit, kill switch or off switch touched
+- [ ] Look-ahead check passes: every signal rebuilt from prices cut at its own date matches the replay
+- [ ] Results compared with SPY after costs and at double costs, with a significance test; a one-year lead is not called an edge
+- [ ] Lessons are DISCOVERED or HYPOTHESIS PROPOSED only; nothing tuned or selected on this year; any fix is tested on forward data first
+- [ ] `python -m tools.yearsim verify` reports the lessons chain OK
+
+## 28. Trade autopsy and failure log (owner request, 9 Dec 2026)
+
+`tools/autopsy` ([[27 - Trade Autopsy]]), from the video the owner shared on 9 Dec 2026 (*How to build a self-improving AI trading agent*): every losing trade of a replay gets a primary failure pattern and the tags known at entry; the autopsies go into the hash-chained `state/autopsy/failures.jsonl`, queryable as SQL; a tag becomes a patch proposal only if it is rarer among the winners (permutation test, Holm correction, rule fixed in the code before the run); `precheck` searches the ledger and the failure log before a new strategy is written. `python -m tools.autopsy run | status | query [SQL] | precheck "idea" | verify`. The video's "deploy live" step is not built.
+
+- [ ] `auto: autopsy` No order, broker, strategy, limit, kill-switch or off-switch code in tools/autopsy
+- [ ] `auto: autopsy` The failure log's hash chain is intact; corrections are amendments, never edits
+- [ ] `auto: autopsy` Every patch is HYPOTHESIS PROPOSED or BLOCKED BY LEDGER, with forward shadow acceptance criteria; nothing is adopted
+- [ ] Tags use only what was known at entry (later trades never change earlier tags); outcome patterns are reported apart
+- [ ] A pattern is judged against the winners, not the losers alone ([[A failure pattern counts only if it is rarer among the winners]])
+- [ ] Data from Dec 2025 - Dec 2026 follows the owner's rule: replay and learn, no new rules
+
+## 29. Research loop (Financial Brain 73.0, owner request, 12 Dec 2026)
+
+`tools/loop` ([[00 - Research Loop]]): the self-improving research loop. A strategy library from published research (`library.py`: citation, our summary, the rules, universe, data, what the source reports, fit and status; no copied text), one module per strategy (`tools/loop/strategies/`), the owner's own rules in plain English (`english` restates, `confirm` codes it only after his written yes), and one evidence pipeline for all of them (`pipeline.py`, on top of `tools/evidence`): walk-forward parameter choice to 2020 only, validation 2021-2022 and the holdout 2023 to Nov 2025 never used to choose, costs at 1x/2x/3x, deflated Sharpe at the family and repository-wide trial counts, four regimes, a parameter-stability surface, Dec 2025 onward replayed only. The critic (`critic.py`) writes a post-mortem for every loser and at most three patches, each a new version and a new trial. The experiment memory (`memory.py`) is one SQLite database rebuilt from the loop's hash-chained log and every existing registry, which stay where they are. `bot/risk_lock.py` is the read-only view of the hard limits. Scheduled weekdays 05:20 UTC (Actions -> *Research loop*). `python -m tools.loop cycle [N] | status | library | memory ... | english "rule" | confirm E-... --by "..." | risk | verify`.
+
+- [ ] `auto: loop` No order, broker, strategy-switch, stop or off-switch code in tools/loop; it reads the limits only through `bot.risk_lock`
+- [ ] `auto: loop` The locked limits equal their sources and `state/reality/approved_limits.json`; any drift stops the cycle
+- [ ] `auto: loop` The memory log's chain is intact; every experiment has a registered protocol and exactly one result
+- [ ] `auto: loop` Nothing is promoted: a survivor is a candidate for Claude 3's and the Auditor's review and the owner's grant (sections 13 and 17); the ledger gets dead or testing, never alive
+- [ ] `auto: tests` `tests/test_loop.py` passes: no look-ahead, costs, a greedy strategy cut to the limits, a run-time change to the kill switch caught, the generated test of an owner's rule
+- [ ] Memory is checked before any test; a dead idea, the same version twice or a family out of patches is not run
+- [ ] The critic studies only trades that ended by the end of the validation years; a patch is one more trial; "no pattern, no patch"
+- [ ] An owner's plain-English rule is coded only after his written confirmation of the restatement
+- [ ] Each cycle note lists tested, killed, patched, survivors and errors; numbers come from the run
+
+**Strategy hunt** (owner request 12 Dec 2026). `catalogue.py` holds one entry per strategy in the owner's fields (family, sources, hypothesis and the other side of the trade, exact rules, data and whether it is free, what the source reports with its sample and whether out of sample, evidence grade A-D with the reason, risks, account and limits fit, turnover, stage); the library's first entries are brought to the same fields. `hunt.py` scores the catalogue, freezes the top 20 before any test (`state/loop/hunt_shortlist.json`, its hash in the loop log), logs every source checked (`state/loop/hunt_sources.jsonl`, hash chain) and writes [[Strategy Library]] and the dashboard's *Strategy library* view. Price data for the hunt's ETFs: `tools/loop/fetch.py` (Actions -> *Research loop data*). `python -m tools.loop hunt status | shortlist | sources | note | verify`.
+
+- [ ] `auto: loop` Every catalogue entry has the owner's fields, a known family and an A-D grade; the hunt's logs' chains are intact; the frozen shortlist matches its logged hash
+- [ ] `auto: tests` `tests/test_loop_hunt.py` passes: no look-ahead in any hunt module, long-only unlevered targets, no links in the catalogue, the watcher refuses without a grant
+- [ ] Free and legal sources only; citations and our own summaries, never copied text; paid services only proposed with their cost
+- [ ] Forum and social-media ideas are grade D and never evidence
+- [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
+- [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
 ---
 

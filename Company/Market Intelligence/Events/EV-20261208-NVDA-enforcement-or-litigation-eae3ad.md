@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261208-NVDA-enforcement-or-litigation-eae3ad
-materiality: MEDIUM
-classification: BEARISH SCENARIO
+materiality: LOW
+classification: NO ACTION
 category: enforcement or litigation
 published: 2026-12-08T11:32:05+00:00
 updated: 2026-12-08
@@ -20,17 +20,17 @@ tags:
 **EVENT:** NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement (enforcement or litigation)  
 **Publication timestamp:** 2026-12-08 11:32 UTC (06:32 New York)  
 **Event timestamp:** 2026-12-08 11:32 UTC (06:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/nvidia-investor-accuses-board-of-breaching-duties-in-reinstating-ceo-jensen-huang-ce7850dad98cf621)  
+**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/nvidia-investor-accuses-board-of-breaching-duties-in-reinstating-ceo-jensen-huang-ce7850dad98cf621) · [Fiscal.Ai](https://www.marketscreener.com/news/three-defendants-charged-by-doj-with-conspiring-to-divert-nvidia-technology-to-china-in-superseding-ce7850dadd8df12c)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: enforcement or litigation ('Files Complaint Against', base MEDIUM); source: licensed news wire (Benzinga); concerns a symbol the bots trade or hold: NVDA (listed for the day trader and FB41 in catalysts.json whatever its materiality)
+**Materiality:** LOW. event type: enforcement or litigation ('Files Complaint Against', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -1.62% (-0.9 standard deviations, NVDA vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material; concerns a symbol the bots trade or hold: NVDA (listed for the day trader and FB41 in catalysts.json whatever its materiality)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement. Classified **BEARISH SCENARIO**: the text reports a negative development and the price has not moved much yet. The text's direction hint is negative (negative: enforcement or litigation).
+NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement. Classified **NO ACTION**: materiality LOW. The text's direction hint is negative (negative: enforcement or litigation).
 
 ## WHY IT MATTERS
 
@@ -45,7 +45,7 @@ NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement. Classified
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** no price reaction measured
+- **Observed so far:** NVDA -0.77% from the 2026-12-07 close to the 2026-12-08 close (1 session(s)); abnormal vs SPY -1.62% (-0.9 standard deviations)
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -59,29 +59,11 @@ NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement. Classified
 
 ## PRICE MOVEMENT SCENARIOS
 
-### NVDA
-
-- **Current verified price:** 130.87 (close of 2026-12-07; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 124.10 to 138.01 (+-5.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 116.20 to 147.39 (+-11.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 103.18 to 165.99 (+-23.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLK
-
-- **Current verified price:** 157.23 (close of 2026-12-07; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 153.22 to 161.34 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 148.41 to 166.57 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 140.09 to 176.47 (+-11.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** BEARISH SCENARIO
+- **Classification:** NO ACTION
 - **Security:** not applicable
 - **Potential direction:** none
 - **Time horizon:** not applicable
@@ -119,11 +101,14 @@ NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement. Classified
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-08 11:32 UTC (06:32 New York): [NVIDIA Investor Files Complaint Against Board Over CEO Reinstatement](https://www.marketscreener.com/news/nvidia-investor-accuses-board-of-breaching-duties-in-reinstating-ceo-jensen-huang-ce7850dad98cf621)
+- Fiscal.Ai, 2026-12-08 19:02 UTC (14:02 New York): [DOJ Charges Three Defendants in Conspiracy to Divert NVIDIA Technology to China](https://www.marketscreener.com/news/three-defendants-charged-by-doj-with-conspiring-to-divert-nvidia-technology-to-china-in-superseding-ce7850dadd8df12c) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
+- 2026-12-08T22:18:23+00:00: materiality MEDIUM -> LOW (analysis 2026-12-08T22:18:23+00:00)
+- 2026-12-08T22:18:23+00:00: classification BEARISH SCENARIO -> NO ACTION (re-analysis with newer prices or articles)
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NVIDIA CORP (NVDA)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

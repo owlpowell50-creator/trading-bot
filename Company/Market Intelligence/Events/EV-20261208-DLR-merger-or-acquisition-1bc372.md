@@ -39,7 +39,7 @@ Digital Realty Trust to Buy 65-Acre Land in Germany. Classified **INSUFFICIENT E
 
 ## AFFECTED MARKETS
 
-- DIGITAL REALTY TRUST, INC. (DLR): CIK 1297996, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
+- [[DIGITAL REALTY TRUST, INC. (DLR)|DIGITAL REALTY TRUST, INC. (DLR)]]: CIK 1297996, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
 - Instruments: DLR, XLRE
 - Countries: Germany
 
@@ -126,4 +126,4 @@ Digital Realty Trust to Buy 65-Acre Land in Germany. Classified **INSUFFICIENT E
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DIGITAL REALTY TRUST, INC. (DLR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DIGITAL REALTY TRUST, INC. (DLR)]] · [[00 - Trading Opportunity Agent]]

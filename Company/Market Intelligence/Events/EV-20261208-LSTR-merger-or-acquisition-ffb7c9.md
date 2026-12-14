@@ -39,7 +39,7 @@ Jefferies Upgrades Landstar System to Buy From Hold. Classified **BULLISH SCENAR
 
 ## AFFECTED MARKETS
 
-- LANDSTAR SYSTEM INC (LSTR): CIK 853816, Nasdaq, sector Industrials (SIC 4213 Trucking (No Local), approximate mapping)
+- [[LANDSTAR SYSTEM INC (LSTR)|LANDSTAR SYSTEM INC (LSTR)]]: CIK 853816, Nasdaq, sector Industrials (SIC 4213 Trucking (No Local), approximate mapping)
 - Instruments: LSTR, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ Jefferies Upgrades Landstar System to Buy From Hold. Classified **BULLISH SCENAR
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · LANDSTAR SYSTEM INC (LSTR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[LANDSTAR SYSTEM INC (LSTR)]] · [[00 - Trading Opportunity Agent]]

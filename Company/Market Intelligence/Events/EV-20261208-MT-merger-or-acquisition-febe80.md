@@ -39,7 +39,7 @@ ArcelorMittal Divests Costa Rican Operations to Grupo AG. Classified **INSUFFICI
 
 ## AFFECTED MARKETS
 
-- ArcelorMittal (MT): CIK 1243429, NYSE, sector unmapped (SIC 3312) (SIC 3312 Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens), approximate mapping)
+- [[ArcelorMittal (MT)|ArcelorMittal (MT)]]: CIK 1243429, NYSE, sector unmapped (SIC 3312) (SIC 3312 Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens), approximate mapping)
 - Instruments: MT
 - Countries: —
 
@@ -116,4 +116,4 @@ ArcelorMittal Divests Costa Rican Operations to Grupo AG. Classified **INSUFFICI
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ArcelorMittal (MT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ArcelorMittal (MT)]] · [[00 - Trading Opportunity Agent]]
