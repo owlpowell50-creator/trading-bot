@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-14
-status: finished, PR open, not merged
+status: merged
 pr: 72
 evidence_passed: false
 ---
 # T-14 Merger arbitrage: report
 
-Ticket 14 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 02:40 UTC. Pull request 72 (finished, PR open, not merged).
+Ticket 14 of 19 in [[00 - Backlog]]. Started 2026-12-14 00:00 UTC, finished 2026-12-14 02:40 UTC. Pull request 72 (merged).
 
 **Started out of order:** The owner's 19 prompts arrived before his ordering message (14 Dec 2026, 02:00 UTC), so tickets 1 to 14 were built at the same time in separate threads from about 00:00 UTC, not one after another.
 
@@ -32,3 +32,6 @@ tests/test_mergerarb.py: 31 pass. check_done mergerarb passes. Full suite 1,067 
 ## Still open
 - Ledger ids H-079/H-080 collide with PRs 64, 65 and 67; claude-1 renumbers at merge.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 72 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction

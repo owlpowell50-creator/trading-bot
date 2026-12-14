@@ -4,13 +4,13 @@ categories:
 tags:
   - backlog
 ticket: T-15
-status: finished, PR open, not merged
+status: merged
 pr: 71
 evidence_passed: false
 ---
 # T-15 CVaR optimisation: report
 
-Ticket 15 of 19 in [[00 - Backlog]]. Started (time not recorded), finished 2026-12-14 02:21 UTC. Pull request 71 (finished, PR open, not merged).
+Ticket 15 of 19 in [[00 - Backlog]]. Started (time not recorded), finished 2026-12-14 02:21 UTC. Pull request 71 (merged).
 
 **Started out of order:** Started by the coordinator while ticket 14 was still running, at about the time the owner asked for one ticket at a time; the exact start time is not recorded here.
 
@@ -32,3 +32,6 @@ tests/test_tailrisk.py: 17 pass. Full suite 1,053 tests; the only failures are t
 ## Still open
 - Any live use is blocked until the version gate (PR 60) and the approval list (PR 63) merge, then needs Claude 3, the Auditor and the owner.
 - Review by Claude 3 and the Auditor.
+
+> [!note] MERGED 2026-12-14 19:43 UTC
+> PR 71 merged into main through PR 83 and PR 84 on 14 Dec 2026 at the owner's instruction
