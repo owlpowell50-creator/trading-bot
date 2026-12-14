@@ -148,9 +148,12 @@ def cio_agent(res, exe, rev, risk, msgs) -> List[str]:
                      + "; ".join(res["skeptic"]["audited"][res["passed"][0]]["why"]) + ". Nothing is proposed.")
     elif not res["passed"]:
         lead = res["results"][res["lead"]]
-        needs.append(f"No strategy passes the gate at the trial count of record ({res['trials_of_record']:,}). "
-                     f"{res['lead']} would pass at the family count (deflated Sharpe {lead['deflated_sharpe_family']:.3f}). "
-                     "Your pending decision on which count is the bar of record decides whether it can trade on paper.")
+        # The repository-wide trial count is the bar of record (decided 14 Dec 2026 on the owner's instruction to settle
+        # open research calls), so this is a report, not a question for the owner.
+        msgs.append(bus.send("CIO", "OWNER", "REPORT",
+                             f"No strategy passes the gate at the trial count of record ({res['trials_of_record']:,})",
+                             {"lead": res["lead"], "deflated_sharpe_family": lead["deflated_sharpe_family"],
+                              "note": "The family count is reported for reference only; it is not the bar."}))
     else:
         if not risk.get("breach"):
             msgs.append(bus.send("CIO", "OWNER", "PROPOSAL", f"Paper-trade {cleared[0]} on the long-term account",

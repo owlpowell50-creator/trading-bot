@@ -29,7 +29,7 @@ from typing import Dict, List, Optional
 
 from bot.learn import evaluate as _E
 
-from . import bar, registry, regimes, stats as S
+from . import bar, errorbars as EB, registry, regimes, stats as S
 
 ROOT = Path(__file__).resolve().parents[2]
 COST_MULTIPLES = (0, 1, 2, 3)
@@ -128,6 +128,7 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
              global_trials: Optional[int] = None, criteria: Optional[dict] = None, costs: Optional[Dict[str, float]] = None,
              risk_free: Optional[Dict[str, float]] = None, variants: Optional[Dict[str, Dict[str, float]]] = None,
              vix: Optional[Dict[str, float]] = None, yield_10y: Optional[Dict[str, float]] = None,
+             yield_3m: Optional[Dict[str, float]] = None,
              risk_review_facts: Optional[dict] = None, bootstrap_n: Optional[int] = None, bootstrap_seed: Optional[int] = None,
              pbo_blocks: int = 10) -> dict:
     """All statistics and the verdict. Required for a pass: costs, global_trials and risk_review_facts (each missing
@@ -168,6 +169,9 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
     boot = {k: v for k, v in (("n", bootstrap_n), ("seed", bootstrap_seed)) if v is not None}
     strategy, benchmark = _track(r, rx), _track(b, bx)
     interval = S.sharpe_diff_bootstrap(rx, bx, n=bootstrap_n, seed=bootstrap_seed, level=criteria["sharpe_diff_ci_level"])
+    rf_list = [risk_free[d] for d in dates] if risk_free is not None else None
+    error_bars = {"strategy": EB.summary(r, rf_list, n=bootstrap_n, seed=bootstrap_seed),        # reporting only
+                  "benchmark": EB.summary(b, rf_list, n=bootstrap_n, seed=bootstrap_seed)}
     excess = {"total_return": strategy["total_return"] - benchmark["total_return"],
               "cagr": _minus(strategy["cagr"], benchmark["cagr"]), "sharpe_diff": _minus(strategy["sharpe"], benchmark["sharpe"]),
               "sharpe_diff_interval": interval, "mean_diff_p": S.mean_diff_p(r, b, **boot)}
@@ -235,8 +239,8 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
                     worst_year_limit=criteria["worst_year_limit"])
         if costs is not None:
             meta["extra_cost_series"] = [float(costs.get(d, 0.0)) for d in dates]
-        review = _E.risk_review(r, b, dates, sp, meta)
-        review_cannot = _review_unknowns(r, dates, sp, meta)
+        review = _E.risk_review(r, b, dates, sp, meta, cand_excess=rx)
+        review_cannot = _review_unknowns(rx, dates, sp, meta)
 
     src = bar.criteria_sources()
     rows: List[dict] = []
@@ -312,10 +316,10 @@ def evaluate(strategy_returns: Dict[str, float], benchmark_returns: Dict[str, fl
                        "yield_10y": yield_10y is not None, "risk_review_facts": risk_review_facts is not None,
                        "bootstrap": None if interval is None else {k: interval[k] for k in ("n", "block", "seed", "level")}},
             "strategy": strategy, "benchmark": benchmark, "excess": excess,
-            "probabilistic_sharpe": S.probabilistic_sharpe(rx),
+            "probabilistic_sharpe": S.probabilistic_sharpe(rx), "error_bars": error_bars,
             "deflated_sharpe": {"family": {"trials": family_trials, "value": dsr_f}, "global": {"trials": global_trials, "value": dsr_g}},
             "min_track_record": mtr, "calendar_years": calendar, "walk_forward": {"segments": segments, "selection": selection},
-            "split": split, "pbo": pbo, "regimes": regimes.by_regime(dates, r, b, vix=vix, yield_10y=yield_10y),
+            "split": split, "pbo": pbo, "regimes": regimes.by_regime(dates, r, b, vix=vix, yield_10y=yield_10y, yield_3m=yield_3m),
             "cost_sensitivity": cost_sens, "risk_review": review, "criteria": rows, "missing": missing,
             "verdict": verdict, "reasons": reasons,
             "existing_bar": {"verdict": ex_verdict, "reasons": ex_reasons, "leaves_out": list(EXISTING_BAR_LEAVES_OUT)},
@@ -330,7 +334,7 @@ def run(protocol_id: str, strategy_returns: Dict[str, float], benchmark_returns:
     count is global_trial_count() unless given. Before anything is computed: the protocol must be on the registry
     (UnregisteredProtocol), must not have a result yet (ResultAlreadyRecorded), and its data files must still have
     their registered sha256 (DataChanged). `inputs` are evaluate()'s: costs, risk_free, variants, vix, yield_10y,
-    bootstrap_n, bootstrap_seed, pbo_blocks. Returns the evaluation with "protocol_id"."""
+    yield_3m, bootstrap_n, bootstrap_seed, pbo_blocks. Returns the evaluation with "protocol_id"."""
     taken = {"bot", "criteria", "family_trials", "risk_review_facts"} & set(inputs)
     if taken:
         raise TypeError(f"{sorted(taken)} come from the registered protocol and cannot be passed to run()")

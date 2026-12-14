@@ -1,0 +1,25 @@
+# Statistical-arbitrage research data (research only, never trades): daily adjusted closes and monthly dollar volume of
+# every past and present S&P 500 member since 2006, written to data/statarb/. Runs on demand and when the fetch changes.
+name: Stat arb data
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-h650nt]
+    paths: [tools/statarb/fetch.py, .github/workflows/statarb_data.yml]
+permissions:
+  contents: write
+concurrency:
+  group: statarb-data
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Prices (Yahoo, adjusted closes and dollar volume)
+        run: python tools/statarb/fetch.py
+      - run: bash tools/save.sh "Stat arb prices $(date -u +%F)" data/statarb/closes.csv.gz data/statarb/monthly.csv data/statarb/fetch_report.json

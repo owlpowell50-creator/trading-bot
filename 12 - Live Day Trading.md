@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - type/live-day-trading
   - department/trading
@@ -36,7 +36,7 @@ tags:
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 25 of 30) |
+| Trial | 2026-11-17 → 2026-12-17 (day 28 of 30) |
 | Result so far | -1.72% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
@@ -79,6 +79,16 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-14 | V | 10:20 AM @ 431.43 | 430.16 / 433.97 | target 35% / stop 62%, avg R +0.09 | skipped: time machine: close to break-even |
+| 2026-12-14 | CAT | 10:10 AM @ 542.64 | 535.21 / 557.5 | target 7% / stop 46%, avg R -0.13 | skipped: time machine: strongly toward the stop |
+| 2026-12-14 | UNH | 9:55 AM @ 343.06 | 341.33 / 346.52 | target 30% / stop 69%, avg R -0.07 | skipped: time machine: close to break-even |
+| 2026-12-14 | QCOM | 9:50 AM @ 155.32 | 154.02 / 157.92 | target 26% / stop 74%, avg R -0.22 | skipped: time machine: leans toward the stop |
+| 2026-12-14 | MU | 9:50 AM @ 798.15 | 779.94 / 834.57 | target 14% / stop 54%, avg R -0.12 | skipped: time machine: leans toward the stop |
+| 2026-12-14 | INTC | 9:50 AM @ 55.22 | 54.39 / 56.88 | target 27% / stop 65%, avg R -0.07 | skipped: time machine: close to break-even |
+| 2026-12-14 | CRM | 9:50 AM @ 168.44 | 166.62 / 172.08 | target 17% / stop 64%, avg R -0.22 | skipped: time machine: leans toward the stop |
+| 2026-12-14 | MA | 9:50 AM @ 663.07 | 661.31 / 666.59 | target 32% / stop 67%, avg R -0.03 | skipped: time machine: close to break-even |
+| 2026-12-14 | AMD | 9:50 AM @ 432.66 | 423.26 / 451.46 | target 17% / stop 57%, avg R -0.11 | skipped: time machine: leans toward the stop |
+| 2026-12-14 | AMZN | 9:50 AM @ 255.19 | 252.52 / 260.53 | target 13% / stop 56%, avg R -0.18 | skipped: time machine: leans toward the stop |
 | 2026-12-11 | DIS | 10:35 AM @ 133.58 | 133.03 / 134.68 | target 37% / stop 53%, avg R +0.28 | **bought 735** (risk $404) |
 | 2026-12-11 | ORCL | 10:35 AM @ 98.17 | 96.83 / 100.85 | target 20% / stop 59%, avg R -0.08 | skipped: time machine: leans toward the stop |
 | 2026-12-11 | AVGO | 10:35 AM @ 338.15 | 333.8 / 346.85 | — | skipped: news: earnings (Broadcom Reports October-Quarter Financial Results and Raises AI Revenue Guidance) |
@@ -109,19 +119,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-12-08 | V | 9:55 AM @ 435.27 | 433.42 / 438.97 | target 31% / stop 57%, avg R +0.11 | skipped: time machine: close to break-even |
 | 2026-12-08 | PLTR | 9:50 AM @ 185.6 | 180.83 / 195.14 | target 2% / stop 29%, avg R -0.06 | skipped: time machine: strongly toward the stop |
 | 2026-12-08 | ADBE | 9:50 AM @ 220.08 | 216.99 / 226.26 | target 7% / stop 45%, avg R -0.14 | skipped: time machine: strongly toward the stop |
-| 2026-12-08 | CRM | 9:50 AM @ 185.21 | 183.0 / 189.63 | target 15% / stop 58%, avg R -0.15 | skipped: time machine: leans toward the stop |
-| 2026-12-08 | NFLX | 9:50 AM @ 60.25 | 59.58 / 61.59 | target 6% / stop 50%, avg R -0.22 | skipped: time machine: strongly toward the stop |
-| 2026-12-08 | AMZN | 9:50 AM @ 261.11 | 257.99 / 267.35 | target 9% / stop 47%, avg R -0.11 | skipped: time machine: strongly toward the stop |
-| 2026-12-08 | MSFT | 9:50 AM @ 474.02 | 466.98 / 488.1 | target 1% / stop 34%, avg R -0.21 | skipped: time machine: strongly toward the stop |
-| 2026-12-07 | ORCL | 10:25 AM @ 94.91 | 93.39 / 97.95 | — | skipped: news: earnings (Oracle Announces Date for Second Quarter Fiscal Year 2027 Earnings Release) |
-| 2026-12-07 | AVGO | 10:25 AM @ 309.2 | 304.72 / 318.16 | target 13% / stop 47%, avg R -0.04 | skipped: time machine: leans toward the stop |
-| 2026-12-07 | NVDA | 10:20 AM @ 130.42 | 128.43 / 134.4 | target 9% / stop 55%, avg R -0.25 | skipped: time machine: strongly toward the stop |
-| 2026-12-07 | AMD | 10:15 AM @ 427.86 | 422.66 / 438.26 | target 28% / stop 67%, avg R -0.08 | skipped: time machine: close to break-even |
-| 2026-12-07 | V | 10:10 AM @ 437.38 | 435.98 / 440.18 | target 36% / stop 60%, avg R +0.14 | skipped: time machine: close to break-even |
-| 2026-12-07 | NFLX | 10:10 AM @ 59.08 | 58.4 / 60.44 | target 4% / stop 45%, avg R -0.23 | skipped: time machine: strongly toward the stop |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-11|2026-12-11]] · [[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-14|2026-12-14]] · [[Day Trade Review 2026-12-11|2026-12-11]] · [[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]
