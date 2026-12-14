@@ -2,7 +2,7 @@
 type: evaluation
 categories:
   - "[[Research]]"
-updated: 2026-12-07
+updated: 2026-12-11
 tags:
   - financial-brain-39
   - learning
@@ -105,7 +105,7 @@ Chained out-of-sample Sharpe of picking that way: 0.29; the fixed live rule over
 
 Counts paper trades and, under the no-trade policy, shadow entries replayed on 5-minute bars (no fills).
 
-From 2026-12-07: 0 trades so far. Expected +0.027R a trade (the deflated average from the 27 Nov research (57 variants tried); the raw backtest said +0.083R). Review points: 100, 250, 500, 1000 trades. Verdict: **collecting: 0 trades, first review at 100**.
+From 2026-12-07: 2 trades so far, average +1.16R. Expected +0.027R a trade (the deflated average from the 27 Nov research (57 variants tried); the raw backtest said +0.083R). Review points: 100, 250, 500, 1000 trades. Verdict: **collecting: 2 trades, first review at 100 (no verdict before then)**.
 
 Rule: z-test of the mean R against the expectation at each review point; below -1.96 = inconsistent with the research (reported to the owner); 95% lower bound above zero = edge confirmed. Excluded: trades before 7 Dec 2026, because they were seen when these criteria were written.
 
@@ -119,7 +119,7 @@ Rule: z-test of the mean R of shadow entries against -0.054; above +1.96 = the f
 
 ## Prospective test of core@v1 (criteria registered 2026-12-04, before the data)
 
-Shadow NAV +0.00% since 2026-12-07 (0 days, worst fall 0.0%; simulated from closing prices) Expectation: family walk-forward 1999-2026: Sharpe 0.61, 7.9% a year, worst fall -16.9% (state/fb40_longterm.json). Review points: 12, 24, 36 months.
+Shadow NAV -0.14% since 2026-12-07 (1 days, worst fall -0.1%; simulated from closing prices) Expectation: family walk-forward 1999-2026: Sharpe 0.61, 7.9% a year, worst fall -16.9% (state/fb40_longterm.json). Review points: 12, 24, 36 months.
 
 Rule: at each review point compare the shadow NAV's Sharpe and worst fall with the expectation and with the S&P 500 fund over the same months; a worst fall beyond 25% or a Sharpe below 0 over 36 months = inconsistent with the research (report to the owner).
 

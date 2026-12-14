@@ -1,16 +1,16 @@
 {
- "taken_at": "2026-12-07T19:58:40+00:00",
+ "taken_at": "2026-12-08T16:09:58+00:00",
  "environment": "ALPACA-PAPER",
  "account": {
   "account_number": "\u2022\u2022\u2022PJMU",
   "status": "ACTIVE",
   "currency": "USD",
-  "equity": "91793.16",
-  "last_equity": "92102.18780463439",
-  "cash": "1116.77",
-  "buying_power": "258360.98",
-  "portfolio_value": "91793.16",
-  "long_market_value": "90676.39",
+  "equity": "91797.4",
+  "last_equity": "91783.04821466743",
+  "cash": "1115.68",
+  "buying_power": "258371.53",
+  "portfolio_value": "91797.4",
+  "long_market_value": "90681.72",
   "created_at": "2026-11-12T15:57:43.300894Z",
   "pattern_day_trader": null,
   "daytrade_count": null
@@ -20,13 +20,13 @@
    "symbol": "SGOV",
    "qty": "902.432250569",
    "avg_entry_price": "100.454311",
-   "current_price": "100.48",
-   "market_value": "90676.392537",
+   "current_price": "100.4859",
+   "market_value": "90681.716887",
    "cost_basis": "90653.209955",
-   "unrealized_pl": "23.182582",
-   "unrealized_plpc": "0.00026",
-   "unrealized_intraday_pl": "9.024322",
-   "change_today": "0.0001",
+   "unrealized_pl": "28.506932",
+   "unrealized_plpc": "0.00031",
+   "unrealized_intraday_pl": "14.348672",
+   "change_today": "0.00016",
    "lastday_price": "100.47"
   }
  ],
@@ -146,8 +146,8 @@
    "status": "filled",
    "filled_qty": "516.056628184",
    "filled_avg_price": "100.48",
-   "filled_at": "2026-12-07T19:58:37.044824557Z",
-   "submitted_at": "2026-12-07T19:58:36.435936183Z",
+   "filled_at": "2026-12-07T19:58:37.044825Z",
+   "submitted_at": "2026-12-07T19:58:36.435936Z",
    "notional": "51853.38",
    "type": "market"
   }
@@ -403,7 +403,8 @@
    1796173200,
    1796259600,
    1796346000,
-   1796432400
+   1796432400,
+   1796691600
   ],
   "equity": [
    0.0,
@@ -655,7 +656,8 @@
    97256.6,
    97579.06,
    91843.52,
-   92102.19
+   92102.19,
+   91783.05
   ]
  }
 }

@@ -39,7 +39,7 @@ AeroVironment Receives $12.93 Million U.S. Air Force Award for Laser Weapon Syst
 
 ## AFFECTED MARKETS
 
-- AeroVironment Inc (AVAV): CIK 1368622, Nasdaq, sector Industrials (SIC 3721 Aircraft, approximate mapping)
+- [[AeroVironment Inc (AVAV)|AeroVironment Inc (AVAV)]]: CIK 1368622, Nasdaq, sector Industrials (SIC 3721 Aircraft, approximate mapping)
 - Instruments: AVAV, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ AeroVironment Receives $12.93 Million U.S. Air Force Award for Laser Weapon Syst
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · AeroVironment Inc (AVAV) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[AeroVironment Inc (AVAV)]] · [[00 - Trading Opportunity Agent]]

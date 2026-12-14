@@ -39,7 +39,7 @@ Magnite to Acquire Yospace to Enhance CTV Capabilities. Classified **INSUFFICIEN
 
 ## AFFECTED MARKETS
 
-- MAGNITE, INC. (MGNI): CIK 1595974, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[MAGNITE, INC. (MGNI)|MAGNITE, INC. (MGNI)]]: CIK 1595974, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: MGNI, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Magnite to Acquire Yospace to Enhance CTV Capabilities. Classified **INSUFFICIEN
 
 - 2026-12-08T13:58:41+00:00: materiality pending -> MEDIUM (analysis 2026-12-08T13:58:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MAGNITE, INC. (MGNI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MAGNITE, INC. (MGNI)]] · [[00 - Trading Opportunity Agent]]

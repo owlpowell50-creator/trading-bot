@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-08 [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (HIGH, BULLISH SCENARIO)
+- 2026-12-08 [[EV-20261208-BR-results-34bd82|Broadridge Raises Fiscal Year 2027 Guidance and Sets Three-Year Growth Objectives]] (HIGH, ALREADY REFLECTED IN PRICE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
