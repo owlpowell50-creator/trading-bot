@@ -9,7 +9,7 @@ updated: 2026-12-14
 
 One ticket per task, in the owner's order. Written by `python -m tools.backlog notes` from the hash-chained ledger `state/backlog/tickets.jsonl`; never edit by hand.
 
-**17 of 19 finished and tested. Strategies that passed the evidence pipeline: none.** Nothing is merged until Claude 3 and the Auditor review it and the owner merges.
+**18 of 19 finished and tested. Strategies that passed the evidence pipeline: none.** Nothing is merged until Claude 3 and the Auditor review it and the owner merges.
 
 > [!warning] Order
 > The owner asked for one ticket at a time, but his prompts arrived before that message: tickets 1 to 15 started before the ticket ahead of them had reported, so they ran in parallel. Each records why under *Started out of order*. The rest start one at a time, each after the one before has reported.
@@ -33,7 +33,7 @@ One ticket per task, in the owner's order. Written by `python -m tools.backlog n
 | 15 | [[T-15 CVaR optimisation]] | finished, PR open, not merged | PR 71 | no |
 | 16 | [[T-16 IV surface and volatility premium]] | finished, PR open, not merged | PR 73 | no |
 | 17 | [[T-17 Candlestick ML]] | finished, PR open, not merged | PR 76 | no |
-| 18 | Convertible arb feasibility | running | - | - |
-| 19 | Capital structure feasibility | queued | - | - |
+| 18 | [[T-18 Convertible arb feasibility]] | finished, PR open, not merged | PR 77 | no |
+| 19 | Capital structure feasibility | running | - | - |
 
 Coordination queue: [[Coordination hand-off]].
