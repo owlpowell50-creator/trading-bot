@@ -69,7 +69,7 @@ SINGLE = "fits, capped: one ETF at most 80% (risk_lock), the rest in cash"
 HAVE = "yes: in the repository (data/history.csv, data/universe.csv)"
 FETCHED = "yes: fetched free 12 Dec 2026 (data/loop/prices.csv, Yahoo daily OHLC via the GitHub job)"
 INTRADAY = "free with the paper accounts' Alpaca data (minute bars); not yet stored for back-tests"
-STOCKS = "free in part: stock prices via Alpaca/Yahoo; point-in-time fundamentals only from our SEC extracts (FB69)"
+STOCKS = "yes: S&P 500 prices (data/statarb) and first-filed SEC facts (data/loop/sec_facts.csv.gz, GitHub job)"
 NOFREE = "not free (paid database)"
 
 HUNT: List[dict] = [
@@ -248,7 +248,7 @@ HUNT: List[dict] = [
       "Hold stocks with the highest gross profits / assets; ETF form: QUAL.", "US stocks; QUAL", "1 year", "yearly",
       "value weight", "fundamentals", STOCKS, "Gross profitability predicts returns as well as book-to-market.",
       "1963-2010", "yes", ["long_short", "crowding"], LT, LONG_ONLY, "low",
-      "blocked: the ETF (QUAL) starts 2013, too short for the 10-year track; the stock version needs FB69 fundamentals",
+      "implemented", "gross_profit",
       also=[_p("C. S. Asness, A. Frazzini, L. H. Pedersen", 2019, "Quality minus junk", "Review of Accounting Studies 24(1)",
                "doi:10.1007/s11142-018-9470-2", "34-112")], overlap=["FB40 factors (none beat SPY)"],
       found_via="AQR public research; JKP"),
@@ -274,7 +274,7 @@ HUNT: List[dict] = [
       "Firms that grow assets fastest earn less: over-investment and over-optimism.", "investors who extrapolate growth",
       "Yearly: hold stocks with the lowest total-asset growth.", "US stocks", "1 year", "yearly", "equal weight",
       "fundamentals", STOCKS, "Low-growth firms beat high-growth firms by about 20% a year (equal weight).", "1968-2003",
-      "yes", ["long_short", "decay"], LT, LONG_ONLY, "low", "blocked: needs the FB69 point-in-time stock universe wired into the loop",
+      "yes", ["long_short", "decay"], LT, LONG_ONLY, "low", "implemented", "asset_growth",
       overlap=["FB70 detectors"], found_via="JKP; QuantConnect ('Asset Growth Effect')"),
     C("FF-SIZE", "Small-cap premium", "value", "C", "fails replication in JKP (size theme below 75%) and HXZ",
       _p("R. W. Banz", 1981, "The relationship between return and market value of common stocks", "Journal of Financial Economics 9(1)",
@@ -397,7 +397,7 @@ HUNT: List[dict] = [
       "partly: our SEC extracts give reported earnings (seasonal random-walk surprise); consensus estimates are paid",
       "Drift of several percent over 60 days after extreme surprises.", "1974-1986", "yes, but decaying",
       ["decay", "long_short", "costs"], LT + " / " + DT, LONG_ONLY, "high",
-      "blocked: needs a point-in-time earnings-surprise file from the SEC extracts; queued",
+      "implemented", "pead",
       found_via="anomaly literature; QuantConnect ('Standardized Unexpected Earnings')"),
     C("CMP2012-INSIDERS", "Opportunistic insider buying", "event-driven", "B", "one strong study plus older insider evidence (Lakonishok & Lee 2001)",
       _p("L. Cohen, C. Malloy, L. Pomorski", 2012, "Decoding inside information", "Journal of Finance 67(3)",

@@ -12,26 +12,26 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-14T21:19:54Z. Agents online: **6/6**.
+Updated 2026-12-14T21:32:07Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
-| Library | yes | 60 entries, 17 coded |
-| Coder | yes | 24 modules import |
+| Library | yes | 60 entries, 20 coded |
+| Coder | yes | 27 modules import |
 | Backtester | yes | prices to 2026-12-14; 0 errors this cycle |
-| Critic | yes | 0 post-mortems this cycle |
-| Memory | yes | log chain intact, 77 records |
+| Critic | yes | 3 post-mortems this cycle |
+| Memory | yes | log chain intact, 83 records |
 | Risk lock | yes | limits as approved; no stop active |
 
 ## Experiment memory
 
-Loop experiments: tested 33, dead 28, survivors 0, inconclusive 5, promoted 0. Whole memory: 337 experiments and ideas from every registry, 258 failure records, 28 post-mortems.
+Loop experiments: tested 36, dead 31, survivors 0, inconclusive 5, promoted 0. Whole memory: 346 experiments and ideas from every registry, 258 failure records, 31 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
-| loop | 33 | 1222 |
-| ledger | 85 | 88362 |
-| evidence | 41 | 1437 |
+| loop | 36 | 1255 |
+| ledger | 88 | 88395 |
+| evidence | 44 | 1470 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
 | tradelearn | 0 | 0 |
@@ -53,10 +53,12 @@ Loop experiments: tested 33, dead 28, survivors 0, inconclusive 5, promoted 0. W
 
 | idea | v | verdict | CAGR | Sharpe | SPY Sharpe | worst fall | deflated Sharpe (family) | (global) | PBO | surface | holdout Sharpe |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| loop:asset_growth | 1 | rejected | 11.3% | 0.69 | 0.54 | -39.7% | 0.895 at 12 | 0.048 at 247485 | 0.61 | broad plateau | 0.45 |
 | loop:bll_ma | 1 | rejected | 7.1% | 0.63 | 0.54 | -17.8% | 0.835 at 12 | 0.368 at 390 | 0.60 | narrow ridge | 0.98 |
 | loop:country_mom | 3 | rejected | 3.3% | 0.21 | 0.54 | -33.1% | 0.089 at 48 | 0.017 at 464 | 0.43 | broad plateau | -0.05 |
 | loop:country_reversal | 1 | rejected | 5.0% | 0.29 | 0.54 | -38.3% | 0.282 at 16 | 0.035 at 480 | 0.25 | narrow ridge | 0.91 |
 | loop:donchian | 1 | rejected | 4.2% | 0.52 | 0.54 | -15.3% | 0.716 at 12 | 0.226 at 403 | 0.47 | narrow ridge | 0.59 |
+| loop:gross_profit | 1 | rejected | 14.2% | 0.81 | 0.54 | -33.2% | 0.962 at 12 | 0.126 at 247461 | 0.04 | broad plateau | 0.69 |
 | loop:halloween | 1 | rejected | 5.7% | 0.43 | 0.54 | -28.5% | 0.967 at 1 | 0.124 at 405 | - | single point | 0.54 |
 | loop:high52 | 1 | rejected | 9.1% | 0.55 | 0.54 | -37.4% | 0.699 at 16 | 0.228 at 522 | 0.16 | narrow ridge | 0.34 |
 | loop:industry_lead | 2 | rejected | 5.0% | 0.71 | 0.54 | -10.9% | 0.873 at 18 | 0.462 at 567 | 0.39 | narrow ridge | 0.91 |
@@ -66,6 +68,7 @@ Loop experiments: tested 33, dead 28, survivors 0, inconclusive 5, promoted 0. W
 | loop:merger_arb_hedged | 1 | rejected | 1.6% | -0.27 | 0.76 | -5.2% | 0.004 at 16 | 0.000 at 695 | 0.60 | narrow ridge | 0.23 |
 | loop:min_var | 3 | rejected | 3.1% | 0.49 | 0.54 | -6.9% | 0.476 at 36 | 0.153 at 613 | 0.79 | broad plateau | -0.06 |
 | loop:oil_signal | 1 | rejected | 9.2% | 0.56 | 0.54 | -40.6% | 0.761 at 12 | 0.223 at 661 | 0.42 | broad plateau | 1.12 |
+| loop:pead | 1 | rejected | 7.4% | 0.53 | 0.54 | -34.8% | 0.761 at 9 | 0.009 at 247506 | 0.57 | broad plateau | 0.81 |
 | loop:risk_parity | 1 | rejected | 5.5% | 0.57 | 0.54 | -17.7% | 0.828 at 8 | 0.278 at 414 | 0.75 | broad plateau | 0.77 |
 | loop:seasonality | 2 | rejected | 7.5% | 0.50 | 0.54 | -32.1% | 0.560 at 24 | 0.171 at 548 | 0.22 | broad plateau | 0.58 |
 | loop:sector_mom_ma | 1 | rejected | 9.0% | 0.63 | 0.54 | -22.6% | 0.844 at 12 | 0.327 at 635 | 0.62 | broad plateau | 0.46 |
@@ -77,14 +80,16 @@ Loop experiments: tested 33, dead 28, survivors 0, inconclusive 5, promoted 0. W
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 | pairs:cointegration | 1 | rejected | 2.3% | 0.40 | 0.54 | -8.9% | 0.068 at 840 | 0.049 at 1502 | 0.49 | None | - |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 247449 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 247515 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
+![asset_growth v1](charts/asset_growth-v1-surface.svg)
 ![bll_ma v1](charts/bll_ma-v1-surface.svg)
 ![country_mom v3](charts/country_mom-v3-surface.svg)
 ![country_reversal v1](charts/country_reversal-v1-surface.svg)
 ![donchian v1](charts/donchian-v1-surface.svg)
+![gross_profit v1](charts/gross_profit-v1-surface.svg)
 ![halloween v1](charts/halloween-v1-surface.svg)
 ![high52 v1](charts/high52-v1-surface.svg)
 ![industry_lead v2](charts/industry_lead-v2-surface.svg)
@@ -92,6 +97,7 @@ Repository-wide trial count used for the deflated Sharpe ratio: 247449 (complete
 ![low_beta_sectors v1](charts/low_beta_sectors-v1-surface.svg)
 ![min_var v3](charts/min_var-v3-surface.svg)
 ![oil_signal v1](charts/oil_signal-v1-surface.svg)
+![pead v1](charts/pead-v1-surface.svg)
 ![risk_parity v1](charts/risk_parity-v1-surface.svg)
 ![seasonality v2](charts/seasonality-v2-surface.svg)
 ![sector_mom_ma v1](charts/sector_mom_ma-v1-surface.svg)
@@ -108,27 +114,30 @@ Benchmarks over the same window: SPY CAGR 10.6%, Sharpe 0.60, worst fall -55.2%;
 
 Correlation of daily returns, every tested idea (information only):
 
-| | bll_ma | country_mom | country_reversal | donchian | halloween | high52 | industry_lead | intermediate_mom | low_beta_sectors | min_var | oil_signal | risk_parity | seasonality | sector_mom_ma | term_spread | trend_broad | tsmom | user_e_956e9d7d | volmanaged |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bll_ma | 1.00 | 0.63 | 0.54 | 0.38 | 0.40 | 0.69 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.43 | 0.57 | 0.84 | -0.17 | 0.65 | 0.45 | 0.17 | 0.71 |
-| country_mom | 0.63 | 1.00 | 0.52 | 0.36 | 0.29 | 0.46 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.38 | 0.36 | 0.61 | -0.16 | 0.56 | 0.44 | 0.06 | 0.59 |
-| country_reversal | 0.54 | 0.52 | 1.00 | 0.30 | 0.43 | 0.61 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.52 | 0.67 | 0.46 | -0.03 | 0.54 | 0.31 | 0.35 | 0.36 |
-| donchian | 0.38 | 0.36 | 0.30 | 1.00 | 0.20 | 0.30 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.73 | 0.23 | 0.35 | 0.22 | 0.53 | 0.72 | -0.06 | 0.33 |
-| halloween | 0.40 | 0.29 | 0.43 | 0.20 | 1.00 | 0.57 | 0.21 | 0.64 | 0.52 | 0.08 | 0.73 | 0.43 | 0.60 | 0.37 | -0.12 | 0.44 | 0.14 | 0.43 | 0.31 |
-| high52 | 0.69 | 0.46 | 0.61 | 0.30 | 0.57 | 1.00 | 0.39 | 0.71 | 0.87 | 0.20 | 0.78 | 0.58 | 0.80 | 0.72 | -0.13 | 0.74 | 0.32 | 0.44 | 0.49 |
-| industry_lead | 0.55 | 0.38 | 0.37 | 0.25 | 0.21 | 0.39 | 1.00 | 0.28 | 0.31 | 0.40 | 0.33 | 0.24 | 0.35 | 0.50 | -0.08 | 0.35 | 0.31 | 0.05 | 0.68 |
-| intermediate_mom | 0.51 | 0.42 | 0.55 | 0.25 | 0.64 | 0.71 | 0.28 | 1.00 | 0.63 | 0.14 | 0.86 | 0.57 | 0.59 | 0.53 | -0.16 | 0.58 | 0.21 | 0.35 | 0.38 |
-| low_beta_sectors | 0.54 | 0.35 | 0.54 | 0.27 | 0.52 | 0.87 | 0.31 | 0.63 | 1.00 | 0.17 | 0.68 | 0.56 | 0.74 | 0.56 | -0.05 | 0.65 | 0.23 | 0.46 | 0.38 |
-| min_var | 0.33 | 0.25 | 0.16 | 0.46 | 0.08 | 0.20 | 0.40 | 0.14 | 0.17 | 1.00 | 0.13 | 0.36 | 0.16 | 0.28 | 0.14 | 0.35 | 0.54 | 0.02 | 0.45 |
-| oil_signal | 0.59 | 0.42 | 0.54 | 0.24 | 0.73 | 0.78 | 0.33 | 0.86 | 0.68 | 0.13 | 1.00 | 0.56 | 0.69 | 0.58 | -0.20 | 0.59 | 0.21 | 0.36 | 0.49 |
-| risk_parity | 0.43 | 0.38 | 0.52 | 0.73 | 0.43 | 0.58 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 1.00 | 0.52 | 0.42 | 0.23 | 0.73 | 0.61 | 0.28 | 0.32 |
-| seasonality | 0.57 | 0.36 | 0.67 | 0.23 | 0.60 | 0.80 | 0.35 | 0.59 | 0.74 | 0.16 | 0.69 | 0.52 | 1.00 | 0.53 | -0.04 | 0.61 | 0.25 | 0.50 | 0.35 |
-| sector_mom_ma | 0.84 | 0.61 | 0.46 | 0.35 | 0.37 | 0.72 | 0.50 | 0.53 | 0.56 | 0.28 | 0.58 | 0.42 | 0.53 | 1.00 | -0.19 | 0.71 | 0.43 | 0.09 | 0.66 |
-| term_spread | -0.17 | -0.16 | -0.03 | 0.22 | -0.12 | -0.13 | -0.08 | -0.16 | -0.05 | 0.14 | -0.20 | 0.23 | -0.04 | -0.19 | 1.00 | 0.01 | 0.07 | -0.02 | -0.21 |
-| trend_broad | 0.65 | 0.56 | 0.54 | 0.53 | 0.44 | 0.74 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.73 | 0.61 | 0.71 | 0.01 | 1.00 | 0.56 | 0.28 | 0.47 |
-| tsmom | 0.45 | 0.44 | 0.31 | 0.72 | 0.14 | 0.32 | 0.31 | 0.21 | 0.23 | 0.54 | 0.21 | 0.61 | 0.25 | 0.43 | 0.07 | 0.56 | 1.00 | -0.03 | 0.43 |
-| user_e_956e9d7d | 0.17 | 0.06 | 0.35 | -0.06 | 0.43 | 0.44 | 0.05 | 0.35 | 0.46 | 0.02 | 0.36 | 0.28 | 0.50 | 0.09 | -0.02 | 0.28 | -0.03 | 1.00 | 0.07 |
-| volmanaged | 0.71 | 0.59 | 0.36 | 0.33 | 0.31 | 0.49 | 0.68 | 0.38 | 0.38 | 0.45 | 0.49 | 0.32 | 0.35 | 0.66 | -0.21 | 0.47 | 0.43 | 0.07 | 1.00 |
+| | asset_growth | bll_ma | country_mom | country_reversal | donchian | gross_profit | halloween | high52 | industry_lead | intermediate_mom | low_beta_sectors | min_var | oil_signal | pead | risk_parity | seasonality | sector_mom_ma | term_spread | trend_broad | tsmom | user_e_956e9d7d | volmanaged |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| asset_growth | 1.00 | 0.61 | 0.40 | 0.74 | 0.26 | 0.85 | 0.58 | 0.84 | 0.38 | 0.63 | 0.75 | 0.15 | 0.71 | 0.90 | 0.56 | 0.88 | 0.59 | -0.08 | 0.63 | 0.27 | 0.49 | 0.39 |
+| bll_ma | 0.61 | 1.00 | 0.63 | 0.54 | 0.38 | 0.64 | 0.40 | 0.69 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.59 | 0.43 | 0.57 | 0.84 | -0.17 | 0.65 | 0.45 | 0.17 | 0.71 |
+| country_mom | 0.40 | 0.63 | 1.00 | 0.52 | 0.36 | 0.40 | 0.29 | 0.46 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.36 | 0.38 | 0.36 | 0.61 | -0.16 | 0.56 | 0.44 | 0.06 | 0.59 |
+| country_reversal | 0.74 | 0.54 | 0.52 | 1.00 | 0.30 | 0.63 | 0.43 | 0.61 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.67 | 0.52 | 0.67 | 0.46 | -0.03 | 0.54 | 0.31 | 0.35 | 0.36 |
+| donchian | 0.26 | 0.38 | 0.36 | 0.30 | 1.00 | 0.25 | 0.20 | 0.30 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.26 | 0.73 | 0.23 | 0.35 | 0.22 | 0.53 | 0.72 | -0.06 | 0.33 |
+| gross_profit | 0.85 | 0.64 | 0.40 | 0.63 | 0.25 | 1.00 | 0.59 | 0.86 | 0.37 | 0.68 | 0.76 | 0.15 | 0.78 | 0.88 | 0.57 | 0.82 | 0.62 | -0.06 | 0.66 | 0.22 | 0.45 | 0.42 |
+| halloween | 0.58 | 0.40 | 0.29 | 0.43 | 0.20 | 0.59 | 1.00 | 0.57 | 0.21 | 0.64 | 0.52 | 0.08 | 0.73 | 0.59 | 0.43 | 0.60 | 0.37 | -0.12 | 0.44 | 0.14 | 0.43 | 0.31 |
+| high52 | 0.84 | 0.69 | 0.46 | 0.61 | 0.30 | 0.86 | 0.57 | 1.00 | 0.39 | 0.71 | 0.87 | 0.20 | 0.78 | 0.81 | 0.58 | 0.80 | 0.72 | -0.13 | 0.74 | 0.32 | 0.44 | 0.49 |
+| industry_lead | 0.38 | 0.55 | 0.38 | 0.37 | 0.25 | 0.37 | 0.21 | 0.39 | 1.00 | 0.28 | 0.31 | 0.40 | 0.33 | 0.37 | 0.24 | 0.35 | 0.50 | -0.08 | 0.35 | 0.31 | 0.05 | 0.68 |
+| intermediate_mom | 0.63 | 0.51 | 0.42 | 0.55 | 0.25 | 0.68 | 0.64 | 0.71 | 0.28 | 1.00 | 0.63 | 0.14 | 0.86 | 0.62 | 0.57 | 0.59 | 0.53 | -0.16 | 0.58 | 0.21 | 0.35 | 0.38 |
+| low_beta_sectors | 0.75 | 0.54 | 0.35 | 0.54 | 0.27 | 0.76 | 0.52 | 0.87 | 0.31 | 0.63 | 1.00 | 0.17 | 0.68 | 0.74 | 0.56 | 0.74 | 0.56 | -0.05 | 0.65 | 0.23 | 0.46 | 0.38 |
+| min_var | 0.15 | 0.33 | 0.25 | 0.16 | 0.46 | 0.15 | 0.08 | 0.20 | 0.40 | 0.14 | 0.17 | 1.00 | 0.13 | 0.15 | 0.36 | 0.16 | 0.28 | 0.14 | 0.35 | 0.54 | 0.02 | 0.45 |
+| oil_signal | 0.71 | 0.59 | 0.42 | 0.54 | 0.24 | 0.78 | 0.73 | 0.78 | 0.33 | 0.86 | 0.68 | 0.13 | 1.00 | 0.70 | 0.56 | 0.69 | 0.58 | -0.20 | 0.59 | 0.21 | 0.36 | 0.49 |
+| pead | 0.90 | 0.59 | 0.36 | 0.67 | 0.26 | 0.88 | 0.59 | 0.81 | 0.37 | 0.62 | 0.74 | 0.15 | 0.70 | 1.00 | 0.55 | 0.86 | 0.54 | -0.04 | 0.60 | 0.23 | 0.50 | 0.39 |
+| risk_parity | 0.56 | 0.43 | 0.38 | 0.52 | 0.73 | 0.57 | 0.43 | 0.58 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 0.55 | 1.00 | 0.52 | 0.42 | 0.23 | 0.73 | 0.61 | 0.28 | 0.32 |
+| seasonality | 0.88 | 0.57 | 0.36 | 0.67 | 0.23 | 0.82 | 0.60 | 0.80 | 0.35 | 0.59 | 0.74 | 0.16 | 0.69 | 0.86 | 0.52 | 1.00 | 0.53 | -0.04 | 0.61 | 0.25 | 0.50 | 0.35 |
+| sector_mom_ma | 0.59 | 0.84 | 0.61 | 0.46 | 0.35 | 0.62 | 0.37 | 0.72 | 0.50 | 0.53 | 0.56 | 0.28 | 0.58 | 0.54 | 0.42 | 0.53 | 1.00 | -0.19 | 0.71 | 0.43 | 0.09 | 0.66 |
+| term_spread | -0.08 | -0.17 | -0.16 | -0.03 | 0.22 | -0.06 | -0.12 | -0.13 | -0.08 | -0.16 | -0.05 | 0.14 | -0.20 | -0.04 | 0.23 | -0.04 | -0.19 | 1.00 | 0.01 | 0.07 | -0.02 | -0.21 |
+| trend_broad | 0.63 | 0.65 | 0.56 | 0.54 | 0.53 | 0.66 | 0.44 | 0.74 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.60 | 0.73 | 0.61 | 0.71 | 0.01 | 1.00 | 0.56 | 0.28 | 0.47 |
+| tsmom | 0.27 | 0.45 | 0.44 | 0.31 | 0.72 | 0.22 | 0.14 | 0.32 | 0.31 | 0.21 | 0.23 | 0.54 | 0.21 | 0.23 | 0.61 | 0.25 | 0.43 | 0.07 | 0.56 | 1.00 | -0.03 | 0.43 |
+| user_e_956e9d7d | 0.49 | 0.17 | 0.06 | 0.35 | -0.06 | 0.45 | 0.43 | 0.44 | 0.05 | 0.35 | 0.46 | 0.02 | 0.36 | 0.50 | 0.28 | 0.50 | 0.09 | -0.02 | 0.28 | -0.03 | 1.00 | 0.07 |
+| volmanaged | 0.39 | 0.71 | 0.59 | 0.36 | 0.33 | 0.42 | 0.31 | 0.49 | 0.68 | 0.38 | 0.38 | 0.45 | 0.49 | 0.39 | 0.32 | 0.35 | 0.66 | -0.21 | 0.47 | 0.43 | 0.07 | 1.00 |
 
 ## Latest post-mortems
 
@@ -257,7 +266,7 @@ Correlation of daily returns, every tested idea (information only):
 - patch `market_below_200d`: tried 1, improved the validation years 0, survived 0
 - patch `falling_knife`: tried 1, improved the validation years 1, survived 0
 - patch `down_month`: tried 1, improved the validation years 1, survived 0
-- regimes in which strategies lost money: bear (3 strategies); high volatility (4 strategies); window 2020-02 to 2020-03 (3 strategies); sideways (6 strategies); window 2022-01 to 2022-10 (1 strategy)
+- regimes in which strategies lost money: bear (3 strategies); high volatility (4 strategies); window 2020-02 to 2020-03 (5 strategies); sideways (6 strategies); window 2022-01 to 2022-10 (2 strategies)
 
 ## Memory map
 
@@ -296,6 +305,9 @@ graph LR
   loop_merger_arb_cash_v1["loop:merger_arb_cash@v1 insufficient evidence"]
   loop_merger_arb_hedged_v1["loop:merger_arb_hedged@v1 rejected"]
   loop_user_e_956e9d7d_v1["loop:user_e_956e9d7d@v1 insufficient evidence"]
+  loop_gross_profit_v1["loop:gross_profit@v1 rejected"]
+  loop_asset_growth_v1["loop:asset_growth@v1 rejected"]
+  loop_pead_v1["loop:pead@v1 rejected"]
   loop_volmanaged_v1 --> loop_volmanaged_v2
   loop_volmanaged_v2 --> loop_volmanaged_v3
   loop_country_mom_v1 --> loop_country_mom_v2

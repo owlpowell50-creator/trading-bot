@@ -35,12 +35,12 @@ def _market(n=1100, seed=7):
 class HuntStrategies(unittest.TestCase):
     def test_there_are_seventeen_hunt_modules_each_in_the_catalogue(self):
         cat = library.by_id()
-        self.assertEqual(len(HUNT_MODULES), 17, HUNT_MODULES)
+        self.assertGreaterEqual(len(HUNT_MODULES), 20, HUNT_MODULES)
         for sid in HUNT_MODULES:
             m = load(sid)
             self.assertIn(m.LIBRARY_ID, cat, sid)
             self.assertEqual(cat[m.LIBRARY_ID]["module"], sid)
-            self.assertTrue(set(m.UNIVERSE) <= set(D.TRADABLE), f"{sid} holds something outside TRADABLE")
+            self.assertTrue(set(m.UNIVERSE) <= set(D.TRADABLE) | set(D.stocks()), f"{sid} holds something outside TRADABLE")
             for s in getattr(m, "SIGNALS", ()):
                 self.assertNotIn(s, m.UNIVERSE, f"{sid}: a signal series is never held")
 
@@ -76,6 +76,30 @@ class HuntStrategies(unittest.TestCase):
         self.assertEqual(tg[1], {"SPY": 1.0})
         self.assertIsNone(tg[2])
         self.assertEqual(tg[3], {})
+
+
+class SecPointInTime(unittest.TestCase):
+    def test_values_are_used_only_from_the_day_after_filing(self):
+        import gzip
+        from unittest import mock
+        from tools.loop import sec
+        rows = ["ticker,cik,concept,start,end,val,filed,form,fp",
+                "XYZ,1,Assets,,2019-12-31,100,2020-02-20,10-K,FY",
+                "XYZ,1,Assets,,2020-12-31,150,2021-02-20,10-K,FY",
+                "XYZ,1,GrossProfit,2020-01-01,2020-12-31,30,2021-02-20,10-K,FY"]
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "f.csv.gz"
+            with gzip.open(f, "wt") as g:
+                g.write("\n".join(rows) + "\n")
+            with mock.patch.object(sec, "FACTS", f):
+                sec.facts.cache_clear()
+                try:
+                    self.assertIsNone(sec.asset_growth("XYZ", "2021-02-20"))         # filed that day: not yet known
+                    self.assertAlmostEqual(sec.asset_growth("XYZ", "2021-02-21"), 0.5)
+                    self.assertAlmostEqual(sec.gross_profitability("XYZ", "2021-02-21"), 0.2)
+                    self.assertIsNone(sec.gross_profitability("XYZ", "2021-02-19"))  # 2019 assets, no 2019 GP
+                finally:
+                    sec.facts.cache_clear()
 
 
 class Catalogue(unittest.TestCase):

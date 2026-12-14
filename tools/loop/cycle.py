@@ -57,7 +57,7 @@ def latest_versions(log: Path = M.LOG) -> Dict[str, dict]:
 
 
 def run(max_new: int = MAX_NEW, log: Path = M.LOG, write: bool = True, overrides: Optional[Dict[str, str]] = None,
-        **kw) -> dict:
+        only: Optional[List[str]] = None, **kw) -> dict:
     """`overrides`: {strategy id: why it is genuinely different from the dead idea the memory matched}. Those ideas
     run first, past the memory's word-overlap check; the reason is written to the experiment log before the test,
     so the override is on the record whatever the result (the owner's rule: say what the new source adds)."""
@@ -73,7 +73,8 @@ def run(max_new: int = MAX_NEW, log: Path = M.LOG, write: bool = True, overrides
     overrides = overrides or {}
     for sid, why in overrides.items():
         M.append("memory_override", {"strategy": sid, "why": why}, path=log)
-    todo = list(overrides) + [q for q in queue(con) if q not in overrides][:max(0, max_new - len(overrides))]
+    q = [x for x in queue(con) if x not in overrides and (only is None or x in only)]   # `only`: the queue's own
+    todo = list(overrides) + q[:max(0, max_new - len(overrides))]                     # checks still apply
     for sid in todo:
         try:
             rec = P.run_idea(sid, memory_con=con, log_path=log, skip_check=sid in overrides, **kw)
