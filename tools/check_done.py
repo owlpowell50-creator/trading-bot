@@ -1466,12 +1466,28 @@ def check_tailrisk(r: Report):
         r.ok(len(looks) >= len(runs), f"Every tail-risk run logged its holdout look first ({len(looks)} looks, {len(runs)} runs)")
 
 
+def check_mergerarb(r: Report):
+    """Merger arbitrage research (tools/mergerarb, PLAYBOOK section 30): no order code, limits read only, no raw price
+    data committed, every evaluation registered once."""
+    r.head("mergerarb")
+    if not (ROOT / "tools" / "mergerarb").exists():
+        r.warn("tools/mergerarb not present"); return
+    from tools.mergerarb import checks as MC
+    p = MC.problems()
+    r.ok(not p, "Merger arbitrage places no order, reads the limits only through bot.risk_lock and commits no price series" + (f": {p}" if p else ""))
+    ev = ROOT / "data" / "mergerarb" / "evaluation.json"
+    if ev.exists():
+        fams = json.loads(ev.read_text()).get("families", {})
+        r.ok(all(f.get("verdict") in ("pass", "rejected", "insufficient evidence") for f in fams.values()),
+             f"Every merger-arbitrage family has one verdict from the evidence pipeline ({len(fams)} families)")
+        r.ok(all(f.get("status") != "promoted" for f in fams.values()), "No merger-arbitrage rule is promoted (only the owner's grant does that)")
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "mergerarb": check_mergerarb, "tests": check_tests}
 
 
 def main(argv):
