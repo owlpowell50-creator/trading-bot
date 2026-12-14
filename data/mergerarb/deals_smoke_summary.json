@@ -1,0 +1,45 @@
+{
+ "break_rate": 0.02857142857142857,
+ "broken": 1,
+ "built_at": "2026-12-14T00:14:11Z",
+ "by_status": {
+  "broken": 1,
+  "completed": 32,
+  "terminated_then_acquired": 2
+ },
+ "by_type": {
+  "cash": 20,
+  "election": 1,
+  "mixed": 7,
+  "stock": 7
+ },
+ "by_year": {
+  "2019": 35
+ },
+ "data_end": "2026-12-14",
+ "deal_forms": [
+  "PREM14A",
+  "DEFM14A",
+  "PREM14C",
+  "DEFM14C",
+  "SC 14D9",
+  "SC14D9C"
+ ],
+ "excluded": {
+  "acquirer-side filing": 15,
+  "blank-check company (SPAC)": 2,
+  "deal terms not parsed": 26,
+  "hostile or unsolicited offer (board recommends rejecting)": 3
+ },
+ "failure_examples": [],
+ "failures": 0,
+ "quarters": "2019Q1-2019Q1",
+ "records": 75,
+ "renegotiated": 0,
+ "resolved": 35,
+ "seconds": 39,
+ "source": "SEC EDGAR form indexes, submissions files and filing documents (public US government data)",
+ "target_deals": 35,
+ "with_expected_close": 31,
+ "with_ticker": 20
+}
