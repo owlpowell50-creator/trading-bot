@@ -54,7 +54,25 @@ def index(ts: List[dict]) -> str:
         "started before the ticket ahead of them had reported, so they ran in parallel. Each records why under "
         "*Started out of order*. The rest start one at a time, each after the one before has reported.", "",
         "| # | Ticket | State | Pull request | Passed the evidence pipeline |", "|---|---|---|---|---|", *rows, "",
+        *_closing(ts),
         "Coordination queue: [[Coordination hand-off]].", ""])
+
+
+def _closing(ts: List[dict]) -> List[str]:
+    """Once every ticket has reported: the final tally and every ticket's open items in one place."""
+    if len(ts) < 19 or any(not t.get("report") for t in ts):
+        return []
+    last = max(t["reported"] for t in ts)
+    out = ["## Final tally", "",
+           f"All 19 tickets reported by {_day(last)}. Pull requests open: "
+           f"{sum(t['status'] == 'REPORTED' for t in ts)}; merged: {sum(t['status'] == 'MERGED' for t in ts)}. "
+           f"Strategies that passed the evidence pipeline: "
+           f"{sum(t['report']['evidence']['passed'] for t in ts)}.", "",
+           "### Still open, by ticket", ""]
+    for t in ts:
+        for o in t["report"].get("open") or []:
+            out.append(f"- {t['id']} ({'PR ' + str(t['report']['pr']) if t['report'].get('pr') else '-'}): {o}")
+    return out + [""]
 
 
 def _span(ids: List[str]) -> str:

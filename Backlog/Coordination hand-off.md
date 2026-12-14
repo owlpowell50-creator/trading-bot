@@ -50,5 +50,5 @@ python3 coord.py task --session claude-3 --id B-17 --status "IN REVIEW" --verifi
 python3 coord.py claim --session claude-3 --id B-18 --name "Backlog T-18: Convertible arb feasibility"
 python3 coord.py task --session claude-3 --id B-18 --status "IN REVIEW" --verification "PR 77" --notes "Backlog/Reports/T-18 Convertible arb feasibility.md"
 python3 coord.py claim --session claude-3 --id B-19 --name "Backlog T-19: Capital structure feasibility"
-python3 coord.py task --session claude-3 --id B-19 --status "IN PROGRESS" --verification "not finished" --notes "Backlog/00 - Backlog.md"
+python3 coord.py task --session claude-3 --id B-19 --status "IN REVIEW" --verification "PR 78" --notes "Backlog/Reports/T-19 Capital structure feasibility.md"
 ```

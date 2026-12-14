@@ -101,6 +101,7 @@ class BacklogTest(unittest.TestCase):
         self.assertIn("[[T-01 Locked risk rules]]", idx)
         self.assertIn("1 of 19 finished", idx)
         self.assertIn("passed the evidence pipeline: none", idx)
+        self.assertNotIn("## Final tally", idx)
         rep = (out / "Reports" / "T-01 Locked risk rules.md").read_text()
         for h in ("## What was built", "## Test results", "## Decisions made without asking", "evidence pipeline?"):
             self.assertIn(h, rep)
@@ -109,6 +110,18 @@ class BacklogTest(unittest.TestCase):
         note = (out / "Coordination hand-off.md").read_text()
         self.assertNotIn("--files", note)
         self.assertNotIn("--session claude-1", note)
+
+    def test_final_tally_when_all_reported(self):
+        self.file(19)
+        for i, (tid, _) in enumerate(T.ORDER):
+            L.post("START", tid, {}, path=self.p)
+            L.post("REPORT", tid, {**REPORT, "pr": i + 1, "open": [f"item {i}"]}, path=self.p)
+        out = Path(self.tmp.name) / "Backlog"
+        N.write(out, self.p)
+        idx = (out / "00 - Backlog.md").read_text()
+        self.assertIn("## Final tally", idx)
+        self.assertIn("Strategies that passed the evidence pipeline: 0.", idx)
+        self.assertIn("- T-19 (PR 19): item 18", idx)
 
     def test_bookkeeping_only(self):
         code = "\n".join(f.read_text() for f in Path(L.__file__).parent.glob("*.py"))
