@@ -1039,6 +1039,30 @@ def check_loop(r: Report):
              f"Every loop experiment has a registered protocol and one recorded result ({len(exps)} experiments)")
     except Exception as e:  # noqa: BLE001
         r.ok(False, f"The evidence registry could not be read: {e}")
+    # the overfitting audit (owner request 14 Dec 2026): holdout once per idea, every tested family audited
+    try:
+        from tools.loop import overfit as OF
+        lv = OF.verify()
+        r.ok(lv["ok"], f"The holdout look log's chain is intact ({lv['records']} records, state/loop/holdout_looks.jsonl)")
+        burned_pass = []
+        for e in exps:
+            hl = (e.get("results") or {}).get("holdout_look") or {}
+            if e.get("verdict") == "pass" and (hl.get("look_number") or 1) > 1:
+                burned_pass.append(e["experiment_id"])
+        r.ok(not burned_pass, "No loop experiment that looked at its idea's holdout a second time is a pass"
+             + (f" (found: {burned_pass})" if burned_pass else ""))
+        data = OF.load_out()
+        if exps:
+            latest = {}
+            for e in exps:
+                if e["family"] not in latest or e["version"] > latest[e["family"]]:
+                    latest[e["family"]] = e["version"]
+            rows = (data or {}).get("strategies") or {}
+            stale = sorted(f for f, v in latest.items() if (rows.get(f) or {}).get("version") != v)
+            r.ok(data is not None and not stale, "The overfitting audit covers every tested family at its latest version"
+                 + (f" (missing or stale: {stale}; run python -m tools.loop overfit)" if stale else ""))
+    except Exception as e:  # noqa: BLE001
+        r.ok(False, f"The overfitting audit could not be checked: {e}")
     note = ROOT / "Research Loop" / "00 - Research Loop.md"
     if exps:
         r.ok(note.exists(), "The note Research Loop/00 - Research Loop exists")

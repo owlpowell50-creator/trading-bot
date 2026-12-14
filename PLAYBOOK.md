@@ -431,6 +431,13 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+**Overfitting audit** (owner request 14 Dec 2026). `overfit.py` ([[Overfitting Check]], the dashboard's *Overfitting check* panel). Three rules. *Don't fit to noise*: every family's rules (every grid point of every version) run again on shuffled-day and correlated random-walk data made from the build period (2007 to 2020) only; the winner must beat the best noise rule in 95% of 20 draws of each kind, and every rule's in-sample Sharpe is shown next to it. *Test once*: every look at the 2023 to Nov 2025 holdout is in `state/loop/holdout_looks.jsonl` (hash chain, with its time); the pipeline refuses a second look by the same version, and any later look at an idea's holdout is one more declared trial and never a pass (the 12 Dec hunt's quick checks and the patched versions are recorded as earlier looks). *Count the tries*: registry trials plus extra looks, the Sharpe the bar needs at that count, the deflated Sharpe at the family's and the repository-wide count, PBO (CSCV) per family and over all loop rules. Regime change: each strategy against SPY in the calm before, the crash and the six months after every 15% fall (reported, not judged). Verdict per strategy; only "no sign of overfitting" passes. Other tools' gates call `overfit.verdict_for(family)` or `overfit.audit({...})`, which fail closed. `python -m tools.loop overfit [--draws N] | show | looks | verify`; runs after each loop cycle.
+
+- [ ] `auto: loop` The holdout look log's chain is intact; no loop experiment with an earlier look at its idea's holdout is a pass
+- [ ] `auto: loop` The audit file covers every tested loop family at its latest version
+- [ ] `auto: tests` `tests/test_overfit.py` passes: noise keeps every move but not the order, a real timing edge beats its noise and a fake one does not, a second look is refused or counted, the bar rises with the tries
+- [ ] The audit reads only build-period data for the noise test and PBO; holdout numbers come from the one recorded look
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

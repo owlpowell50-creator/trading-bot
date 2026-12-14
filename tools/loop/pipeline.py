@@ -13,7 +13,10 @@ through all of it. Research only; nothing here trades.
      family = every grid point of every version), then evaluated ONCE by tools.evidence.run: deflated Sharpe at the
      family's and the repository-wide trial count, minimum track record, block bootstrap of the Sharpe difference,
      probability of backtest overfitting (CSCV over the grid), regimes, cost sensitivity, the independent risk review
-  5. the look at the holdout is written to the holdout register (state/learn/holdout.jsonl)
+  5. the look at the holdout is written to the holdout register (state/learn/holdout.jsonl) and to the loop's look
+     log (state/loop/holdout_looks.jsonl, tools/loop/overfit.py): once per idea; the same version twice is refused,
+     and a later look at the same idea's holdout is one more declared trial and never a pass. The regime-change view
+     (calm, crash and after every 15% fall of SPY) is computed in the same evaluation
   6. the loop's own additions: results in four market regimes (bull, bear, sideways, high volatility) and the
      parameter-stability surface; a pass on a SHARP PEAK is downgraded to "insufficient evidence" (stricter than the
      bar, never looser)
@@ -197,6 +200,11 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
                    "status": "skipped", "verdict": None, "reason": chk["why"], "trials": 0, "recorded_at": _now(),
                    "results": {"similar": chk["similar"][:3]}}
             return rec
+    # rule 2 of the overfitting audit (tools/loop/overfit.py): the holdout is looked at once per idea. The same version
+    # twice is refused; any later look at this idea's holdout is one more declared trial and can never be a pass.
+    from . import overfit as OF
+    looks_path = OF.looks_path_for(log_path)
+    look = OF.before_look(family, version, looks_path)
     T = build_tracks(m, patches)
     W = walk_forward(m, T)
     spy = T["closes"][D.BENCHMARK]
@@ -209,7 +217,10 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
     costs = dict(zip(dates, W["costs"]))
     variants = {k: dict(zip(dates, v["returns"])) for k, v in T["runs"].items()} if len(T["runs"]) > 1 else None
     n_grid = len(T["runs"])
-    spec = _spec(m, entry, version, patches, n_grid, family)
+    spec = _spec(m, entry, version, patches, n_grid + look["extra_trial"], family)
+    if look["burned"]:
+        spec["known_biases"].append(f"the holdout was looked at {look['prior']} time(s) before this test for this idea: "
+                                    "this look is not out of sample and counts as one more trial (overfitting audit rule 2)")
     proto = EV.register(spec, registry_path)
     vix = _series("^VIX", D.START, D.LAST_USABLE) or None
     tnx = _series("^TNX", D.START, D.LAST_USABLE) or None
@@ -225,12 +236,19 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
                          f"research loop: one evaluation of protocol {proto['protocol_id']}")
     except Exception as e:  # noqa: BLE001 - a missing register entry is reported, not hidden
         ev.setdefault("loop_problems", []).append(f"holdout register not written: {e}")
+    lk = OF.record_look(family, version, by=f"{family}@v{version}", protocol_id=proto["protocol_id"],
+                        purpose=f"research loop: one evaluation of protocol {proto['protocol_id']}",
+                        declared=bool(look["extra_trial"]), path=looks_path)
     reg4 = regimes4(dates, W["returns"], bench, spy, T["days"])
     shape = SF.summary(m.GRID, W["surface"])
     verdict, reasons = ev["verdict"], list(ev["reasons"])
     if verdict == "pass" and shape["shape"] == "sharp peak":
         verdict = "insufficient evidence"
         reasons.append("the parameter surface is a sharp peak (the loop prefers broad plateaus): not a pass")
+    if look["burned"] and verdict == "pass":
+        verdict = "insufficient evidence"
+        reasons.append(f"holdout already used ({look['prior']} earlier look(s) at this idea's holdout): this result is not "
+                       "out of sample, so it cannot pass; it needs fresh data (forward shadow record)")
     replay = replay_after(m, patches, W["frozen"])
     trades = B.episodes(T["runs"][W["frozen"]], T["closes"], T["days"])
     status = M.LOOP_STATUS.get(verdict, "inconclusive")
@@ -245,6 +263,8 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
         "walk_forward_picks": W["picks"], "frozen_params": W["frozen"], "existing_bar": ev["existing_bar"],
         "trial_counts": ev.get("trial_counts"), "replay_after_last_usable": replay, "trades": len(trades),
         "missing": ev["missing"], "loop_problems": ev.get("loop_problems", []),
+        "holdout_look": {k: lk[k] for k in ("look_number", "counts_as_new_trial", "declared_in_protocol", "at")},
+        "regime_change": OF.regime_change(dates, W["returns"], spy, T["days"]),
     }
     rec = {"experiment_id": f"{family}@v{version}:{proto['protocol_id']}", "idea": idea, "family": family,
            "version": version, "parent": parent, "patches": patches, "library_id": m.LIBRARY_ID, "params": W["frozen"],
@@ -266,13 +286,16 @@ def _slim(s: dict) -> dict:
     """What the memory log keeps (the registry has the full evaluation)."""
     keep = ("verdict", "harness_verdict", "reasons", "strategy", "benchmark", "excess", "deflated_sharpe", "min_track_record",
             "regimes4", "surface", "walk_forward_picks", "frozen_params", "replay_after_last_usable", "trades", "missing",
-            "trial_counts", "loop_problems")
+            "trial_counts", "loop_problems", "holdout_look")
     out = {k: s.get(k) for k in keep}
     out["pbo"] = None if not s.get("pbo") else {k: s["pbo"].get(k) for k in ("pbo", "n_combinations") if k in s["pbo"]}
     out["split"] = {k: s["split"].get(k) for k in ("development", "validation", "holdout", "out_of_sample", "sharpe_kept_out_of_sample")}
     out["worst_year"] = (s.get("calendar_years") or {}).get("worst_year")
     cs = s.get("cost_sensitivity") or {}
     out["cost_sensitivity"] = cs.get("multiples")
+    rc = s.get("regime_change") or {}
+    out["regime_change"] = {"average_gap_vs_spy": rc.get("average_gap_vs_spy"),
+                            "lost_less_than_spy_in_crash": rc.get("lost_less_than_spy_in_crash")} if rc else None
     return out
 
 

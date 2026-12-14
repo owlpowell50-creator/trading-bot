@@ -2079,5 +2079,126 @@
    }
   ],
   "frozen": "2026-12-12T17:36:45Z"
+ },
+ "overfit": {
+  "generated": "2026-12-14T00:22:23Z",
+  "tries": 683,
+  "verdicts": {
+   "loop:bll_ma": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:country_mom": {
+    "version": 3,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:country_reversal": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:credit_lead": {
+    "version": null,
+    "verdict": "not tested by the pipeline yet",
+    "passed": false
+   },
+   "loop:donchian": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:halloween": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:high52": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:ibs": {
+    "version": null,
+    "verdict": "not tested by the pipeline yet",
+    "passed": false
+   },
+   "loop:industry_lead": {
+    "version": 2,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:intermediate_mom": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:low_beta_sectors": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:min_var": {
+    "version": 3,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:oil_signal": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:risk_parity": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:seasonality": {
+    "version": 2,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:sector_mom_ma": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:term_spread": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:three_ma": {
+    "version": null,
+    "verdict": "not tested by the pipeline yet",
+    "passed": false
+   },
+   "loop:trend_broad": {
+    "version": 2,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:tsmom": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:vix_reversal": {
+    "version": null,
+    "verdict": "not tested by the pipeline yet",
+    "passed": false
+   },
+   "loop:vix_ts": {
+    "version": null,
+    "verdict": "not tested by the pipeline yet",
+    "passed": false
+   },
+   "loop:volmanaged": {
+    "version": 3,
+    "verdict": "looks like noise",
+    "passed": false
+   }
+  }
  }
 }
