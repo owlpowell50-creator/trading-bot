@@ -142,7 +142,7 @@ Rule: z-test of the mean R against the expectation at each review point; below -
 
 Counts paper trades and, under the no-trade policy, shadow entries replayed on 5-minute bars (no fills).
 
-From 2026-12-07: 0 trades so far. Expected -0.054R a trade (the mechanical core's average on 2016-2026 (8,110 trades, H-033); the news filter and time machine must beat it). Review points: 100, 250, 500 trades. Verdict: **collecting: 0 trades, first review at 100**.
+From 2026-12-07: 1 trades so far. Expected -0.054R a trade (the mechanical core's average on 2016-2026 (8,110 trades, H-033); the news filter and time machine must beat it). Review points: 100, 250, 500 trades. Verdict: **collecting: 1 trades, first review at 100**.
 
 Rule: z-test of the mean R of shadow entries against -0.054; above +1.96 = the filters add value (report to the owner); a 95% lower bound above zero = an edge worth a paper trial with orders. Excluded: entries before 7 Dec 2026, because they were seen when these criteria were written.
 

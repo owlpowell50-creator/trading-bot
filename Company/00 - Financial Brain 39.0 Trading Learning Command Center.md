@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 693 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 730 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -127,8 +127,8 @@ Groups below 20 trades show no verdict. The regime classification is described i
 
 ## Forecasts and skipped candidates
 
-- Time machine forecasts: 147 registered, 119 scored - worse than the base rates
-- Skipped skill-pack candidates replayed: 132 (132 with an outcome) - too few outcomes to judge the filter
+- Time machine forecasts: 147 registered, 137 scored - worse than the base rates
+- Skipped skill-pack candidates replayed: 150 (150 with an outcome) - too few outcomes to judge the filter
 - Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.
 
 Details: [[Forecasts and Missed Opportunities]]
@@ -163,8 +163,8 @@ Details: [[Forecasts and Missed Opportunities]]
 | challengers rejected | 4 |
 | challengers recommended | 0 |
 | forecasts registered | 147 |
-| forecasts scored | 119 |
-| skipped candidates replayed | 132 |
+| forecasts scored | 137 |
+| skipped candidates replayed | 150 |
 
 Process measures (mistakes, compliance, lessons) can improve without any change in returns; they are reported separately and neither is used to claim the other.
 
