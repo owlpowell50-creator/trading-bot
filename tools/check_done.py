@@ -1507,12 +1507,36 @@ def check_volsurface(r: Report):
         r.ok((ROOT / "Vol Surface" / "Volatility Premium Findings.md").exists(), "The findings note exists (Vol Surface/)")
 
 
+def check_quant(r: Report):
+    """Quant foundations (PLAYBOOK section 32): research only, Kelly capped at the locked limits, the table built."""
+    r.head("quant")
+    files = [ROOT / "tools" / "evidence" / f for f in ("foundations.py", "errorbars.py", "kelly.py", "foundations_audit.py")]
+    files += list((ROOT / "tools" / "pricing").glob("*.py")) + [ROOT / "tools" / "loop" / "foundations.py"]
+    code = "\n".join(f.read_text() for f in files if f.exists())
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The quant foundations place no order and change no strategy or stop" + (f" (found: {banned})" if banned else ""))
+    from tools.evidence import kelly as K
+    lim = K._limits()
+    k = K.analyse([0.001 * (1 if i % 2 else -0.5) for i in range(600)], [0.0] * 600, "check", draws=50, sim_years=10)
+    r.ok(k.get("recommended") is not None and k["recommended"] <= lim["max_gross_exposure"],
+         f"Kelly's recommendation stays within the locked limit ({k.get('recommended')} <= {lim['max_gross_exposure']}, {lim['source']})")
+    from tools.loop import foundations as QF
+    data = QF.load()
+    if data is None:
+        r.warn("state/loop/foundations.json not built yet: python -m tools.loop foundations"); return
+    names = {x["name"] for x in data["rows"]}
+    fams = {f"{f.split(':', 1)[1]} v{x['version']}" for f, x in QF.latest_versions().items()}
+    r.ok(any(n.startswith("core@v1") for n in names) and fams <= names,
+         f"The foundations table covers core@v1, SPY and every tested loop family ({len(names)} rows)")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "mergerarb": check_mergerarb, "volsurface": check_volsurface, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "mergerarb": check_mergerarb, "volsurface": check_volsurface, "quant": check_quant, "tests": check_tests}
 
 
 def main(argv):

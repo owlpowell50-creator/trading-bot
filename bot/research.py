@@ -122,7 +122,7 @@ def evaluate(s: Series, vol_cap: float, cost_bps: float = 10.0, band: float = 0.
         runs[x.name] = r
         c = cash.slice(r.dates[0], r.dates[-1])
         m = bt.metrics(r, c if len(c.equity) == len(r.equity) else None)
-        yrs = len(r.equity) / 252
+        yrs = (len(r.equity) - 1) / 252                               # daily returns, not days
         rt = bt.run(s, x, start=START, cost_bps=cost_bps, tax=bt.ItalianTax(), **kw)
         m["after_tax_cagr"] = rt.after_tax_final ** (1 / yrs) - 1          # Italy
         m["after_tax_multiple"] = rt.after_tax_final

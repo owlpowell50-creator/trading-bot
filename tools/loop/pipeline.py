@@ -224,10 +224,11 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
     proto = EV.register(spec, registry_path)
     vix = _series("^VIX", D.START, D.LAST_USABLE) or None
     tnx = _series("^TNX", D.START, D.LAST_USABLE) or None
+    irx = _series("^IRX", D.START, D.LAST_USABLE) or None
     if vix:
         vix = {d: vix.get(d) for d in dates if d in vix} or None
     ev = EV.run(proto["protocol_id"], strat, bmk, registry_path=registry_path, costs=costs, risk_free=rf,
-                variants=variants, vix=vix, yield_10y=tnx, global_trials=global_trials, bootstrap_n=bootstrap_n)
+                variants=variants, vix=vix, yield_10y=tnx, yield_3m=irx, global_trials=global_trials, bootstrap_n=bootstrap_n)
     # the holdout look, on the register every look goes to
     try:
         from bot.learn import core as LC, evaluate as LE
@@ -265,6 +266,7 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
         "missing": ev["missing"], "loop_problems": ev.get("loop_problems", []),
         "holdout_look": {k: lk[k] for k in ("look_number", "counts_as_new_trial", "declared_in_protocol", "at")},
         "regime_change": OF.regime_change(dates, W["returns"], spy, T["days"]),
+        "error_bars": _error_bars_slim(ev.get("error_bars")),
     }
     rec = {"experiment_id": f"{family}@v{version}:{proto['protocol_id']}", "idea": idea, "family": family,
            "version": version, "parent": parent, "patches": patches, "library_id": m.LIBRARY_ID, "params": W["frozen"],
@@ -282,11 +284,23 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
     return rec
 
 
+def _error_bars_slim(eb: Optional[dict]) -> Optional[dict]:
+    """The strategy's 95% bootstrap ranges, autocorrelation and drag (tools.evidence.errorbars), small enough for the log."""
+    st = (eb or {}).get("strategy")
+    if not st:
+        return None
+    b = st.get("bootstrap") or {}
+    pick = lambda k: None if not b.get(k) else {x: b[k][x] for x in ("value", "lo", "hi", "includes_zero")}  # noqa: E731
+    return {"sharpe": pick("sharpe"), "cagr": pick("cagr"), "autocorrelated": st.get("autocorrelated"),
+            "ljung_box_p": (st.get("ljung_box") or {}).get("p"), "sharpe_lo": (st.get("lo") or {}).get("sharpe_lo"),
+            "drag": (st.get("volatility_drag") or {}).get("drag")}
+
+
 def _slim(s: dict) -> dict:
     """What the memory log keeps (the registry has the full evaluation)."""
     keep = ("verdict", "harness_verdict", "reasons", "strategy", "benchmark", "excess", "deflated_sharpe", "min_track_record",
             "regimes4", "surface", "walk_forward_picks", "frozen_params", "replay_after_last_usable", "trades", "missing",
-            "trial_counts", "loop_problems", "holdout_look")
+            "trial_counts", "loop_problems", "holdout_look", "error_bars")
     out = {k: s.get(k) for k in keep}
     out["pbo"] = None if not s.get("pbo") else {k: s["pbo"].get(k) for k in ("pbo", "n_combinations") if k in s["pbo"]}
     out["split"] = {k: s["split"].get(k) for k in ("development", "validation", "holdout", "out_of_sample", "sharpe_kept_out_of_sample")}

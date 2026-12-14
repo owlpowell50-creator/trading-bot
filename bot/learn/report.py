@@ -11,6 +11,7 @@ from datetime import date
 from statistics import fmean
 
 from ..data import ROOT
+from .tdist import t_critical
 from .core import (COMPANY, LEARNING, REGISTRY, Log, challengers_log, fold_lessons, holdout_log, journal, lessons_log,
                    now_utc, strategies_log, versions)
 
@@ -19,11 +20,13 @@ VERSION = "39.0"
 
 
 def _ci(v):
+    """95% range of the average R: Student-t with n - 1 degrees of freedom (1.96 was too narrow for small groups)."""
     if len(v) < 2:
         return None
     m = fmean(v)
     sd = (sum((a - m) ** 2 for a in v) / (len(v) - 1)) ** 0.5
-    return (round(m - 1.96 * sd / len(v) ** 0.5, 2), round(m + 1.96 * sd / len(v) ** 0.5, 2))
+    t = t_critical(len(v) - 1)
+    return (round(m - t * sd / len(v) ** 0.5, 2), round(m + t * sd / len(v) ** 0.5, 2))
 
 
 def _usd(x):
