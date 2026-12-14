@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T23:47:51Z",
+ "generated": "2026-12-14T23:57:13Z",
  "roles": {
   "RESEARCH READER": {
    "read": [
@@ -166,7 +166,7 @@
   "state/learn/*.jsonl"
  ],
  "write_scan": {
-  "checked": "2026-12-11T23:47:44Z",
+  "checked": "2026-12-14T23:57:04Z",
   "packages": {
    "tools/titan": [
     "Company/_registry/expansion_checkpoint_titan.json",
@@ -223,6 +223,8 @@
     "secrets": [],
     "contents_write": false,
     "commands": [
+     "bot.risk_guard",
+     "tools.fb66",
      "tools/check_done.py"
     ]
    },
@@ -295,6 +297,14 @@
     "contents_write": true,
     "commands": [
      "tools.daytrade_reconcile"
+    ]
+   },
+   {
+    "workflow": "eventlab_data.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools/eventlab/fetch.py"
     ]
    },
    {
@@ -483,6 +493,16 @@
     ]
    },
    {
+    "workflow": "golive.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.golive",
+     "tools/check_done.py",
+     "unittest"
+    ]
+   },
+   {
     "workflow": "h051.yml",
     "secrets": [],
     "contents_write": true,
@@ -500,11 +520,40 @@
     ]
    },
    {
+    "workflow": "index_rebalancing.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.indexrebal",
+     "tools.indexrebal.fetch"
+    ]
+   },
+   {
+    "workflow": "loop_data.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools/loop/fetch.py"
+    ]
+   },
+   {
     "workflow": "macro.yml",
     "secrets": [],
     "contents_write": true,
     "commands": [
      "tools/macro.py"
+    ]
+   },
+   {
+    "workflow": "mergerarb.yml",
+    "secrets": [
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY",
+     "SEC_USER_AGENT"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.mergerarb"
     ]
    },
    {
@@ -552,6 +601,39 @@
     ]
    },
    {
+    "workflow": "owner_decision.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "bot.risk_guard"
+    ]
+   },
+   {
+    "workflow": "pairs_data.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.pairs.fetch"
+    ]
+   },
+   {
+    "workflow": "premarket.yml",
+    "secrets": [
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "bot.premarket",
+     "unittest"
+    ]
+   },
+   {
     "workflow": "reality.yml",
     "secrets": [
      "APCA_API_KEY_ID",
@@ -563,6 +645,25 @@
     "contents_write": true,
     "commands": [
      "bot.reality",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "regime.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.regime",
+     "tools.regime.fetch"
+    ]
+   },
+   {
+    "workflow": "research_loop.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.loop",
+     "tools/check_done.py",
      "unittest"
     ]
    },
@@ -593,6 +694,16 @@
     ]
    },
    {
+    "workflow": "risk_scorecard.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.risk",
+     "tools/check_done.py",
+     "unittest"
+    ]
+   },
+   {
     "workflow": "sec_data.yml",
     "secrets": [
      "SEC_USER_AGENT"
@@ -610,6 +721,14 @@
     "contents_write": true,
     "commands": [
      "tools/sec_fix_revenue.py"
+    ]
+   },
+   {
+    "workflow": "statarb_data.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools/statarb/fetch.py"
     ]
    },
    {
@@ -646,6 +765,51 @@
     ]
    },
    {
+    "workflow": "trade_lessons.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.tradelearn",
+     "tools/check_done.py",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "tradedesk.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.tradedesk",
+     "tools/check_done.py",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "version_gate.yml",
+    "secrets": [],
+    "contents_write": true,
+    "commands": [
+     "tools.gate",
+     "tools/check_done.py",
+     "unittest"
+    ]
+   },
+   {
+    "workflow": "volsurface.yml",
+    "secrets": [
+     "APCA_API_KEY_ID",
+     "APCA_API_SECRET_KEY",
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": true,
+    "commands": [
+     "tools.volsurface",
+     "tools.volsurface.vxn",
+     "unittest"
+    ]
+   },
+   {
     "workflow": "yearsim.yml",
     "secrets": [
      "APCA_API_KEY_ID",
@@ -663,9 +827,11 @@
   "ok": true,
   "external_hosts_in_code": [
    "api.alpaca.markets",
+   "api.github.com",
    "data.alpaca.markets",
    "data.sec.gov",
    "en.wikipedia.org",
+   "export.arxiv.org",
    "fred.stlouisfed.org",
    "github.com",
    "paper-api.alpaca.markets",
@@ -690,7 +856,7 @@
   "real_money_disabled": true
  },
  "secret_scan": {
-  "files": 1151,
+  "files": 1303,
   "hits": [],
   "ok": true
  },
@@ -814,7 +980,7 @@
  },
  "audit_log": {
   "file": "state/titan/security_audit.jsonl",
-  "entries": 216
+  "entries": 228
  },
  "not_enforceable_here": [
   "the Claude chats' own tool permissions (set in the Claude apps by the owner)",

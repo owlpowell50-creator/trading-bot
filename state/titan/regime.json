@@ -1,54 +1,52 @@
 {
- "timestamp": "2026-12-11T23:47:16Z",
- "as_of": "2026-12-09",
+ "timestamp": "2026-12-14T23:56:35Z",
+ "as_of": "2026-12-14",
  "measurements": {
-  "as_of": "2026-12-09",
-  "data_through": "2026-12-09",
+  "as_of": "2026-12-14",
+  "data_through": "2026-12-14",
   "trend": {
-   "spy_vs_200d": -0.016,
-   "200d_slope_20d": 0.0065,
-   "ret_63d": -0.0458,
-   "drawdown_252d": -0.0741
+   "spy_vs_200d": -0.0489,
+   "200d_slope_20d": 0.0055,
+   "ret_63d": -0.0769,
+   "drawdown_252d": -0.1048
   },
   "volatility": {
-   "realised_20d": 0.2572,
+   "realised_20d": 0.2708,
    "percentile_252d": 0.961,
    "vix": 18.78
   },
   "rates": {
    "ten_year": 5.066,
    "change_63d_pp": 0.27,
-   "curve_10y_3m_pp": 0.823
+   "curve_10y_3m_pp": 0.803
   },
   "credit": {
    "hy_band": "below 5",
-   "hy_widening": true,
-   "hy_date": "2026-11-27",
+   "hy_widening": false,
+   "hy_date": "2026-12-04",
    "baa_label": "calm",
    "baa_month": "2026-11",
-   "hy_minus_treasuries_63d": -0.0199
+   "hy_minus_treasuries_63d": -0.0356
   },
   "liquidity": {
-   "nfci": -0.423,
-   "nfci_date": "2026-11-27"
+   "nfci": -0.422,
+   "nfci_date": "2026-12-04"
   },
   "recession": {
    "sahm": -0.0333,
    "sahm_date": "2026-11-01"
   },
   "correlation": {
-   "avg_pairwise_63d": 0.293,
+   "avg_pairwise_63d": 0.275,
    "funds": 10
   },
   "breadth": {
    "share_above_200d": 0.5
   },
   "inflation": {
-   "commodities_126d": 0.0177
+   "commodities_126d": 0.0099
   },
-  "sector_stress": [
-   "FSELX"
-  ]
+  "sector_stress": []
  },
  "classification": {
   "labels": {
@@ -59,8 +57,7 @@
    "liquidity": "loose",
    "correlation": "low",
    "inflation": "no shock",
-   "recession": "not triggered",
-   "sector stress": "FSELX"
+   "recession": "not triggered"
   },
   "rules": {
    "trend": "SPY vs 200-day average beyond +-3% with the average's slope agreeing",
@@ -70,47 +67,46 @@
    "liquidity": "NFCI above 0 = tighter than average",
    "correlation": "average pairwise 63-day correlation of ten sector funds",
    "inflation": "commodities +20% in 126 days with yields rising",
-   "recession": "Sahm rule >= 0.5",
-   "sector stress": "a sector fund 20% below its 252-day high while SPY is within 10% of its high"
+   "recession": "Sahm rule >= 0.5"
   }
  },
  "change_points": [
   {
-   "week_of": "2021-12-07",
+   "week_of": "2021-12-10",
+   "vol_before": 0.099,
+   "vol_after": 0.213
+  },
+  {
+   "week_of": "2023-04-20",
+   "vol_before": 0.196,
+   "vol_after": 0.109
+  },
+  {
+   "week_of": "2024-07-30",
    "vol_before": 0.098,
-   "vol_after": 0.208
+   "vol_after": 0.133
   },
   {
-   "week_of": "2023-04-17",
-   "vol_before": 0.199,
-   "vol_after": 0.11
-  },
-  {
-   "week_of": "2024-07-25",
-   "vol_before": 0.1,
-   "vol_after": 0.13
-  },
-  {
-   "week_of": "2025-06-11",
+   "week_of": "2025-06-16",
    "vol_before": 0.176,
-   "vol_after": 0.103
+   "vol_after": 0.102
   }
  ],
  "analogues": [
   {
-   "date": "2000-02-29",
-   "distance": 1.08,
-   "spy_next_63_sessions": 0.0395
-  },
-  {
-   "date": "2000-10-31",
-   "distance": 1.08,
-   "spy_next_63_sessions": -0.0322
+   "date": "2000-12-29",
+   "distance": 0.85,
+   "spy_next_63_sessions": -0.1271
   },
   {
    "date": "2025-03-31",
-   "distance": 1.12,
+   "distance": 1.28,
    "spy_next_63_sessions": 0.1074
+  },
+  {
+   "date": "2002-05-31",
+   "distance": 1.34,
+   "spy_next_63_sessions": -0.1376
   }
  ],
  "uncertainty": [
