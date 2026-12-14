@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Implied volatility surface</title>
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e5e5e5;
+font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;background:var(--surface-1);color:var(--text-primary);margin:0;padding:16px}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#333}}
+canvas{border:1px solid var(--grid);border-radius:4px;cursor:grab;max-width:100%}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--grid);padding:4px 8px;border-radius:4px;font-size:12px;display:none}
+table{border-collapse:collapse;font-size:12px}td,th{padding:2px 6px;text-align:right;border-bottom:1px solid var(--grid)}
+p.s{color:var(--text-secondary);font-size:13px}
+</style></head><body class="viz-root">
+<h2>Implied volatility surfaces</h2>
+<p class="s">Drag to rotate. Across: strike as % of the forward. Into the page: days to expiry. Up and darker: higher
+implied vol. Computed from the free indicative Alpaca feed (delayed) by inverting Black-Scholes on out-of-the-money
+mid prices. Context only, not a signal.</p>
+<div id="plots"></div><details><summary>SPY grid as a table (implied vol %, strike as % of forward)</summary><table><tr><th></th><th>74%</th><th>78%</th><th>82%</th><th>86%</th><th>90%</th><th>95%</th><th>100%</th><th>105%</th><th>111%</th><th>116%</th><th>122%</th></tr><tr><th>7d</th><td></td><td></td><td>61.2</td><td>49.9</td><td>38.9</td><td>30.0</td><td>24.0</td><td>16.6</td><td></td><td></td><td></td></tr><tr><th>14d</th><td>61.4</td><td>54.9</td><td>47.4</td><td>40.2</td><td>32.7</td><td>26.8</td><td>21.8</td><td>16.3</td><td></td><td></td><td></td></tr><tr><th>30d</th><td>49.1</td><td>44.3</td><td>39.1</td><td>34.0</td><td>29.1</td><td>24.6</td><td>20.3</td><td>16.0</td><td>15.3</td><td></td><td></td></tr><tr><th>60d</th><td>40.9</td><td>37.1</td><td>33.5</td><td>29.9</td><td>26.4</td><td>23.0</td><td>19.8</td><td>16.2</td><td>14.4</td><td>15.7</td><td></td></tr><tr><th>91d</th><td></td><td>34.1</td><td>31.2</td><td>28.3</td><td>25.6</td><td>22.7</td><td>19.7</td><td>16.4</td><td>14.4</td><td>14.5</td><td>16.0</td></tr><tr><th>182d</th><td>32.2</td><td>30.1</td><td>28.0</td><td>26.0</td><td>23.8</td><td>21.7</td><td>20.0</td><td>17.3</td><td>15.2</td><td>14.0</td><td></td></tr><tr><th>273d</th><td>29.7</td><td>28.1</td><td>26.2</td><td>24.9</td><td>23.0</td><td>21.6</td><td>20.3</td><td>17.7</td><td>15.9</td><td>14.5</td><td>13.7</td></tr><tr><th>365d</th><td></td><td>27.0</td><td>25.5</td><td>24.3</td><td>22.6</td><td>21.4</td><td>20.0</td><td>18.0</td><td>16.4</td><td>15.1</td><td>14.2</td></tr></table></details><details><summary>QQQ grid as a table (implied vol %, strike as % of forward)</summary><table><tr><th></th><th>74%</th><th>78%</th><th>82%</th><th>86%</th><th>90%</th><th>95%</th><th>100%</th><th>105%</th><th>111%</th><th>116%</th><th>122%</th></tr><tr><th>7d</th><td>81.6</td><td>71.5</td><td>62.1</td><td>52.7</td><td>44.2</td><td>38.0</td><td>33.5</td><td>27.5</td><td></td><td></td><td></td></tr><tr><th>14d</th><td>64.4</td><td>57.9</td><td>51.5</td><td>45.7</td><td>39.9</td><td>35.2</td><td>30.8</td><td>26.1</td><td>25.2</td><td>29.7</td><td></td></tr><tr><th>30d</th><td>52.6</td><td>48.2</td><td>43.9</td><td>40.0</td><td>35.9</td><td>32.5</td><td>28.9</td><td>25.3</td><td>22.5</td><td>23.7</td><td>26.2</td></tr><tr><th>60d</th><td>44.8</td><td>41.7</td><td>38.7</td><td>35.9</td><td>33.4</td><td>30.7</td><td>28.1</td><td>25.2</td><td>22.9</td><td>21.9</td><td>22.7</td></tr><tr><th>91d</th><td>41.3</td><td>38.8</td><td>36.6</td><td>34.3</td><td>32.2</td><td>30.1</td><td>27.8</td><td>25.4</td><td>23.4</td><td>22.0</td><td></td></tr><tr><th>182d</th><td>36.5</td><td>34.7</td><td>33.1</td><td>31.5</td><td>29.5</td><td>28.0</td><td>27.1</td><td>25.4</td><td>23.8</td><td>22.7</td><td>21.8</td></tr><tr><th>273d</th><td>34.3</td><td>32.8</td><td>31.5</td><td>30.3</td><td>28.9</td><td>27.5</td><td>26.9</td><td>25.1</td><td>23.6</td><td>22.7</td><td>21.9</td></tr><tr><th>365d</th><td>32.3</td><td>31.1</td><td>29.8</td><td>28.6</td><td>27.5</td><td>26.4</td><td>25.4</td><td>24.4</td><td>23.5</td><td>22.7</td><td>22.0</td></tr></table></details>
+<div class="tip" id="tip"></div>
+<script>
+const DATA=[{"u": "SPY", "date": "2026-12-13", "k": [-0.3, -0.25, -0.2, -0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15, 0.2], "d": [7, 14, 30, 60, 91, 182, 273, 365], "z": [[null, null, 0.6123, 0.49908, 0.38919, 0.2998, 0.23979, 0.16616, null, null, null], [0.61373, 0.54898, 0.47371, 0.4019, 0.32727, 0.26816, 0.21755, 0.16312, null, null, null], [0.49082, 0.44276, 0.39088, 0.33967, 0.29127, 0.2462, 0.20314, 0.15967, 0.1528, null, null], [0.40902, 0.37076, 0.33534, 0.29917, 0.26405, 0.22994, 0.19784, 0.16175, 0.14381, 0.15717, null], [null, 0.34135, 0.31231, 0.28322, 0.25575, 0.22667, 0.19743, 0.16438, 0.14395, 0.14532, 0.16023], [0.32236, 0.3007, 0.27968, 0.25954, 0.23805, 0.21732, 0.19956, 0.17322, 0.15205, 0.14027, null], [0.29659, 0.28066, 0.26249, 0.24927, 0.23014, 0.21566, 0.20274, 0.1774, 0.15916, 0.14474, 0.13714], [null, 0.26991, 0.25453, 0.24271, 0.22616, 0.21415, 0.19988, 0.17994, 0.16449, 0.15092, 0.14179]]}, {"u": "QQQ", "date": "2026-12-13", "k": [-0.3, -0.25, -0.2, -0.15, -0.1, -0.05, 0.0, 0.05, 0.1, 0.15, 0.2], "d": [7, 14, 30, 60, 91, 182, 273, 365], "z": [[0.81581, 0.71504, 0.62074, 0.52692, 0.44202, 0.37985, 0.33458, 0.27493, null, null, null], [0.64369, 0.57868, 0.51522, 0.45691, 0.39878, 0.35237, 0.30806, 0.2606, 0.25196, 0.29737, null], [0.52626, 0.48163, 0.43914, 0.39959, 0.35924, 0.32508, 0.28884, 0.25324, 0.22523, 0.23668, 0.26166], [0.44823, 0.41685, 0.38744, 0.3592, 0.33381, 0.30666, 0.28088, 0.25236, 0.2289, 0.21874, 0.22735], [0.41297, 0.38793, 0.36573, 0.34295, 0.32155, 0.30079, 0.27778, 0.25363, 0.23388, 0.22038, null], [0.36547, 0.34701, 0.33061, 0.31465, 0.29535, 0.27953, 0.27105, 0.25356, 0.23828, 0.22696, 0.21804], [0.34329, 0.32825, 0.31533, 0.30311, 0.28913, 0.27517, 0.26937, 0.2512, 0.23643, 0.2265, 0.21946], [0.32297, 0.31117, 0.29789, 0.28593, 0.2754, 0.2641, 0.25365, 0.24357, 0.2353, 0.22727, 0.22039]]}];
+const RAMP=["#b7d4f5", "#8dbbee", "#5f9fe6", "#257de0", "#1a64b8", "#124a8a", "#0b335f"];
+function hex(c){return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16))}
+function ramp(t){t=Math.max(0,Math.min(1,t));const i=t*(RAMP.length-1),a=Math.floor(i),b=Math.min(RAMP.length-1,a+1),f=i-a;
+const A=hex(RAMP[a]),B=hex(RAMP[b]);return 'rgb('+A.map((x,j)=>Math.round(x+(B[j]-x)*f)).join(',')+')'}
+const tip=document.getElementById('tip');
+DATA.forEach(S=>{
+ const h=document.createElement('h3');h.textContent=S.u+' '+S.date;document.getElementById('plots').appendChild(h);
+ const cv=document.createElement('canvas');cv.width=760;cv.height=460;document.getElementById('plots').appendChild(cv);
+ const ctx=cv.getContext('2d');let az=2.5,el=0.6,cells=[];
+ const vals=S.z.flat().filter(v=>v!==null),lo=Math.min(...vals),hi=Math.max(...vals);
+ const nx=S.k.length,ny=S.d.length;
+ function R(i,j,z){const x=i/(nx-1)-.5,y=j/(ny-1)-.5,zz=(z-lo)/((hi-lo)||1)*.8;
+  const X=x*Math.cos(az)-y*Math.sin(az),Y=x*Math.sin(az)+y*Math.cos(az);return [X,-(zz*Math.cos(el)-Y*Math.sin(el)),Y]}
+ let B;function fit(){const c=[];[0,nx-1].forEach(i=>[0,ny-1].forEach(j=>[lo,hi].forEach(z=>c.push(R(i,j,z)))));
+  const x0=Math.min(...c.map(p=>p[0])),x1=Math.max(...c.map(p=>p[0])),y0=Math.min(...c.map(p=>p[1])),y1=Math.max(...c.map(p=>p[1]));
+  B={x0,y0,s:Math.min((cv.width-130)/((x1-x0)||1),(cv.height-90)/((y1-y0)||1))}}
+ function P(i,j,z){const r=R(i,j,z);return [60+(r[0]-B.x0)*B.s,50+(r[1]-B.y0)*B.s,r[2]]}
+ function draw(){fit();const st=getComputedStyle(document.body);ctx.fillStyle=st.getPropertyValue('--surface-1');ctx.fillRect(0,0,cv.width,cv.height);
+  cells=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const c=[S.z[j][i],S.z[j][i+1],S.z[j+1][i+1],S.z[j+1][i]];
+   if(c.some(v=>v===null))continue;const q=[P(i,j,c[0]),P(i+1,j,c[1]),P(i+1,j+1,c[2]),P(i,j+1,c[3])];
+   cells.push({d:q.reduce((a,b)=>a+b[2],0)/4,q,v:c.reduce((a,b)=>a+b,0)/4,i,j})}
+  cells.sort((a,b)=>b.d-a.d);
+  cells.forEach(c=>{ctx.beginPath();c.q.forEach((p,n)=>n?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+   ctx.fillStyle=ramp((c.v-lo)/((hi-lo)||1));ctx.fill();ctx.strokeStyle=st.getPropertyValue('--surface-1');ctx.lineWidth=1;ctx.stroke()});
+  ctx.fillStyle=st.getPropertyValue('--text-secondary');ctx.font='12px sans-serif';
+  const low=prs=>{let b=null;prs.forEach(([i,j])=>{if(S.z[j][i]===null)return;const q=P(i,j,S.z[j][i]);if(!b||q[1]>b[1])b=q});return b};
+  const cols=[...Array(nx).keys()].filter(i=>S.z.some(r=>r[i]!==null)),rows=[...Array(ny).keys()].filter(j=>S.z[j].some(v=>v!==null));
+  if(cols.length)[...new Set([cols[0],cols[Math.floor(cols.length/2)],cols[cols.length-1]])].forEach(i=>{const q=low([...Array(ny).keys()].map(j=>[i,j]));if(q)ctx.fillText(Math.round(Math.exp(S.k[i])*100)+'%',q[0]-12,q[1]+16)});
+  if(rows.length)[...new Set([rows[0],rows[rows.length-1]])].forEach(j=>{const q=low([...Array(nx).keys()].map(i=>[i,j]));if(q)ctx.fillText(S.d[j]+'d',q[0]+8,q[1]+4)})}
+ function inside(q,x,y){let r=false;for(let a=0,b=q.length-1;a<q.length;b=a++){const [xa,ya]=q[a],[xb,yb]=q[b];
+  if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)r=!r}return r}
+ let drag=null;cv.onmousedown=e=>{drag=[e.clientX,e.clientY,az,el]};
+ window.addEventListener('mouseup',()=>drag=null);
+ cv.onmousemove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])/200;el=Math.max(.05,Math.min(1.4,drag[3]+(e.clientY-drag[1])/200));draw();tip.style.display='none';return}
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;
+  for(let n=cells.length-1;n>=0;n--){const c=cells[n];if(inside(c.q,x,y)){tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';
+   tip.textContent=S.d[c.j]+'-'+S.d[c.j+1]+' days, strike '+Math.round(Math.exp(S.k[c.i])*100)+'-'+Math.round(Math.exp(S.k[c.i+1])*100)+'%: '+(c.v*100).toFixed(1)+'%';return}}
+  tip.style.display='none'};
+ cv.onmouseleave=()=>tip.style.display='none';draw()});
+</script></body></html>
