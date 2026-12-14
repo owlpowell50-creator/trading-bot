@@ -431,6 +431,20 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 30. Event-driven backtests and event studies (owner request, 14 Dec 2026)
+
+`tools/eventlab` ([[00 - Event Lab]]): the event-driven backtester and the event-study tool. Events run in time order (market data at the 09:30 open print and the 16:00 close print, fills, the strategy's decision, signals, orders); the strategy sees only a guarded View that raises `LookAheadError` for anything not yet known; an order fills only at a price printed after it was sent (opening and closing auction prices for MOO/MOC, continuous fills for limits and stops); costs are deterministic and listed with every result (auction slippage, half-spread, slippage, square-root impact and a participation cap when volume is known, the SEC fee and FINRA TAF by trade date, short borrow). `audit.lookahead()` re-runs on data cut at sample days and demands the same decisions. `study.run()` gives AR, CAR, AAR, CAAR and the cross-sectional t, Patell, BMP, Kolari-Pynnonen, Corrado rank and generalised sign tests; the index-rebalancing and merger-arbitrage research use it. `engine.evidence_inputs()` hands a track to `tools.evidence`; `adapter.compare()` re-runs a research-loop strategy with realistic fills. `python -m tools.eventlab selftest | calibrate | demo | compare STRATEGY | study EVENTS.csv PRICES.csv`.
+
+- [ ] `auto: eventlab` No order, broker, strategy-switch, stop or off-switch code in tools/eventlab
+- [ ] `auto: eventlab` The self-test passes: the engine runs, an honest strategy passes the look-ahead audit, the event study keeps its events
+- [ ] `auto: eventlab` The leak tests exist and pass: every deliberate attempt to use future data fails (tests/test_eventlab.py, TestLeaksMustFail)
+- [ ] `auto: eventlab` The default limits are the accounts' (bot.risk_lock); a run that shorts or levers says account_compliant: False
+- [ ] `auto: tests` `tests/test_eventlab.py` passes: fills, fees by date, limits, the kill-switch report, the audit, the event study's size under the null and its power
+- [ ] A strategy is given to the audit as a factory that takes its data only from its arguments and the View
+- [ ] Every cost that is an assumption is named as one; measured fills are preferred to estimates (state/costs.json)
+- [ ] An event study names its event-date source and timing (before the open, during, after the close) and reports exclusions, clustering and contamination
+- [ ] A backtest or study here is research: a result becomes a trading rule only through the ledger, the evidence pipeline, Claude 3's and the Auditor's review and the owner's grant
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

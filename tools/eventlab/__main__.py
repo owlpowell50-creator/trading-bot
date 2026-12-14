@@ -1,4 +1,4 @@
-"""python -m tools.eventlab selftest | calibrate | compare STRATEGY [--start D] [--end D] | study EVENTS.csv PRICES.csv
+"""python -m tools.eventlab selftest | calibrate | demo | compare STRATEGY [--start D] [--end D] | study EVENTS.csv PRICES.csv
 [--market SPY] [--model market] [--out PATH]"""
 from __future__ import annotations
 
@@ -44,6 +44,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("selftest")
     sub.add_parser("calibrate")
+    sub.add_parser("demo")
     c = sub.add_parser("compare")
     c.add_argument("strategy")
     c.add_argument("--start")
@@ -60,6 +61,15 @@ def main(argv=None) -> int:
     if a.cmd == "calibrate":
         from . import calibrate
         print(json.dumps(calibrate.report(), indent=1))
+        return 0
+    if a.cmd == "demo":
+        from . import demo
+        r = demo.main()
+        e = r["earnings"]
+        print(json.dumps({"earnings": e.get("tests") if e.get("available") else e,
+                          "loop_execution": {k: {kk: (vv.get("cagr"), vv.get("sharpe")) for kk, vv in v.items() if isinstance(vv, dict) and "cagr" in vv}
+                                             for k, v in r["loop_execution"].items()}}, indent=1, default=str))
+        print(f"written: {demo.OUT.relative_to(demo.ROOT)}")
         return 0
     if a.cmd == "compare":
         from . import adapter

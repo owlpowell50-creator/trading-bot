@@ -102,22 +102,39 @@ class Context:
     def target_weights(self, weights: Dict[str, float], type: str = "MOO", band: float = 0.0, tag: str = "") -> List[int]:
         """Orders that move each holding to weight x equity at the latest known prices (the fill will differ: it is a
         later price). Symbols not named go to 0. A holding within `band` of its target is left alone (the long-term
-        bot's no-trade band is 10%). Pending orders count as done."""
+        bot's no-trade band is 10%). Pending orders count as done. If the band leaves holdings in place and the rest would
+        take gross exposure above the limit, the traded names are scaled down to fit; reductions are sent first."""
         eq = self.equity()
         ids = []
         held = {s: self.position(s) + sum(o.open_qty for o in self.open_orders() if o.symbol == s)
                 for s in set(self._e.pos) | set(weights)}
+        if eq <= 0:
+            return ids
+        now, keep, move, px = {}, {}, {}, {}
         for s in sorted(held):
             p = self.data.price(s)
             if not p:
                 continue
-            w_now = held[s] * p / eq if eq > 0 else 0.0
+            px[s] = p
+            now[s] = held[s] * p / eq
             w_tgt = float(weights.get(s, 0.0))
-            if w_tgt != 0.0 and w_now != 0.0 and abs(w_tgt - w_now) <= band:
-                continue
-            dq = (w_tgt * eq / p) - held[s]
-            if abs(dq * p) > 1e-6 * max(eq, 1.0):
-                ids.append(self.submit(s, dq, type, tag=tag))
+            if w_tgt != 0.0 and now[s] != 0.0 and abs(w_tgt - now[s]) <= band:
+                keep[s] = now[s]
+            else:
+                move[s] = w_tgt
+        # a holding left alone by the band keeps its drifted weight, so the targets can add up to more than the gross
+        # limit: the names being traded are scaled down to fit (the limit is never exceeded by the helper itself)
+        room = self._e.gross_cap - sum(abs(x) for x in keep.values())
+        want = sum(abs(x) for x in move.values())
+        k = 1.0 if want <= max(room, 0.0) + 1e-12 else max(room, 0.0) / want
+        todo = []
+        for s, w_tgt in move.items():
+            dq = (w_tgt * k * eq / px[s]) - held[s]
+            if abs(dq * px[s]) > 1e-6 * max(eq, 1.0):
+                todo.append((abs(w_tgt * k) >= abs(now[s]), s, dq))
+        # reductions first: the risk check counts pending orders, so a rotation's buys see the sells already sent
+        for _, s, dq in sorted(todo):
+            ids.append(self.submit(s, dq, type, tag=tag))
         return ids
 
 

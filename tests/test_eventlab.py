@@ -199,6 +199,21 @@ class TestLimits(unittest.TestCase):
         res = E.run(Once(self.days[30], "close", "AAA", 1500, "MOO"), self.bars, cash=100_000)
         self.assertTrue(res["rejected"])
 
+    def test_rotation_sells_first_and_band_never_breaks_the_gross_limit(self):
+        bars, days = make_bars(symbols=("AAA", "BBB", "CCC"), n=60)
+        plan = {days[20]: {"AAA": 0.5, "BBB": 0.5}, days[30]: {"AAA": 0.45, "CCC": 0.6}}
+
+        class Rot:
+            def on_close(s, ctx):
+                w = plan.get(ctx.data.today)
+                if w:
+                    ctx.target_weights(w, "MOO", band=0.10)       # AAA stays (inside the band): CCC must shrink
+        res = E.run(Rot(), bars)
+        self.assertEqual(res["rejected"], [])
+        self.assertLessEqual(res["limits"]["max_gross_seen"], 1.0 + 0.02)    # price moves between order and fill only
+        sent = [o for o in res["orders"] if o["submitted"].startswith(days[30])]
+        self.assertLess(sent[0]["qty"], 0)                                   # the sale goes first
+
     def test_research_mode_allows_a_short_and_says_the_accounts_cannot(self):
         res = E.run(Once(self.days[30], "close", "AAA", -10, "MOO"), self.bars, limits="research")
         self.assertEqual(len(res["fills"]), 1)
