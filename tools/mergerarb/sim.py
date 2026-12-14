@@ -52,6 +52,12 @@ def qualifies(p: dict, i: int, prm: dict, days: List[str]) -> (bool, str, dict):
         lo, hi = R.SYMBOL_BAND
         if not (lo <= c / p["cash"] <= hi):
             return False, "symbol/price check failed", {}
+    s = spread_at(p, i)
+    if s is None:
+        return False, "no spread", {}
+    if prm.get("universe"):   # the unfiltered baseline: every price-checked deal, entered on the first day after its filing
+        days_left = (p["exp_close_i"] - i) * 365 / 252 if p.get("exp_close_i") is not None else R.DEFAULT_DAYS
+        return True, "ok", {"spread": s, "annualised": R.annualised(s, days_left), "adv": adv20(p, i)}
     if c < R.MIN_PRICE:
         return False, "price below $5", {}
     adv = adv20(p, i)
@@ -59,9 +65,6 @@ def qualifies(p: dict, i: int, prm: dict, days: List[str]) -> (bool, str, dict):
         return False, "too illiquid", {}
     if p.get("equity_value") is not None and p["equity_value"] < R.MIN_EQUITY_VALUE:
         return False, "too small", {}
-    s = spread_at(p, i)
-    if s is None:
-        return False, "no spread", {}
     if s < prm["min_spread"]:
         return False, "spread too small", {"spread": s}
     if s > prm["max_spread"]:

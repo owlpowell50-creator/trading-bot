@@ -330,7 +330,7 @@ def run(smoke: bool = False) -> int:
     for kind in ("cash", "hedged"):
         ps = [p for p in panels if p["kind"] == kind]
         u = SIM.simulate(days, cash, ps, uni, max_trade_risk=1e-6, max_gross=1e9)
-        out["universe"][kind] = {"stats": SIM.deal_stats(u["trades"]), "trades": u["trades"]}
+        out["universe"][kind] = {"stats": SIM.deal_stats(u["trades"]), "trades": u["trades"], "skipped": u["skipped"]}
         for prm in R.grid_points():
             res = SIM.simulate(days, cash, ps, prm, max_trade_risk=mtr)
             tgt = out["variants"] if kind == "cash" else out["hedged"]

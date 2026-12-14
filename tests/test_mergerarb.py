@@ -287,6 +287,13 @@ class TestSim(unittest.TestCase):
         self.assertEqual(SIM.simulate(days, cash, [reg], dict(PRM, reg="exclude_high"), max_trade_risk=0.01)["trades"], [])
         self.assertEqual(len(SIM.simulate(days, cash, [reg], PRM, max_trade_risk=0.01)["trades"]), 1)
 
+    def test_universe_baseline_takes_every_deal(self):
+        days, cash, _ = synth()
+        wide = cash_panel("w", 50, entry_px=14.0, unaffected=13.0, vol=1)   # wide spread, illiquid
+        uni = {"min_spread": -1.0, "max_spread": 10.0, "reg": "all", "min_adv": 0.0, "universe": True}
+        t = SIM.simulate(days, cash, [wide], uni, max_trade_risk=1e-6, max_gross=1e9)["trades"]
+        self.assertEqual((len(t), t[0]["entry"]), (1, days[51]))
+
     def test_deal_stats(self):
         st = SIM.deal_stats([
             {"exit": "x", "exit_reason": "last trading day", "return": 0.04, "spread": 0.05, "annualised": 0.1, "days_held": 100},
