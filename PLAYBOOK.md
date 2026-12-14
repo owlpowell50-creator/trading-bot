@@ -431,6 +431,17 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
 
+## 33. Implied volatility surface and volatility premium (owner request, ticket 16, 14 Dec 2026)
+
+`tools/volsurface` ([[00 - Vol Surface]], [[Volatility Premium Findings]]). **Part A** builds the SPY and QQQ implied volatility surfaces every weekday after the close (Actions -> *Vol surface*, 21:30 UTC): option chains from the free Alpaca indicative feed through a GET-only, path-allowlisted client (`chain.py`, the read-only `APCA_DT_*` keys), forward and discount per expiry from put-call parity, out-of-the-money mid prices inverted with Black-Scholes by Newton-Raphson inside a bracket with bisection fallback (`bs.py`), bad quotes dropped and counted, a grid on moneyness and tenor (never extrapolated), the 3D surface, skew and term-structure charts and a drag-to-rotate page. The same run reads each paper account's options level (only the options fields are kept). **Part B** measures the VIX against the next 30 days' realised S&P 500 vol since 1990, crash-tests selling defined-risk put spreads (modelled prices) first, and runs one registered evaluation (family `volpremium`). Findings only: no options strategy is built from it without the owner. `python -m tools.volsurface surface | demo | levels | premium | note | verify`.
+
+- [ ] `auto: volsurface` No order, broker write, strategy-switch, stop or off-switch code; the client is GET-only on an allowlist and never reads the live host
+- [ ] `auto: volsurface` Committed files hold derived numbers only (implied vols, forwards); no bid, ask or trade from the feed; the account file holds only options fields
+- [ ] `auto: volsurface` The premium result is its registered protocol's one result; nothing is a candidate while the overfitting audit is absent
+- [ ] `auto: tests` `tests/test_volsurface.py` passes: inversion round trip, bad-quote checks, a known smile recovered, parity forward, no extrapolation, read-only client, the spread loss capped at 1%
+- [ ] Option prices in Part B are labelled as modelled wherever they appear; paid data is proposed with its cost, never bought
+- [ ] Options stay out of both bots: turning on or raising an options level is an account change only the owner makes
+
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]

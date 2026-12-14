@@ -14,6 +14,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py foundation     FB69.1: FB40's data repair registered, reproduced, point in time, verified
     python tools/check_done.py continuity     FB69.2: identity classes, predecessor links, v2.2 point in time, separate-code re-check
     python tools/check_done.py cognition      FB71: research loop bounded, tests registered first, benchmark frozen, nothing validated
+    python tools/check_done.py volsurface     IV surface and vol premium: read-only, derived data only, one registered result
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1062,12 +1063,34 @@ def check_loop(r: Report):
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
+def check_volsurface(r: Report):
+    """IV surface and volatility premium (tools/volsurface, PLAYBOOK section 33): research only, GET-only client,
+    derived numbers only, nothing called a candidate while the overfitting audit is absent."""
+    r.head("volsurface")
+    if not (ROOT / "tools" / "volsurface").exists():
+        r.warn("tools/volsurface not present"); return
+    from tools.volsurface.__main__ import verify as _v
+    p = _v()
+    r.ok(not p, "The IV surface tool is read-only, stores no feed quotes and keeps only options fields of the accounts"
+         + (f": {p}" if p else ""))
+    pj = ROOT / "state" / "volsurface" / "premium.json"
+    if pj.exists():
+        import json as _j
+        d = _j.loads(pj.read_text())
+        from tools.evidence import registry as ER
+        ok = any(x["protocol_id"] == d.get("protocol_id") for x in ER.results())
+        r.ok(ok, f"The volatility-premium result is the registered protocol's one result ({d.get('protocol_id')})")
+        r.ok(not str(d.get("status", "")).startswith("candidate") or "present" in d.get("overfit_audit", ""),
+             f"Nothing in the volpremium family is a candidate without the overfitting audit (status: {d.get('status')})")
+        r.ok((ROOT / "Vol Surface" / "Volatility Premium Findings.md").exists(), "The findings note exists (Vol Surface/)")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "volsurface": check_volsurface, "tests": check_tests}
 
 
 def main(argv):
