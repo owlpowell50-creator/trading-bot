@@ -56,6 +56,10 @@ class DayTraderSession(unittest.TestCase):
 
     def session(self, cfg, before=None):
         import test_e2e as E
+        from bot import risk_guard                     # set aside here too, for modules that reuse this session
+        _g = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
+        _g.start()
+        self.addCleanup(_g.stop)
         self._d = tempfile.TemporaryDirectory()
         d = Path(self._d.name)
         saved = (dl.STATE, dl.ALERT, OFF.FILE, SC.FILE, KS.HALT_FILE, dl.et_now, dl.time.sleep, KS.peak_equity, E.CR.check, E.CR.status)
