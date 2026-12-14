@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-11 [[EV-20261211-BNAI-delisting-notice-f2cac8|Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-11 [[EV-20261211-BNAI-delisting-notice-f2cac8|Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
