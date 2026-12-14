@@ -2363,9 +2363,14 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-14T18:50:00Z",
-  "tries": 1782,
+  "generated": "2026-12-14T22:09:25Z",
+  "tries": 247536,
   "verdicts": {
+   "loop:asset_growth": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
    "loop:bll_ma": {
     "version": 1,
     "verdict": "looks like noise",
@@ -2387,6 +2392,11 @@
     "passed": false
    },
    "loop:donchian": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:gross_profit": {
     "version": 1,
     "verdict": "looks like noise",
     "passed": false
@@ -2431,6 +2441,11 @@
     "verdict": "looks like noise",
     "passed": false
    },
+   "loop:pead": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
    "loop:risk_parity": {
     "version": 1,
     "verdict": "looks like noise",
@@ -2462,6 +2477,11 @@
     "passed": false
    },
    "loop:tsmom": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:user_e_956e9d7d": {
     "version": 1,
     "verdict": "looks like noise",
     "passed": false

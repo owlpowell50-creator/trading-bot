@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [research-loop, quant-foundations]
-generated: 2026-12-14T02:26:42Z
+generated: 2026-12-14T22:21:30Z
 ---
 
 # Quant foundations: error bars, autocorrelation, drag and Kelly
@@ -17,10 +17,12 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 |---|---|---|---|---|---|---|---|---|
 | core@v1 (long-term bot, live on paper) | 0.63 | 0.22 to 1.00 | no | +7.9% | +3.1% to +12.5% | 0.027 | 0.74 (autocorrelated) | 0.76 |
 | SPY (buy and hold) | 0.54 | 0.14 to 0.97 | no | +10.6% | +2.2% to +19.2% | 0.000 | 0.64 (autocorrelated) | 0.74 |
+| asset_growth v1 | 0.69 | 0.24 to 1.15 | no | +11.3% | +3.9% to +18.2% | 0.000 | 0.74 (autocorrelated) | 0.88 |
 | bll_ma v1 | 0.63 | 0.16 to 1.09 | no | +7.1% | +2.3% to +11.8% | 0.001 | 0.63 (autocorrelated) | 0.96 |
 | country_mom v3 | 0.21 | -0.18 to 0.62 | yes | +3.3% | -2.4% to +9.2% | 0.000 | 0.24 (autocorrelated) | 0.77 |
 | country_reversal v1 | 0.29 | -0.13 to 0.73 | yes | +5.0% | -3.0% to +13.3% | 0.000 | 0.31 (autocorrelated) | 0.86 |
 | donchian v1 | 0.52 | 0.08 to 0.95 | no | +4.2% | +1.5% to +6.8% | 0.326 | 0.56 | 0.90 |
+| gross_profit v1 | 0.81 | 0.38 to 1.24 | no | +14.2% | +6.5% to +21.7% | 0.000 | 0.94 (autocorrelated) | 0.77 |
 | halloween v1 | 0.43 | 0.04 to 0.90 | no | +5.7% | +0.9% to +10.7% | 0.000 | 0.47 (autocorrelated) | 0.77 |
 | high52 v1 | 0.55 | 0.15 to 0.96 | no | +9.1% | +2.3% to +16.1% | 0.000 | 0.63 (autocorrelated) | 0.76 |
 | industry_lead v2 | 0.71 | 0.29 to 1.15 | no | +5.0% | +2.7% to +7.4% | 0.000 | 0.76 (autocorrelated) | 0.85 |
@@ -28,12 +30,14 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | low_beta_sectors v1 | 0.56 | 0.15 to 0.99 | no | +8.7% | +2.5% to +14.7% | 0.000 | 0.66 (autocorrelated) | 0.73 |
 | min_var v3 | 0.49 | 0.04 to 0.95 | no | +3.1% | +1.4% to +4.9% | 0.000 | 0.51 (autocorrelated) | 0.90 |
 | oil_signal v1 | 0.56 | 0.16 to 1.00 | no | +9.2% | +2.6% to +15.9% | 0.000 | 0.66 (autocorrelated) | 0.75 |
+| pead v1 | 0.53 | 0.08 to 0.99 | no | +7.4% | +1.3% to +12.7% | 0.000 | 0.58 (autocorrelated) | 0.87 |
 | risk_parity v1 | 0.57 | 0.12 to 1.03 | no | +5.5% | +1.9% to +9.1% | 0.001 | 0.57 (autocorrelated) | 1.00 |
 | seasonality v2 | 0.50 | 0.08 to 0.93 | no | +7.5% | +1.3% to +13.2% | 0.000 | 0.56 (autocorrelated) | 0.79 |
 | sector_mom_ma v1 | 0.63 | 0.22 to 1.05 | no | +9.0% | +3.4% to +14.6% | 0.007 | 0.73 (autocorrelated) | 0.77 |
 | term_spread v1 | 0.20 | -0.20 to 0.61 | yes | +1.9% | +0.5% to +3.2% | 0.000 | 0.23 (autocorrelated) | 0.79 |
 | trend_broad v2 | 0.63 | 0.17 to 1.09 | no | +3.7% | +1.9% to +5.4% | 0.000 | 0.71 (autocorrelated) | 0.83 |
 | tsmom v1 | 0.57 | 0.15 to 0.98 | no | +5.9% | +2.2% to +9.7% | 0.068 | 0.62 | 0.88 |
+| user_e_956e9d7d v1 | 0.06 | -0.28 to 0.58 | yes | +1.4% | -1.1% to +3.3% | 0.000 | 0.06 (autocorrelated) | 0.68 |
 | volmanaged v3 | 0.64 | 0.25 to 1.06 | no | +6.1% | +3.0% to +9.4% | 0.000 | 0.75 (autocorrelated) | 0.75 |
 
 ## Volatility drag (book chapter 9)
@@ -42,10 +46,12 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 |---|---|---|---|---|
 | core@v1 (long-term bot, live on paper) | +8.3% | +7.9% | +0.33% | +0.63% |
 | SPY (buy and hold) | +12.0% | +10.6% | +1.48% | +1.99% |
+| asset_growth v1 | +11.8% | +11.3% | +0.58% | +1.16% |
 | bll_ma v1 | +7.4% | +7.1% | +0.23% | +0.47% |
 | country_mom v3 | +4.3% | +3.3% | +0.92% | +0.97% |
 | country_reversal v1 | +6.5% | +5.0% | +1.55% | +1.66% |
 | donchian v1 | +4.3% | +4.2% | +0.08% | +0.17% |
+| gross_profit v1 | +14.7% | +14.2% | +0.44% | +1.36% |
 | halloween v1 | +6.2% | +5.7% | +0.51% | +0.67% |
 | high52 v1 | +10.0% | +9.1% | +0.89% | +1.28% |
 | industry_lead v2 | +5.0% | +5.0% | +0.02% | +0.14% |
@@ -53,12 +59,14 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | low_beta_sectors v1 | +9.4% | +8.7% | +0.70% | +1.05% |
 | min_var v3 | +3.2% | +3.1% | +0.03% | +0.08% |
 | oil_signal v1 | +10.0% | +9.2% | +0.83% | +1.23% |
+| pead v1 | +7.9% | +7.4% | +0.53% | +0.78% |
 | risk_parity v1 | +5.6% | +5.5% | +0.15% | +0.29% |
 | seasonality v2 | +8.2% | +7.5% | +0.69% | +0.95% |
 | sector_mom_ma v1 | +9.4% | +9.0% | +0.46% | +0.83% |
 | term_spread v1 | +1.9% | +1.9% | +0.04% | +0.05% |
 | trend_broad v2 | +3.7% | +3.7% | +0.01% | +0.08% |
 | tsmom v1 | +6.1% | +5.9% | +0.20% | +0.37% |
+| user_e_956e9d7d v1 | +1.6% | +1.4% | +0.14% | +0.15% |
 | volmanaged v3 | +6.2% | +6.1% | +0.12% | +0.30% |
 
 ## Fat tails: normal VaR against historical VaR (chapters 16-17)
@@ -67,10 +75,12 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 |---|---|---|---|---|---|---|
 | core@v1 (long-term bot, live on paper) | 3.3 | 1.61% | 2.05% | 1.85% | 2.66% | 99 (46) |
 | SPY (buy and hold) | 14.3 | 2.88% | 3.67% | 3.30% | 5.33% | 92 (46) |
+| asset_growth v1 | 19.3 | 2.19% | 2.72% | 2.52% | 4.05% | 87 (46) |
 | bll_ma v1 | 7.1 | 1.40% | 1.94% | 1.60% | 2.57% | 121 (46) |
 | country_mom v3 | 8.4 | 2.03% | 2.66% | 2.33% | 3.73% | 114 (46) |
 | country_reversal v1 | 9.3 | 2.64% | 3.17% | 3.03% | 4.72% | 84 (46) |
 | donchian v1 | 2.8 | 0.84% | 1.04% | 0.96% | 1.27% | 101 (46) |
+| gross_profit v1 | 14.1 | 2.35% | 3.04% | 2.71% | 4.26% | 97 (46) |
 | halloween v1 | 24.9 | 1.67% | 2.18% | 1.91% | 3.51% | 95 (46) |
 | high52 v1 | 12.1 | 2.31% | 2.93% | 2.65% | 4.19% | 93 (46) |
 | industry_lead v2 | 11.2 | 0.75% | 1.25% | 0.86% | 1.63% | 110 (46) |
@@ -78,12 +88,14 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | low_beta_sectors v1 | 16.2 | 2.09% | 2.64% | 2.40% | 3.88% | 81 (46) |
 | min_var v3 | 5.7 | 0.56% | 0.75% | 0.64% | 1.00% | 110 (46) |
 | oil_signal v1 | 13.9 | 2.26% | 2.90% | 2.59% | 4.20% | 94 (46) |
+| pead v1 | 30.6 | 1.80% | 2.38% | 2.06% | 3.52% | 95 (46) |
 | risk_parity v1 | 7.8 | 1.10% | 1.28% | 1.26% | 1.84% | 82 (46) |
 | seasonality v2 | 23.2 | 1.99% | 2.43% | 2.29% | 3.74% | 84 (46) |
 | sector_mom_ma v1 | 6.2 | 1.85% | 2.47% | 2.13% | 3.37% | 111 (46) |
 | term_spread v1 | 16.9 | 0.47% | 0.71% | 0.54% | 1.00% | 94 (46) |
 | trend_broad v2 | 9.3 | 0.56% | 0.72% | 0.65% | 1.09% | 101 (46) |
 | tsmom v1 | 7.2 | 1.23% | 1.56% | 1.41% | 2.14% | 101 (46) |
+| user_e_956e9d7d v1 | 253.9 | 0.79% | 0.19% | 0.91% | 1.67% | 25 (46) |
 | volmanaged v3 | 6.8 | 1.11% | 1.68% | 1.28% | 2.07% | 132 (46) |
 
 ## Kelly (chapter 14): recommendation only
@@ -94,10 +106,12 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 |---|---|---|---|---|---|---|---|
 | core@v1 (long-term bot, live on paper) | 5.58 | 1.90 to 9.15 | 2.79 | 1.39 | 1.00 | +7.6% | 56% |
 | SPY (buy and hold) | 2.70 | 0.68 to 5.32 | 1.35 | 0.68 | 0.68 | +7.6% | 56% |
+| asset_growth v1 | 4.54 | 1.50 to 8.45 | 2.27 | 1.13 | 1.00 | +10.7% | 56% |
 | bll_ma v1 | 6.45 | 1.57 to 11.72 | 3.23 | 1.61 | 1.00 | +6.9% | 56% |
 | country_mom v3 | 1.53 | -1.27 to 4.57 | 0.77 | 0.38 | 0.38 | +2.3% | 56% |
 | country_reversal v1 | 1.58 | -0.71 to 4.18 | 0.79 | 0.39 | 0.39 | +3.1% | 56% |
 | donchian v1 | 8.92 | 1.32 to 16.30 | 4.46 | 2.23 | 1.00 | +4.1% | 56% |
+| gross_profit v1 | 4.94 | 2.17 to 8.31 | 2.47 | 1.24 | 1.00 | +13.3% | 56% |
 | halloween v1 | 3.74 | 0.35 to 8.83 | 1.87 | 0.93 | 0.93 | +5.3% | 56% |
 | high52 v1 | 3.41 | 0.83 to 6.58 | 1.71 | 0.85 | 0.85 | +7.8% | 56% |
 | industry_lead v2 | 13.46 | 5.42 to 22.79 | 6.73 | 3.37 | 1.00 | +4.9% | 56% |
@@ -105,12 +119,14 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | low_beta_sectors v1 | 3.85 | 0.96 to 7.63 | 1.92 | 0.96 | 0.96 | +8.1% | 56% |
 | min_var v3 | 12.49 | 0.97 to 24.46 | 6.24 | 3.12 | 1.00 | +3.1% | 56% |
 | oil_signal v1 | 3.56 | 0.94 to 7.07 | 1.78 | 0.89 | 0.89 | +8.1% | 56% |
+| pead v1 | 4.25 | 0.54 to 9.15 | 2.13 | 1.06 | 1.00 | +7.1% | 56% |
 | risk_parity v1 | 7.42 | 1.54 to 14.17 | 3.71 | 1.86 | 1.00 | +5.3% | 56% |
 | seasonality v2 | 3.62 | 0.54 to 7.58 | 1.81 | 0.91 | 0.91 | +6.7% | 56% |
 | sector_mom_ma v1 | 4.90 | 1.69 to 8.62 | 2.45 | 1.23 | 1.00 | +8.6% | 56% |
 | term_spread v1 | 6.22 | -6.28 to 19.60 | 3.11 | 1.55 | 1.00 | +1.9% | 56% |
 | trend_broad v2 | 15.81 | 4.20 to 29.35 | 7.91 | 3.95 | 1.00 | +3.7% | 56% |
 | tsmom v1 | 6.63 | 1.65 to 11.72 | 3.32 | 1.66 | 1.00 | +5.8% | 56% |
+| user_e_956e9d7d v1 | 1.01 | -4.16 to 24.12 | 0.50 | 0.25 | 0.25 | +1.3% | 56% |
 | volmanaged v3 | 8.26 | 3.07 to 14.44 | 4.13 | 2.07 | 1.00 | +5.9% | 56% |
 
 Related: [[A Sharpe ratio is measured over cash and read with its error bar]] · [[Learning/Quant Foundations/00 - Quant Foundations Index|Quant Foundations study library]] · [[Research Loop Dashboard]]
