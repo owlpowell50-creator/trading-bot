@@ -1,20 +1,20 @@
 {
- "break_rate": 0.02857142857142857,
- "broken": 1,
- "built_at": "2026-12-14T00:14:11Z",
+ "break_rate": 0.046511627906976744,
+ "broken": 2,
+ "built_at": "2026-12-14T00:15:44Z",
  "by_status": {
-  "broken": 1,
-  "completed": 32,
+  "broken": 2,
+  "completed": 39,
   "terminated_then_acquired": 2
  },
  "by_type": {
-  "cash": 20,
-  "election": 1,
-  "mixed": 7,
-  "stock": 7
+  "cash": 21,
+  "election": 2,
+  "mixed": 9,
+  "stock": 11
  },
  "by_year": {
-  "2019": 35
+  "2019": 43
  },
  "data_end": "2026-12-14",
  "deal_forms": [
@@ -26,20 +26,20 @@
   "SC14D9C"
  ],
  "excluded": {
-  "acquirer-side filing": 15,
+  "acquirer-side filing": 8,
   "blank-check company (SPAC)": 2,
   "deal terms not parsed": 26,
-  "hostile or unsolicited offer (board recommends rejecting)": 3
+  "hostile or unsolicited offer (board recommends rejecting)": 2
  },
  "failure_examples": [],
  "failures": 0,
  "quarters": "2019Q1-2019Q1",
  "records": 75,
  "renegotiated": 0,
- "resolved": 35,
- "seconds": 39,
+ "resolved": 43,
+ "seconds": 11,
  "source": "SEC EDGAR form indexes, submissions files and filing documents (public US government data)",
- "target_deals": 35,
- "with_expected_close": 31,
- "with_ticker": 20
+ "target_deals": 43,
+ "with_expected_close": 38,
+ "with_ticker": 25
 }
