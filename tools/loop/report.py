@@ -174,7 +174,6 @@ def write(rep: dict, lat: Dict[str, dict], tracks: Dict[str, Dict[str, float]]):
     from . import dashboard, hunt
     dashboard.write(status)
     try:
-        from . import memory as M
         con = M.connect()
         hunt.note(con)
         con.close()

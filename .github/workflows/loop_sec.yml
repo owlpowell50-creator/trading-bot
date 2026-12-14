@@ -1,0 +1,27 @@
+# Strategy hunt SEC data (research only, never trades): first-filed company facts for the stock universe of
+# data/statarb, written to data/loop/sec_facts.csv.gz. Runs on demand and when the fetch script changes.
+name: Research loop SEC facts
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-2okb5a]
+    paths: [tools/loop/secfetch.py, .github/workflows/loop_sec.yml]
+permissions:
+  contents: write
+concurrency:
+  group: loop-sec
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: SEC company facts (first-filed values)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python tools/loop/secfetch.py
+      - run: bash tools/save.sh "Research loop SEC facts $(date -u +%F)" data/loop/sec_facts.csv.gz
