@@ -1,0 +1,13992 @@
+{
+ "generated": "2026-12-14T02:34:11Z",
+ "protocol_id": "04ae4c2d34d3160c",
+ "verdict": "insufficient evidence",
+ "status": "not a candidate",
+ "reasons": [
+  "min_track_record_confidence: the track has 4655 days; its Sharpe ratio needs 7325 to be told from zero at 95% confidence",
+  "dsr_family_min: deflated Sharpe at 3 family trial(s) >= threshold (value 0.6766782469736206, threshold 0.95)",
+  "dsr_global_min: deflated Sharpe at 665 global trial(s) >= threshold (value 0.033924075662099096, threshold 0.95)",
+  "sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.2140664623758618, threshold 0.1)",
+  "sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.5982238939088668, threshold 0.0)",
+  "risk_review_must_pass: failed liquidity"
+ ],
+ "overfit_audit": "absent (PR 68 not merged): fail closed, nothing in this family is a candidate",
+ "problems": [],
+ "har": {
+  "beta": [
+   0.049035,
+   0.033341,
+   0.325153,
+   0.344814
+  ],
+  "n": 7769,
+  "r2": 0.4974,
+  "fit_end": "2020-12-31",
+  "first": "1990-01-02",
+  "names": [
+   "const",
+   "rv_day",
+   "rv_week",
+   "rv_month"
+  ]
+ },
+ "spread_cut": 0.03567,
+ "gap": {
+  "windows": {
+   "fit (to 2020)": {
+    "gap": {
+     "n": 7812,
+     "mean": 0.041,
+     "median": 0.0474,
+     "share_positive": 0.858,
+     "p05": -0.0494,
+     "worst": -0.7196
+    },
+    "var_gap": {
+     "n": 7812,
+     "mean": 0.0112,
+     "median": 0.0123,
+     "share_positive": 0.858,
+     "p05": -0.0218,
+     "worst": -0.816
+    },
+    "mean_iv": 0.1947,
+    "mean_rv": 0.1538
+   },
+   "validation 2021-22": {
+    "gap": {
+     "n": 503,
+     "mean": 0.0438,
+     "median": 0.0464,
+     "share_positive": 0.801,
+     "p05": -0.0482,
+     "worst": -0.1458
+    },
+    "var_gap": {
+     "n": 503,
+     "mean": 0.0157,
+     "median": 0.0173,
+     "share_positive": 0.801,
+     "p05": -0.0235,
+     "worst": -0.0805
+    },
+    "mean_iv": 0.2263,
+    "mean_rv": 0.1825
+   },
+   "holdout 2023 to Nov 2025": {
+    "gap": {
+     "n": 730,
+     "mean": 0.036,
+     "median": 0.0426,
+     "share_positive": 0.881,
+     "p05": -0.0493,
+     "worst": -0.311
+    },
+    "var_gap": {
+     "n": 730,
+     "mean": 0.0086,
+     "median": 0.0117,
+     "share_positive": 0.881,
+     "p05": -0.0191,
+     "worst": -0.2034
+    },
+    "mean_iv": 0.1719,
+    "mean_rv": 0.1359
+   },
+   "replay Dec 2025 on": {
+    "gap": {
+     "n": 239,
+     "mean": 0.0409,
+     "median": 0.0521,
+     "share_positive": 0.866,
+     "p05": -0.0739,
+     "worst": -0.143
+    },
+    "var_gap": {
+     "n": 239,
+     "mean": 0.0114,
+     "median": 0.0147,
+     "share_positive": 0.866,
+     "p05": -0.0336,
+     "worst": -0.0688
+    },
+    "mean_iv": 0.1799,
+    "mean_rv": 0.1391
+   }
+  },
+  "by_vix": {
+   "0-15": {
+    "n": 2934,
+    "mean": 0.0281,
+    "median": 0.0361,
+    "share_positive": 0.862,
+    "p05": -0.0305,
+    "worst": -0.718
+   },
+   "15-20": {
+    "n": 2721,
+    "mean": 0.0408,
+    "median": 0.0501,
+    "share_positive": 0.869,
+    "p05": -0.0397,
+    "worst": -0.7196
+   },
+   "20-25": {
+    "n": 1803,
+    "mean": 0.0453,
+    "median": 0.0569,
+    "share_positive": 0.834,
+    "p05": -0.0699,
+    "worst": -0.4065
+   },
+   "25-30": {
+    "n": 853,
+    "mean": 0.0553,
+    "median": 0.0675,
+    "share_positive": 0.843,
+    "p05": -0.0482,
+    "worst": -0.6759
+   },
+   "30-40": {
+    "n": 526,
+    "mean": 0.065,
+    "median": 0.0869,
+    "share_positive": 0.89,
+    "p05": -0.1052,
+    "worst": -0.6144
+   },
+   "40+": {
+    "n": 208,
+    "mean": 0.0578,
+    "median": 0.0858,
+    "share_positive": 0.784,
+    "p05": -0.2707,
+    "worst": -0.5443
+   }
+  },
+  "by_spread": {
+   "fit (to 2020)": {
+    "high": {
+     "n": 3906,
+     "mean": 0.0524,
+     "median": 0.0601,
+     "share_positive": 0.87,
+     "p05": -0.0468,
+     "worst": -0.7196
+    },
+    "low": {
+     "n": 3884,
+     "mean": 0.0292,
+     "median": 0.0391,
+     "share_positive": 0.845,
+     "p05": -0.053,
+     "worst": -0.718
+    }
+   },
+   "validation 2021-22": {
+    "high": {
+     "n": 363,
+     "mean": 0.0507,
+     "median": 0.0524,
+     "share_positive": 0.848,
+     "p05": -0.0433,
+     "worst": -0.1458
+    },
+    "low": {
+     "n": 140,
+     "mean": 0.026,
+     "median": 0.0308,
+     "share_positive": 0.679,
+     "p05": -0.05,
+     "worst": -0.0798
+    }
+   },
+   "holdout 2023 to Nov 2025": {
+    "high": {
+     "n": 291,
+     "mean": 0.05,
+     "median": 0.0549,
+     "share_positive": 0.907,
+     "p05": -0.0374,
+     "worst": -0.2639
+    },
+    "low": {
+     "n": 439,
+     "mean": 0.0267,
+     "median": 0.0366,
+     "share_positive": 0.863,
+     "p05": -0.0665,
+     "worst": -0.311
+    }
+   },
+   "replay Dec 2025 on": {
+    "high": {
+     "n": 150,
+     "mean": 0.0377,
+     "median": 0.0502,
+     "share_positive": 0.827,
+     "p05": -0.0954,
+     "worst": -0.143
+    },
+    "low": {
+     "n": 89,
+     "mean": 0.0462,
+     "median": 0.0536,
+     "share_positive": 0.933,
+     "p05": -0.0556,
+     "worst": -0.1401
+    }
+   }
+  },
+  "crashes": {
+   "2008 crisis (Sep-Dec 2008)": {
+    "n": 85,
+    "mean": -0.0958,
+    "median": -0.0653,
+    "share_positive": 0.435,
+    "p05": -0.4682,
+    "worst": -0.4991
+   },
+   "2008 full bear (Oct 2007-Mar 2009)": {
+    "n": 356,
+    "mean": -0.0123,
+    "median": 0.0146,
+    "share_positive": 0.59,
+    "p05": -0.3641,
+    "worst": -0.4991
+   },
+   "2020 Covid crash (Feb 19-Apr 30)": {
+    "n": 51,
+    "mean": -0.0957,
+    "median": 0.108,
+    "share_positive": 0.647,
+    "p05": -0.7097,
+    "worst": -0.7196
+   },
+   "2022 bear market (Jan-Oct)": {
+    "n": 196,
+    "mean": 0.0165,
+    "median": 0.0174,
+    "share_positive": 0.582,
+    "p05": -0.0794,
+    "worst": -0.1458
+   },
+   "Feb 2018 volatility spike": {
+    "n": 23,
+    "mean": 0.0141,
+    "median": 0.0353,
+    "share_positive": 0.609,
+    "p05": -0.1293,
+    "worst": -0.1466
+   },
+   "Aug 2015 flash fall": {
+    "n": 32,
+    "mean": 0.0438,
+    "median": 0.0631,
+    "share_positive": 0.844,
+    "p05": -0.1734,
+    "worst": -0.1811
+   },
+   "Aug 2024 carry unwind": {
+    "n": 34,
+    "mean": 0.0115,
+    "median": 0.0132,
+    "share_positive": 0.618,
+    "p05": -0.072,
+    "worst": -0.0832
+   },
+   "Apr 2025 tariff fall": {
+    "n": 26,
+    "mean": -0.0065,
+    "median": 0.083,
+    "share_positive": 0.692,
+    "p05": -0.2983,
+    "worst": -0.311
+   }
+  },
+  "worst": [
+   {
+    "date": "2020-02-20",
+    "iv": 0.1556,
+    "rv": 0.8752,
+    "gap": -0.7196
+   },
+   {
+    "date": "2020-03-04",
+    "iv": 0.3199,
+    "rv": 0.9343,
+    "gap": -0.6144
+   },
+   {
+    "date": "2008-09-16",
+    "iv": 0.303,
+    "rv": 0.8021,
+    "gap": -0.4991
+   },
+   {
+    "date": "2008-10-01",
+    "iv": 0.3981,
+    "rv": 0.8274,
+    "gap": -0.4293
+   },
+   {
+    "date": "2008-08-29",
+    "iv": 0.2065,
+    "rv": 0.5431,
+    "gap": -0.3366
+   },
+   {
+    "date": "2025-03-25",
+    "iv": 0.1715,
+    "rv": 0.4825,
+    "gap": -0.311
+   },
+   {
+    "date": "2011-07-22",
+    "iv": 0.1752,
+    "rv": 0.4585,
+    "gap": -0.2833
+   },
+   {
+    "date": "2008-11-04",
+    "iv": 0.4773,
+    "rv": 0.748,
+    "gap": -0.2707
+   },
+   {
+    "date": "2025-04-02",
+    "iv": 0.2151,
+    "rv": 0.479,
+    "gap": -0.2639
+   },
+   {
+    "date": "2011-08-01",
+    "iv": 0.2366,
+    "rv": 0.4843,
+    "gap": -0.2477
+   }
+  ],
+  "by_year": {
+   "1990": {
+    "mean_gap": 0.0766,
+    "share_positive": 0.933
+   },
+   "1991": {
+    "mean_gap": 0.0484,
+    "share_positive": 0.889
+   },
+   "1992": {
+    "mean_gap": 0.0606,
+    "share_positive": 0.996
+   },
+   "1993": {
+    "mean_gap": 0.0435,
+    "share_positive": 0.953
+   },
+   "1994": {
+    "mean_gap": 0.0437,
+    "share_positive": 0.94
+   },
+   "1995": {
+    "mean_gap": 0.0426,
+    "share_positive": 0.96
+   },
+   "1996": {
+    "mean_gap": 0.0496,
+    "share_positive": 0.874
+   },
+   "1997": {
+    "mean_gap": 0.0481,
+    "share_positive": 0.874
+   },
+   "1998": {
+    "mean_gap": 0.0689,
+    "share_positive": 0.857
+   },
+   "1999": {
+    "mean_gap": 0.0624,
+    "share_positive": 0.968
+   },
+   "2000": {
+    "mean_gap": 0.0173,
+    "share_positive": 0.671
+   },
+   "2001": {
+    "mean_gap": 0.0603,
+    "share_positive": 0.786
+   },
+   "2002": {
+    "mean_gap": 0.0227,
+    "share_positive": 0.69
+   },
+   "2003": {
+    "mean_gap": 0.0635,
+    "share_positive": 1.0
+   },
+   "2004": {
+    "mean_gap": 0.0452,
+    "share_positive": 0.976
+   },
+   "2005": {
+    "mean_gap": 0.0271,
+    "share_positive": 0.901
+   },
+   "2006": {
+    "mean_gap": 0.0337,
+    "share_positive": 0.924
+   },
+   "2007": {
+    "mean_gap": 0.0174,
+    "share_positive": 0.669
+   },
+   "2008": {
+    "mean_gap": -0.0254,
+    "share_positive": 0.573
+   },
+   "2009": {
+    "mean_gap": 0.0742,
+    "share_positive": 0.96
+   },
+   "2010": {
+    "mean_gap": 0.0602,
+    "share_positive": 0.853
+   },
+   "2011": {
+    "mean_gap": 0.0333,
+    "share_positive": 0.849
+   },
+   "2012": {
+    "mean_gap": 0.0523,
+    "share_positive": 0.992
+   },
+   "2013": {
+    "mean_gap": 0.0345,
+    "share_positive": 0.853
+   },
+   "2014": {
+    "mean_gap": 0.031,
+    "share_positive": 0.778
+   },
+   "2015": {
+    "mean_gap": 0.0186,
+    "share_positive": 0.79
+   },
+   "2016": {
+    "mean_gap": 0.0455,
+    "share_positive": 0.865
+   },
+   "2017": {
+    "mean_gap": 0.0434,
+    "share_positive": 1.0
+   },
+   "2018": {
+    "mean_gap": 0.0071,
+    "share_positive": 0.61
+   },
+   "2019": {
+    "mean_gap": 0.0422,
+    "share_positive": 0.837
+   },
+   "2020": {
+    "mean_gap": 0.0216,
+    "share_positive": 0.767
+   },
+   "2021": {
+    "mean_gap": 0.0687,
+    "share_positive": 0.952
+   },
+   "2022": {
+    "mean_gap": 0.0189,
+    "share_positive": 0.649
+   },
+   "2023": {
+    "mean_gap": 0.0432,
+    "share_positive": 1.0
+   },
+   "2024": {
+    "mean_gap": 0.0318,
+    "share_positive": 0.81
+   },
+   "2025": {
+    "mean_gap": 0.0352,
+    "share_positive": 0.844
+   },
+   "2026": {
+    "mean_gap": 0.0389,
+    "share_positive": 0.853
+   }
+  }
+ },
+ "qqq_vxn": null,
+ "crash_tests": {
+  "2008 crisis (Sep-Dec 2008)": {
+   "V1 always, skew x0.5": {
+    "days": 85,
+    "total": -0.0244,
+    "cagr": -0.0706,
+    "vol": 0.0295,
+    "sharpe_raw_not_over_cash": -2.469,
+    "max_dd": -0.0287,
+    "worst_day": -0.0063,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 85,
+    "total": -0.0264,
+    "cagr": -0.0761,
+    "vol": 0.0288,
+    "sharpe_raw_not_over_cash": -2.738,
+    "max_dd": -0.0307,
+    "worst_day": -0.0051,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 85,
+    "total": -0.0279,
+    "cagr": -0.0803,
+    "vol": 0.0286,
+    "sharpe_raw_not_over_cash": -2.913,
+    "max_dd": -0.0322,
+    "worst_day": -0.0043,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 85,
+    "total": -0.0033,
+    "cagr": -0.0098,
+    "vol": 0.0285,
+    "sharpe_raw_not_over_cash": -0.332,
+    "max_dd": -0.0147,
+    "worst_day": -0.0063,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 85,
+    "total": -0.0062,
+    "cagr": -0.0184,
+    "vol": 0.027,
+    "sharpe_raw_not_over_cash": -0.673,
+    "max_dd": -0.0167,
+    "worst_day": -0.0057,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 85,
+    "total": -0.0084,
+    "cagr": -0.0246,
+    "vol": 0.0265,
+    "sharpe_raw_not_over_cash": -0.928,
+    "max_dd": -0.0184,
+    "worst_day": -0.0052,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 85,
+    "total": 0.0035,
+    "cagr": 0.0104,
+    "vol": 0.025,
+    "sharpe_raw_not_over_cash": 0.425,
+    "max_dd": -0.0077,
+    "worst_day": -0.0039,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 85,
+    "total": 0.003,
+    "cagr": 0.0088,
+    "vol": 0.0249,
+    "sharpe_raw_not_over_cash": 0.365,
+    "max_dd": -0.0077,
+    "worst_day": -0.0039,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 85,
+    "total": 0.0026,
+    "cagr": 0.0078,
+    "vol": 0.0248,
+    "sharpe_raw_not_over_cash": 0.325,
+    "max_dd": -0.0077,
+    "worst_day": -0.0039,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 85,
+    "total": -0.0347,
+    "cagr": -0.0994,
+    "vol": 0.0946,
+    "sharpe_raw_not_over_cash": -1.06,
+    "max_dd": -0.0635,
+    "worst_day": -0.0169,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 85,
+    "total": -0.1667,
+    "cagr": -0.4176,
+    "vol": 0.4907,
+    "sharpe_raw_not_over_cash": -0.859,
+    "max_dd": -0.2754,
+    "worst_day": -0.0828,
+    "kill_switch": [
+     {
+      "date": "2008-09-15",
+      "rule": "2% daily loss",
+      "value": -0.0213
+     },
+     {
+      "date": "2008-09-17",
+      "rule": "2% daily loss",
+      "value": -0.0307
+     },
+     {
+      "date": "2008-09-29",
+      "rule": "2% daily loss",
+      "value": -0.0764
+     },
+     {
+      "date": "2008-09-29",
+      "rule": "8% drawdown",
+      "value": -0.0835,
+      "peak_eq": 2.653185
+     },
+     {
+      "date": "2008-10-06",
+      "rule": "2% daily loss",
+      "value": -0.0262
+     },
+     {
+      "date": "2008-10-07",
+      "rule": "2% daily loss",
+      "value": -0.042
+     },
+     {
+      "date": "2008-10-09",
+      "rule": "2% daily loss",
+      "value": -0.0659
+     },
+     {
+      "date": "2008-10-15",
+      "rule": "2% daily loss",
+      "value": -0.0828
+     },
+     {
+      "date": "2008-10-21",
+      "rule": "2% daily loss",
+      "value": -0.0284
+     },
+     {
+      "date": "2008-10-22",
+      "rule": "2% daily loss",
+      "value": -0.0602
+     },
+     {
+      "date": "2008-10-24",
+      "rule": "2% daily loss",
+      "value": -0.0344
+     },
+     {
+      "date": "2008-10-27",
+      "rule": "2% daily loss",
+      "value": -0.0291
+     },
+     {
+      "date": "2008-11-12",
+      "rule": "2% daily loss",
+      "value": -0.0321
+     },
+     {
+      "date": "2008-11-14",
+      "rule": "2% daily loss",
+      "value": -0.0238
+     },
+     {
+      "date": "2008-11-19",
+      "rule": "2% daily loss",
+      "value": -0.0469
+     },
+     {
+      "date": "2008-11-20",
+      "rule": "2% daily loss",
+      "value": -0.0574
+     },
+     {
+      "date": "2008-12-01",
+      "rule": "2% daily loss",
+      "value": -0.0771
+     }
+    ]
+   }
+  },
+  "2008 full bear (Oct 2007-Mar 2009)": {
+   "V1 always, skew x0.5": {
+    "days": 356,
+    "total": -0.0294,
+    "cagr": -0.0209,
+    "vol": 0.0217,
+    "sharpe_raw_not_over_cash": -0.963,
+    "max_dd": -0.0427,
+    "worst_day": -0.0063,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 356,
+    "total": -0.0318,
+    "cagr": -0.0226,
+    "vol": 0.0212,
+    "sharpe_raw_not_over_cash": -1.069,
+    "max_dd": -0.0445,
+    "worst_day": -0.006,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 356,
+    "total": -0.035,
+    "cagr": -0.0249,
+    "vol": 0.0209,
+    "sharpe_raw_not_over_cash": -1.193,
+    "max_dd": -0.0459,
+    "worst_day": -0.0063,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 356,
+    "total": 0.0143,
+    "cagr": 0.0101,
+    "vol": 0.0197,
+    "sharpe_raw_not_over_cash": 0.52,
+    "max_dd": -0.0209,
+    "worst_day": -0.0063,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 356,
+    "total": 0.0098,
+    "cagr": 0.0069,
+    "vol": 0.0187,
+    "sharpe_raw_not_over_cash": 0.378,
+    "max_dd": -0.0247,
+    "worst_day": -0.0057,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 356,
+    "total": 0.0052,
+    "cagr": 0.0037,
+    "vol": 0.0182,
+    "sharpe_raw_not_over_cash": 0.21,
+    "max_dd": -0.0279,
+    "worst_day": -0.0052,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 356,
+    "total": 0.0103,
+    "cagr": 0.0073,
+    "vol": 0.0182,
+    "sharpe_raw_not_over_cash": 0.408,
+    "max_dd": -0.0117,
+    "worst_day": -0.005,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 356,
+    "total": 0.0089,
+    "cagr": 0.0063,
+    "vol": 0.0178,
+    "sharpe_raw_not_over_cash": 0.361,
+    "max_dd": -0.0127,
+    "worst_day": -0.005,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 356,
+    "total": 0.0068,
+    "cagr": 0.0048,
+    "vol": 0.0174,
+    "sharpe_raw_not_over_cash": 0.285,
+    "max_dd": -0.0137,
+    "worst_day": -0.005,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 356,
+    "total": -0.0276,
+    "cagr": -0.0196,
+    "vol": 0.0519,
+    "sharpe_raw_not_over_cash": -0.355,
+    "max_dd": -0.0635,
+    "worst_day": -0.0169,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 356,
+    "total": -0.2119,
+    "cagr": -0.1552,
+    "vol": 0.2617,
+    "sharpe_raw_not_over_cash": -0.514,
+    "max_dd": -0.281,
+    "worst_day": -0.0828,
+    "kill_switch": [
+     {
+      "date": "2007-11-26",
+      "rule": "2% daily loss",
+      "value": -0.0215
+     },
+     {
+      "date": "2008-01-17",
+      "rule": "2% daily loss",
+      "value": -0.0252
+     },
+     {
+      "date": "2008-06-26",
+      "rule": "2% daily loss",
+      "value": -0.0245
+     },
+     {
+      "date": "2008-09-15",
+      "rule": "2% daily loss",
+      "value": -0.0213
+     },
+     {
+      "date": "2008-09-17",
+      "rule": "2% daily loss",
+      "value": -0.0307
+     },
+     {
+      "date": "2008-09-29",
+      "rule": "2% daily loss",
+      "value": -0.0764
+     },
+     {
+      "date": "2008-09-29",
+      "rule": "8% drawdown",
+      "value": -0.0835,
+      "peak_eq": 2.653185
+     },
+     {
+      "date": "2008-10-06",
+      "rule": "2% daily loss",
+      "value": -0.0262
+     },
+     {
+      "date": "2008-10-07",
+      "rule": "2% daily loss",
+      "value": -0.042
+     },
+     {
+      "date": "2008-10-09",
+      "rule": "2% daily loss",
+      "value": -0.0659
+     },
+     {
+      "date": "2008-10-15",
+      "rule": "2% daily loss",
+      "value": -0.0828
+     },
+     {
+      "date": "2008-10-21",
+      "rule": "2% daily loss",
+      "value": -0.0284
+     },
+     {
+      "date": "2008-10-22",
+      "rule": "2% daily loss",
+      "value": -0.0602
+     },
+     {
+      "date": "2008-10-24",
+      "rule": "2% daily loss",
+      "value": -0.0344
+     },
+     {
+      "date": "2008-10-27",
+      "rule": "2% daily loss",
+      "value": -0.0291
+     },
+     {
+      "date": "2008-11-12",
+      "rule": "2% daily loss",
+      "value": -0.0321
+     },
+     {
+      "date": "2008-11-14",
+      "rule": "2% daily loss",
+      "value": -0.0238
+     },
+     {
+      "date": "2008-11-19",
+      "rule": "2% daily loss",
+      "value": -0.0469
+     },
+     {
+      "date": "2008-11-20",
+      "rule": "2% daily loss",
+      "value": -0.0574
+     },
+     {
+      "date": "2008-12-01",
+      "rule": "2% daily loss",
+      "value": -0.0771
+     },
+     {
+      "date": "2009-01-20",
+      "rule": "2% daily loss",
+      "value": -0.0373
+     },
+     {
+      "date": "2009-02-23",
+      "rule": "2% daily loss",
+      "value": -0.0211
+     },
+     {
+      "date": "2009-03-02",
+      "rule": "2% daily loss",
+      "value": -0.0426
+     }
+    ]
+   }
+  },
+  "2020 Covid crash (Feb 19-Apr 30)": {
+   "V1 always, skew x0.5": {
+    "days": 51,
+    "total": -0.0051,
+    "cagr": -0.0251,
+    "vol": 0.0267,
+    "sharpe_raw_not_over_cash": -0.941,
+    "max_dd": -0.0092,
+    "worst_day": -0.0041,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 51,
+    "total": -0.0063,
+    "cagr": -0.0306,
+    "vol": 0.0273,
+    "sharpe_raw_not_over_cash": -1.126,
+    "max_dd": -0.0092,
+    "worst_day": -0.0047,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 51,
+    "total": -0.0073,
+    "cagr": -0.0357,
+    "vol": 0.0279,
+    "sharpe_raw_not_over_cash": -1.286,
+    "max_dd": -0.0092,
+    "worst_day": -0.0055,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 51,
+    "total": 0.0032,
+    "cagr": 0.0157,
+    "vol": 0.0033,
+    "sharpe_raw_not_over_cash": 4.733,
+    "max_dd": -0.0009,
+    "worst_day": -0.0003,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 51,
+    "total": 0.0027,
+    "cagr": 0.0136,
+    "vol": 0.0029,
+    "sharpe_raw_not_over_cash": 4.65,
+    "max_dd": -0.0009,
+    "worst_day": -0.0003,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 51,
+    "total": 0.0024,
+    "cagr": 0.012,
+    "vol": 0.0028,
+    "sharpe_raw_not_over_cash": 4.252,
+    "max_dd": -0.0009,
+    "worst_day": -0.0003,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 51,
+    "total": -0.0077,
+    "cagr": -0.0377,
+    "vol": 0.0151,
+    "sharpe_raw_not_over_cash": -2.545,
+    "max_dd": -0.0083,
+    "worst_day": -0.0025,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 51,
+    "total": -0.0077,
+    "cagr": -0.0377,
+    "vol": 0.0166,
+    "sharpe_raw_not_over_cash": -2.312,
+    "max_dd": -0.0083,
+    "worst_day": -0.0029,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 51,
+    "total": -0.0077,
+    "cagr": -0.0377,
+    "vol": 0.0182,
+    "sharpe_raw_not_over_cash": -2.108,
+    "max_dd": -0.0083,
+    "worst_day": -0.0033,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 51,
+    "total": -0.0211,
+    "cagr": -0.1001,
+    "vol": 0.1093,
+    "sharpe_raw_not_over_cash": -0.911,
+    "max_dd": -0.0486,
+    "worst_day": -0.0222,
+    "kill_switch": [
+     {
+      "date": "2020-03-16",
+      "rule": "2% daily loss",
+      "value": -0.0222
+     }
+    ]
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 51,
+    "total": -0.1088,
+    "cagr": -0.4341,
+    "vol": 0.5556,
+    "sharpe_raw_not_over_cash": -0.749,
+    "max_dd": -0.2264,
+    "worst_day": -0.1089,
+    "kill_switch": [
+     {
+      "date": "2020-02-27",
+      "rule": "2% daily loss",
+      "value": -0.0302
+     },
+     {
+      "date": "2020-03-09",
+      "rule": "2% daily loss",
+      "value": -0.0553
+     },
+     {
+      "date": "2020-03-11",
+      "rule": "2% daily loss",
+      "value": -0.0371
+     },
+     {
+      "date": "2020-03-12",
+      "rule": "2% daily loss",
+      "value": -0.0872
+     },
+     {
+      "date": "2020-03-12",
+      "rule": "8% drawdown",
+      "value": -0.1546,
+      "peak_eq": 3.891333
+     },
+     {
+      "date": "2020-03-16",
+      "rule": "2% daily loss",
+      "value": -0.1089
+     },
+     {
+      "date": "2020-03-18",
+      "rule": "2% daily loss",
+      "value": -0.045
+     },
+     {
+      "date": "2020-03-20",
+      "rule": "2% daily loss",
+      "value": -0.0397
+     },
+     {
+      "date": "2020-03-23",
+      "rule": "2% daily loss",
+      "value": -0.0283
+     },
+     {
+      "date": "2020-03-27",
+      "rule": "2% daily loss",
+      "value": -0.0318
+     },
+     {
+      "date": "2020-04-01",
+      "rule": "2% daily loss",
+      "value": -0.0432
+     }
+    ]
+   }
+  },
+  "2022 bear market (Jan-Oct)": {
+   "V1 always, skew x0.5": {
+    "days": 196,
+    "total": -0.0035,
+    "cagr": -0.0045,
+    "vol": 0.016,
+    "sharpe_raw_not_over_cash": -0.276,
+    "max_dd": -0.0111,
+    "worst_day": -0.0048,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 196,
+    "total": -0.0048,
+    "cagr": -0.0061,
+    "vol": 0.0152,
+    "sharpe_raw_not_over_cash": -0.399,
+    "max_dd": -0.0109,
+    "worst_day": -0.0049,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 196,
+    "total": -0.0069,
+    "cagr": -0.0089,
+    "vol": 0.0144,
+    "sharpe_raw_not_over_cash": -0.611,
+    "max_dd": -0.011,
+    "worst_day": -0.0049,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 196,
+    "total": 0.0087,
+    "cagr": 0.0112,
+    "vol": 0.008,
+    "sharpe_raw_not_over_cash": 1.392,
+    "max_dd": -0.0048,
+    "worst_day": -0.0019,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 196,
+    "total": 0.0083,
+    "cagr": 0.0107,
+    "vol": 0.0074,
+    "sharpe_raw_not_over_cash": 1.437,
+    "max_dd": -0.0045,
+    "worst_day": -0.0019,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 196,
+    "total": 0.0073,
+    "cagr": 0.0093,
+    "vol": 0.0069,
+    "sharpe_raw_not_over_cash": 1.349,
+    "max_dd": -0.0042,
+    "worst_day": -0.0019,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 196,
+    "total": 0.0116,
+    "cagr": 0.015,
+    "vol": 0.0109,
+    "sharpe_raw_not_over_cash": 1.369,
+    "max_dd": -0.0048,
+    "worst_day": -0.0027,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 196,
+    "total": 0.0107,
+    "cagr": 0.0138,
+    "vol": 0.0098,
+    "sharpe_raw_not_over_cash": 1.401,
+    "max_dd": -0.0045,
+    "worst_day": -0.0023,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 196,
+    "total": 0.0089,
+    "cagr": 0.0114,
+    "vol": 0.0089,
+    "sharpe_raw_not_over_cash": 1.276,
+    "max_dd": -0.0044,
+    "worst_day": -0.002,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 196,
+    "total": 0.0071,
+    "cagr": 0.0091,
+    "vol": 0.0214,
+    "sharpe_raw_not_over_cash": 0.434,
+    "max_dd": -0.0122,
+    "worst_day": -0.0057,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 196,
+    "total": 0.0087,
+    "cagr": 0.0112,
+    "vol": 0.1003,
+    "sharpe_raw_not_over_cash": 0.161,
+    "max_dd": -0.057,
+    "worst_day": -0.0263,
+    "kill_switch": [
+     {
+      "date": "2022-05-09",
+      "rule": "2% daily loss",
+      "value": -0.0263
+     }
+    ]
+   }
+  },
+  "Feb 2018 volatility spike": {
+   "V1 always, skew x0.5": {
+    "days": 23,
+    "total": 0.0013,
+    "cagr": 0.0146,
+    "vol": 0.0192,
+    "sharpe_raw_not_over_cash": 0.765,
+    "max_dd": -0.0061,
+    "worst_day": -0.0034,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 23,
+    "total": 0.0014,
+    "cagr": 0.0151,
+    "vol": 0.0187,
+    "sharpe_raw_not_over_cash": 0.81,
+    "max_dd": -0.006,
+    "worst_day": -0.0033,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 23,
+    "total": 0.0014,
+    "cagr": 0.0154,
+    "vol": 0.0185,
+    "sharpe_raw_not_over_cash": 0.835,
+    "max_dd": -0.0059,
+    "worst_day": -0.0036,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 23,
+    "total": 0.001,
+    "cagr": 0.0116,
+    "vol": 0.0021,
+    "sharpe_raw_not_over_cash": 5.478,
+    "max_dd": -0.0002,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 23,
+    "total": 0.001,
+    "cagr": 0.0116,
+    "vol": 0.0021,
+    "sharpe_raw_not_over_cash": 5.478,
+    "max_dd": -0.0002,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 23,
+    "total": 0.001,
+    "cagr": 0.0116,
+    "vol": 0.0021,
+    "sharpe_raw_not_over_cash": 5.478,
+    "max_dd": -0.0002,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 23,
+    "total": 0.001,
+    "cagr": 0.0116,
+    "vol": 0.0021,
+    "sharpe_raw_not_over_cash": 5.478,
+    "max_dd": -0.0002,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 23,
+    "total": 0.001,
+    "cagr": 0.0116,
+    "vol": 0.0021,
+    "sharpe_raw_not_over_cash": 5.478,
+    "max_dd": -0.0002,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 23,
+    "total": 0.001,
+    "cagr": 0.0116,
+    "vol": 0.0021,
+    "sharpe_raw_not_over_cash": 5.478,
+    "max_dd": -0.0002,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 23,
+    "total": 0.0015,
+    "cagr": 0.0168,
+    "vol": 0.0339,
+    "sharpe_raw_not_over_cash": 0.507,
+    "max_dd": -0.0095,
+    "worst_day": -0.0061,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 23,
+    "total": 0.0034,
+    "cagr": 0.0378,
+    "vol": 0.1741,
+    "sharpe_raw_not_over_cash": 0.297,
+    "max_dd": -0.0495,
+    "worst_day": -0.0311,
+    "kill_switch": [
+     {
+      "date": "2018-02-05",
+      "rule": "2% daily loss",
+      "value": -0.0311
+     },
+     {
+      "date": "2018-02-08",
+      "rule": "2% daily loss",
+      "value": -0.0283
+     }
+    ]
+   }
+  },
+  "Aug 2015 flash fall": {
+   "V1 always, skew x0.5": {
+    "days": 32,
+    "total": -0.0004,
+    "cagr": -0.0031,
+    "vol": 0.0263,
+    "sharpe_raw_not_over_cash": -0.106,
+    "max_dd": -0.0075,
+    "worst_day": -0.0035,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 32,
+    "total": -0.0005,
+    "cagr": -0.0041,
+    "vol": 0.0264,
+    "sharpe_raw_not_over_cash": -0.141,
+    "max_dd": -0.0075,
+    "worst_day": -0.0036,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 32,
+    "total": -0.0007,
+    "cagr": -0.0057,
+    "vol": 0.0267,
+    "sharpe_raw_not_over_cash": -0.201,
+    "max_dd": -0.0074,
+    "worst_day": -0.0036,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 32,
+    "total": -0.0013,
+    "cagr": -0.0105,
+    "vol": 0.0193,
+    "sharpe_raw_not_over_cash": -0.537,
+    "max_dd": -0.0066,
+    "worst_day": -0.0025,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 32,
+    "total": -0.0013,
+    "cagr": -0.0098,
+    "vol": 0.0202,
+    "sharpe_raw_not_over_cash": -0.48,
+    "max_dd": -0.0066,
+    "worst_day": -0.0029,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 32,
+    "total": -0.0012,
+    "cagr": -0.0096,
+    "vol": 0.0213,
+    "sharpe_raw_not_over_cash": -0.442,
+    "max_dd": -0.0066,
+    "worst_day": -0.0033,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 32,
+    "total": 0.0,
+    "cagr": 0.0,
+    "vol": 0.0025,
+    "sharpe_raw_not_over_cash": 0.001,
+    "max_dd": -0.0004,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 32,
+    "total": 0.0,
+    "cagr": 0.0,
+    "vol": 0.0025,
+    "sharpe_raw_not_over_cash": 0.001,
+    "max_dd": -0.0004,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 32,
+    "total": 0.0,
+    "cagr": 0.0,
+    "vol": 0.0025,
+    "sharpe_raw_not_over_cash": 0.001,
+    "max_dd": -0.0004,
+    "worst_day": -0.0002,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 32,
+    "total": 0.0008,
+    "cagr": 0.0059,
+    "vol": 0.0371,
+    "sharpe_raw_not_over_cash": 0.177,
+    "max_dd": -0.0119,
+    "worst_day": -0.0061,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 32,
+    "total": 0.0032,
+    "cagr": 0.0253,
+    "vol": 0.1909,
+    "sharpe_raw_not_over_cash": 0.223,
+    "max_dd": -0.0595,
+    "worst_day": -0.0313,
+    "kill_switch": [
+     {
+      "date": "2015-08-24",
+      "rule": "2% daily loss",
+      "value": -0.0313
+     },
+     {
+      "date": "2015-09-01",
+      "rule": "2% daily loss",
+      "value": -0.0216
+     }
+    ]
+   }
+  },
+  "Aug 2024 carry unwind": {
+   "V1 always, skew x0.5": {
+    "days": 34,
+    "total": 0.0076,
+    "cagr": 0.0577,
+    "vol": 0.0083,
+    "sharpe_raw_not_over_cash": 6.746,
+    "max_dd": -0.0023,
+    "worst_day": -0.0018,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 34,
+    "total": 0.0077,
+    "cagr": 0.0584,
+    "vol": 0.0064,
+    "sharpe_raw_not_over_cash": 8.824,
+    "max_dd": -0.0015,
+    "worst_day": -0.0012,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 34,
+    "total": 0.0077,
+    "cagr": 0.0583,
+    "vol": 0.0048,
+    "sharpe_raw_not_over_cash": 11.786,
+    "max_dd": -0.0007,
+    "worst_day": -0.0007,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 34,
+    "total": 0.0068,
+    "cagr": 0.0516,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.303,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 34,
+    "total": 0.0068,
+    "cagr": 0.0516,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.303,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 34,
+    "total": 0.0068,
+    "cagr": 0.0516,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.303,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 34,
+    "total": 0.0068,
+    "cagr": 0.0516,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.303,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 34,
+    "total": 0.0068,
+    "cagr": 0.0516,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.303,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 34,
+    "total": 0.0068,
+    "cagr": 0.0516,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.303,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 34,
+    "total": 0.0081,
+    "cagr": 0.0616,
+    "vol": 0.0159,
+    "sharpe_raw_not_over_cash": 3.778,
+    "max_dd": -0.0051,
+    "worst_day": -0.004,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 34,
+    "total": 0.0132,
+    "cagr": 0.1019,
+    "vol": 0.0775,
+    "sharpe_raw_not_over_cash": 1.29,
+    "max_dd": -0.0281,
+    "worst_day": -0.0199,
+    "kill_switch": []
+   }
+  },
+  "Apr 2025 tariff fall": {
+   "V1 always, skew x0.5": {
+    "days": 26,
+    "total": 0.004,
+    "cagr": 0.0396,
+    "vol": 0.0266,
+    "sharpe_raw_not_over_cash": 1.471,
+    "max_dd": -0.0059,
+    "worst_day": -0.0034,
+    "kill_switch": []
+   },
+   "V1 always": {
+    "days": 26,
+    "total": 0.004,
+    "cagr": 0.0397,
+    "vol": 0.0274,
+    "sharpe_raw_not_over_cash": 1.434,
+    "max_dd": -0.0059,
+    "worst_day": -0.0038,
+    "kill_switch": []
+   },
+   "V1 always, skew x1.5": {
+    "days": 26,
+    "total": 0.0039,
+    "cagr": 0.0384,
+    "vol": 0.0285,
+    "sharpe_raw_not_over_cash": 1.34,
+    "max_dd": -0.0059,
+    "worst_day": -0.0043,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x0.5": {
+    "days": 26,
+    "total": 0.0042,
+    "cagr": 0.0411,
+    "vol": 0.0022,
+    "sharpe_raw_not_over_cash": 18.258,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR": {
+    "days": 26,
+    "total": 0.0042,
+    "cagr": 0.0411,
+    "vol": 0.0022,
+    "sharpe_raw_not_over_cash": 18.258,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V2 implied high vs HAR, skew x1.5": {
+    "days": 26,
+    "total": 0.0042,
+    "cagr": 0.0411,
+    "vol": 0.0022,
+    "sharpe_raw_not_over_cash": 18.258,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x0.5": {
+    "days": 26,
+    "total": 0.0042,
+    "cagr": 0.0411,
+    "vol": 0.0022,
+    "sharpe_raw_not_over_cash": 18.258,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted": {
+    "days": 26,
+    "total": 0.0042,
+    "cagr": 0.0411,
+    "vol": 0.0022,
+    "sharpe_raw_not_over_cash": 18.258,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "V3 V2 and curve not inverted, skew x1.5": {
+    "days": 26,
+    "total": 0.0042,
+    "cagr": 0.0411,
+    "vol": 0.0022,
+    "sharpe_raw_not_over_cash": 18.258,
+    "max_dd": -0.0,
+    "worst_day": 0.0,
+    "kill_switch": []
+   },
+   "naked put, same contracts (illustration)": {
+    "days": 26,
+    "total": 0.005,
+    "cagr": 0.0493,
+    "vol": 0.0596,
+    "sharpe_raw_not_over_cash": 0.837,
+    "max_dd": -0.0154,
+    "worst_day": -0.0092,
+    "kill_switch": []
+   },
+   "cash-secured put on the whole account (illustration)": {
+    "days": 26,
+    "total": 0.0079,
+    "cagr": 0.0792,
+    "vol": 0.2953,
+    "sharpe_raw_not_over_cash": 0.398,
+    "max_dd": -0.0781,
+    "worst_day": -0.0453,
+    "kill_switch": [
+     {
+      "date": "2025-04-04",
+      "rule": "2% daily loss",
+      "value": -0.0453
+     }
+    ]
+   }
+  }
+ },
+ "full_period": {
+  "V1 always, skew x0.5": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.1484,
+    "cagr": 0.0045,
+    "vol": 0.009,
+    "sharpe_raw_not_over_cash": 0.501,
+    "max_dd": -0.0427,
+    "worst_day": -0.0071
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0205,
+    "cagr": 0.0102,
+    "vol": 0.0117,
+    "sharpe_raw_not_over_cash": 0.876,
+    "max_dd": -0.0111,
+    "worst_day": -0.0048
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.169,
+    "cagr": 0.0554,
+    "vol": 0.0073,
+    "sharpe_raw_not_over_cash": 7.434,
+    "max_dd": -0.0059,
+    "worst_day": -0.0034
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0467,
+    "cagr": 0.0452,
+    "vol": 0.008,
+    "sharpe_raw_not_over_cash": 5.521,
+    "max_dd": -0.0046,
+    "worst_day": -0.0026
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3701,
+    "cagr": 0.0089,
+    "vol": 0.0091,
+    "sharpe_raw_not_over_cash": 0.971,
+    "max_dd": -0.0427,
+    "worst_day": -0.0071
+   },
+   "kill_switch_events": 0,
+   "trades": 435,
+   "worst_trades": [
+    {
+     "entry": "2022-04-11",
+     "pnl_pct_equity": -0.0116
+    },
+    {
+     "entry": "2020-03-04",
+     "pnl_pct_equity": -0.0114
+    },
+    {
+     "entry": "2008-08-29",
+     "pnl_pct_equity": -0.0109
+    },
+    {
+     "entry": "2008-09-30",
+     "pnl_pct_equity": -0.0108
+    },
+    {
+     "entry": "2008-10-30",
+     "pnl_pct_equity": -0.0107
+    }
+   ]
+  },
+  "V1 always": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.1384,
+    "cagr": 0.0042,
+    "vol": 0.0086,
+    "sharpe_raw_not_over_cash": 0.491,
+    "max_dd": -0.0445,
+    "worst_day": -0.0069
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0193,
+    "cagr": 0.0096,
+    "vol": 0.011,
+    "sharpe_raw_not_over_cash": 0.878,
+    "max_dd": -0.0109,
+    "worst_day": -0.0049
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.1716,
+    "cagr": 0.0562,
+    "vol": 0.007,
+    "sharpe_raw_not_over_cash": 7.788,
+    "max_dd": -0.0059,
+    "worst_day": -0.0038
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0473,
+    "cagr": 0.0458,
+    "vol": 0.0076,
+    "sharpe_raw_not_over_cash": 5.911,
+    "max_dd": -0.0043,
+    "worst_day": -0.0028
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3594,
+    "cagr": 0.0086,
+    "vol": 0.0087,
+    "sharpe_raw_not_over_cash": 0.992,
+    "max_dd": -0.0445,
+    "worst_day": -0.0069
+   },
+   "kill_switch_events": 0,
+   "trades": 435,
+   "worst_trades": [
+    {
+     "entry": "2022-04-11",
+     "pnl_pct_equity": -0.0115
+    },
+    {
+     "entry": "2020-03-04",
+     "pnl_pct_equity": -0.0114
+    },
+    {
+     "entry": "2008-08-29",
+     "pnl_pct_equity": -0.0109
+    },
+    {
+     "entry": "2008-09-30",
+     "pnl_pct_equity": -0.0108
+    },
+    {
+     "entry": "2008-10-30",
+     "pnl_pct_equity": -0.0107
+    }
+   ]
+  },
+  "V1 always, skew x1.5": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.0983,
+    "cagr": 0.003,
+    "vol": 0.0083,
+    "sharpe_raw_not_over_cash": 0.37,
+    "max_dd": -0.0488,
+    "worst_day": -0.007
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0154,
+    "cagr": 0.0077,
+    "vol": 0.0103,
+    "sharpe_raw_not_over_cash": 0.749,
+    "max_dd": -0.011,
+    "worst_day": -0.0049
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.171,
+    "cagr": 0.056,
+    "vol": 0.0069,
+    "sharpe_raw_not_over_cash": 7.935,
+    "max_dd": -0.0059,
+    "worst_day": -0.0043
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0467,
+    "cagr": 0.0452,
+    "vol": 0.0072,
+    "sharpe_raw_not_over_cash": 6.14,
+    "max_dd": -0.0041,
+    "worst_day": -0.003
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3058,
+    "cagr": 0.0075,
+    "vol": 0.0084,
+    "sharpe_raw_not_over_cash": 0.895,
+    "max_dd": -0.0488,
+    "worst_day": -0.007
+   },
+   "kill_switch_events": 0,
+   "trades": 435,
+   "worst_trades": [
+    {
+     "entry": "2022-04-11",
+     "pnl_pct_equity": -0.0111
+    },
+    {
+     "entry": "2020-03-04",
+     "pnl_pct_equity": -0.011
+    },
+    {
+     "entry": "2008-08-29",
+     "pnl_pct_equity": -0.0106
+    },
+    {
+     "entry": "2008-09-30",
+     "pnl_pct_equity": -0.0106
+    },
+    {
+     "entry": "2008-10-30",
+     "pnl_pct_equity": -0.0105
+    }
+   ]
+  },
+  "V2 implied high vs HAR, skew x0.5": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.2106,
+    "cagr": 0.0062,
+    "vol": 0.0079,
+    "sharpe_raw_not_over_cash": 0.788,
+    "max_dd": -0.025,
+    "worst_day": -0.0063
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0298,
+    "cagr": 0.0148,
+    "vol": 0.0061,
+    "sharpe_raw_not_over_cash": 2.413,
+    "max_dd": -0.0048,
+    "worst_day": -0.0019
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.157,
+    "cagr": 0.0516,
+    "vol": 0.0029,
+    "sharpe_raw_not_over_cash": 17.292,
+    "max_dd": -0.0005,
+    "worst_day": -0.0005
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.044,
+    "cagr": 0.0427,
+    "vol": 0.0113,
+    "sharpe_raw_not_over_cash": 3.706,
+    "max_dd": -0.0085,
+    "worst_day": -0.0058
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.4425,
+    "cagr": 0.0103,
+    "vol": 0.0076,
+    "sharpe_raw_not_over_cash": 1.358,
+    "max_dd": -0.025,
+    "worst_day": -0.0063
+   },
+   "kill_switch_events": 0,
+   "trades": 228,
+   "worst_trades": [
+    {
+     "entry": "2008-10-22",
+     "pnl_pct_equity": -0.011
+    },
+    {
+     "entry": "2003-01-13",
+     "pnl_pct_equity": -0.0105
+    },
+    {
+     "entry": "2001-01-30",
+     "pnl_pct_equity": -0.0098
+    },
+    {
+     "entry": "1990-08-01",
+     "pnl_pct_equity": -0.0084
+    },
+    {
+     "entry": "2010-05-05",
+     "pnl_pct_equity": -0.0077
+    }
+   ]
+  },
+  "V2 implied high vs HAR": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.1892,
+    "cagr": 0.0056,
+    "vol": 0.0075,
+    "sharpe_raw_not_over_cash": 0.749,
+    "max_dd": -0.0288,
+    "worst_day": -0.0062
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0283,
+    "cagr": 0.0141,
+    "vol": 0.0055,
+    "sharpe_raw_not_over_cash": 2.547,
+    "max_dd": -0.0045,
+    "worst_day": -0.0019
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.1574,
+    "cagr": 0.0517,
+    "vol": 0.0028,
+    "sharpe_raw_not_over_cash": 17.946,
+    "max_dd": -0.0004,
+    "worst_day": -0.0004
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0444,
+    "cagr": 0.043,
+    "vol": 0.0111,
+    "sharpe_raw_not_over_cash": 3.799,
+    "max_dd": -0.0084,
+    "worst_day": -0.0058
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.4153,
+    "cagr": 0.0098,
+    "vol": 0.0072,
+    "sharpe_raw_not_over_cash": 1.353,
+    "max_dd": -0.0288,
+    "worst_day": -0.0062
+   },
+   "kill_switch_events": 0,
+   "trades": 228,
+   "worst_trades": [
+    {
+     "entry": "2008-10-22",
+     "pnl_pct_equity": -0.0109
+    },
+    {
+     "entry": "2003-01-13",
+     "pnl_pct_equity": -0.0104
+    },
+    {
+     "entry": "2001-01-30",
+     "pnl_pct_equity": -0.0098
+    },
+    {
+     "entry": "1990-08-01",
+     "pnl_pct_equity": -0.0084
+    },
+    {
+     "entry": "2010-05-05",
+     "pnl_pct_equity": -0.0077
+    }
+   ]
+  },
+  "V2 implied high vs HAR, skew x1.5": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.1466,
+    "cagr": 0.0044,
+    "vol": 0.0073,
+    "sharpe_raw_not_over_cash": 0.613,
+    "max_dd": -0.0344,
+    "worst_day": -0.006
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.025,
+    "cagr": 0.0124,
+    "vol": 0.005,
+    "sharpe_raw_not_over_cash": 2.478,
+    "max_dd": -0.0042,
+    "worst_day": -0.0019
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.1563,
+    "cagr": 0.0514,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.555,
+    "max_dd": -0.0004,
+    "worst_day": -0.0004
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0438,
+    "cagr": 0.0424,
+    "vol": 0.0108,
+    "sharpe_raw_not_over_cash": 3.847,
+    "max_dd": -0.0083,
+    "worst_day": -0.0058
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3589,
+    "cagr": 0.0086,
+    "vol": 0.007,
+    "sharpe_raw_not_over_cash": 1.238,
+    "max_dd": -0.0344,
+    "worst_day": -0.006
+   },
+   "kill_switch_events": 0,
+   "trades": 228,
+   "worst_trades": [
+    {
+     "entry": "2008-10-22",
+     "pnl_pct_equity": -0.0107
+    },
+    {
+     "entry": "2003-01-13",
+     "pnl_pct_equity": -0.0103
+    },
+    {
+     "entry": "2001-01-30",
+     "pnl_pct_equity": -0.0097
+    },
+    {
+     "entry": "1990-08-01",
+     "pnl_pct_equity": -0.0085
+    },
+    {
+     "entry": "2010-05-05",
+     "pnl_pct_equity": -0.0075
+    }
+   ]
+  },
+  "V3 V2 and curve not inverted, skew x0.5": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.1125,
+    "cagr": 0.0035,
+    "vol": 0.0055,
+    "sharpe_raw_not_over_cash": 0.634,
+    "max_dd": -0.0123,
+    "worst_day": -0.0062
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0332,
+    "cagr": 0.0165,
+    "vol": 0.0078,
+    "sharpe_raw_not_over_cash": 2.111,
+    "max_dd": -0.0048,
+    "worst_day": -0.0027
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.157,
+    "cagr": 0.0516,
+    "vol": 0.0029,
+    "sharpe_raw_not_over_cash": 17.292,
+    "max_dd": -0.0005,
+    "worst_day": -0.0005
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0425,
+    "cagr": 0.0412,
+    "vol": 0.0112,
+    "sharpe_raw_not_over_cash": 3.617,
+    "max_dd": -0.0085,
+    "worst_day": -0.0058
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3299,
+    "cagr": 0.008,
+    "vol": 0.0055,
+    "sharpe_raw_not_over_cash": 1.445,
+    "max_dd": -0.0123,
+    "worst_day": -0.0062
+   },
+   "kill_switch_events": 0,
+   "trades": 105,
+   "worst_trades": [
+    {
+     "entry": "2020-02-21",
+     "pnl_pct_equity": -0.0111
+    },
+    {
+     "entry": "2009-01-29",
+     "pnl_pct_equity": -0.0104
+    },
+    {
+     "entry": "2010-05-05",
+     "pnl_pct_equity": -0.0073
+    },
+    {
+     "entry": "2008-05-30",
+     "pnl_pct_equity": -0.0072
+    },
+    {
+     "entry": "2007-10-26",
+     "pnl_pct_equity": -0.0065
+    }
+   ]
+  },
+  "V3 V2 and curve not inverted": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.1071,
+    "cagr": 0.0033,
+    "vol": 0.0053,
+    "sharpe_raw_not_over_cash": 0.626,
+    "max_dd": -0.0133,
+    "worst_day": -0.0062
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0314,
+    "cagr": 0.0156,
+    "vol": 0.0068,
+    "sharpe_raw_not_over_cash": 2.277,
+    "max_dd": -0.0045,
+    "worst_day": -0.0023
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.1574,
+    "cagr": 0.0517,
+    "vol": 0.0028,
+    "sharpe_raw_not_over_cash": 17.946,
+    "max_dd": -0.0004,
+    "worst_day": -0.0004
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.043,
+    "cagr": 0.0417,
+    "vol": 0.011,
+    "sharpe_raw_not_over_cash": 3.704,
+    "max_dd": -0.0084,
+    "worst_day": -0.0058
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3216,
+    "cagr": 0.0078,
+    "vol": 0.0053,
+    "sharpe_raw_not_over_cash": 1.475,
+    "max_dd": -0.0133,
+    "worst_day": -0.0062
+   },
+   "kill_switch_events": 0,
+   "trades": 105,
+   "worst_trades": [
+    {
+     "entry": "2020-02-21",
+     "pnl_pct_equity": -0.0111
+    },
+    {
+     "entry": "2009-01-29",
+     "pnl_pct_equity": -0.0104
+    },
+    {
+     "entry": "2010-05-05",
+     "pnl_pct_equity": -0.0073
+    },
+    {
+     "entry": "2008-05-30",
+     "pnl_pct_equity": -0.0072
+    },
+    {
+     "entry": "2007-10-26",
+     "pnl_pct_equity": -0.0065
+    }
+   ]
+  },
+  "V3 V2 and curve not inverted, skew x1.5": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.0949,
+    "cagr": 0.0029,
+    "vol": 0.0052,
+    "sharpe_raw_not_over_cash": 0.571,
+    "max_dd": -0.0142,
+    "worst_day": -0.006
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0273,
+    "cagr": 0.0136,
+    "vol": 0.0061,
+    "sharpe_raw_not_over_cash": 2.231,
+    "max_dd": -0.0044,
+    "worst_day": -0.002
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.1563,
+    "cagr": 0.0514,
+    "vol": 0.0027,
+    "sharpe_raw_not_over_cash": 18.555,
+    "max_dd": -0.0004,
+    "worst_day": -0.0004
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0428,
+    "cagr": 0.0415,
+    "vol": 0.0108,
+    "sharpe_raw_not_over_cash": 3.766,
+    "max_dd": -0.0083,
+    "worst_day": -0.0058
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.3006,
+    "cagr": 0.0074,
+    "vol": 0.0051,
+    "sharpe_raw_not_over_cash": 1.435,
+    "max_dd": -0.0142,
+    "worst_day": -0.006
+   },
+   "kill_switch_events": 0,
+   "trades": 105,
+   "worst_trades": [
+    {
+     "entry": "2020-02-21",
+     "pnl_pct_equity": -0.011
+    },
+    {
+     "entry": "2009-01-29",
+     "pnl_pct_equity": -0.0104
+    },
+    {
+     "entry": "2010-05-05",
+     "pnl_pct_equity": -0.0073
+    },
+    {
+     "entry": "2008-05-30",
+     "pnl_pct_equity": -0.0072
+    },
+    {
+     "entry": "2007-10-26",
+     "pnl_pct_equity": -0.0065
+    }
+   ]
+  },
+  "naked put, same contracts (illustration)": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.4406,
+    "cagr": 0.0119,
+    "vol": 0.0183,
+    "sharpe_raw_not_over_cash": 0.656,
+    "max_dd": -0.0635,
+    "worst_day": -0.0222
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.043,
+    "cagr": 0.0213,
+    "vol": 0.0153,
+    "sharpe_raw_not_over_cash": 1.39,
+    "max_dd": -0.0122,
+    "worst_day": -0.0057
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.1862,
+    "cagr": 0.0607,
+    "vol": 0.0131,
+    "sharpe_raw_not_over_cash": 4.51,
+    "max_dd": -0.0154,
+    "worst_day": -0.0092
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.0539,
+    "cagr": 0.0522,
+    "vol": 0.0122,
+    "sharpe_raw_not_over_cash": 4.172,
+    "max_dd": -0.0086,
+    "worst_day": -0.0054
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.7822,
+    "cagr": 0.0163,
+    "vol": 0.0178,
+    "sharpe_raw_not_over_cash": 0.918,
+    "max_dd": -0.0635,
+    "worst_day": -0.0222
+   },
+   "kill_switch_events": 1,
+   "trades": 435,
+   "worst_trades": [
+    {
+     "entry": "2020-03-04",
+     "pnl_pct_equity": -0.0449
+    },
+    {
+     "entry": "2008-09-30",
+     "pnl_pct_equity": -0.0304
+    },
+    {
+     "entry": "2008-08-29",
+     "pnl_pct_equity": -0.0223
+    },
+    {
+     "entry": "2001-08-16",
+     "pnl_pct_equity": -0.016
+    },
+    {
+     "entry": "2022-04-11",
+     "pnl_pct_equity": -0.0155
+    }
+   ]
+  },
+  "cash-secured put on the whole account (illustration)": {
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 2.9007,
+    "cagr": 0.0451,
+    "vol": 0.0906,
+    "sharpe_raw_not_over_cash": 0.533,
+    "max_dd": -0.281,
+    "worst_day": -0.1089
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.16,
+    "cagr": 0.0772,
+    "vol": 0.0714,
+    "sharpe_raw_not_over_cash": 1.077,
+    "max_dd": -0.057,
+    "worst_day": -0.0263
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.3549,
+    "cagr": 0.1105,
+    "vol": 0.0639,
+    "sharpe_raw_not_over_cash": 1.674,
+    "max_dd": -0.0781,
+    "worst_day": -0.0453
+   },
+   "replay Dec 2025 on": {
+    "days": 260,
+    "total": 0.1147,
+    "cagr": 0.111,
+    "vol": 0.0591,
+    "sharpe_raw_not_over_cash": 1.81,
+    "max_dd": -0.0448,
+    "worst_day": -0.0271
+   },
+   "1990-2025": {
+    "days": 9004,
+    "total": 5.1308,
+    "cagr": 0.0521,
+    "vol": 0.0877,
+    "sharpe_raw_not_over_cash": 0.623,
+    "max_dd": -0.281,
+    "worst_day": -0.1089
+   },
+   "kill_switch_events": 67,
+   "trades": 435,
+   "worst_trades": [
+    {
+     "entry": "2020-03-04",
+     "pnl_pct_equity": -0.5568
+    },
+    {
+     "entry": "2008-09-30",
+     "pnl_pct_equity": -0.2675
+    },
+    {
+     "entry": "2008-08-29",
+     "pnl_pct_equity": -0.221
+    },
+    {
+     "entry": "2022-04-11",
+     "pnl_pct_equity": -0.214
+    },
+    {
+     "entry": "2011-07-12",
+     "pnl_pct_equity": -0.1422
+    }
+   ]
+  }
+ },
+ "evaluation": {
+  "strategy": {
+   "total_return": 0.319458,
+   "cagr": 0.015121,
+   "volatility": 0.008264,
+   "sharpe": 0.318988,
+   "sharpe_se": 0.243273,
+   "worst_fall": -0.022836
+  },
+  "benchmark": {
+   "total_return": 5.295964,
+   "cagr": 0.104733,
+   "volatility": 0.199429,
+   "sharpe": 0.533054,
+   "sharpe_se": 0.233185,
+   "worst_fall": -0.551894
+  },
+  "excess": {
+   "total_return": -4.976506,
+   "cagr": -0.089613,
+   "sharpe_diff": -0.214066,
+   "mean_diff_p": 0.996502
+  },
+  "deflated_sharpe": {
+   "family": {
+    "trials": 3,
+    "value": 0.676678
+   },
+   "global": {
+    "trials": 665,
+    "value": 0.033924
+   }
+  },
+  "split": {
+   "bounds": {
+    "dev": [
+     "2007-06-01",
+     "2020-12-31"
+    ],
+    "validation": [
+     "2021-01-11",
+     "2022-12-30"
+    ],
+    "test": [
+     "2023-01-10",
+     "2025-11-28"
+    ]
+   },
+   "purged_and_embargoed": 10,
+   "development": {
+    "days": 3422,
+    "first": "2007-06-01",
+    "last": "2020-12-31",
+    "strategy_return": 0.12137,
+    "benchmark_return": 2.224857,
+    "strategy_sharpe": 0.280071,
+    "benchmark_sharpe": 0.484983
+   },
+   "validation": {
+    "days": 498,
+    "first": "2021-01-11",
+    "last": "2022-12-30",
+    "strategy_return": 0.023802,
+    "benchmark_return": 0.03293,
+    "strategy_sharpe": 0.70829,
+    "benchmark_sharpe": 0.147657
+   },
+   "holdout": {
+    "days": 725,
+    "first": "2023-01-10",
+    "last": "2025-11-28",
+    "strategy_return": 0.147872,
+    "benchmark_return": 0.827549,
+    "strategy_sharpe": 0.14118,
+    "benchmark_sharpe": 1.126868
+   },
+   "out_of_sample": {
+    "days": 1223,
+    "first": "2021-01-11",
+    "last": "2025-11-28",
+    "strategy_return": 0.175194,
+    "benchmark_return": 0.887729,
+    "strategy_sharpe": 0.411756,
+    "benchmark_sharpe": 0.668127
+   },
+   "sharpe_kept_out_of_sample": 1.470181
+  },
+  "cost_sensitivity": {
+   "days_with_cost": 109,
+   "stated_cost_total": 0.002399,
+   "multiples": {
+    "0x": {
+     "sharpe": 0.337999,
+     "total_return": 0.322627,
+     "cagr": 0.015252,
+     "worst_fall": -0.022769
+    },
+    "1x": {
+     "sharpe": 0.318988,
+     "total_return": 0.319458,
+     "cagr": 0.015121,
+     "worst_fall": -0.022836
+    },
+    "2x": {
+     "sharpe": 0.299954,
+     "total_return": 0.316297,
+     "cagr": 0.014989,
+     "worst_fall": -0.022904
+    },
+    "3x": {
+     "sharpe": 0.280901,
+     "total_return": 0.313144,
+     "cagr": 0.014857,
+     "worst_fall": -0.022971
+    }
+   }
+  },
+  "pbo": {
+   "pbo": 0.84127,
+   "combinations": 252,
+   "blocks": 10,
+   "variants": 3,
+   "days_used": 4650,
+   "median_logit": 0.0,
+   "best_in_sample_lost_out_of_sample": 0.0
+  },
+  "calendar_years": {
+   "years": {
+    "2007": {
+     "days": 148,
+     "strategy_return": 0.028006,
+     "benchmark_return": -0.032613,
+     "strategy_sharpe": 0.716709
+    },
+    "2008": {
+     "days": 253,
+     "strategy_return": 0.003758,
+     "benchmark_return": -0.36795,
+     "strategy_sharpe": -0.675781
+    },
+    "2009": {
+     "days": 252,
+     "strategy_return": 0.001571,
+     "benchmark_return": 0.263517,
+     "strategy_sharpe": -0.09606
+    },
+    "2010": {
+     "days": 252,
+     "strategy_return": 0.006491,
+     "benchmark_return": 0.150562,
+     "strategy_sharpe": 0.836259
+    },
+    "2011": {
+     "days": 252,
+     "strategy_return": 0.000226,
+     "benchmark_return": 0.01895,
+     "strategy_sharpe": 0.073256
+    },
+    "2012": {
+     "days": 250,
+     "strategy_return": 0.006351,
+     "benchmark_return": 0.159903,
+     "strategy_sharpe": 1.941824
+    },
+    "2013": {
+     "days": 252,
+     "strategy_return": 0.001679,
+     "benchmark_return": 0.323078,
+     "strategy_sharpe": 1.824344
+    },
+    "2014": {
+     "days": 252,
+     "strategy_return": 0.000657,
+     "benchmark_return": 0.134639,
+     "strategy_sharpe": 1.972578
+    },
+    "2015": {
+     "days": 252,
+     "strategy_return": -0.000268,
+     "benchmark_return": 0.012343,
+     "strategy_sharpe": 0.992231
+    },
+    "2016": {
+     "days": 252,
+     "strategy_return": 0.003708,
+     "benchmark_return": 0.119979,
+     "strategy_sharpe": 0.841332
+    },
+    "2017": {
+     "days": 251,
+     "strategy_return": 0.007773,
+     "benchmark_return": 0.217053,
+     "strategy_sharpe": 0.716449
+    },
+    "2018": {
+     "days": 251,
+     "strategy_return": 0.020508,
+     "benchmark_return": -0.045689,
+     "strategy_sharpe": 1.082525
+    },
+    "2019": {
+     "days": 252,
+     "strategy_return": 0.021174,
+     "benchmark_return": 0.312238,
+     "strategy_sharpe": 2.581583
+    },
+    "2020": {
+     "days": 253,
+     "strategy_return": 0.013915,
+     "benchmark_return": 0.183316,
+     "strategy_sharpe": 2.515266
+    },
+    "2021": {
+     "days": 252,
+     "strategy_return": 0.006869,
+     "benchmark_return": 0.287288,
+     "strategy_sharpe": 2.122731
+    },
+    "2022": {
+     "days": 251,
+     "strategy_return": 0.017128,
+     "benchmark_return": -0.181754,
+     "strategy_sharpe": 0.312531
+    },
+    "2023": {
+     "days": 250,
+     "strategy_return": 0.055775,
+     "benchmark_return": 0.261758,
+     "strategy_sharpe": 2.806064
+    },
+    "2024": {
+     "days": 252,
+     "strategy_return": 0.054056,
+     "benchmark_return": 0.248865,
+     "strategy_sharpe": 2.327237
+    },
+    "2025": {
+     "days": 228,
+     "strategy_return": 0.032434,
+     "benchmark_return": 0.176253,
+     "strategy_sharpe": -0.627701
+    }
+   },
+   "positive_years": 18,
+   "worst_year": {
+    "year": "2015",
+    "return": -0.000268
+   }
+  },
+  "trial_counts": {
+   "total": 665,
+   "research_index": 319,
+   "evidence_registry": 346,
+   "by_unit": null,
+   "complete": true,
+   "problems": []
+  },
+  "missing": []
+ },
+ "variants_eval": {
+  "V1 always": {
+   "days": 4655,
+   "total": 0.3396,
+   "cagr": 0.016,
+   "vol": 0.01,
+   "sharpe_raw_not_over_cash": 1.586,
+   "max_dd": -0.0318,
+   "worst_day": -0.009
+  },
+  "V2 implied high vs HAR": {
+   "days": 4655,
+   "total": 0.3195,
+   "cagr": 0.0151,
+   "vol": 0.0083,
+   "sharpe_raw_not_over_cash": 1.82,
+   "max_dd": -0.0228,
+   "worst_day": -0.009
+  },
+  "V3 V2 and curve not inverted": {
+   "days": 4655,
+   "total": 0.2966,
+   "cagr": 0.0142,
+   "vol": 0.0073,
+   "sharpe_raw_not_over_cash": 1.923,
+   "max_dd": -0.0215,
+   "worst_day": -0.0051
+  }
+ },
+ "series": [
+  {
+   "date": "1990-01-31",
+   "iv": 0.2536,
+   "rv": 0.1141
+  },
+  {
+   "date": "1990-02-28",
+   "iv": 0.2199,
+   "rv": 0.1108
+  },
+  {
+   "date": "1990-03-30",
+   "iv": 0.1973,
+   "rv": 0.1089
+  },
+  {
+   "date": "1990-04-30",
+   "iv": 0.1952,
+   "rv": 0.1268
+  },
+  {
+   "date": "1990-05-31",
+   "iv": 0.1737,
+   "rv": 0.1275
+  },
+  {
+   "date": "1990-06-29",
+   "iv": 0.155,
+   "rv": 0.1251
+  },
+  {
+   "date": "1990-07-31",
+   "iv": 0.2111,
+   "rv": 0.2558
+  },
+  {
+   "date": "1990-08-31",
+   "iv": 0.299,
+   "rv": 0.184
+  },
+  {
+   "date": "1990-09-28",
+   "iv": 0.2911,
+   "rv": 0.2305
+  },
+  {
+   "date": "1990-10-31",
+   "iv": 0.3004,
+   "rv": 0.1705
+  },
+  {
+   "date": "1990-11-30",
+   "iv": 0.2216,
+   "rv": 0.1052
+  },
+  {
+   "date": "1990-12-31",
+   "iv": 0.2638,
+   "rv": 0.1918
+  },
+  {
+   "date": "1991-01-31",
+   "iv": 0.2091,
+   "rv": 0.1731
+  },
+  {
+   "date": "1991-02-28",
+   "iv": 0.2123,
+   "rv": 0.133
+  },
+  {
+   "date": "1991-03-28",
+   "iv": 0.1688,
+   "rv": 0.1566
+  },
+  {
+   "date": "1991-04-30",
+   "iv": 0.1824,
+   "rv": 0.1357
+  },
+  {
+   "date": "1991-05-31",
+   "iv": 0.1593,
+   "rv": 0.1348
+  },
+  {
+   "date": "1991-06-28",
+   "iv": 0.1955,
+   "rv": 0.1143
+  },
+  {
+   "date": "1991-07-31",
+   "iv": 0.1518,
+   "rv": 0.1555
+  },
+  {
+   "date": "1991-08-30",
+   "iv": 0.1446,
+   "rv": 0.0766
+  },
+  {
+   "date": "1991-09-30",
+   "iv": 0.1585,
+   "rv": 0.1152
+  },
+  {
+   "date": "1991-10-31",
+   "iv": 0.1548,
+   "rv": 0.1686
+  },
+  {
+   "date": "1991-11-29",
+   "iv": 0.2026,
+   "rv": 0.1555
+  },
+  {
+   "date": "1991-12-31",
+   "iv": 0.1931,
+   "rv": 0.0993
+  },
+  {
+   "date": "1992-01-31",
+   "iv": 0.174,
+   "rv": 0.1047
+  },
+  {
+   "date": "1992-02-28",
+   "iv": 0.1668,
+   "rv": 0.075
+  },
+  {
+   "date": "1992-03-31",
+   "iv": 0.1618,
+   "rv": 0.1411
+  },
+  {
+   "date": "1992-04-30",
+   "iv": 0.1553,
+   "rv": 0.0923
+  },
+  {
+   "date": "1992-05-29",
+   "iv": 0.1386,
+   "rv": 0.0949
+  },
+  {
+   "date": "1992-06-30",
+   "iv": 0.1335,
+   "rv": 0.1035
+  },
+  {
+   "date": "1992-07-31",
+   "iv": 0.1317,
+   "rv": 0.0667
+  },
+  {
+   "date": "1992-08-31",
+   "iv": 0.1358,
+   "rv": 0.1024
+  },
+  {
+   "date": "1992-09-30",
+   "iv": 0.1428,
+   "rv": 0.105
+  },
+  {
+   "date": "1992-10-30",
+   "iv": 0.1615,
+   "rv": 0.0781
+  },
+  {
+   "date": "1992-11-30",
+   "iv": 0.1301,
+   "rv": 0.0708
+  },
+  {
+   "date": "1992-12-31",
+   "iv": 0.1257,
+   "rv": 0.071
+  },
+  {
+   "date": "1993-01-29",
+   "iv": 0.1242,
+   "rv": 0.1269
+  },
+  {
+   "date": "1993-02-26",
+   "iv": 0.1316,
+   "rv": 0.1089
+  },
+  {
+   "date": "1993-03-31",
+   "iv": 0.1253,
+   "rv": 0.1101
+  },
+  {
+   "date": "1993-04-30",
+   "iv": 0.1242,
+   "rv": 0.1027
+  },
+  {
+   "date": "1993-05-28",
+   "iv": 0.1347,
+   "rv": 0.083
+  },
+  {
+   "date": "1993-06-30",
+   "iv": 0.1126,
+   "rv": 0.0854
+  },
+  {
+   "date": "1993-07-30",
+   "iv": 0.1173,
+   "rv": 0.0566
+  },
+  {
+   "date": "1993-08-31",
+   "iv": 0.1185,
+   "rv": 0.0751
+  },
+  {
+   "date": "1993-09-30",
+   "iv": 0.1299,
+   "rv": 0.0612
+  },
+  {
+   "date": "1993-10-29",
+   "iv": 0.1146,
+   "rv": 0.0834
+  },
+  {
+   "date": "1993-11-30",
+   "iv": 0.1376,
+   "rv": 0.0545
+  },
+  {
+   "date": "1993-12-31",
+   "iv": 0.1166,
+   "rv": 0.0711
+  },
+  {
+   "date": "1994-01-31",
+   "iv": 0.1063,
+   "rv": 0.1136
+  },
+  {
+   "date": "1994-02-28",
+   "iv": 0.1487,
+   "rv": 0.0892
+  },
+  {
+   "date": "1994-03-31",
+   "iv": 0.2045,
+   "rv": 0.1289
+  },
+  {
+   "date": "1994-04-29",
+   "iv": 0.1377,
+   "rv": 0.0949
+  },
+  {
+   "date": "1994-05-31",
+   "iv": 0.1303,
+   "rv": 0.0945
+  },
+  {
+   "date": "1994-06-30",
+   "iv": 0.1497,
+   "rv": 0.0659
+  },
+  {
+   "date": "1994-07-29",
+   "iv": 0.1113,
+   "rv": 0.0808
+  },
+  {
+   "date": "1994-08-31",
+   "iv": 0.1197,
+   "rv": 0.0984
+  },
+  {
+   "date": "1994-09-30",
+   "iv": 0.1428,
+   "rv": 0.1177
+  },
+  {
+   "date": "1994-10-31",
+   "iv": 0.1456,
+   "rv": 0.1006
+  },
+  {
+   "date": "1994-11-30",
+   "iv": 0.1595,
+   "rv": 0.092
+  },
+  {
+   "date": "1994-12-30",
+   "iv": 0.132,
+   "rv": 0.0588
+  },
+  {
+   "date": "1995-01-31",
+   "iv": 0.1196,
+   "rv": 0.0757
+  },
+  {
+   "date": "1995-02-28",
+   "iv": 0.1175,
+   "rv": 0.075
+  },
+  {
+   "date": "1995-03-31",
+   "iv": 0.1337,
+   "rv": 0.0556
+  },
+  {
+   "date": "1995-04-28",
+   "iv": 0.1175,
+   "rv": 0.089
+  },
+  {
+   "date": "1995-05-31",
+   "iv": 0.1285,
+   "rv": 0.0911
+  },
+  {
+   "date": "1995-06-30",
+   "iv": 0.1138,
+   "rv": 0.0974
+  },
+  {
+   "date": "1995-07-31",
+   "iv": 0.1349,
+   "rv": 0.0491
+  },
+  {
+   "date": "1995-08-31",
+   "iv": 0.1152,
+   "rv": 0.0693
+  },
+  {
+   "date": "1995-09-29",
+   "iv": 0.1274,
+   "rv": 0.0758
+  },
+  {
+   "date": "1995-10-31",
+   "iv": 0.1383,
+   "rv": 0.0807
+  },
+  {
+   "date": "1995-11-30",
+   "iv": 0.1158,
+   "rv": 0.103
+  },
+  {
+   "date": "1995-12-29",
+   "iv": 0.1252,
+   "rv": 0.1249
+  },
+  {
+   "date": "1996-01-31",
+   "iv": 0.1253,
+   "rv": 0.125
+  },
+  {
+   "date": "1996-02-29",
+   "iv": 0.1704,
+   "rv": 0.1455
+  },
+  {
+   "date": "1996-03-29",
+   "iv": 0.1888,
+   "rv": 0.1088
+  },
+  {
+   "date": "1996-04-30",
+   "iv": 0.1583,
+   "rv": 0.1154
+  },
+  {
+   "date": "1996-05-31",
+   "iv": 0.1607,
+   "rv": 0.0739
+  },
+  {
+   "date": "1996-06-28",
+   "iv": 0.1368,
+   "rv": 0.1672
+  },
+  {
+   "date": "1996-07-31",
+   "iv": 0.1946,
+   "rv": 0.1119
+  },
+  {
+   "date": "1996-08-30",
+   "iv": 0.1701,
+   "rv": 0.0908
+  },
+  {
+   "date": "1996-09-30",
+   "iv": 0.1695,
+   "rv": 0.0822
+  },
+  {
+   "date": "1996-10-31",
+   "iv": 0.1811,
+   "rv": 0.0915
+  },
+  {
+   "date": "1996-11-29",
+   "iv": 0.1714,
+   "rv": 0.1433
+  },
+  {
+   "date": "1996-12-31",
+   "iv": 0.2092,
+   "rv": 0.127
+  },
+  {
+   "date": "1997-01-31",
+   "iv": 0.1947,
+   "rv": 0.1356
+  },
+  {
+   "date": "1997-02-28",
+   "iv": 0.211,
+   "rv": 0.1563
+  },
+  {
+   "date": "1997-03-31",
+   "iv": 0.2214,
+   "rv": 0.1869
+  },
+  {
+   "date": "1997-04-30",
+   "iv": 0.2006,
+   "rv": 0.1547
+  },
+  {
+   "date": "1997-05-30",
+   "iv": 0.1919,
+   "rv": 0.1536
+  },
+  {
+   "date": "1997-06-30",
+   "iv": 0.2153,
+   "rv": 0.1546
+  },
+  {
+   "date": "1997-07-31",
+   "iv": 0.2148,
+   "rv": 0.1728
+  },
+  {
+   "date": "1997-08-29",
+   "iv": 0.2476,
+   "rv": 0.1759
+  },
+  {
+   "date": "1997-09-30",
+   "iv": 0.2291,
+   "rv": 0.3314
+  },
+  {
+   "date": "1997-10-31",
+   "iv": 0.3509,
+   "rv": 0.1915
+  },
+  {
+   "date": "1997-11-28",
+   "iv": 0.2743,
+   "rv": 0.1638
+  },
+  {
+   "date": "1997-12-31",
+   "iv": 0.2401,
+   "rv": 0.1876
+  },
+  {
+   "date": "1998-01-30",
+   "iv": 0.2147,
+   "rv": 0.1128
+  },
+  {
+   "date": "1998-02-27",
+   "iv": 0.1855,
+   "rv": 0.1133
+  },
+  {
+   "date": "1998-03-31",
+   "iv": 0.2422,
+   "rv": 0.1393
+  },
+  {
+   "date": "1998-04-30",
+   "iv": 0.2118,
+   "rv": 0.1074
+  },
+  {
+   "date": "1998-05-29",
+   "iv": 0.2132,
+   "rv": 0.1578
+  },
+  {
+   "date": "1998-06-30",
+   "iv": 0.1971,
+   "rv": 0.1492
+  },
+  {
+   "date": "1998-07-31",
+   "iv": 0.248,
+   "rv": 0.3424
+  },
+  {
+   "date": "1998-08-31",
+   "iv": 0.4428,
+   "rv": 0.3428
+  },
+  {
+   "date": "1998-09-30",
+   "iv": 0.4095,
+   "rv": 0.2442
+  },
+  {
+   "date": "1998-10-30",
+   "iv": 0.2805,
+   "rv": 0.1563
+  },
+  {
+   "date": "1998-11-30",
+   "iv": 0.2601,
+   "rv": 0.1979
+  },
+  {
+   "date": "1998-12-31",
+   "iv": 0.2442,
+   "rv": 0.2025
+  },
+  {
+   "date": "1999-01-29",
+   "iv": 0.2625,
+   "rv": 0.2066
+  },
+  {
+   "date": "1999-02-26",
+   "iv": 0.2788,
+   "rv": 0.1906
+  },
+  {
+   "date": "1999-03-31",
+   "iv": 0.2326,
+   "rv": 0.1804
+  },
+  {
+   "date": "1999-04-30",
+   "iv": 0.2507,
+   "rv": 0.194
+  },
+  {
+   "date": "1999-05-28",
+   "iv": 0.2539,
+   "rv": 0.1603
+  },
+  {
+   "date": "1999-06-30",
+   "iv": 0.2109,
+   "rv": 0.1398
+  },
+  {
+   "date": "1999-07-30",
+   "iv": 0.2464,
+   "rv": 0.1804
+  },
+  {
+   "date": "1999-08-31",
+   "iv": 0.2445,
+   "rv": 0.1801
+  },
+  {
+   "date": "1999-09-30",
+   "iv": 0.2541,
+   "rv": 0.241
+  },
+  {
+   "date": "1999-10-29",
+   "iv": 0.222,
+   "rv": 0.1273
+  },
+  {
+   "date": "1999-11-30",
+   "iv": 0.2418,
+   "rv": 0.1164
+  },
+  {
+   "date": "1999-12-31",
+   "iv": 0.2464,
+   "rv": 0.2542
+  },
+  {
+   "date": "2000-01-31",
+   "iv": 0.2495,
+   "rv": 0.1938
+  },
+  {
+   "date": "2000-02-29",
+   "iv": 0.2337,
+   "rv": 0.275
+  },
+  {
+   "date": "2000-03-31",
+   "iv": 0.2411,
+   "rv": 0.3179
+  },
+  {
+   "date": "2000-04-28",
+   "iv": 0.262,
+   "rv": 0.249
+  },
+  {
+   "date": "2000-05-31",
+   "iv": 0.2365,
+   "rv": 0.1652
+  },
+  {
+   "date": "2000-06-30",
+   "iv": 0.1954,
+   "rv": 0.1589
+  },
+  {
+   "date": "2000-07-31",
+   "iv": 0.2074,
+   "rv": 0.1044
+  },
+  {
+   "date": "2000-08-31",
+   "iv": 0.1684,
+   "rv": 0.1385
+  },
+  {
+   "date": "2000-09-29",
+   "iv": 0.2057,
+   "rv": 0.2463
+  },
+  {
+   "date": "2000-10-31",
+   "iv": 0.2363,
+   "rv": 0.199
+  },
+  {
+   "date": "2000-11-30",
+   "iv": 0.2965,
+   "rv": 0.2701
+  },
+  {
+   "date": "2000-12-29",
+   "iv": 0.2685,
+   "rv": 0.2413
+  },
+  {
+   "date": "2001-01-31",
+   "iv": 0.2202,
+   "rv": 0.1762
+  },
+  {
+   "date": "2001-02-28",
+   "iv": 0.2835,
+   "rv": 0.2929
+  },
+  {
+   "date": "2001-03-30",
+   "iv": 0.2864,
+   "rv": 0.2999
+  },
+  {
+   "date": "2001-04-30",
+   "iv": 0.2548,
+   "rv": 0.1725
+  },
+  {
+   "date": "2001-05-31",
+   "iv": 0.2264,
+   "rv": 0.1347
+  },
+  {
+   "date": "2001-06-29",
+   "iv": 0.1906,
+   "rv": 0.1868
+  },
+  {
+   "date": "2001-07-31",
+   "iv": 0.2162,
+   "rv": 0.152
+  },
+  {
+   "date": "2001-08-31",
+   "iv": 0.2492,
+   "rv": 0.308
+  },
+  {
+   "date": "2001-09-28",
+   "iv": 0.3193,
+   "rv": 0.188
+  },
+  {
+   "date": "2001-10-31",
+   "iv": 0.3356,
+   "rv": 0.1613
+  },
+  {
+   "date": "2001-11-30",
+   "iv": 0.2384,
+   "rv": 0.148
+  },
+  {
+   "date": "2001-12-31",
+   "iv": 0.238,
+   "rv": 0.1627
+  },
+  {
+   "date": "2002-01-31",
+   "iv": 0.2109,
+   "rv": 0.2036
+  },
+  {
+   "date": "2002-02-28",
+   "iv": 0.2159,
+   "rv": 0.1549
+  },
+  {
+   "date": "2002-03-28",
+   "iv": 0.174,
+   "rv": 0.163
+  },
+  {
+   "date": "2002-04-30",
+   "iv": 0.2191,
+   "rv": 0.2205
+  },
+  {
+   "date": "2002-05-31",
+   "iv": 0.1998,
+   "rv": 0.2243
+  },
+  {
+   "date": "2002-06-28",
+   "iv": 0.254,
+   "rv": 0.4256
+  },
+  {
+   "date": "2002-07-31",
+   "iv": 0.3203,
+   "rv": 0.3353
+  },
+  {
+   "date": "2002-08-30",
+   "iv": 0.3264,
+   "rv": 0.3295
+  },
+  {
+   "date": "2002-09-30",
+   "iv": 0.3969,
+   "rv": 0.3674
+  },
+  {
+   "date": "2002-10-31",
+   "iv": 0.3114,
+   "rv": 0.2304
+  },
+  {
+   "date": "2002-11-29",
+   "iv": 0.275,
+   "rv": 0.1783
+  },
+  {
+   "date": "2002-12-31",
+   "iv": 0.2862,
+   "rv": 0.2489
+  },
+  {
+   "date": "2003-01-31",
+   "iv": 0.3117,
+   "rv": 0.1851
+  },
+  {
+   "date": "2003-02-28",
+   "iv": 0.2963,
+   "rv": 0.2708
+  },
+  {
+   "date": "2003-03-31",
+   "iv": 0.2915,
+   "rv": 0.1906
+  },
+  {
+   "date": "2003-04-30",
+   "iv": 0.2121,
+   "rv": 0.1634
+  },
+  {
+   "date": "2003-05-30",
+   "iv": 0.1947,
+   "rv": 0.1545
+  },
+  {
+   "date": "2003-06-30",
+   "iv": 0.1952,
+   "rv": 0.1561
+  },
+  {
+   "date": "2003-07-31",
+   "iv": 0.1949,
+   "rv": 0.108
+  },
+  {
+   "date": "2003-08-29",
+   "iv": 0.1863,
+   "rv": 0.1499
+  },
+  {
+   "date": "2003-09-30",
+   "iv": 0.2272,
+   "rv": 0.1288
+  },
+  {
+   "date": "2003-10-31",
+   "iv": 0.161,
+   "rv": 0.1123
+  },
+  {
+   "date": "2003-11-28",
+   "iv": 0.1632,
+   "rv": 0.103
+  },
+  {
+   "date": "2003-12-31",
+   "iv": 0.1831,
+   "rv": 0.1091
+  },
+  {
+   "date": "2004-01-30",
+   "iv": 0.1663,
+   "rv": 0.0939
+  },
+  {
+   "date": "2004-02-27",
+   "iv": 0.1455,
+   "rv": 0.1537
+  },
+  {
+   "date": "2004-03-31",
+   "iv": 0.1674,
+   "rv": 0.1218
+  },
+  {
+   "date": "2004-04-30",
+   "iv": 0.1719,
+   "rv": 0.1083
+  },
+  {
+   "date": "2004-05-28",
+   "iv": 0.155,
+   "rv": 0.096
+  },
+  {
+   "date": "2004-06-30",
+   "iv": 0.1434,
+   "rv": 0.0968
+  },
+  {
+   "date": "2004-07-30",
+   "iv": 0.1532,
+   "rv": 0.1307
+  },
+  {
+   "date": "2004-08-31",
+   "iv": 0.1529,
+   "rv": 0.0921
+  },
+  {
+   "date": "2004-09-30",
+   "iv": 0.1334,
+   "rv": 0.1213
+  },
+  {
+   "date": "2004-10-29",
+   "iv": 0.1627,
+   "rv": 0.1011
+  },
+  {
+   "date": "2004-11-30",
+   "iv": 0.1324,
+   "rv": 0.0931
+  },
+  {
+   "date": "2004-12-31",
+   "iv": 0.1329,
+   "rv": 0.1023
+  },
+  {
+   "date": "2005-01-31",
+   "iv": 0.1282,
+   "rv": 0.102
+  },
+  {
+   "date": "2005-02-28",
+   "iv": 0.1208,
+   "rv": 0.1016
+  },
+  {
+   "date": "2005-03-31",
+   "iv": 0.1402,
+   "rv": 0.148
+  },
+  {
+   "date": "2005-04-29",
+   "iv": 0.1531,
+   "rv": 0.1014
+  },
+  {
+   "date": "2005-05-31",
+   "iv": 0.1329,
+   "rv": 0.0768
+  },
+  {
+   "date": "2005-06-30",
+   "iv": 0.1204,
+   "rv": 0.0882
+  },
+  {
+   "date": "2005-07-29",
+   "iv": 0.1157,
+   "rv": 0.0842
+  },
+  {
+   "date": "2005-08-31",
+   "iv": 0.126,
+   "rv": 0.0889
+  },
+  {
+   "date": "2005-09-30",
+   "iv": 0.1192,
+   "rv": 0.1476
+  },
+  {
+   "date": "2005-10-31",
+   "iv": 0.1532,
+   "rv": 0.0803
+  },
+  {
+   "date": "2005-11-30",
+   "iv": 0.1206,
+   "rv": 0.072
+  },
+  {
+   "date": "2005-12-30",
+   "iv": 0.1207,
+   "rv": 0.1084
+  },
+  {
+   "date": "2006-01-31",
+   "iv": 0.1295,
+   "rv": 0.0929
+  },
+  {
+   "date": "2006-02-28",
+   "iv": 0.1234,
+   "rv": 0.079
+  },
+  {
+   "date": "2006-03-31",
+   "iv": 0.1139,
+   "rv": 0.0878
+  },
+  {
+   "date": "2006-04-28",
+   "iv": 0.1159,
+   "rv": 0.1247
+  },
+  {
+   "date": "2006-05-31",
+   "iv": 0.1644,
+   "rv": 0.1582
+  },
+  {
+   "date": "2006-06-30",
+   "iv": 0.1308,
+   "rv": 0.1325
+  },
+  {
+   "date": "2006-07-31",
+   "iv": 0.1495,
+   "rv": 0.0742
+  },
+  {
+   "date": "2006-08-31",
+   "iv": 0.1231,
+   "rv": 0.0796
+  },
+  {
+   "date": "2006-09-29",
+   "iv": 0.1198,
+   "rv": 0.0733
+  },
+  {
+   "date": "2006-10-31",
+   "iv": 0.111,
+   "rv": 0.0842
+  },
+  {
+   "date": "2006-11-30",
+   "iv": 0.1091,
+   "rv": 0.0655
+  },
+  {
+   "date": "2006-12-29",
+   "iv": 0.1156,
+   "rv": 0.0758
+  },
+  {
+   "date": "2007-01-31",
+   "iv": 0.1042,
+   "rv": 0.141
+  },
+  {
+   "date": "2007-02-28",
+   "iv": 0.1542,
+   "rv": 0.138
+  },
+  {
+   "date": "2007-03-30",
+   "iv": 0.1464,
+   "rv": 0.0837
+  },
+  {
+   "date": "2007-04-30",
+   "iv": 0.1422,
+   "rv": 0.0915
+  },
+  {
+   "date": "2007-05-31",
+   "iv": 0.1305,
+   "rv": 0.1332
+  },
+  {
+   "date": "2007-06-29",
+   "iv": 0.1623,
+   "rv": 0.1714
+  },
+  {
+   "date": "2007-07-31",
+   "iv": 0.2352,
+   "rv": 0.2453
+  },
+  {
+   "date": "2007-08-31",
+   "iv": 0.2338,
+   "rv": 0.1557
+  },
+  {
+   "date": "2007-09-28",
+   "iv": 0.18,
+   "rv": 0.1345
+  },
+  {
+   "date": "2007-10-31",
+   "iv": 0.1853,
+   "rv": 0.2605
+  },
+  {
+   "date": "2007-11-30",
+   "iv": 0.2287,
+   "rv": 0.1757
+  },
+  {
+   "date": "2007-12-31",
+   "iv": 0.225,
+   "rv": 0.242
+  },
+  {
+   "date": "2008-01-31",
+   "iv": 0.262,
+   "rv": 0.1983
+  },
+  {
+   "date": "2008-02-29",
+   "iv": 0.2654,
+   "rv": 0.2997
+  },
+  {
+   "date": "2008-03-31",
+   "iv": 0.2561,
+   "rv": 0.1845
+  },
+  {
+   "date": "2008-04-30",
+   "iv": 0.2079,
+   "rv": 0.1405
+  },
+  {
+   "date": "2008-05-30",
+   "iv": 0.1783,
+   "rv": 0.2045
+  },
+  {
+   "date": "2008-06-30",
+   "iv": 0.2395,
+   "rv": 0.227
+  },
+  {
+   "date": "2008-07-31",
+   "iv": 0.2294,
+   "rv": 0.2028
+  },
+  {
+   "date": "2008-08-29",
+   "iv": 0.2065,
+   "rv": 0.5431
+  },
+  {
+   "date": "2008-09-30",
+   "iv": 0.3939,
+   "rv": 0.8228
+  },
+  {
+   "date": "2008-10-31",
+   "iv": 0.5989,
+   "rv": 0.7486
+  },
+  {
+   "date": "2008-11-28",
+   "iv": 0.5528,
+   "rv": 0.495
+  },
+  {
+   "date": "2008-12-31",
+   "iv": 0.4,
+   "rv": 0.3813
+  },
+  {
+   "date": "2009-01-30",
+   "iv": 0.4484,
+   "rv": 0.387
+  },
+  {
+   "date": "2009-02-27",
+   "iv": 0.4635,
+   "rv": 0.4867
+  },
+  {
+   "date": "2009-03-31",
+   "iv": 0.4414,
+   "rv": 0.3009
+  },
+  {
+   "date": "2009-04-30",
+   "iv": 0.365,
+   "rv": 0.2892
+  },
+  {
+   "date": "2009-05-29",
+   "iv": 0.2892,
+   "rv": 0.2025
+  },
+  {
+   "date": "2009-06-30",
+   "iv": 0.2635,
+   "rv": 0.212
+  },
+  {
+   "date": "2009-07-31",
+   "iv": 0.2592,
+   "rv": 0.1617
+  },
+  {
+   "date": "2009-08-31",
+   "iv": 0.2601,
+   "rv": 0.1514
+  },
+  {
+   "date": "2009-09-30",
+   "iv": 0.2561,
+   "rv": 0.1934
+  },
+  {
+   "date": "2009-10-30",
+   "iv": 0.3069,
+   "rv": 0.1599
+  },
+  {
+   "date": "2009-11-30",
+   "iv": 0.2451,
+   "rv": 0.0999
+  },
+  {
+   "date": "2009-12-31",
+   "iv": 0.2168,
+   "rv": 0.1688
+  },
+  {
+   "date": "2010-01-29",
+   "iv": 0.2462,
+   "rv": 0.1732
+  },
+  {
+   "date": "2010-02-26",
+   "iv": 0.195,
+   "rv": 0.0861
+  },
+  {
+   "date": "2010-03-31",
+   "iv": 0.1759,
+   "rv": 0.1474
+  },
+  {
+   "date": "2010-04-30",
+   "iv": 0.2205,
+   "rv": 0.3177
+  },
+  {
+   "date": "2010-05-28",
+   "iv": 0.3207,
+   "rv": 0.2574
+  },
+  {
+   "date": "2010-06-30",
+   "iv": 0.3454,
+   "rv": 0.1998
+  },
+  {
+   "date": "2010-07-30",
+   "iv": 0.235,
+   "rv": 0.1808
+  },
+  {
+   "date": "2010-08-31",
+   "iv": 0.2605,
+   "rv": 0.166
+  },
+  {
+   "date": "2010-09-30",
+   "iv": 0.237,
+   "rv": 0.1135
+  },
+  {
+   "date": "2010-10-29",
+   "iv": 0.212,
+   "rv": 0.1442
+  },
+  {
+   "date": "2010-11-30",
+   "iv": 0.2354,
+   "rv": 0.0992
+  },
+  {
+   "date": "2010-12-31",
+   "iv": 0.1775,
+   "rv": 0.117
+  },
+  {
+   "date": "2011-01-31",
+   "iv": 0.1953,
+   "rv": 0.126
+  },
+  {
+   "date": "2011-02-28",
+   "iv": 0.1835,
+   "rv": 0.1664
+  },
+  {
+   "date": "2011-03-31",
+   "iv": 0.1774,
+   "rv": 0.0875
+  },
+  {
+   "date": "2011-04-29",
+   "iv": 0.1475,
+   "rv": 0.106
+  },
+  {
+   "date": "2011-05-31",
+   "iv": 0.1545,
+   "rv": 0.1628
+  },
+  {
+   "date": "2011-06-30",
+   "iv": 0.1652,
+   "rv": 0.1491
+  },
+  {
+   "date": "2011-07-29",
+   "iv": 0.2525,
+   "rv": 0.4844
+  },
+  {
+   "date": "2011-08-31",
+   "iv": 0.3162,
+   "rv": 0.2897
+  },
+  {
+   "date": "2011-09-30",
+   "iv": 0.4296,
+   "rv": 0.2967
+  },
+  {
+   "date": "2011-10-31",
+   "iv": 0.2996,
+   "rv": 0.3031
+  },
+  {
+   "date": "2011-11-30",
+   "iv": 0.278,
+   "rv": 0.1816
+  },
+  {
+   "date": "2011-12-30",
+   "iv": 0.234,
+   "rv": 0.093
+  },
+  {
+   "date": "2012-01-31",
+   "iv": 0.1944,
+   "rv": 0.0888
+  },
+  {
+   "date": "2012-02-29",
+   "iv": 0.1843,
+   "rv": 0.1167
+  },
+  {
+   "date": "2012-03-30",
+   "iv": 0.155,
+   "rv": 0.1411
+  },
+  {
+   "date": "2012-04-30",
+   "iv": 0.1715,
+   "rv": 0.1341
+  },
+  {
+   "date": "2012-05-31",
+   "iv": 0.2406,
+   "rv": 0.2031
+  },
+  {
+   "date": "2012-06-29",
+   "iv": 0.1708,
+   "rv": 0.136
+  },
+  {
+   "date": "2012-07-31",
+   "iv": 0.1893,
+   "rv": 0.0873
+  },
+  {
+   "date": "2012-08-31",
+   "iv": 0.1747,
+   "rv": 0.1117
+  },
+  {
+   "date": "2012-09-28",
+   "iv": 0.1573,
+   "rv": 0.1058
+  },
+  {
+   "date": "2012-10-31",
+   "iv": 0.186,
+   "rv": 0.1514
+  },
+  {
+   "date": "2012-11-30",
+   "iv": 0.1587,
+   "rv": 0.1411
+  },
+  {
+   "date": "2012-12-31",
+   "iv": 0.1802,
+   "rv": 0.1033
+  },
+  {
+   "date": "2013-01-31",
+   "iv": 0.1428,
+   "rv": 0.1236
+  },
+  {
+   "date": "2013-02-28",
+   "iv": 0.1551,
+   "rv": 0.0777
+  },
+  {
+   "date": "2013-03-28",
+   "iv": 0.127,
+   "rv": 0.1422
+  },
+  {
+   "date": "2013-04-30",
+   "iv": 0.1352,
+   "rv": 0.0985
+  },
+  {
+   "date": "2013-05-31",
+   "iv": 0.163,
+   "rv": 0.1659
+  },
+  {
+   "date": "2013-06-28",
+   "iv": 0.1686,
+   "rv": 0.0773
+  },
+  {
+   "date": "2013-07-31",
+   "iv": 0.1345,
+   "rv": 0.1065
+  },
+  {
+   "date": "2013-08-30",
+   "iv": 0.1701,
+   "rv": 0.0905
+  },
+  {
+   "date": "2013-09-30",
+   "iv": 0.166,
+   "rv": 0.1291
+  },
+  {
+   "date": "2013-10-31",
+   "iv": 0.1375,
+   "rv": 0.0883
+  },
+  {
+   "date": "2013-11-29",
+   "iv": 0.137,
+   "rv": 0.0943
+  },
+  {
+   "date": "2013-12-31",
+   "iv": 0.1372,
+   "rv": 0.1256
+  },
+  {
+   "date": "2014-01-31",
+   "iv": 0.1841,
+   "rv": 0.1361
+  },
+  {
+   "date": "2014-02-28",
+   "iv": 0.14,
+   "rv": 0.102
+  },
+  {
+   "date": "2014-03-31",
+   "iv": 0.1388,
+   "rv": 0.1283
+  },
+  {
+   "date": "2014-04-30",
+   "iv": 0.1341,
+   "rv": 0.0816
+  },
+  {
+   "date": "2014-05-30",
+   "iv": 0.114,
+   "rv": 0.0581
+  },
+  {
+   "date": "2014-06-30",
+   "iv": 0.1157,
+   "rv": 0.0812
+  },
+  {
+   "date": "2014-07-31",
+   "iv": 0.1695,
+   "rv": 0.0808
+  },
+  {
+   "date": "2014-08-29",
+   "iv": 0.1209,
+   "rv": 0.0933
+  },
+  {
+   "date": "2014-09-30",
+   "iv": 0.1631,
+   "rv": 0.1823
+  },
+  {
+   "date": "2014-10-31",
+   "iv": 0.1403,
+   "rv": 0.0533
+  },
+  {
+   "date": "2014-11-28",
+   "iv": 0.1333,
+   "rv": 0.15
+  },
+  {
+   "date": "2014-12-31",
+   "iv": 0.192,
+   "rv": 0.1695
+  },
+  {
+   "date": "2015-01-30",
+   "iv": 0.2097,
+   "rv": 0.1018
+  },
+  {
+   "date": "2015-02-27",
+   "iv": 0.1334,
+   "rv": 0.1405
+  },
+  {
+   "date": "2015-03-31",
+   "iv": 0.1529,
+   "rv": 0.0831
+  },
+  {
+   "date": "2015-04-30",
+   "iv": 0.1455,
+   "rv": 0.1033
+  },
+  {
+   "date": "2015-05-29",
+   "iv": 0.1384,
+   "rv": 0.1124
+  },
+  {
+   "date": "2015-06-30",
+   "iv": 0.1823,
+   "rv": 0.1177
+  },
+  {
+   "date": "2015-07-31",
+   "iv": 0.1212,
+   "rv": 0.2657
+  },
+  {
+   "date": "2015-08-31",
+   "iv": 0.2843,
+   "rv": 0.2212
+  },
+  {
+   "date": "2015-09-30",
+   "iv": 0.245,
+   "rv": 0.1375
+  },
+  {
+   "date": "2015-10-30",
+   "iv": 0.1507,
+   "rv": 0.1214
+  },
+  {
+   "date": "2015-11-30",
+   "iv": 0.1613,
+   "rv": 0.1818
+  },
+  {
+   "date": "2015-12-31",
+   "iv": 0.1821,
+   "rv": 0.237
+  },
+  {
+   "date": "2016-01-29",
+   "iv": 0.202,
+   "rv": 0.1947
+  },
+  {
+   "date": "2016-02-29",
+   "iv": 0.2055,
+   "rv": 0.1226
+  },
+  {
+   "date": "2016-03-31",
+   "iv": 0.1395,
+   "rv": 0.0991
+  },
+  {
+   "date": "2016-04-29",
+   "iv": 0.157,
+   "rv": 0.1091
+  },
+  {
+   "date": "2016-05-31",
+   "iv": 0.1419,
+   "rv": 0.1808
+  },
+  {
+   "date": "2016-06-30",
+   "iv": 0.1563,
+   "rv": 0.0755
+  },
+  {
+   "date": "2016-07-29",
+   "iv": 0.1187,
+   "rv": 0.0569
+  },
+  {
+   "date": "2016-08-31",
+   "iv": 0.1342,
+   "rv": 0.1423
+  },
+  {
+   "date": "2016-09-30",
+   "iv": 0.1329,
+   "rv": 0.0663
+  },
+  {
+   "date": "2016-10-31",
+   "iv": 0.1706,
+   "rv": 0.1059
+  },
+  {
+   "date": "2016-11-30",
+   "iv": 0.1333,
+   "rv": 0.0792
+  },
+  {
+   "date": "2016-12-30",
+   "iv": 0.1404,
+   "rv": 0.0633
+  },
+  {
+   "date": "2017-01-31",
+   "iv": 0.1199,
+   "rv": 0.0728
+  },
+  {
+   "date": "2017-02-28",
+   "iv": 0.1292,
+   "rv": 0.082
+  },
+  {
+   "date": "2017-03-31",
+   "iv": 0.1237,
+   "rv": 0.0687
+  },
+  {
+   "date": "2017-04-28",
+   "iv": 0.1082,
+   "rv": 0.0781
+  },
+  {
+   "date": "2017-05-31",
+   "iv": 0.1041,
+   "rv": 0.0731
+  },
+  {
+   "date": "2017-06-30",
+   "iv": 0.1118,
+   "rv": 0.0564
+  },
+  {
+   "date": "2017-07-31",
+   "iv": 0.1026,
+   "rv": 0.0919
+  },
+  {
+   "date": "2017-08-31",
+   "iv": 0.1059,
+   "rv": 0.057
+  },
+  {
+   "date": "2017-09-29",
+   "iv": 0.0951,
+   "rv": 0.051
+  },
+  {
+   "date": "2017-10-31",
+   "iv": 0.1018,
+   "rv": 0.0651
+  },
+  {
+   "date": "2017-11-30",
+   "iv": 0.1128,
+   "rv": 0.0612
+  },
+  {
+   "date": "2017-12-29",
+   "iv": 0.1104,
+   "rv": 0.0962
+  },
+  {
+   "date": "2018-01-31",
+   "iv": 0.1354,
+   "rv": 0.2612
+  },
+  {
+   "date": "2018-02-28",
+   "iv": 0.1985,
+   "rv": 0.1976
+  },
+  {
+   "date": "2018-03-29",
+   "iv": 0.1997,
+   "rv": 0.1689
+  },
+  {
+   "date": "2018-04-30",
+   "iv": 0.1593,
+   "rv": 0.1023
+  },
+  {
+   "date": "2018-05-31",
+   "iv": 0.1543,
+   "rv": 0.0865
+  },
+  {
+   "date": "2018-06-29",
+   "iv": 0.1609,
+   "rv": 0.0884
+  },
+  {
+   "date": "2018-07-31",
+   "iv": 0.1283,
+   "rv": 0.0735
+  },
+  {
+   "date": "2018-08-31",
+   "iv": 0.1286,
+   "rv": 0.054
+  },
+  {
+   "date": "2018-09-28",
+   "iv": 0.1212,
+   "rv": 0.2267
+  },
+  {
+   "date": "2018-10-31",
+   "iv": 0.2123,
+   "rv": 0.1843
+  },
+  {
+   "date": "2018-11-30",
+   "iv": 0.1807,
+   "rv": 0.2981
+  },
+  {
+   "date": "2018-12-31",
+   "iv": 0.2542,
+   "rv": 0.1891
+  },
+  {
+   "date": "2019-01-31",
+   "iv": 0.1657,
+   "rv": 0.0843
+  },
+  {
+   "date": "2019-02-28",
+   "iv": 0.1478,
+   "rv": 0.1154
+  },
+  {
+   "date": "2019-03-29",
+   "iv": 0.1371,
+   "rv": 0.0668
+  },
+  {
+   "date": "2019-04-30",
+   "iv": 0.1312,
+   "rv": 0.1419
+  },
+  {
+   "date": "2019-05-31",
+   "iv": 0.1871,
+   "rv": 0.1154
+  },
+  {
+   "date": "2019-06-28",
+   "iv": 0.1508,
+   "rv": 0.0754
+  },
+  {
+   "date": "2019-07-31",
+   "iv": 0.1612,
+   "rv": 0.2292
+  },
+  {
+   "date": "2019-08-30",
+   "iv": 0.1898,
+   "rv": 0.0952
+  },
+  {
+   "date": "2019-09-30",
+   "iv": 0.1624,
+   "rv": 0.1339
+  },
+  {
+   "date": "2019-10-31",
+   "iv": 0.1322,
+   "rv": 0.0675
+  },
+  {
+   "date": "2019-11-29",
+   "iv": 0.1262,
+   "rv": 0.0775
+  },
+  {
+   "date": "2019-12-31",
+   "iv": 0.1378,
+   "rv": 0.1163
+  },
+  {
+   "date": "2020-01-31",
+   "iv": 0.1884,
+   "rv": 0.3053
+  },
+  {
+   "date": "2020-02-28",
+   "iv": 0.4011,
+   "rv": 0.9454
+  },
+  {
+   "date": "2020-03-31",
+   "iv": 0.5354,
+   "rv": 0.4097
+  },
+  {
+   "date": "2020-04-30",
+   "iv": 0.3415,
+   "rv": 0.2211
+  },
+  {
+   "date": "2020-05-29",
+   "iv": 0.2751,
+   "rv": 0.2936
+  },
+  {
+   "date": "2020-06-30",
+   "iv": 0.3043,
+   "rv": 0.136
+  },
+  {
+   "date": "2020-07-31",
+   "iv": 0.2446,
+   "rv": 0.0941
+  },
+  {
+   "date": "2020-08-31",
+   "iv": 0.2641,
+   "rv": 0.2443
+  },
+  {
+   "date": "2020-09-30",
+   "iv": 0.2637,
+   "rv": 0.2066
+  },
+  {
+   "date": "2020-10-30",
+   "iv": 0.3802,
+   "rv": 0.1761
+  },
+  {
+   "date": "2020-11-30",
+   "iv": 0.2057,
+   "rv": 0.0871
+  },
+  {
+   "date": "2020-12-31",
+   "iv": 0.2275,
+   "rv": 0.1747
+  },
+  {
+   "date": "2021-01-29",
+   "iv": 0.3309,
+   "rv": 0.1597
+  },
+  {
+   "date": "2021-02-26",
+   "iv": 0.2795,
+   "rv": 0.1707
+  },
+  {
+   "date": "2021-03-31",
+   "iv": 0.194,
+   "rv": 0.1124
+  },
+  {
+   "date": "2021-04-30",
+   "iv": 0.1861,
+   "rv": 0.1342
+  },
+  {
+   "date": "2021-05-28",
+   "iv": 0.1676,
+   "rv": 0.0852
+  },
+  {
+   "date": "2021-06-30",
+   "iv": 0.1583,
+   "rv": 0.116
+  },
+  {
+   "date": "2021-07-30",
+   "iv": 0.1824,
+   "rv": 0.0851
+  },
+  {
+   "date": "2021-08-31",
+   "iv": 0.1648,
+   "rv": 0.1299
+  },
+  {
+   "date": "2021-09-30",
+   "iv": 0.2314,
+   "rv": 0.1171
+  },
+  {
+   "date": "2021-10-29",
+   "iv": 0.1626,
+   "rv": 0.127
+  },
+  {
+   "date": "2021-11-30",
+   "iv": 0.2719,
+   "rv": 0.1729
+  },
+  {
+   "date": "2021-12-31",
+   "iv": 0.1722,
+   "rv": 0.1844
+  },
+  {
+   "date": "2022-01-31",
+   "iv": 0.2483,
+   "rv": 0.2267
+  },
+  {
+   "date": "2022-02-28",
+   "iv": 0.3015,
+   "rv": 0.2309
+  },
+  {
+   "date": "2022-03-31",
+   "iv": 0.2056,
+   "rv": 0.246
+  },
+  {
+   "date": "2022-04-29",
+   "iv": 0.334,
+   "rv": 0.3067
+  },
+  {
+   "date": "2022-05-31",
+   "iv": 0.2619,
+   "rv": 0.296
+  },
+  {
+   "date": "2022-06-30",
+   "iv": 0.2871,
+   "rv": 0.1943
+  },
+  {
+   "date": "2022-07-29",
+   "iv": 0.2133,
+   "rv": 0.1959
+  },
+  {
+   "date": "2022-08-31",
+   "iv": 0.2587,
+   "rv": 0.2456
+  },
+  {
+   "date": "2022-09-30",
+   "iv": 0.3162,
+   "rv": 0.2777
+  },
+  {
+   "date": "2022-10-31",
+   "iv": 0.2588,
+   "rv": 0.2722
+  },
+  {
+   "date": "2022-11-30",
+   "iv": 0.2058,
+   "rv": 0.1807
+  },
+  {
+   "date": "2022-12-30",
+   "iv": 0.2167,
+   "rv": 0.1688
+  },
+  {
+   "date": "2023-01-31",
+   "iv": 0.194,
+   "rv": 0.1481
+  },
+  {
+   "date": "2023-02-28",
+   "iv": 0.207,
+   "rv": 0.1782
+  },
+  {
+   "date": "2023-03-31",
+   "iv": 0.187,
+   "rv": 0.1179
+  },
+  {
+   "date": "2023-04-28",
+   "iv": 0.1578,
+   "rv": 0.1261
+  },
+  {
+   "date": "2023-05-31",
+   "iv": 0.1794,
+   "rv": 0.1151
+  },
+  {
+   "date": "2023-06-30",
+   "iv": 0.1359,
+   "rv": 0.0807
+  },
+  {
+   "date": "2023-07-31",
+   "iv": 0.1363,
+   "rv": 0.1259
+  },
+  {
+   "date": "2023-08-31",
+   "iv": 0.1357,
+   "rv": 0.1113
+  },
+  {
+   "date": "2023-09-29",
+   "iv": 0.1752,
+   "rv": 0.1404
+  },
+  {
+   "date": "2023-10-31",
+   "iv": 0.1814,
+   "rv": 0.126
+  },
+  {
+   "date": "2023-11-30",
+   "iv": 0.1292,
+   "rv": 0.0997
+  },
+  {
+   "date": "2023-12-29",
+   "iv": 0.1245,
+   "rv": 0.1084
+  },
+  {
+   "date": "2024-01-31",
+   "iv": 0.1435,
+   "rv": 0.1252
+  },
+  {
+   "date": "2024-02-29",
+   "iv": 0.134,
+   "rv": 0.0969
+  },
+  {
+   "date": "2024-03-28",
+   "iv": 0.1301,
+   "rv": 0.1256
+  },
+  {
+   "date": "2024-04-30",
+   "iv": 0.1565,
+   "rv": 0.0955
+  },
+  {
+   "date": "2024-05-31",
+   "iv": 0.1292,
+   "rv": 0.0691
+  },
+  {
+   "date": "2024-06-28",
+   "iv": 0.1244,
+   "rv": 0.1347
+  },
+  {
+   "date": "2024-07-31",
+   "iv": 0.1636,
+   "rv": 0.1927
+  },
+  {
+   "date": "2024-08-30",
+   "iv": 0.15,
+   "rv": 0.1368
+  },
+  {
+   "date": "2024-09-30",
+   "iv": 0.1673,
+   "rv": 0.092
+  },
+  {
+   "date": "2024-10-31",
+   "iv": 0.2316,
+   "rv": 0.1227
+  },
+  {
+   "date": "2024-11-29",
+   "iv": 0.1351,
+   "rv": 0.1415
+  },
+  {
+   "date": "2024-12-31",
+   "iv": 0.1735,
+   "rv": 0.1377
+  },
+  {
+   "date": "2025-01-31",
+   "iv": 0.1643,
+   "rv": 0.1442
+  },
+  {
+   "date": "2025-02-28",
+   "iv": 0.1963,
+   "rv": 0.2067
+  },
+  {
+   "date": "2025-03-31",
+   "iv": 0.2228,
+   "rv": 0.4766
+  },
+  {
+   "date": "2025-04-30",
+   "iv": 0.247,
+   "rv": 0.1674
+  },
+  {
+   "date": "2025-05-30",
+   "iv": 0.1857,
+   "rv": 0.1016
+  },
+  {
+   "date": "2025-06-30",
+   "iv": 0.1673,
+   "rv": 0.0654
+  },
+  {
+   "date": "2025-07-31",
+   "iv": 0.1672,
+   "rv": 0.1169
+  },
+  {
+   "date": "2025-08-29",
+   "iv": 0.1536,
+   "rv": 0.0741
+  },
+  {
+   "date": "2025-09-30",
+   "iv": 0.1628,
+   "rv": 0.1365
+  },
+  {
+   "date": "2025-10-31",
+   "iv": 0.1744,
+   "rv": 0.1444
+  },
+  {
+   "date": "2025-11-28",
+   "iv": 0.1635,
+   "rv": 0.0846
+  },
+  {
+   "date": "2025-12-31",
+   "iv": 0.1495,
+   "rv": 0.1019
+  },
+  {
+   "date": "2026-01-30",
+   "iv": 0.1744,
+   "rv": 0.1296
+  },
+  {
+   "date": "2026-02-27",
+   "iv": 0.1986,
+   "rv": 0.1558
+  },
+  {
+   "date": "2026-03-31",
+   "iv": 0.2525,
+   "rv": 0.136
+  },
+  {
+   "date": "2026-04-30",
+   "iv": 0.1689,
+   "rv": 0.1038
+  },
+  {
+   "date": "2026-05-29",
+   "iv": 0.1532,
+   "rv": 0.1696
+  },
+  {
+   "date": "2026-06-30",
+   "iv": 0.1645,
+   "rv": 0.1164
+  },
+  {
+   "date": "2026-07-31",
+   "iv": 0.1599,
+   "rv": 0.1038
+  },
+  {
+   "date": "2026-08-31",
+   "iv": 0.1492,
+   "rv": 0.1056
+  },
+  {
+   "date": "2026-09-30",
+   "iv": 0.1634,
+   "rv": 0.0971
+  },
+  {
+   "date": "2026-10-30",
+   "iv": 0.1942,
+   "rv": 0.3074
+  },
+  {
+   "date": "2026-11-11",
+   "iv": 0.1749,
+   "rv": 0.2707
+  }
+ ],
+ "curves": {
+  "V1 always": [
+   [
+    "1990-03-30",
+    1.00107
+   ],
+   [
+    "1990-04-30",
+    1.00216
+   ],
+   [
+    "1990-05-31",
+    1.00308
+   ],
+   [
+    "1990-06-29",
+    1.00377
+   ],
+   [
+    "1990-07-31",
+    1.0044
+   ],
+   [
+    "1990-08-31",
+    0.99593
+   ],
+   [
+    "1990-09-28",
+    0.99565
+   ],
+   [
+    "1990-10-31",
+    0.99848
+   ],
+   [
+    "1990-11-30",
+    1.00018
+   ],
+   [
+    "1990-12-31",
+    1.00127
+   ],
+   [
+    "1991-01-31",
+    1.00265
+   ],
+   [
+    "1991-02-28",
+    1.00371
+   ],
+   [
+    "1991-03-28",
+    1.00461
+   ],
+   [
+    "1991-04-30",
+    1.00541
+   ],
+   [
+    "1991-05-31",
+    1.00621
+   ],
+   [
+    "1991-06-28",
+    1.00597
+   ],
+   [
+    "1991-07-31",
+    1.00765
+   ],
+   [
+    "1991-08-30",
+    1.00825
+   ],
+   [
+    "1991-09-30",
+    1.00895
+   ],
+   [
+    "1991-10-31",
+    1.00953
+   ],
+   [
+    "1991-11-29",
+    1.00935
+   ],
+   [
+    "1991-12-31",
+    1.01107
+   ],
+   [
+    "1992-01-31",
+    1.01179
+   ],
+   [
+    "1992-02-28",
+    1.01268
+   ],
+   [
+    "1992-03-31",
+    1.01365
+   ],
+   [
+    "1992-04-30",
+    1.01433
+   ],
+   [
+    "1992-05-29",
+    1.015
+   ],
+   [
+    "1992-06-30",
+    1.01548
+   ],
+   [
+    "1992-07-31",
+    1.01609
+   ],
+   [
+    "1992-08-31",
+    1.01652
+   ],
+   [
+    "1992-09-30",
+    1.01692
+   ],
+   [
+    "1992-10-30",
+    1.01781
+   ],
+   [
+    "1992-11-30",
+    1.01827
+   ],
+   [
+    "1992-12-31",
+    1.01856
+   ],
+   [
+    "1993-01-29",
+    1.01888
+   ],
+   [
+    "1993-02-26",
+    1.01915
+   ],
+   [
+    "1993-03-31",
+    1.01983
+   ],
+   [
+    "1993-04-30",
+    1.01987
+   ],
+   [
+    "1993-05-28",
+    1.02055
+   ],
+   [
+    "1993-06-30",
+    1.02083
+   ],
+   [
+    "1993-07-30",
+    1.02096
+   ],
+   [
+    "1993-08-31",
+    1.02128
+   ],
+   [
+    "1993-09-30",
+    1.02155
+   ],
+   [
+    "1993-10-29",
+    1.02177
+   ],
+   [
+    "1993-11-30",
+    1.02213
+   ],
+   [
+    "1993-12-31",
+    1.02244
+   ],
+   [
+    "1994-01-31",
+    1.02264
+   ],
+   [
+    "1994-02-28",
+    1.02283
+   ],
+   [
+    "1994-03-31",
+    1.02114
+   ],
+   [
+    "1994-04-29",
+    1.02411
+   ],
+   [
+    "1994-05-31",
+    1.02458
+   ],
+   [
+    "1994-06-30",
+    1.02362
+   ],
+   [
+    "1994-07-29",
+    1.02498
+   ],
+   [
+    "1994-08-31",
+    1.02522
+   ],
+   [
+    "1994-09-30",
+    1.02515
+   ],
+   [
+    "1994-10-31",
+    1.02594
+   ],
+   [
+    "1994-11-30",
+    1.02585
+   ],
+   [
+    "1994-12-30",
+    1.02685
+   ],
+   [
+    "1995-01-31",
+    1.0271
+   ],
+   [
+    "1995-02-28",
+    1.02736
+   ],
+   [
+    "1995-03-31",
+    1.02751
+   ],
+   [
+    "1995-04-28",
+    1.02784
+   ],
+   [
+    "1995-05-31",
+    1.02804
+   ],
+   [
+    "1995-06-30",
+    1.02822
+   ],
+   [
+    "1995-07-31",
+    1.0285
+   ],
+   [
+    "1995-08-31",
+    1.02891
+   ],
+   [
+    "1995-09-29",
+    1.02905
+   ],
+   [
+    "1995-10-31",
+    1.02932
+   ],
+   [
+    "1995-11-30",
+    1.02989
+   ],
+   [
+    "1995-12-29",
+    1.03013
+   ],
+   [
+    "1996-01-31",
+    1.03055
+   ],
+   [
+    "1996-02-29",
+    1.03032
+   ],
+   [
+    "1996-03-29",
+    1.03092
+   ],
+   [
+    "1996-04-30",
+    1.0319
+   ],
+   [
+    "1996-05-31",
+    1.0323
+   ],
+   [
+    "1996-06-28",
+    1.03322
+   ],
+   [
+    "1996-07-31",
+    1.03128
+   ],
+   [
+    "1996-08-30",
+    1.03112
+   ],
+   [
+    "1996-09-30",
+    1.03231
+   ],
+   [
+    "1996-10-31",
+    1.03298
+   ],
+   [
+    "1996-11-29",
+    1.03351
+   ],
+   [
+    "1996-12-31",
+    1.03359
+   ],
+   [
+    "1997-01-31",
+    1.03551
+   ],
+   [
+    "1997-02-28",
+    1.03553
+   ],
+   [
+    "1997-03-31",
+    1.03463
+   ],
+   [
+    "1997-04-30",
+    1.03575
+   ],
+   [
+    "1997-05-30",
+    1.03673
+   ],
+   [
+    "1997-06-30",
+    1.03763
+   ],
+   [
+    "1997-07-31",
+    1.03877
+   ],
+   [
+    "1997-08-29",
+    1.03853
+   ],
+   [
+    "1997-09-30",
+    1.03981
+   ],
+   [
+    "1997-10-31",
+    1.0412
+   ],
+   [
+    "1997-11-28",
+    1.04262
+   ],
+   [
+    "1997-12-31",
+    1.04395
+   ],
+   [
+    "1998-01-30",
+    1.04522
+   ],
+   [
+    "1998-02-27",
+    1.04629
+   ],
+   [
+    "1998-03-31",
+    1.04724
+   ],
+   [
+    "1998-04-30",
+    1.04832
+   ],
+   [
+    "1998-05-29",
+    1.049
+   ],
+   [
+    "1998-06-30",
+    1.05051
+   ],
+   [
+    "1998-07-31",
+    1.05054
+   ],
+   [
+    "1998-08-31",
+    1.03914
+   ],
+   [
+    "1998-09-30",
+    1.03886
+   ],
+   [
+    "1998-10-30",
+    1.04061
+   ],
+   [
+    "1998-11-30",
+    1.04192
+   ],
+   [
+    "1998-12-31",
+    1.04322
+   ],
+   [
+    "1999-01-29",
+    1.04419
+   ],
+   [
+    "1999-02-26",
+    1.0451
+   ],
+   [
+    "1999-03-31",
+    1.04696
+   ],
+   [
+    "1999-04-30",
+    1.0478
+   ],
+   [
+    "1999-05-28",
+    1.0483
+   ],
+   [
+    "1999-06-30",
+    1.05104
+   ],
+   [
+    "1999-07-30",
+    1.04913
+   ],
+   [
+    "1999-08-31",
+    1.04742
+   ],
+   [
+    "1999-09-30",
+    1.0467
+   ],
+   [
+    "1999-10-29",
+    1.04973
+   ],
+   [
+    "1999-11-30",
+    1.05074
+   ],
+   [
+    "1999-12-31",
+    1.05202
+   ],
+   [
+    "2000-01-31",
+    1.05211
+   ],
+   [
+    "2000-02-29",
+    1.05158
+   ],
+   [
+    "2000-03-31",
+    1.05537
+   ],
+   [
+    "2000-04-28",
+    1.05489
+   ],
+   [
+    "2000-05-31",
+    1.05079
+   ],
+   [
+    "2000-06-30",
+    1.05186
+   ],
+   [
+    "2000-07-31",
+    1.05184
+   ],
+   [
+    "2000-08-31",
+    1.05398
+   ],
+   [
+    "2000-09-29",
+    1.05339
+   ],
+   [
+    "2000-10-31",
+    1.04842
+   ],
+   [
+    "2000-11-30",
+    1.04792
+   ],
+   [
+    "2000-12-29",
+    1.04921
+   ],
+   [
+    "2001-01-31",
+    1.05245
+   ],
+   [
+    "2001-02-28",
+    1.04986
+   ],
+   [
+    "2001-03-30",
+    1.04216
+   ],
+   [
+    "2001-04-30",
+    1.04457
+   ],
+   [
+    "2001-05-31",
+    1.0447
+   ],
+   [
+    "2001-06-29",
+    1.04562
+   ],
+   [
+    "2001-07-31",
+    1.04645
+   ],
+   [
+    "2001-08-31",
+    1.04603
+   ],
+   [
+    "2001-09-28",
+    1.03764
+   ],
+   [
+    "2001-10-31",
+    1.03762
+   ],
+   [
+    "2001-11-30",
+    1.04007
+   ],
+   [
+    "2001-12-31",
+    1.04128
+   ],
+   [
+    "2002-01-31",
+    1.04233
+   ],
+   [
+    "2002-02-28",
+    1.04327
+   ],
+   [
+    "2002-03-28",
+    1.04443
+   ],
+   [
+    "2002-04-30",
+    1.04308
+   ],
+   [
+    "2002-05-31",
+    1.04403
+   ],
+   [
+    "2002-06-28",
+    1.03868
+   ],
+   [
+    "2002-07-31",
+    1.03023
+   ],
+   [
+    "2002-08-30",
+    1.03149
+   ],
+   [
+    "2002-09-30",
+    1.02123
+   ],
+   [
+    "2002-10-31",
+    1.02301
+   ],
+   [
+    "2002-11-29",
+    1.02455
+   ],
+   [
+    "2002-12-31",
+    1.02191
+   ],
+   [
+    "2003-01-31",
+    1.02355
+   ],
+   [
+    "2003-02-28",
+    1.02484
+   ],
+   [
+    "2003-03-31",
+    1.02633
+   ],
+   [
+    "2003-04-30",
+    1.02775
+   ],
+   [
+    "2003-05-30",
+    1.02876
+   ],
+   [
+    "2003-06-30",
+    1.02978
+   ],
+   [
+    "2003-07-31",
+    1.03069
+   ],
+   [
+    "2003-08-29",
+    1.03174
+   ],
+   [
+    "2003-09-30",
+    1.03236
+   ],
+   [
+    "2003-10-31",
+    1.03359
+   ],
+   [
+    "2003-11-28",
+    1.03425
+   ],
+   [
+    "2003-12-31",
+    1.03494
+   ],
+   [
+    "2004-01-30",
+    1.03568
+   ],
+   [
+    "2004-02-27",
+    1.03648
+   ],
+   [
+    "2004-03-31",
+    1.03683
+   ],
+   [
+    "2004-04-30",
+    1.03692
+   ],
+   [
+    "2004-05-28",
+    1.03805
+   ],
+   [
+    "2004-06-30",
+    1.03878
+   ],
+   [
+    "2004-07-30",
+    1.03929
+   ],
+   [
+    "2004-08-31",
+    1.0403
+   ],
+   [
+    "2004-09-30",
+    1.04072
+   ],
+   [
+    "2004-10-29",
+    1.04117
+   ],
+   [
+    "2004-11-30",
+    1.04163
+   ],
+   [
+    "2004-12-31",
+    1.042
+   ],
+   [
+    "2005-01-31",
+    1.04239
+   ],
+   [
+    "2005-02-28",
+    1.0426
+   ],
+   [
+    "2005-03-31",
+    1.04269
+   ],
+   [
+    "2005-04-29",
+    1.04279
+   ],
+   [
+    "2005-05-31",
+    1.04365
+   ],
+   [
+    "2005-06-30",
+    1.04388
+   ],
+   [
+    "2005-07-29",
+    1.04407
+   ],
+   [
+    "2005-08-31",
+    1.0443
+   ],
+   [
+    "2005-09-30",
+    1.04455
+   ],
+   [
+    "2005-10-31",
+    1.04509
+   ],
+   [
+    "2005-11-30",
+    1.04533
+   ],
+   [
+    "2005-12-30",
+    1.0454
+   ],
+   [
+    "2006-01-31",
+    1.04565
+   ],
+   [
+    "2006-02-28",
+    1.04594
+   ],
+   [
+    "2006-03-31",
+    1.04618
+   ],
+   [
+    "2006-04-28",
+    1.04654
+   ],
+   [
+    "2006-05-31",
+    1.04692
+   ],
+   [
+    "2006-06-30",
+    1.04791
+   ],
+   [
+    "2006-07-31",
+    1.04869
+   ],
+   [
+    "2006-08-31",
+    1.04897
+   ],
+   [
+    "2006-09-29",
+    1.04921
+   ],
+   [
+    "2006-10-31",
+    1.04945
+   ],
+   [
+    "2006-11-30",
+    1.04954
+   ],
+   [
+    "2006-12-29",
+    1.04958
+   ],
+   [
+    "2007-01-31",
+    1.04981
+   ],
+   [
+    "2007-02-28",
+    1.04861
+   ],
+   [
+    "2007-03-30",
+    1.04971
+   ],
+   [
+    "2007-04-30",
+    1.0502
+   ],
+   [
+    "2007-05-31",
+    1.05092
+   ],
+   [
+    "2007-06-29",
+    1.05607
+   ],
+   [
+    "2007-07-31",
+    1.06026
+   ],
+   [
+    "2007-08-31",
+    1.06648
+   ],
+   [
+    "2007-09-28",
+    1.06958
+   ],
+   [
+    "2007-10-31",
+    1.07492
+   ],
+   [
+    "2007-11-30",
+    1.07271
+   ],
+   [
+    "2007-12-31",
+    1.07568
+   ],
+   [
+    "2008-01-31",
+    1.07362
+   ],
+   [
+    "2008-02-29",
+    1.07568
+   ],
+   [
+    "2008-03-31",
+    1.08029
+   ],
+   [
+    "2008-04-30",
+    1.08096
+   ],
+   [
+    "2008-05-30",
+    1.08307
+   ],
+   [
+    "2008-06-30",
+    1.07803
+   ],
+   [
+    "2008-07-31",
+    1.08094
+   ],
+   [
+    "2008-08-29",
+    1.08329
+   ],
+   [
+    "2008-09-30",
+    1.07798
+   ],
+   [
+    "2008-10-31",
+    1.06473
+   ],
+   [
+    "2008-11-28",
+    1.06184
+   ],
+   [
+    "2008-12-31",
+    1.05473
+   ],
+   [
+    "2009-01-30",
+    1.04975
+   ],
+   [
+    "2009-02-27",
+    1.0418
+   ],
+   [
+    "2009-03-31",
+    1.04061
+   ],
+   [
+    "2009-04-30",
+    1.04281
+   ],
+   [
+    "2009-05-29",
+    1.04434
+   ],
+   [
+    "2009-06-30",
+    1.0454
+   ],
+   [
+    "2009-07-31",
+    1.04674
+   ],
+   [
+    "2009-08-31",
+    1.04873
+   ],
+   [
+    "2009-09-30",
+    1.05036
+   ],
+   [
+    "2009-10-30",
+    1.0509
+   ],
+   [
+    "2009-11-30",
+    1.05263
+   ],
+   [
+    "2009-12-31",
+    1.05405
+   ],
+   [
+    "2010-01-29",
+    1.05159
+   ],
+   [
+    "2010-02-26",
+    1.05052
+   ],
+   [
+    "2010-03-31",
+    1.05141
+   ],
+   [
+    "2010-04-30",
+    1.05124
+   ],
+   [
+    "2010-05-28",
+    1.04955
+   ],
+   [
+    "2010-06-30",
+    1.0442
+   ],
+   [
+    "2010-07-30",
+    1.0465
+   ],
+   [
+    "2010-08-31",
+    1.04299
+   ],
+   [
+    "2010-09-30",
+    1.04894
+   ],
+   [
+    "2010-10-29",
+    1.05014
+   ],
+   [
+    "2010-11-30",
+    1.04983
+   ],
+   [
+    "2010-12-31",
+    1.05167
+   ],
+   [
+    "2011-01-31",
+    1.05238
+   ],
+   [
+    "2011-02-28",
+    1.05286
+   ],
+   [
+    "2011-03-31",
+    1.05411
+   ],
+   [
+    "2011-04-29",
+    1.05482
+   ],
+   [
+    "2011-05-31",
+    1.05572
+   ],
+   [
+    "2011-06-30",
+    1.05599
+   ],
+   [
+    "2011-07-29",
+    1.05586
+   ],
+   [
+    "2011-08-31",
+    1.04664
+   ],
+   [
+    "2011-09-30",
+    1.04628
+   ],
+   [
+    "2011-10-31",
+    1.04911
+   ],
+   [
+    "2011-11-30",
+    1.05016
+   ],
+   [
+    "2011-12-30",
+    1.05209
+   ],
+   [
+    "2012-01-31",
+    1.05306
+   ],
+   [
+    "2012-02-29",
+    1.05414
+   ],
+   [
+    "2012-03-30",
+    1.05458
+   ],
+   [
+    "2012-04-30",
+    1.05577
+   ],
+   [
+    "2012-05-31",
+    1.05605
+   ],
+   [
+    "2012-06-29",
+    1.05749
+   ],
+   [
+    "2012-07-31",
+    1.05805
+   ],
+   [
+    "2012-08-31",
+    1.05842
+   ],
+   [
+    "2012-09-28",
+    1.05875
+   ],
+   [
+    "2012-10-31",
+    1.05873
+   ],
+   [
+    "2012-11-30",
+    1.05601
+   ],
+   [
+    "2012-12-31",
+    1.05633
+   ],
+   [
+    "2013-01-31",
+    1.05698
+   ],
+   [
+    "2013-02-28",
+    1.05745
+   ],
+   [
+    "2013-03-28",
+    1.05802
+   ],
+   [
+    "2013-04-30",
+    1.05819
+   ],
+   [
+    "2013-05-31",
+    1.05834
+   ],
+   [
+    "2013-06-28",
+    1.05918
+   ],
+   [
+    "2013-07-31",
+    1.0597
+   ],
+   [
+    "2013-08-30",
+    1.05961
+   ],
+   [
+    "2013-09-30",
+    1.06008
+   ],
+   [
+    "2013-10-31",
+    1.06057
+   ],
+   [
+    "2013-11-29",
+    1.06068
+   ],
+   [
+    "2013-12-31",
+    1.06101
+   ],
+   [
+    "2014-01-31",
+    1.06102
+   ],
+   [
+    "2014-02-28",
+    1.06219
+   ],
+   [
+    "2014-03-31",
+    1.06234
+   ],
+   [
+    "2014-04-30",
+    1.06277
+   ],
+   [
+    "2014-05-30",
+    1.06316
+   ],
+   [
+    "2014-06-30",
+    1.06314
+   ],
+   [
+    "2014-07-31",
+    1.06236
+   ],
+   [
+    "2014-08-29",
+    1.06375
+   ],
+   [
+    "2014-09-30",
+    1.06403
+   ],
+   [
+    "2014-10-31",
+    1.06467
+   ],
+   [
+    "2014-11-28",
+    1.06498
+   ],
+   [
+    "2014-12-31",
+    1.06518
+   ],
+   [
+    "2015-01-30",
+    1.0659
+   ],
+   [
+    "2015-02-27",
+    1.06685
+   ],
+   [
+    "2015-03-31",
+    1.06731
+   ],
+   [
+    "2015-04-30",
+    1.0676
+   ],
+   [
+    "2015-05-29",
+    1.06792
+   ],
+   [
+    "2015-06-30",
+    1.0683
+   ],
+   [
+    "2015-07-31",
+    1.06904
+   ],
+   [
+    "2015-08-31",
+    1.0669
+   ],
+   [
+    "2015-09-30",
+    1.06827
+   ],
+   [
+    "2015-10-30",
+    1.0698
+   ],
+   [
+    "2015-11-30",
+    1.07065
+   ],
+   [
+    "2015-12-31",
+    1.07134
+   ],
+   [
+    "2016-01-29",
+    1.07006
+   ],
+   [
+    "2016-02-29",
+    1.07167
+   ],
+   [
+    "2016-03-31",
+    1.07242
+   ],
+   [
+    "2016-04-29",
+    1.07328
+   ],
+   [
+    "2016-05-31",
+    1.0739
+   ],
+   [
+    "2016-06-30",
+    1.07466
+   ],
+   [
+    "2016-07-29",
+    1.07557
+   ],
+   [
+    "2016-08-31",
+    1.07574
+   ],
+   [
+    "2016-09-30",
+    1.07685
+   ],
+   [
+    "2016-10-31",
+    1.07758
+   ],
+   [
+    "2016-11-30",
+    1.07781
+   ],
+   [
+    "2016-12-30",
+    1.07828
+   ],
+   [
+    "2017-01-31",
+    1.07913
+   ],
+   [
+    "2017-02-28",
+    1.07988
+   ],
+   [
+    "2017-03-31",
+    1.07983
+   ],
+   [
+    "2017-04-28",
+    1.08132
+   ],
+   [
+    "2017-05-31",
+    1.08176
+   ],
+   [
+    "2017-06-30",
+    1.08294
+   ],
+   [
+    "2017-07-31",
+    1.08346
+   ],
+   [
+    "2017-08-31",
+    1.0851
+   ],
+   [
+    "2017-09-29",
+    1.08598
+   ],
+   [
+    "2017-10-31",
+    1.08684
+   ],
+   [
+    "2017-11-30",
+    1.08762
+   ],
+   [
+    "2017-12-29",
+    1.08844
+   ],
+   [
+    "2018-01-31",
+    1.08984
+   ],
+   [
+    "2018-02-28",
+    1.0912
+   ],
+   [
+    "2018-03-29",
+    1.09339
+   ],
+   [
+    "2018-04-30",
+    1.09597
+   ],
+   [
+    "2018-05-31",
+    1.09794
+   ],
+   [
+    "2018-06-29",
+    1.10014
+   ],
+   [
+    "2018-07-31",
+    1.10222
+   ],
+   [
+    "2018-08-31",
+    1.10436
+   ],
+   [
+    "2018-09-28",
+    1.10629
+   ],
+   [
+    "2018-10-31",
+    1.10103
+   ],
+   [
+    "2018-11-30",
+    1.1043
+   ],
+   [
+    "2018-12-31",
+    1.10175
+   ],
+   [
+    "2019-01-31",
+    1.10512
+   ],
+   [
+    "2019-02-28",
+    1.10774
+   ],
+   [
+    "2019-03-29",
+    1.1101
+   ],
+   [
+    "2019-04-30",
+    1.11265
+   ],
+   [
+    "2019-05-31",
+    1.11349
+   ],
+   [
+    "2019-06-28",
+    1.11646
+   ],
+   [
+    "2019-07-31",
+    1.11893
+   ],
+   [
+    "2019-08-30",
+    1.1215
+   ],
+   [
+    "2019-09-30",
+    1.1243
+   ],
+   [
+    "2019-10-31",
+    1.12701
+   ],
+   [
+    "2019-11-29",
+    1.12865
+   ],
+   [
+    "2019-12-31",
+    1.13047
+   ],
+   [
+    "2020-01-31",
+    1.13216
+   ],
+   [
+    "2020-02-28",
+    1.12651
+   ],
+   [
+    "2020-03-31",
+    1.12537
+   ],
+   [
+    "2020-04-30",
+    1.12672
+   ],
+   [
+    "2020-05-29",
+    1.12819
+   ],
+   [
+    "2020-06-30",
+    1.12938
+   ],
+   [
+    "2020-07-31",
+    1.13133
+   ],
+   [
+    "2020-08-31",
+    1.13264
+   ],
+   [
+    "2020-09-30",
+    1.13364
+   ],
+   [
+    "2020-10-30",
+    1.13408
+   ],
+   [
+    "2020-11-30",
+    1.13721
+   ],
+   [
+    "2020-12-31",
+    1.13835
+   ],
+   [
+    "2021-01-29",
+    1.13814
+   ],
+   [
+    "2021-02-26",
+    1.139
+   ],
+   [
+    "2021-03-31",
+    1.14177
+   ],
+   [
+    "2021-04-30",
+    1.14252
+   ],
+   [
+    "2021-05-28",
+    1.14335
+   ],
+   [
+    "2021-06-30",
+    1.14412
+   ],
+   [
+    "2021-07-30",
+    1.14461
+   ],
+   [
+    "2021-08-31",
+    1.14534
+   ],
+   [
+    "2021-09-30",
+    1.14424
+   ],
+   [
+    "2021-10-29",
+    1.14719
+   ],
+   [
+    "2021-11-30",
+    1.1464
+   ],
+   [
+    "2021-12-31",
+    1.14879
+   ],
+   [
+    "2022-01-31",
+    1.14855
+   ],
+   [
+    "2022-02-28",
+    1.14874
+   ],
+   [
+    "2022-03-31",
+    1.15087
+   ],
+   [
+    "2022-04-29",
+    1.1475
+   ],
+   [
+    "2022-05-31",
+    1.14113
+   ],
+   [
+    "2022-06-30",
+    1.14197
+   ],
+   [
+    "2022-07-29",
+    1.14563
+   ],
+   [
+    "2022-08-31",
+    1.14286
+   ],
+   [
+    "2022-09-30",
+    1.14515
+   ],
+   [
+    "2022-10-31",
+    1.15177
+   ],
+   [
+    "2022-11-30",
+    1.15677
+   ],
+   [
+    "2022-12-30",
+    1.16028
+   ],
+   [
+    "2023-01-31",
+    1.1664
+   ],
+   [
+    "2023-02-28",
+    1.17013
+   ],
+   [
+    "2023-03-31",
+    1.1777
+   ],
+   [
+    "2023-04-28",
+    1.18254
+   ],
+   [
+    "2023-05-31",
+    1.18759
+   ],
+   [
+    "2023-06-30",
+    1.19395
+   ],
+   [
+    "2023-07-31",
+    1.19898
+   ],
+   [
+    "2023-08-31",
+    1.20584
+   ],
+   [
+    "2023-09-29",
+    1.21
+   ],
+   [
+    "2023-10-31",
+    1.21709
+   ],
+   [
+    "2023-11-30",
+    1.22385
+   ],
+   [
+    "2023-12-29",
+    1.22964
+   ],
+   [
+    "2024-01-31",
+    1.23491
+   ],
+   [
+    "2024-02-29",
+    1.24111
+   ],
+   [
+    "2024-03-28",
+    1.24664
+   ],
+   [
+    "2024-04-30",
+    1.25235
+   ],
+   [
+    "2024-05-31",
+    1.25875
+   ],
+   [
+    "2024-06-28",
+    1.2641
+   ],
+   [
+    "2024-07-31",
+    1.27052
+   ],
+   [
+    "2024-08-30",
+    1.27717
+   ],
+   [
+    "2024-09-30",
+    1.28315
+   ],
+   [
+    "2024-10-31",
+    1.28821
+   ],
+   [
+    "2024-11-29",
+    1.29511
+   ],
+   [
+    "2024-12-31",
+    1.29967
+   ],
+   [
+    "2025-01-31",
+    1.30588
+   ],
+   [
+    "2025-02-28",
+    1.31088
+   ],
+   [
+    "2025-03-31",
+    1.31418
+   ],
+   [
+    "2025-04-30",
+    1.32008
+   ],
+   [
+    "2025-05-30",
+    1.32651
+   ],
+   [
+    "2025-06-30",
+    1.33207
+   ],
+   [
+    "2025-07-31",
+    1.33769
+   ],
+   [
+    "2025-08-29",
+    1.34356
+   ],
+   [
+    "2025-09-30",
+    1.34895
+   ],
+   [
+    "2025-10-31",
+    1.35457
+   ],
+   [
+    "2025-11-28",
+    1.3594
+   ],
+   [
+    "2025-12-31",
+    1.36479
+   ],
+   [
+    "2026-01-30",
+    1.36949
+   ],
+   [
+    "2026-02-27",
+    1.37414
+   ],
+   [
+    "2026-03-31",
+    1.37904
+   ],
+   [
+    "2026-04-30",
+    1.38598
+   ],
+   [
+    "2026-05-29",
+    1.39134
+   ],
+   [
+    "2026-06-30",
+    1.39628
+   ],
+   [
+    "2026-07-31",
+    1.40172
+   ],
+   [
+    "2026-08-31",
+    1.40637
+   ],
+   [
+    "2026-09-30",
+    1.4113
+   ],
+   [
+    "2026-10-30",
+    1.416
+   ],
+   [
+    "2026-11-30",
+    1.42143
+   ],
+   [
+    "2026-12-11",
+    1.42369
+   ]
+  ],
+  "V2 implied high vs HAR": [
+   [
+    "1990-03-30",
+    1.00107
+   ],
+   [
+    "1990-04-30",
+    1.00216
+   ],
+   [
+    "1990-05-31",
+    1.00308
+   ],
+   [
+    "1990-06-29",
+    1.00308
+   ],
+   [
+    "1990-07-31",
+    1.0037
+   ],
+   [
+    "1990-08-31",
+    0.99524
+   ],
+   [
+    "1990-09-28",
+    0.99496
+   ],
+   [
+    "1990-10-31",
+    0.99779
+   ],
+   [
+    "1990-11-30",
+    0.99948
+   ],
+   [
+    "1990-12-31",
+    1.00058
+   ],
+   [
+    "1991-01-31",
+    1.00195
+   ],
+   [
+    "1991-02-28",
+    1.00301
+   ],
+   [
+    "1991-03-28",
+    1.00391
+   ],
+   [
+    "1991-04-30",
+    1.004
+   ],
+   [
+    "1991-05-31",
+    1.00476
+   ],
+   [
+    "1991-06-28",
+    1.00476
+   ],
+   [
+    "1991-07-31",
+    1.00476
+   ],
+   [
+    "1991-08-30",
+    1.00536
+   ],
+   [
+    "1991-09-30",
+    1.00536
+   ],
+   [
+    "1991-10-31",
+    1.00605
+   ],
+   [
+    "1991-11-29",
+    1.00588
+   ],
+   [
+    "1991-12-31",
+    1.00759
+   ],
+   [
+    "1992-01-31",
+    1.0083
+   ],
+   [
+    "1992-02-28",
+    1.00919
+   ],
+   [
+    "1992-03-31",
+    1.01016
+   ],
+   [
+    "1992-04-30",
+    1.01084
+   ],
+   [
+    "1992-05-29",
+    1.0115
+   ],
+   [
+    "1992-06-30",
+    1.01199
+   ],
+   [
+    "1992-07-31",
+    1.012
+   ],
+   [
+    "1992-08-31",
+    1.01239
+   ],
+   [
+    "1992-09-30",
+    1.01274
+   ],
+   [
+    "1992-10-30",
+    1.01368
+   ],
+   [
+    "1992-11-30",
+    1.01368
+   ],
+   [
+    "1992-12-31",
+    1.01368
+   ],
+   [
+    "1993-01-29",
+    1.01417
+   ],
+   [
+    "1993-02-26",
+    1.01417
+   ],
+   [
+    "1993-03-31",
+    1.01417
+   ],
+   [
+    "1993-04-30",
+    1.01417
+   ],
+   [
+    "1993-05-28",
+    1.01455
+   ],
+   [
+    "1993-06-30",
+    1.01457
+   ],
+   [
+    "1993-07-30",
+    1.01457
+   ],
+   [
+    "1993-08-31",
+    1.01485
+   ],
+   [
+    "1993-09-30",
+    1.0152
+   ],
+   [
+    "1993-10-29",
+    1.01521
+   ],
+   [
+    "1993-11-30",
+    1.01521
+   ],
+   [
+    "1993-12-31",
+    1.0155
+   ],
+   [
+    "1994-01-31",
+    1.0155
+   ],
+   [
+    "1994-02-28",
+    1.0155
+   ],
+   [
+    "1994-03-31",
+    1.01434
+   ],
+   [
+    "1994-04-29",
+    1.01596
+   ],
+   [
+    "1994-05-31",
+    1.01596
+   ],
+   [
+    "1994-06-30",
+    1.01589
+   ],
+   [
+    "1994-07-29",
+    1.01673
+   ],
+   [
+    "1994-08-31",
+    1.01673
+   ],
+   [
+    "1994-09-30",
+    1.01673
+   ],
+   [
+    "1994-10-31",
+    1.01673
+   ],
+   [
+    "1994-11-30",
+    1.01703
+   ],
+   [
+    "1994-12-30",
+    1.01816
+   ],
+   [
+    "1995-01-31",
+    1.01846
+   ],
+   [
+    "1995-02-28",
+    1.01846
+   ],
+   [
+    "1995-03-31",
+    1.01846
+   ],
+   [
+    "1995-04-28",
+    1.01877
+   ],
+   [
+    "1995-05-31",
+    1.0191
+   ],
+   [
+    "1995-06-30",
+    1.01911
+   ],
+   [
+    "1995-07-31",
+    1.01911
+   ],
+   [
+    "1995-08-31",
+    1.01944
+   ],
+   [
+    "1995-09-29",
+    1.01945
+   ],
+   [
+    "1995-10-31",
+    1.01995
+   ],
+   [
+    "1995-11-30",
+    1.01996
+   ],
+   [
+    "1995-12-29",
+    1.01996
+   ],
+   [
+    "1996-01-31",
+    1.01996
+   ],
+   [
+    "1996-02-29",
+    1.01996
+   ],
+   [
+    "1996-03-29",
+    1.01996
+   ],
+   [
+    "1996-04-30",
+    1.02087
+   ],
+   [
+    "1996-05-31",
+    1.02089
+   ],
+   [
+    "1996-06-28",
+    1.0215
+   ],
+   [
+    "1996-07-31",
+    1.02189
+   ],
+   [
+    "1996-08-30",
+    1.0223
+   ],
+   [
+    "1996-09-30",
+    1.0223
+   ],
+   [
+    "1996-10-31",
+    1.02288
+   ],
+   [
+    "1996-11-29",
+    1.02293
+   ],
+   [
+    "1996-12-31",
+    1.02356
+   ],
+   [
+    "1997-01-31",
+    1.02472
+   ],
+   [
+    "1997-02-28",
+    1.0249
+   ],
+   [
+    "1997-03-31",
+    1.02447
+   ],
+   [
+    "1997-04-30",
+    1.02389
+   ],
+   [
+    "1997-05-30",
+    1.0247
+   ],
+   [
+    "1997-06-30",
+    1.02517
+   ],
+   [
+    "1997-07-31",
+    1.02649
+   ],
+   [
+    "1997-08-29",
+    1.02631
+   ],
+   [
+    "1997-09-30",
+    1.02887
+   ],
+   [
+    "1997-10-31",
+    1.02705
+   ],
+   [
+    "1997-11-28",
+    1.03112
+   ],
+   [
+    "1997-12-31",
+    1.03234
+   ],
+   [
+    "1998-01-30",
+    1.03377
+   ],
+   [
+    "1998-02-27",
+    1.0347
+   ],
+   [
+    "1998-03-31",
+    1.03507
+   ],
+   [
+    "1998-04-30",
+    1.0358
+   ],
+   [
+    "1998-05-29",
+    1.03643
+   ],
+   [
+    "1998-06-30",
+    1.03855
+   ],
+   [
+    "1998-07-31",
+    1.03773
+   ],
+   [
+    "1998-08-31",
+    1.02832
+   ],
+   [
+    "1998-09-30",
+    1.03568
+   ],
+   [
+    "1998-10-30",
+    1.03809
+   ],
+   [
+    "1998-11-30",
+    1.03847
+   ],
+   [
+    "1998-12-31",
+    1.04017
+   ],
+   [
+    "1999-01-29",
+    1.04067
+   ],
+   [
+    "1999-02-26",
+    1.04153
+   ],
+   [
+    "1999-03-31",
+    1.04308
+   ],
+   [
+    "1999-04-30",
+    1.0428
+   ],
+   [
+    "1999-05-28",
+    1.04433
+   ],
+   [
+    "1999-06-30",
+    1.04603
+   ],
+   [
+    "1999-07-30",
+    1.04662
+   ],
+   [
+    "1999-08-31",
+    1.04806
+   ],
+   [
+    "1999-09-30",
+    1.04965
+   ],
+   [
+    "1999-10-29",
+    1.05078
+   ],
+   [
+    "1999-11-30",
+    1.05076
+   ],
+   [
+    "1999-12-31",
+    1.05212
+   ],
+   [
+    "2000-01-31",
+    1.05335
+   ],
+   [
+    "2000-02-29",
+    1.05335
+   ],
+   [
+    "2000-03-31",
+    1.05355
+   ],
+   [
+    "2000-04-28",
+    1.05466
+   ],
+   [
+    "2000-05-31",
+    1.05469
+   ],
+   [
+    "2000-06-30",
+    1.05485
+   ],
+   [
+    "2000-07-31",
+    1.05565
+   ],
+   [
+    "2000-08-31",
+    1.05577
+   ],
+   [
+    "2000-09-29",
+    1.05636
+   ],
+   [
+    "2000-10-31",
+    1.0571
+   ],
+   [
+    "2000-11-30",
+    1.05734
+   ],
+   [
+    "2000-12-29",
+    1.05895
+   ],
+   [
+    "2001-01-31",
+    1.06051
+   ],
+   [
+    "2001-02-28",
+    1.05141
+   ],
+   [
+    "2001-03-30",
+    1.04847
+   ],
+   [
+    "2001-04-30",
+    1.04736
+   ],
+   [
+    "2001-05-31",
+    1.04863
+   ],
+   [
+    "2001-06-29",
+    1.04966
+   ],
+   [
+    "2001-07-31",
+    1.0506
+   ],
+   [
+    "2001-08-31",
+    1.04751
+   ],
+   [
+    "2001-09-28",
+    1.04175
+   ],
+   [
+    "2001-10-31",
+    1.04167
+   ],
+   [
+    "2001-11-30",
+    1.04381
+   ],
+   [
+    "2001-12-31",
+    1.04483
+   ],
+   [
+    "2002-01-31",
+    1.04566
+   ],
+   [
+    "2002-02-28",
+    1.047
+   ],
+   [
+    "2002-03-28",
+    1.04762
+   ],
+   [
+    "2002-04-30",
+    1.04747
+   ],
+   [
+    "2002-05-31",
+    1.04747
+   ],
+   [
+    "2002-06-28",
+    1.04736
+   ],
+   [
+    "2002-07-31",
+    1.04071
+   ],
+   [
+    "2002-08-30",
+    1.04282
+   ],
+   [
+    "2002-09-30",
+    1.0368
+   ],
+   [
+    "2002-10-31",
+    1.03767
+   ],
+   [
+    "2002-11-29",
+    1.03902
+   ],
+   [
+    "2002-12-31",
+    1.03908
+   ],
+   [
+    "2003-01-31",
+    1.03633
+   ],
+   [
+    "2003-02-28",
+    1.03113
+   ],
+   [
+    "2003-03-31",
+    1.0326
+   ],
+   [
+    "2003-04-30",
+    1.03328
+   ],
+   [
+    "2003-05-30",
+    1.03407
+   ],
+   [
+    "2003-06-30",
+    1.03462
+   ],
+   [
+    "2003-07-31",
+    1.03559
+   ],
+   [
+    "2003-08-29",
+    1.03682
+   ],
+   [
+    "2003-09-30",
+    1.03683
+   ],
+   [
+    "2003-10-31",
+    1.03854
+   ],
+   [
+    "2003-11-28",
+    1.03921
+   ],
+   [
+    "2003-12-31",
+    1.03942
+   ],
+   [
+    "2004-01-30",
+    1.03942
+   ],
+   [
+    "2004-02-27",
+    1.03942
+   ],
+   [
+    "2004-03-31",
+    1.03997
+   ],
+   [
+    "2004-04-30",
+    1.04027
+   ],
+   [
+    "2004-05-28",
+    1.04106
+   ],
+   [
+    "2004-06-30",
+    1.04119
+   ],
+   [
+    "2004-07-30",
+    1.04122
+   ],
+   [
+    "2004-08-31",
+    1.04164
+   ],
+   [
+    "2004-09-30",
+    1.04184
+   ],
+   [
+    "2004-10-29",
+    1.04211
+   ],
+   [
+    "2004-11-30",
+    1.04211
+   ],
+   [
+    "2004-12-31",
+    1.04211
+   ],
+   [
+    "2005-01-31",
+    1.04211
+   ],
+   [
+    "2005-02-28",
+    1.04211
+   ],
+   [
+    "2005-03-31",
+    1.04211
+   ],
+   [
+    "2005-04-29",
+    1.04211
+   ],
+   [
+    "2005-05-31",
+    1.04211
+   ],
+   [
+    "2005-06-30",
+    1.04211
+   ],
+   [
+    "2005-07-29",
+    1.04211
+   ],
+   [
+    "2005-08-31",
+    1.04211
+   ],
+   [
+    "2005-09-30",
+    1.04211
+   ],
+   [
+    "2005-10-31",
+    1.04211
+   ],
+   [
+    "2005-11-30",
+    1.04211
+   ],
+   [
+    "2005-12-30",
+    1.04211
+   ],
+   [
+    "2006-01-31",
+    1.04211
+   ],
+   [
+    "2006-02-28",
+    1.04211
+   ],
+   [
+    "2006-03-31",
+    1.04211
+   ],
+   [
+    "2006-04-28",
+    1.04211
+   ],
+   [
+    "2006-05-31",
+    1.04253
+   ],
+   [
+    "2006-06-30",
+    1.04289
+   ],
+   [
+    "2006-07-31",
+    1.04289
+   ],
+   [
+    "2006-08-31",
+    1.04289
+   ],
+   [
+    "2006-09-29",
+    1.04289
+   ],
+   [
+    "2006-10-31",
+    1.04289
+   ],
+   [
+    "2006-11-30",
+    1.04289
+   ],
+   [
+    "2006-12-29",
+    1.04289
+   ],
+   [
+    "2007-01-31",
+    1.04289
+   ],
+   [
+    "2007-02-28",
+    1.04289
+   ],
+   [
+    "2007-03-30",
+    1.04289
+   ],
+   [
+    "2007-04-30",
+    1.04289
+   ],
+   [
+    "2007-05-31",
+    1.04309
+   ],
+   [
+    "2007-06-29",
+    1.04782
+   ],
+   [
+    "2007-07-31",
+    1.052
+   ],
+   [
+    "2007-08-31",
+    1.05648
+   ],
+   [
+    "2007-09-28",
+    1.05849
+   ],
+   [
+    "2007-10-31",
+    1.06348
+   ],
+   [
+    "2007-11-30",
+    1.06676
+   ],
+   [
+    "2007-12-31",
+    1.06968
+   ],
+   [
+    "2008-01-31",
+    1.07444
+   ],
+   [
+    "2008-02-29",
+    1.07617
+   ],
+   [
+    "2008-03-31",
+    1.08085
+   ],
+   [
+    "2008-04-30",
+    1.08014
+   ],
+   [
+    "2008-05-30",
+    1.08175
+   ],
+   [
+    "2008-06-30",
+    1.08399
+   ],
+   [
+    "2008-07-31",
+    1.08791
+   ],
+   [
+    "2008-08-29",
+    1.08876
+   ],
+   [
+    "2008-09-30",
+    1.0943
+   ],
+   [
+    "2008-10-31",
+    1.09185
+   ],
+   [
+    "2008-11-28",
+    1.08045
+   ],
+   [
+    "2008-12-31",
+    1.08197
+   ],
+   [
+    "2009-01-30",
+    1.08484
+   ],
+   [
+    "2009-02-27",
+    1.07697
+   ],
+   [
+    "2009-03-31",
+    1.07934
+   ],
+   [
+    "2009-04-30",
+    1.08031
+   ],
+   [
+    "2009-05-29",
+    1.08209
+   ],
+   [
+    "2009-06-30",
+    1.083
+   ],
+   [
+    "2009-07-31",
+    1.08417
+   ],
+   [
+    "2009-08-31",
+    1.08587
+   ],
+   [
+    "2009-09-30",
+    1.0876
+   ],
+   [
+    "2009-10-30",
+    1.08819
+   ],
+   [
+    "2009-11-30",
+    1.08998
+   ],
+   [
+    "2009-12-31",
+    1.09132
+   ],
+   [
+    "2010-01-29",
+    1.09269
+   ],
+   [
+    "2010-02-26",
+    1.09365
+   ],
+   [
+    "2010-03-31",
+    1.09459
+   ],
+   [
+    "2010-04-30",
+    1.09477
+   ],
+   [
+    "2010-05-28",
+    1.09209
+   ],
+   [
+    "2010-06-30",
+    1.08823
+   ],
+   [
+    "2010-07-30",
+    1.09065
+   ],
+   [
+    "2010-08-31",
+    1.08716
+   ],
+   [
+    "2010-09-30",
+    1.09184
+   ],
+   [
+    "2010-10-29",
+    1.09315
+   ],
+   [
+    "2010-11-30",
+    1.09303
+   ],
+   [
+    "2010-12-31",
+    1.09384
+   ],
+   [
+    "2011-01-31",
+    1.09461
+   ],
+   [
+    "2011-02-28",
+    1.09463
+   ],
+   [
+    "2011-03-31",
+    1.09559
+   ],
+   [
+    "2011-04-29",
+    1.0965
+   ],
+   [
+    "2011-05-31",
+    1.09727
+   ],
+   [
+    "2011-06-30",
+    1.09815
+   ],
+   [
+    "2011-07-29",
+    1.09817
+   ],
+   [
+    "2011-08-31",
+    1.09817
+   ],
+   [
+    "2011-09-30",
+    1.09663
+   ],
+   [
+    "2011-10-31",
+    1.10054
+   ],
+   [
+    "2011-11-30",
+    1.10227
+   ],
+   [
+    "2011-12-30",
+    1.10359
+   ],
+   [
+    "2012-01-31",
+    1.10471
+   ],
+   [
+    "2012-02-29",
+    1.10606
+   ],
+   [
+    "2012-03-30",
+    1.10593
+   ],
+   [
+    "2012-04-30",
+    1.10617
+   ],
+   [
+    "2012-05-31",
+    1.10574
+   ],
+   [
+    "2012-06-29",
+    1.10784
+   ],
+   [
+    "2012-07-31",
+    1.10873
+   ],
+   [
+    "2012-08-31",
+    1.10879
+   ],
+   [
+    "2012-09-28",
+    1.10879
+   ],
+   [
+    "2012-10-31",
+    1.10925
+   ],
+   [
+    "2012-11-30",
+    1.10942
+   ],
+   [
+    "2012-12-31",
+    1.10993
+   ],
+   [
+    "2013-01-31",
+    1.11014
+   ],
+   [
+    "2013-02-28",
+    1.11018
+   ],
+   [
+    "2013-03-28",
+    1.11047
+   ],
+   [
+    "2013-04-30",
+    1.11023
+   ],
+   [
+    "2013-05-31",
+    1.11047
+   ],
+   [
+    "2013-06-28",
+    1.11023
+   ],
+   [
+    "2013-07-31",
+    1.11023
+   ],
+   [
+    "2013-08-30",
+    1.11023
+   ],
+   [
+    "2013-09-30",
+    1.10999
+   ],
+   [
+    "2013-10-31",
+    1.11065
+   ],
+   [
+    "2013-11-29",
+    1.11042
+   ],
+   [
+    "2013-12-31",
+    1.11107
+   ],
+   [
+    "2014-01-31",
+    1.11109
+   ],
+   [
+    "2014-02-28",
+    1.11133
+   ],
+   [
+    "2014-03-31",
+    1.11109
+   ],
+   [
+    "2014-04-30",
+    1.11109
+   ],
+   [
+    "2014-05-30",
+    1.11109
+   ],
+   [
+    "2014-06-30",
+    1.11085
+   ],
+   [
+    "2014-07-31",
+    1.1106
+   ],
+   [
+    "2014-08-29",
+    1.11085
+   ],
+   [
+    "2014-09-30",
+    1.11085
+   ],
+   [
+    "2014-10-31",
+    1.112
+   ],
+   [
+    "2014-11-28",
+    1.11237
+   ],
+   [
+    "2014-12-31",
+    1.11222
+   ],
+   [
+    "2015-01-30",
+    1.11186
+   ],
+   [
+    "2015-02-27",
+    1.11301
+   ],
+   [
+    "2015-03-31",
+    1.11301
+   ],
+   [
+    "2015-04-30",
+    1.11276
+   ],
+   [
+    "2015-05-29",
+    1.11252
+   ],
+   [
+    "2015-06-30",
+    1.11252
+   ],
+   [
+    "2015-07-31",
+    1.11252
+   ],
+   [
+    "2015-08-31",
+    1.10999
+   ],
+   [
+    "2015-09-30",
+    1.11064
+   ],
+   [
+    "2015-10-30",
+    1.1104
+   ],
+   [
+    "2015-11-30",
+    1.11139
+   ],
+   [
+    "2015-12-31",
+    1.11133
+   ],
+   [
+    "2016-01-29",
+    1.11279
+   ],
+   [
+    "2016-02-29",
+    1.11309
+   ],
+   [
+    "2016-03-31",
+    1.11309
+   ],
+   [
+    "2016-04-29",
+    1.11357
+   ],
+   [
+    "2016-05-31",
+    1.11421
+   ],
+   [
+    "2016-06-30",
+    1.11463
+   ],
+   [
+    "2016-07-29",
+    1.11541
+   ],
+   [
+    "2016-08-31",
+    1.11541
+   ],
+   [
+    "2016-09-30",
+    1.11566
+   ],
+   [
+    "2016-10-31",
+    1.11601
+   ],
+   [
+    "2016-11-30",
+    1.11601
+   ],
+   [
+    "2016-12-30",
+    1.11625
+   ],
+   [
+    "2017-01-31",
+    1.11674
+   ],
+   [
+    "2017-02-28",
+    1.1173
+   ],
+   [
+    "2017-03-31",
+    1.11711
+   ],
+   [
+    "2017-04-28",
+    1.11843
+   ],
+   [
+    "2017-05-31",
+    1.11864
+   ],
+   [
+    "2017-06-30",
+    1.11979
+   ],
+   [
+    "2017-07-31",
+    1.12016
+   ],
+   [
+    "2017-08-31",
+    1.12144
+   ],
+   [
+    "2017-09-29",
+    1.12224
+   ],
+   [
+    "2017-10-31",
+    1.12303
+   ],
+   [
+    "2017-11-30",
+    1.12364
+   ],
+   [
+    "2017-12-29",
+    1.12448
+   ],
+   [
+    "2018-01-31",
+    1.12596
+   ],
+   [
+    "2018-02-28",
+    1.12689
+   ],
+   [
+    "2018-03-29",
+    1.12876
+   ],
+   [
+    "2018-04-30",
+    1.13084
+   ],
+   [
+    "2018-05-31",
+    1.13253
+   ],
+   [
+    "2018-06-29",
+    1.13405
+   ],
+   [
+    "2018-07-31",
+    1.13633
+   ],
+   [
+    "2018-08-31",
+    1.13813
+   ],
+   [
+    "2018-09-28",
+    1.13973
+   ],
+   [
+    "2018-10-31",
+    1.14167
+   ],
+   [
+    "2018-11-30",
+    1.14379
+   ],
+   [
+    "2018-12-31",
+    1.14662
+   ],
+   [
+    "2019-01-31",
+    1.14948
+   ],
+   [
+    "2019-02-28",
+    1.15161
+   ],
+   [
+    "2019-03-29",
+    1.15362
+   ],
+   [
+    "2019-04-30",
+    1.15584
+   ],
+   [
+    "2019-05-31",
+    1.1583
+   ],
+   [
+    "2019-06-28",
+    1.1604
+   ],
+   [
+    "2019-07-31",
+    1.16249
+   ],
+   [
+    "2019-08-30",
+    1.16446
+   ],
+   [
+    "2019-09-30",
+    1.1663
+   ],
+   [
+    "2019-10-31",
+    1.16881
+   ],
+   [
+    "2019-11-29",
+    1.17035
+   ],
+   [
+    "2019-12-31",
+    1.17178
+   ],
+   [
+    "2020-01-31",
+    1.1724
+   ],
+   [
+    "2020-02-28",
+    1.17512
+   ],
+   [
+    "2020-03-31",
+    1.17753
+   ],
+   [
+    "2020-04-30",
+    1.17782
+   ],
+   [
+    "2020-05-29",
+    1.1793
+   ],
+   [
+    "2020-06-30",
+    1.18074
+   ],
+   [
+    "2020-07-31",
+    1.18271
+   ],
+   [
+    "2020-08-31",
+    1.18393
+   ],
+   [
+    "2020-09-30",
+    1.18497
+   ],
+   [
+    "2020-10-30",
+    1.18507
+   ],
+   [
+    "2020-11-30",
+    1.18796
+   ],
+   [
+    "2020-12-31",
+    1.18919
+   ],
+   [
+    "2021-01-29",
+    1.18978
+   ],
+   [
+    "2021-02-26",
+    1.19193
+   ],
+   [
+    "2021-03-31",
+    1.1919
+   ],
+   [
+    "2021-04-30",
+    1.19261
+   ],
+   [
+    "2021-05-28",
+    1.19363
+   ],
+   [
+    "2021-06-30",
+    1.19428
+   ],
+   [
+    "2021-07-30",
+    1.19481
+   ],
+   [
+    "2021-08-31",
+    1.19574
+   ],
+   [
+    "2021-09-30",
+    1.19582
+   ],
+   [
+    "2021-10-29",
+    1.19768
+   ],
+   [
+    "2021-11-30",
+    1.19818
+   ],
+   [
+    "2021-12-31",
+    1.19994
+   ],
+   [
+    "2022-01-31",
+    1.19994
+   ],
+   [
+    "2022-02-28",
+    1.19968
+   ],
+   [
+    "2022-03-31",
+    1.20197
+   ],
+   [
+    "2022-04-29",
+    1.20184
+   ],
+   [
+    "2022-05-31",
+    1.20224
+   ],
+   [
+    "2022-06-30",
+    1.20317
+   ],
+   [
+    "2022-07-29",
+    1.2052
+   ],
+   [
+    "2022-08-31",
+    1.20692
+   ],
+   [
+    "2022-09-30",
+    1.20318
+   ],
+   [
+    "2022-10-31",
+    1.2146
+   ],
+   [
+    "2022-11-30",
+    1.21847
+   ],
+   [
+    "2022-12-30",
+    1.22289
+   ],
+   [
+    "2023-01-31",
+    1.22766
+   ],
+   [
+    "2023-02-28",
+    1.23192
+   ],
+   [
+    "2023-03-31",
+    1.23836
+   ],
+   [
+    "2023-04-28",
+    1.24384
+   ],
+   [
+    "2023-05-31",
+    1.2486
+   ],
+   [
+    "2023-06-30",
+    1.25435
+   ],
+   [
+    "2023-07-31",
+    1.25919
+   ],
+   [
+    "2023-08-31",
+    1.26605
+   ],
+   [
+    "2023-09-29",
+    1.27112
+   ],
+   [
+    "2023-10-31",
+    1.2766
+   ],
+   [
+    "2023-11-30",
+    1.28258
+   ],
+   [
+    "2023-12-29",
+    1.28806
+   ],
+   [
+    "2024-01-31",
+    1.29356
+   ],
+   [
+    "2024-02-29",
+    1.29931
+   ],
+   [
+    "2024-03-28",
+    1.30464
+   ],
+   [
+    "2024-04-30",
+    1.31027
+   ],
+   [
+    "2024-05-31",
+    1.31627
+   ],
+   [
+    "2024-06-28",
+    1.32152
+   ],
+   [
+    "2024-07-31",
+    1.32748
+   ],
+   [
+    "2024-08-30",
+    1.33361
+   ],
+   [
+    "2024-09-30",
+    1.33924
+   ],
+   [
+    "2024-10-31",
+    1.34476
+   ],
+   [
+    "2024-11-29",
+    1.35081
+   ],
+   [
+    "2024-12-31",
+    1.35626
+   ],
+   [
+    "2025-01-31",
+    1.36209
+   ],
+   [
+    "2025-02-28",
+    1.36655
+   ],
+   [
+    "2025-03-31",
+    1.37102
+   ],
+   [
+    "2025-04-30",
+    1.37568
+   ],
+   [
+    "2025-05-30",
+    1.38068
+   ],
+   [
+    "2025-06-30",
+    1.38636
+   ],
+   [
+    "2025-07-31",
+    1.39202
+   ],
+   [
+    "2025-08-29",
+    1.39782
+   ],
+   [
+    "2025-09-30",
+    1.40338
+   ],
+   [
+    "2025-10-31",
+    1.40976
+   ],
+   [
+    "2025-11-28",
+    1.41535
+   ],
+   [
+    "2025-12-31",
+    1.42123
+   ],
+   [
+    "2026-01-30",
+    1.42653
+   ],
+   [
+    "2026-02-27",
+    1.43108
+   ],
+   [
+    "2026-03-31",
+    1.43623
+   ],
+   [
+    "2026-04-30",
+    1.4422
+   ],
+   [
+    "2026-05-29",
+    1.44745
+   ],
+   [
+    "2026-06-30",
+    1.45168
+   ],
+   [
+    "2026-07-31",
+    1.45735
+   ],
+   [
+    "2026-08-31",
+    1.46222
+   ],
+   [
+    "2026-09-30",
+    1.46684
+   ],
+   [
+    "2026-10-30",
+    1.47194
+   ],
+   [
+    "2026-11-30",
+    1.47596
+   ],
+   [
+    "2026-12-11",
+    1.47817
+   ]
+  ],
+  "V3 V2 and curve not inverted": [
+   [
+    "1990-03-30",
+    1.0
+   ],
+   [
+    "1990-04-30",
+    1.0
+   ],
+   [
+    "1990-05-31",
+    1.0
+   ],
+   [
+    "1990-06-29",
+    1.0
+   ],
+   [
+    "1990-07-31",
+    1.0
+   ],
+   [
+    "1990-08-31",
+    1.0
+   ],
+   [
+    "1990-09-28",
+    1.0
+   ],
+   [
+    "1990-10-31",
+    1.0
+   ],
+   [
+    "1990-11-30",
+    1.0
+   ],
+   [
+    "1990-12-31",
+    1.0
+   ],
+   [
+    "1991-01-31",
+    1.0
+   ],
+   [
+    "1991-02-28",
+    1.0
+   ],
+   [
+    "1991-03-28",
+    1.0
+   ],
+   [
+    "1991-04-30",
+    1.0
+   ],
+   [
+    "1991-05-31",
+    1.0
+   ],
+   [
+    "1991-06-28",
+    1.0
+   ],
+   [
+    "1991-07-31",
+    1.0
+   ],
+   [
+    "1991-08-30",
+    1.0
+   ],
+   [
+    "1991-09-30",
+    1.0
+   ],
+   [
+    "1991-10-31",
+    1.0
+   ],
+   [
+    "1991-11-29",
+    1.0
+   ],
+   [
+    "1991-12-31",
+    1.0
+   ],
+   [
+    "1992-01-31",
+    1.0
+   ],
+   [
+    "1992-02-28",
+    1.0
+   ],
+   [
+    "1992-03-31",
+    1.0
+   ],
+   [
+    "1992-04-30",
+    1.0
+   ],
+   [
+    "1992-05-29",
+    1.0
+   ],
+   [
+    "1992-06-30",
+    1.0
+   ],
+   [
+    "1992-07-31",
+    1.0
+   ],
+   [
+    "1992-08-31",
+    1.0
+   ],
+   [
+    "1992-09-30",
+    1.0
+   ],
+   [
+    "1992-10-30",
+    1.0
+   ],
+   [
+    "1992-11-30",
+    1.0
+   ],
+   [
+    "1992-12-31",
+    1.0
+   ],
+   [
+    "1993-01-29",
+    1.0
+   ],
+   [
+    "1993-02-26",
+    1.0
+   ],
+   [
+    "1993-03-31",
+    1.0
+   ],
+   [
+    "1993-04-30",
+    1.0
+   ],
+   [
+    "1993-05-28",
+    1.0
+   ],
+   [
+    "1993-06-30",
+    1.0
+   ],
+   [
+    "1993-07-30",
+    1.0
+   ],
+   [
+    "1993-08-31",
+    1.0
+   ],
+   [
+    "1993-09-30",
+    1.0
+   ],
+   [
+    "1993-10-29",
+    1.0
+   ],
+   [
+    "1993-11-30",
+    1.0
+   ],
+   [
+    "1993-12-31",
+    1.0
+   ],
+   [
+    "1994-01-31",
+    1.0
+   ],
+   [
+    "1994-02-28",
+    1.0
+   ],
+   [
+    "1994-03-31",
+    1.0
+   ],
+   [
+    "1994-04-29",
+    1.0
+   ],
+   [
+    "1994-05-31",
+    1.0
+   ],
+   [
+    "1994-06-30",
+    1.0
+   ],
+   [
+    "1994-07-29",
+    1.0
+   ],
+   [
+    "1994-08-31",
+    1.0
+   ],
+   [
+    "1994-09-30",
+    1.0
+   ],
+   [
+    "1994-10-31",
+    1.0
+   ],
+   [
+    "1994-11-30",
+    1.0
+   ],
+   [
+    "1994-12-30",
+    1.0
+   ],
+   [
+    "1995-01-31",
+    1.0
+   ],
+   [
+    "1995-02-28",
+    1.0
+   ],
+   [
+    "1995-03-31",
+    1.0
+   ],
+   [
+    "1995-04-28",
+    1.0
+   ],
+   [
+    "1995-05-31",
+    1.0
+   ],
+   [
+    "1995-06-30",
+    1.0
+   ],
+   [
+    "1995-07-31",
+    1.0
+   ],
+   [
+    "1995-08-31",
+    1.0
+   ],
+   [
+    "1995-09-29",
+    1.0
+   ],
+   [
+    "1995-10-31",
+    1.0
+   ],
+   [
+    "1995-11-30",
+    1.0
+   ],
+   [
+    "1995-12-29",
+    1.0
+   ],
+   [
+    "1996-01-31",
+    1.0
+   ],
+   [
+    "1996-02-29",
+    1.0
+   ],
+   [
+    "1996-03-29",
+    1.0
+   ],
+   [
+    "1996-04-30",
+    1.0
+   ],
+   [
+    "1996-05-31",
+    1.0
+   ],
+   [
+    "1996-06-28",
+    1.0
+   ],
+   [
+    "1996-07-31",
+    1.0
+   ],
+   [
+    "1996-08-30",
+    1.0
+   ],
+   [
+    "1996-09-30",
+    1.0
+   ],
+   [
+    "1996-10-31",
+    1.0
+   ],
+   [
+    "1996-11-29",
+    1.0
+   ],
+   [
+    "1996-12-31",
+    1.0
+   ],
+   [
+    "1997-01-31",
+    1.0
+   ],
+   [
+    "1997-02-28",
+    1.0
+   ],
+   [
+    "1997-03-31",
+    1.0
+   ],
+   [
+    "1997-04-30",
+    1.0
+   ],
+   [
+    "1997-05-30",
+    1.0
+   ],
+   [
+    "1997-06-30",
+    1.0
+   ],
+   [
+    "1997-07-31",
+    1.0
+   ],
+   [
+    "1997-08-29",
+    1.0
+   ],
+   [
+    "1997-09-30",
+    1.0
+   ],
+   [
+    "1997-10-31",
+    1.0
+   ],
+   [
+    "1997-11-28",
+    1.0
+   ],
+   [
+    "1997-12-31",
+    1.0
+   ],
+   [
+    "1998-01-30",
+    1.0
+   ],
+   [
+    "1998-02-27",
+    1.0
+   ],
+   [
+    "1998-03-31",
+    1.0
+   ],
+   [
+    "1998-04-30",
+    1.0
+   ],
+   [
+    "1998-05-29",
+    1.0
+   ],
+   [
+    "1998-06-30",
+    1.0
+   ],
+   [
+    "1998-07-31",
+    1.0
+   ],
+   [
+    "1998-08-31",
+    1.0
+   ],
+   [
+    "1998-09-30",
+    1.0
+   ],
+   [
+    "1998-10-30",
+    1.0
+   ],
+   [
+    "1998-11-30",
+    1.0
+   ],
+   [
+    "1998-12-31",
+    1.0
+   ],
+   [
+    "1999-01-29",
+    1.0
+   ],
+   [
+    "1999-02-26",
+    1.0
+   ],
+   [
+    "1999-03-31",
+    1.0
+   ],
+   [
+    "1999-04-30",
+    1.0
+   ],
+   [
+    "1999-05-28",
+    1.0
+   ],
+   [
+    "1999-06-30",
+    1.0
+   ],
+   [
+    "1999-07-30",
+    1.0
+   ],
+   [
+    "1999-08-31",
+    1.0
+   ],
+   [
+    "1999-09-30",
+    1.0
+   ],
+   [
+    "1999-10-29",
+    1.0
+   ],
+   [
+    "1999-11-30",
+    1.0
+   ],
+   [
+    "1999-12-31",
+    1.0
+   ],
+   [
+    "2000-01-31",
+    1.0
+   ],
+   [
+    "2000-02-29",
+    1.0
+   ],
+   [
+    "2000-03-31",
+    1.0
+   ],
+   [
+    "2000-04-28",
+    1.0
+   ],
+   [
+    "2000-05-31",
+    1.0
+   ],
+   [
+    "2000-06-30",
+    1.0
+   ],
+   [
+    "2000-07-31",
+    1.0
+   ],
+   [
+    "2000-08-31",
+    1.0
+   ],
+   [
+    "2000-09-29",
+    1.0
+   ],
+   [
+    "2000-10-31",
+    1.0
+   ],
+   [
+    "2000-11-30",
+    1.0
+   ],
+   [
+    "2000-12-29",
+    1.0
+   ],
+   [
+    "2001-01-31",
+    1.0
+   ],
+   [
+    "2001-02-28",
+    1.0
+   ],
+   [
+    "2001-03-30",
+    1.0
+   ],
+   [
+    "2001-04-30",
+    1.0
+   ],
+   [
+    "2001-05-31",
+    1.0
+   ],
+   [
+    "2001-06-29",
+    1.0
+   ],
+   [
+    "2001-07-31",
+    1.0
+   ],
+   [
+    "2001-08-31",
+    1.0
+   ],
+   [
+    "2001-09-28",
+    1.0
+   ],
+   [
+    "2001-10-31",
+    1.0
+   ],
+   [
+    "2001-11-30",
+    1.0
+   ],
+   [
+    "2001-12-31",
+    1.0
+   ],
+   [
+    "2002-01-31",
+    1.0
+   ],
+   [
+    "2002-02-28",
+    1.0
+   ],
+   [
+    "2002-03-28",
+    1.0
+   ],
+   [
+    "2002-04-30",
+    1.0
+   ],
+   [
+    "2002-05-31",
+    1.0
+   ],
+   [
+    "2002-06-28",
+    1.0
+   ],
+   [
+    "2002-07-31",
+    1.0
+   ],
+   [
+    "2002-08-30",
+    1.0
+   ],
+   [
+    "2002-09-30",
+    1.0
+   ],
+   [
+    "2002-10-31",
+    1.0
+   ],
+   [
+    "2002-11-29",
+    1.0
+   ],
+   [
+    "2002-12-31",
+    1.0
+   ],
+   [
+    "2003-01-31",
+    1.0
+   ],
+   [
+    "2003-02-28",
+    1.0
+   ],
+   [
+    "2003-03-31",
+    1.0
+   ],
+   [
+    "2003-04-30",
+    1.0
+   ],
+   [
+    "2003-05-30",
+    1.0
+   ],
+   [
+    "2003-06-30",
+    1.0
+   ],
+   [
+    "2003-07-31",
+    1.0
+   ],
+   [
+    "2003-08-29",
+    1.0
+   ],
+   [
+    "2003-09-30",
+    1.0
+   ],
+   [
+    "2003-10-31",
+    1.0
+   ],
+   [
+    "2003-11-28",
+    1.0
+   ],
+   [
+    "2003-12-31",
+    1.0
+   ],
+   [
+    "2004-01-30",
+    1.0
+   ],
+   [
+    "2004-02-27",
+    1.0
+   ],
+   [
+    "2004-03-31",
+    1.0
+   ],
+   [
+    "2004-04-30",
+    1.0
+   ],
+   [
+    "2004-05-28",
+    1.0
+   ],
+   [
+    "2004-06-30",
+    1.0
+   ],
+   [
+    "2004-07-30",
+    1.0
+   ],
+   [
+    "2004-08-31",
+    1.0
+   ],
+   [
+    "2004-09-30",
+    1.0
+   ],
+   [
+    "2004-10-29",
+    1.0
+   ],
+   [
+    "2004-11-30",
+    1.0
+   ],
+   [
+    "2004-12-31",
+    1.0
+   ],
+   [
+    "2005-01-31",
+    1.0
+   ],
+   [
+    "2005-02-28",
+    1.0
+   ],
+   [
+    "2005-03-31",
+    1.0
+   ],
+   [
+    "2005-04-29",
+    1.0
+   ],
+   [
+    "2005-05-31",
+    1.0
+   ],
+   [
+    "2005-06-30",
+    1.0
+   ],
+   [
+    "2005-07-29",
+    1.0
+   ],
+   [
+    "2005-08-31",
+    1.0
+   ],
+   [
+    "2005-09-30",
+    1.0
+   ],
+   [
+    "2005-10-31",
+    1.0
+   ],
+   [
+    "2005-11-30",
+    1.0
+   ],
+   [
+    "2005-12-30",
+    1.0
+   ],
+   [
+    "2006-01-31",
+    1.0
+   ],
+   [
+    "2006-02-28",
+    1.0
+   ],
+   [
+    "2006-03-31",
+    1.0
+   ],
+   [
+    "2006-04-28",
+    1.0
+   ],
+   [
+    "2006-05-31",
+    1.0
+   ],
+   [
+    "2006-06-30",
+    1.0
+   ],
+   [
+    "2006-07-31",
+    1.0
+   ],
+   [
+    "2006-08-31",
+    1.0
+   ],
+   [
+    "2006-09-29",
+    1.0
+   ],
+   [
+    "2006-10-31",
+    1.0
+   ],
+   [
+    "2006-11-30",
+    1.0
+   ],
+   [
+    "2006-12-29",
+    1.0
+   ],
+   [
+    "2007-01-31",
+    1.0
+   ],
+   [
+    "2007-02-28",
+    1.0
+   ],
+   [
+    "2007-03-30",
+    1.0
+   ],
+   [
+    "2007-04-30",
+    1.0
+   ],
+   [
+    "2007-05-31",
+    1.0
+   ],
+   [
+    "2007-06-29",
+    1.00437
+   ],
+   [
+    "2007-07-31",
+    1.00838
+   ],
+   [
+    "2007-08-31",
+    1.01267
+   ],
+   [
+    "2007-09-28",
+    1.0146
+   ],
+   [
+    "2007-10-31",
+    1.01892
+   ],
+   [
+    "2007-11-30",
+    1.01683
+   ],
+   [
+    "2007-12-31",
+    1.01982
+   ],
+   [
+    "2008-01-31",
+    1.02383
+   ],
+   [
+    "2008-02-29",
+    1.02468
+   ],
+   [
+    "2008-03-31",
+    1.02907
+   ],
+   [
+    "2008-04-30",
+    1.02971
+   ],
+   [
+    "2008-05-30",
+    1.03172
+   ],
+   [
+    "2008-06-30",
+    1.02694
+   ],
+   [
+    "2008-07-31",
+    1.02887
+   ],
+   [
+    "2008-08-29",
+    1.02967
+   ],
+   [
+    "2008-09-30",
+    1.03491
+   ],
+   [
+    "2008-10-31",
+    1.0325
+   ],
+   [
+    "2008-11-28",
+    1.03198
+   ],
+   [
+    "2008-12-31",
+    1.03273
+   ],
+   [
+    "2009-01-30",
+    1.03547
+   ],
+   [
+    "2009-02-27",
+    1.02556
+   ],
+   [
+    "2009-03-31",
+    1.02537
+   ],
+   [
+    "2009-04-30",
+    1.02754
+   ],
+   [
+    "2009-05-29",
+    1.02926
+   ],
+   [
+    "2009-06-30",
+    1.0291
+   ],
+   [
+    "2009-07-31",
+    1.02981
+   ],
+   [
+    "2009-08-31",
+    1.03182
+   ],
+   [
+    "2009-09-30",
+    1.03343
+   ],
+   [
+    "2009-10-30",
+    1.03482
+   ],
+   [
+    "2009-11-30",
+    1.03439
+   ],
+   [
+    "2009-12-31",
+    1.03579
+   ],
+   [
+    "2010-01-29",
+    1.03674
+   ],
+   [
+    "2010-02-26",
+    1.03769
+   ],
+   [
+    "2010-03-31",
+    1.03862
+   ],
+   [
+    "2010-04-30",
+    1.0388
+   ],
+   [
+    "2010-05-28",
+    1.03625
+   ],
+   [
+    "2010-06-30",
+    1.03228
+   ],
+   [
+    "2010-07-30",
+    1.0333
+   ],
+   [
+    "2010-08-31",
+    1.02999
+   ],
+   [
+    "2010-09-30",
+    1.03442
+   ],
+   [
+    "2010-10-29",
+    1.03567
+   ],
+   [
+    "2010-11-30",
+    1.03556
+   ],
+   [
+    "2010-12-31",
+    1.03632
+   ],
+   [
+    "2011-01-31",
+    1.03705
+   ],
+   [
+    "2011-02-28",
+    1.03707
+   ],
+   [
+    "2011-03-31",
+    1.03798
+   ],
+   [
+    "2011-04-29",
+    1.03884
+   ],
+   [
+    "2011-05-31",
+    1.03957
+   ],
+   [
+    "2011-06-30",
+    1.0404
+   ],
+   [
+    "2011-07-29",
+    1.04042
+   ],
+   [
+    "2011-08-31",
+    1.04042
+   ],
+   [
+    "2011-09-30",
+    1.04019
+   ],
+   [
+    "2011-10-31",
+    1.04131
+   ],
+   [
+    "2011-11-30",
+    1.0424
+   ],
+   [
+    "2011-12-30",
+    1.04406
+   ],
+   [
+    "2012-01-31",
+    1.04513
+   ],
+   [
+    "2012-02-29",
+    1.04614
+   ],
+   [
+    "2012-03-30",
+    1.04671
+   ],
+   [
+    "2012-04-30",
+    1.04793
+   ],
+   [
+    "2012-05-31",
+    1.0474
+   ],
+   [
+    "2012-06-29",
+    1.04958
+   ],
+   [
+    "2012-07-31",
+    1.05036
+   ],
+   [
+    "2012-08-31",
+    1.05041
+   ],
+   [
+    "2012-09-28",
+    1.05041
+   ],
+   [
+    "2012-10-31",
+    1.05097
+   ],
+   [
+    "2012-11-30",
+    1.05107
+   ],
+   [
+    "2012-12-31",
+    1.05147
+   ],
+   [
+    "2013-01-31",
+    1.05169
+   ],
+   [
+    "2013-02-28",
+    1.0518
+   ],
+   [
+    "2013-03-28",
+    1.05204
+   ],
+   [
+    "2013-04-30",
+    1.05181
+   ],
+   [
+    "2013-05-31",
+    1.05204
+   ],
+   [
+    "2013-06-28",
+    1.05181
+   ],
+   [
+    "2013-07-31",
+    1.05181
+   ],
+   [
+    "2013-08-30",
+    1.05117
+   ],
+   [
+    "2013-09-30",
+    1.05193
+   ],
+   [
+    "2013-10-31",
+    1.0517
+   ],
+   [
+    "2013-11-29",
+    1.05147
+   ],
+   [
+    "2013-12-31",
+    1.05206
+   ],
+   [
+    "2014-01-31",
+    1.05206
+   ],
+   [
+    "2014-02-28",
+    1.05229
+   ],
+   [
+    "2014-03-31",
+    1.05206
+   ],
+   [
+    "2014-04-30",
+    1.05206
+   ],
+   [
+    "2014-05-30",
+    1.05206
+   ],
+   [
+    "2014-06-30",
+    1.05183
+   ],
+   [
+    "2014-07-31",
+    1.0516
+   ],
+   [
+    "2014-08-29",
+    1.05183
+   ],
+   [
+    "2014-09-30",
+    1.05196
+   ],
+   [
+    "2014-10-31",
+    1.04957
+   ],
+   [
+    "2014-11-28",
+    1.04994
+   ],
+   [
+    "2014-12-31",
+    1.05065
+   ],
+   [
+    "2015-01-30",
+    1.05054
+   ],
+   [
+    "2015-02-27",
+    1.05054
+   ],
+   [
+    "2015-03-31",
+    1.05054
+   ],
+   [
+    "2015-04-30",
+    1.05031
+   ],
+   [
+    "2015-05-29",
+    1.05008
+   ],
+   [
+    "2015-06-30",
+    1.04976
+   ],
+   [
+    "2015-07-31",
+    1.05057
+   ],
+   [
+    "2015-08-31",
+    1.05057
+   ],
+   [
+    "2015-09-30",
+    1.05011
+   ],
+   [
+    "2015-10-30",
+    1.04988
+   ],
+   [
+    "2015-11-30",
+    1.05105
+   ],
+   [
+    "2015-12-31",
+    1.05158
+   ],
+   [
+    "2016-01-29",
+    1.04995
+   ],
+   [
+    "2016-02-29",
+    1.04995
+   ],
+   [
+    "2016-03-31",
+    1.04995
+   ],
+   [
+    "2016-04-29",
+    1.05041
+   ],
+   [
+    "2016-05-31",
+    1.05041
+   ],
+   [
+    "2016-06-30",
+    1.05095
+   ],
+   [
+    "2016-07-29",
+    1.05157
+   ],
+   [
+    "2016-08-31",
+    1.05175
+   ],
+   [
+    "2016-09-30",
+    1.05211
+   ],
+   [
+    "2016-10-31",
+    1.05272
+   ],
+   [
+    "2016-11-30",
+    1.05252
+   ],
+   [
+    "2016-12-30",
+    1.05275
+   ],
+   [
+    "2017-01-31",
+    1.05321
+   ],
+   [
+    "2017-02-28",
+    1.05374
+   ],
+   [
+    "2017-03-31",
+    1.05356
+   ],
+   [
+    "2017-04-28",
+    1.0548
+   ],
+   [
+    "2017-05-31",
+    1.05499
+   ],
+   [
+    "2017-06-30",
+    1.05607
+   ],
+   [
+    "2017-07-31",
+    1.05642
+   ],
+   [
+    "2017-08-31",
+    1.05762
+   ],
+   [
+    "2017-09-29",
+    1.05838
+   ],
+   [
+    "2017-10-31",
+    1.05912
+   ],
+   [
+    "2017-11-30",
+    1.06006
+   ],
+   [
+    "2017-12-29",
+    1.06085
+   ],
+   [
+    "2018-01-31",
+    1.06225
+   ],
+   [
+    "2018-02-28",
+    1.06313
+   ],
+   [
+    "2018-03-29",
+    1.06383
+   ],
+   [
+    "2018-04-30",
+    1.06646
+   ],
+   [
+    "2018-05-31",
+    1.06806
+   ],
+   [
+    "2018-06-29",
+    1.06933
+   ],
+   [
+    "2018-07-31",
+    1.07152
+   ],
+   [
+    "2018-08-31",
+    1.07322
+   ],
+   [
+    "2018-09-28",
+    1.07472
+   ],
+   [
+    "2018-10-31",
+    1.07655
+   ],
+   [
+    "2018-11-30",
+    1.07855
+   ],
+   [
+    "2018-12-31",
+    1.08053
+   ],
+   [
+    "2019-01-31",
+    1.08242
+   ],
+   [
+    "2019-02-28",
+    1.08442
+   ],
+   [
+    "2019-03-29",
+    1.08631
+   ],
+   [
+    "2019-04-30",
+    1.0884
+   ],
+   [
+    "2019-05-31",
+    1.09071
+   ],
+   [
+    "2019-06-28",
+    1.09269
+   ],
+   [
+    "2019-07-31",
+    1.09467
+   ],
+   [
+    "2019-08-30",
+    1.09652
+   ],
+   [
+    "2019-09-30",
+    1.0982
+   ],
+   [
+    "2019-10-31",
+    1.10053
+   ],
+   [
+    "2019-11-29",
+    1.10195
+   ],
+   [
+    "2019-12-31",
+    1.1033
+   ],
+   [
+    "2020-01-31",
+    1.10463
+   ],
+   [
+    "2020-02-28",
+    1.09835
+   ],
+   [
+    "2020-03-31",
+    1.0971
+   ],
+   [
+    "2020-04-30",
+    1.09688
+   ],
+   [
+    "2020-05-29",
+    1.09744
+   ],
+   [
+    "2020-06-30",
+    1.09828
+   ],
+   [
+    "2020-07-31",
+    1.10019
+   ],
+   [
+    "2020-08-31",
+    1.10185
+   ],
+   [
+    "2020-09-30",
+    1.10278
+   ],
+   [
+    "2020-10-30",
+    1.102
+   ],
+   [
+    "2020-11-30",
+    1.10586
+   ],
+   [
+    "2020-12-31",
+    1.10713
+   ],
+   [
+    "2021-01-29",
+    1.10659
+   ],
+   [
+    "2021-02-26",
+    1.10892
+   ],
+   [
+    "2021-03-31",
+    1.11058
+   ],
+   [
+    "2021-04-30",
+    1.11144
+   ],
+   [
+    "2021-05-28",
+    1.11218
+   ],
+   [
+    "2021-06-30",
+    1.11275
+   ],
+   [
+    "2021-07-30",
+    1.11309
+   ],
+   [
+    "2021-08-31",
+    1.11391
+   ],
+   [
+    "2021-09-30",
+    1.11444
+   ],
+   [
+    "2021-10-29",
+    1.11586
+   ],
+   [
+    "2021-11-30",
+    1.11631
+   ],
+   [
+    "2021-12-31",
+    1.11783
+   ],
+   [
+    "2022-01-31",
+    1.11781
+   ],
+   [
+    "2022-02-28",
+    1.11847
+   ],
+   [
+    "2022-03-31",
+    1.12112
+   ],
+   [
+    "2022-04-29",
+    1.121
+   ],
+   [
+    "2022-05-31",
+    1.12292
+   ],
+   [
+    "2022-06-30",
+    1.12383
+   ],
+   [
+    "2022-07-29",
+    1.12576
+   ],
+   [
+    "2022-08-31",
+    1.1275
+   ],
+   [
+    "2022-09-30",
+    1.12352
+   ],
+   [
+    "2022-10-31",
+    1.13418
+   ],
+   [
+    "2022-11-30",
+    1.13779
+   ],
+   [
+    "2022-12-30",
+    1.14192
+   ],
+   [
+    "2023-01-31",
+    1.14638
+   ],
+   [
+    "2023-02-28",
+    1.15035
+   ],
+   [
+    "2023-03-31",
+    1.15637
+   ],
+   [
+    "2023-04-28",
+    1.16148
+   ],
+   [
+    "2023-05-31",
+    1.16593
+   ],
+   [
+    "2023-06-30",
+    1.1713
+   ],
+   [
+    "2023-07-31",
+    1.17582
+   ],
+   [
+    "2023-08-31",
+    1.18223
+   ],
+   [
+    "2023-09-29",
+    1.18696
+   ],
+   [
+    "2023-10-31",
+    1.19208
+   ],
+   [
+    "2023-11-30",
+    1.19766
+   ],
+   [
+    "2023-12-29",
+    1.20278
+   ],
+   [
+    "2024-01-31",
+    1.20791
+   ],
+   [
+    "2024-02-29",
+    1.21328
+   ],
+   [
+    "2024-03-28",
+    1.21825
+   ],
+   [
+    "2024-04-30",
+    1.22352
+   ],
+   [
+    "2024-05-31",
+    1.22911
+   ],
+   [
+    "2024-06-28",
+    1.23402
+   ],
+   [
+    "2024-07-31",
+    1.23959
+   ],
+   [
+    "2024-08-30",
+    1.24531
+   ],
+   [
+    "2024-09-30",
+    1.25057
+   ],
+   [
+    "2024-10-31",
+    1.25572
+   ],
+   [
+    "2024-11-29",
+    1.26138
+   ],
+   [
+    "2024-12-31",
+    1.26646
+   ],
+   [
+    "2025-01-31",
+    1.2719
+   ],
+   [
+    "2025-02-28",
+    1.27607
+   ],
+   [
+    "2025-03-31",
+    1.28024
+   ],
+   [
+    "2025-04-30",
+    1.2846
+   ],
+   [
+    "2025-05-30",
+    1.28926
+   ],
+   [
+    "2025-06-30",
+    1.29457
+   ],
+   [
+    "2025-07-31",
+    1.29985
+   ],
+   [
+    "2025-08-29",
+    1.30527
+   ],
+   [
+    "2025-09-30",
+    1.31046
+   ],
+   [
+    "2025-10-31",
+    1.31642
+   ],
+   [
+    "2025-11-28",
+    1.32163
+   ],
+   [
+    "2025-12-31",
+    1.32713
+   ],
+   [
+    "2026-01-30",
+    1.33208
+   ],
+   [
+    "2026-02-27",
+    1.33632
+   ],
+   [
+    "2026-03-31",
+    1.34108
+   ],
+   [
+    "2026-04-30",
+    1.34496
+   ],
+   [
+    "2026-05-29",
+    1.34986
+   ],
+   [
+    "2026-06-30",
+    1.3538
+   ],
+   [
+    "2026-07-31",
+    1.35909
+   ],
+   [
+    "2026-08-31",
+    1.36363
+   ],
+   [
+    "2026-09-30",
+    1.36793
+   ],
+   [
+    "2026-10-30",
+    1.37269
+   ],
+   [
+    "2026-11-30",
+    1.37644
+   ],
+   [
+    "2026-12-11",
+    1.3785
+   ]
+  ],
+  "naked put, same contracts (illustration)": [
+   [
+    "1990-03-30",
+    1.00195
+   ],
+   [
+    "1990-04-30",
+    1.00409
+   ],
+   [
+    "1990-05-31",
+    1.00554
+   ],
+   [
+    "1990-06-29",
+    1.00655
+   ],
+   [
+    "1990-07-31",
+    1.00742
+   ],
+   [
+    "1990-08-31",
+    0.9998
+   ],
+   [
+    "1990-09-28",
+    1.00189
+   ],
+   [
+    "1990-10-31",
+    1.00661
+   ],
+   [
+    "1990-11-30",
+    1.01083
+   ],
+   [
+    "1990-12-31",
+    1.01288
+   ],
+   [
+    "1991-01-31",
+    1.01629
+   ],
+   [
+    "1991-02-28",
+    1.01826
+   ],
+   [
+    "1991-03-28",
+    1.01988
+   ],
+   [
+    "1991-04-30",
+    1.02106
+   ],
+   [
+    "1991-05-31",
+    1.02226
+   ],
+   [
+    "1991-06-28",
+    1.02224
+   ],
+   [
+    "1991-07-31",
+    1.02443
+   ],
+   [
+    "1991-08-30",
+    1.02526
+   ],
+   [
+    "1991-09-30",
+    1.0263
+   ],
+   [
+    "1991-10-31",
+    1.02709
+   ],
+   [
+    "1991-11-29",
+    1.02715
+   ],
+   [
+    "1991-12-31",
+    1.0295
+   ],
+   [
+    "1992-01-31",
+    1.03074
+   ],
+   [
+    "1992-02-28",
+    1.03208
+   ],
+   [
+    "1992-03-31",
+    1.03368
+   ],
+   [
+    "1992-04-30",
+    1.03466
+   ],
+   [
+    "1992-05-29",
+    1.03564
+   ],
+   [
+    "1992-06-30",
+    1.03628
+   ],
+   [
+    "1992-07-31",
+    1.03712
+   ],
+   [
+    "1992-08-31",
+    1.03768
+   ],
+   [
+    "1992-09-30",
+    1.03818
+   ],
+   [
+    "1992-10-30",
+    1.03965
+   ],
+   [
+    "1992-11-30",
+    1.04024
+   ],
+   [
+    "1992-12-31",
+    1.0406
+   ],
+   [
+    "1993-01-29",
+    1.041
+   ],
+   [
+    "1993-02-26",
+    1.04135
+   ],
+   [
+    "1993-03-31",
+    1.04226
+   ],
+   [
+    "1993-04-30",
+    1.04233
+   ],
+   [
+    "1993-05-28",
+    1.04318
+   ],
+   [
+    "1993-06-30",
+    1.04353
+   ],
+   [
+    "1993-07-30",
+    1.04368
+   ],
+   [
+    "1993-08-31",
+    1.04406
+   ],
+   [
+    "1993-09-30",
+    1.04441
+   ],
+   [
+    "1993-10-29",
+    1.04467
+   ],
+   [
+    "1993-11-30",
+    1.04516
+   ],
+   [
+    "1993-12-31",
+    1.04552
+   ],
+   [
+    "1994-01-31",
+    1.04575
+   ],
+   [
+    "1994-02-28",
+    1.04605
+   ],
+   [
+    "1994-03-31",
+    1.04393
+   ],
+   [
+    "1994-04-29",
+    1.04774
+   ],
+   [
+    "1994-05-31",
+    1.04835
+   ],
+   [
+    "1994-06-30",
+    1.0473
+   ],
+   [
+    "1994-07-29",
+    1.04882
+   ],
+   [
+    "1994-08-31",
+    1.04911
+   ],
+   [
+    "1994-09-30",
+    1.04908
+   ],
+   [
+    "1994-10-31",
+    1.05005
+   ],
+   [
+    "1994-11-30",
+    1.05009
+   ],
+   [
+    "1994-12-30",
+    1.05126
+   ],
+   [
+    "1995-01-31",
+    1.05156
+   ],
+   [
+    "1995-02-28",
+    1.05186
+   ],
+   [
+    "1995-03-31",
+    1.05205
+   ],
+   [
+    "1995-04-28",
+    1.05243
+   ],
+   [
+    "1995-05-31",
+    1.05268
+   ],
+   [
+    "1995-06-30",
+    1.0529
+   ],
+   [
+    "1995-07-31",
+    1.05324
+   ],
+   [
+    "1995-08-31",
+    1.05375
+   ],
+   [
+    "1995-09-29",
+    1.05393
+   ],
+   [
+    "1995-10-31",
+    1.05428
+   ],
+   [
+    "1995-11-30",
+    1.05495
+   ],
+   [
+    "1995-12-29",
+    1.05525
+   ],
+   [
+    "1996-01-31",
+    1.05576
+   ],
+   [
+    "1996-02-29",
+    1.05548
+   ],
+   [
+    "1996-03-29",
+    1.05628
+   ],
+   [
+    "1996-04-30",
+    1.05769
+   ],
+   [
+    "1996-05-31",
+    1.05831
+   ],
+   [
+    "1996-06-28",
+    1.05956
+   ],
+   [
+    "1996-07-31",
+    1.05827
+   ],
+   [
+    "1996-08-30",
+    1.05817
+   ],
+   [
+    "1996-09-30",
+    1.05978
+   ],
+   [
+    "1996-10-31",
+    1.06074
+   ],
+   [
+    "1996-11-29",
+    1.0615
+   ],
+   [
+    "1996-12-31",
+    1.06154
+   ],
+   [
+    "1997-01-31",
+    1.06467
+   ],
+   [
+    "1997-02-28",
+    1.06479
+   ],
+   [
+    "1997-03-31",
+    1.06482
+   ],
+   [
+    "1997-04-30",
+    1.06695
+   ],
+   [
+    "1997-05-30",
+    1.06863
+   ],
+   [
+    "1997-06-30",
+    1.07012
+   ],
+   [
+    "1997-07-31",
+    1.07224
+   ],
+   [
+    "1997-08-29",
+    1.0728
+   ],
+   [
+    "1997-09-30",
+    1.07559
+   ],
+   [
+    "1997-10-31",
+    1.07936
+   ],
+   [
+    "1997-11-28",
+    1.08437
+   ],
+   [
+    "1997-12-31",
+    1.0875
+   ],
+   [
+    "1998-01-30",
+    1.09015
+   ],
+   [
+    "1998-02-27",
+    1.09215
+   ],
+   [
+    "1998-03-31",
+    1.09376
+   ],
+   [
+    "1998-04-30",
+    1.09584
+   ],
+   [
+    "1998-05-29",
+    1.09744
+   ],
+   [
+    "1998-06-30",
+    1.0999
+   ],
+   [
+    "1998-07-31",
+    1.10039
+   ],
+   [
+    "1998-08-31",
+    1.08535
+   ],
+   [
+    "1998-09-30",
+    1.09704
+   ],
+   [
+    "1998-10-30",
+    1.10467
+   ],
+   [
+    "1998-11-30",
+    1.10782
+   ],
+   [
+    "1998-12-31",
+    1.11074
+   ],
+   [
+    "1999-01-29",
+    1.11313
+   ],
+   [
+    "1999-02-26",
+    1.11651
+   ],
+   [
+    "1999-03-31",
+    1.1204
+   ],
+   [
+    "1999-04-30",
+    1.1222
+   ],
+   [
+    "1999-05-28",
+    1.12428
+   ],
+   [
+    "1999-06-30",
+    1.12909
+   ],
+   [
+    "1999-07-30",
+    1.12696
+   ],
+   [
+    "1999-08-31",
+    1.12779
+   ],
+   [
+    "1999-09-30",
+    1.12801
+   ],
+   [
+    "1999-10-29",
+    1.13241
+   ],
+   [
+    "1999-11-30",
+    1.13448
+   ],
+   [
+    "1999-12-31",
+    1.13679
+   ],
+   [
+    "2000-01-31",
+    1.13778
+   ],
+   [
+    "2000-02-29",
+    1.13776
+   ],
+   [
+    "2000-03-31",
+    1.14336
+   ],
+   [
+    "2000-04-28",
+    1.14399
+   ],
+   [
+    "2000-05-31",
+    1.14293
+   ],
+   [
+    "2000-06-30",
+    1.14517
+   ],
+   [
+    "2000-07-31",
+    1.14573
+   ],
+   [
+    "2000-08-31",
+    1.14882
+   ],
+   [
+    "2000-09-29",
+    1.14844
+   ],
+   [
+    "2000-10-31",
+    1.14519
+   ],
+   [
+    "2000-11-30",
+    1.14626
+   ],
+   [
+    "2000-12-29",
+    1.14918
+   ],
+   [
+    "2001-01-31",
+    1.15513
+   ],
+   [
+    "2001-02-28",
+    1.15125
+   ],
+   [
+    "2001-03-30",
+    1.14372
+   ],
+   [
+    "2001-04-30",
+    1.14894
+   ],
+   [
+    "2001-05-31",
+    1.14989
+   ],
+   [
+    "2001-06-29",
+    1.15244
+   ],
+   [
+    "2001-07-31",
+    1.15433
+   ],
+   [
+    "2001-08-31",
+    1.15413
+   ],
+   [
+    "2001-09-28",
+    1.14544
+   ],
+   [
+    "2001-10-31",
+    1.14727
+   ],
+   [
+    "2001-11-30",
+    1.15367
+   ],
+   [
+    "2001-12-31",
+    1.15622
+   ],
+   [
+    "2002-01-31",
+    1.15838
+   ],
+   [
+    "2002-02-28",
+    1.16014
+   ],
+   [
+    "2002-03-28",
+    1.16234
+   ],
+   [
+    "2002-04-30",
+    1.16147
+   ],
+   [
+    "2002-05-31",
+    1.16344
+   ],
+   [
+    "2002-06-28",
+    1.15839
+   ],
+   [
+    "2002-07-31",
+    1.15096
+   ],
+   [
+    "2002-08-30",
+    1.15561
+   ],
+   [
+    "2002-09-30",
+    1.14686
+   ],
+   [
+    "2002-10-31",
+    1.15438
+   ],
+   [
+    "2002-11-29",
+    1.15901
+   ],
+   [
+    "2002-12-31",
+    1.15842
+   ],
+   [
+    "2003-01-31",
+    1.16304
+   ],
+   [
+    "2003-02-28",
+    1.16726
+   ],
+   [
+    "2003-03-31",
+    1.1719
+   ],
+   [
+    "2003-04-30",
+    1.17587
+   ],
+   [
+    "2003-05-30",
+    1.17785
+   ],
+   [
+    "2003-06-30",
+    1.17988
+   ],
+   [
+    "2003-07-31",
+    1.18158
+   ],
+   [
+    "2003-08-29",
+    1.18372
+   ],
+   [
+    "2003-09-30",
+    1.18508
+   ],
+   [
+    "2003-10-31",
+    1.18716
+   ],
+   [
+    "2003-11-28",
+    1.18823
+   ],
+   [
+    "2003-12-31",
+    1.18935
+   ],
+   [
+    "2004-01-30",
+    1.19062
+   ],
+   [
+    "2004-02-27",
+    1.19198
+   ],
+   [
+    "2004-03-31",
+    1.19255
+   ],
+   [
+    "2004-04-30",
+    1.19284
+   ],
+   [
+    "2004-05-28",
+    1.19439
+   ],
+   [
+    "2004-06-30",
+    1.19556
+   ],
+   [
+    "2004-07-30",
+    1.1964
+   ],
+   [
+    "2004-08-31",
+    1.19821
+   ],
+   [
+    "2004-09-30",
+    1.19884
+   ],
+   [
+    "2004-10-29",
+    1.1995
+   ],
+   [
+    "2004-11-30",
+    1.20016
+   ],
+   [
+    "2004-12-31",
+    1.20068
+   ],
+   [
+    "2005-01-31",
+    1.20123
+   ],
+   [
+    "2005-02-28",
+    1.20152
+   ],
+   [
+    "2005-03-31",
+    1.20169
+   ],
+   [
+    "2005-04-29",
+    1.20183
+   ],
+   [
+    "2005-05-31",
+    1.203
+   ],
+   [
+    "2005-06-30",
+    1.20332
+   ],
+   [
+    "2005-07-29",
+    1.20357
+   ],
+   [
+    "2005-08-31",
+    1.2039
+   ],
+   [
+    "2005-09-30",
+    1.20422
+   ],
+   [
+    "2005-10-31",
+    1.20513
+   ],
+   [
+    "2005-11-30",
+    1.20546
+   ],
+   [
+    "2005-12-30",
+    1.20557
+   ],
+   [
+    "2006-01-31",
+    1.20589
+   ],
+   [
+    "2006-02-28",
+    1.20629
+   ],
+   [
+    "2006-03-31",
+    1.20662
+   ],
+   [
+    "2006-04-28",
+    1.2071
+   ],
+   [
+    "2006-05-31",
+    1.2078
+   ],
+   [
+    "2006-06-30",
+    1.20937
+   ],
+   [
+    "2006-07-31",
+    1.21071
+   ],
+   [
+    "2006-08-31",
+    1.2111
+   ],
+   [
+    "2006-09-29",
+    1.21143
+   ],
+   [
+    "2006-10-31",
+    1.21174
+   ],
+   [
+    "2006-11-30",
+    1.21187
+   ],
+   [
+    "2006-12-29",
+    1.21193
+   ],
+   [
+    "2007-01-31",
+    1.21222
+   ],
+   [
+    "2007-02-28",
+    1.21055
+   ],
+   [
+    "2007-03-30",
+    1.21207
+   ],
+   [
+    "2007-04-30",
+    1.21278
+   ],
+   [
+    "2007-05-31",
+    1.21378
+   ],
+   [
+    "2007-06-29",
+    1.22017
+   ],
+   [
+    "2007-07-31",
+    1.2248
+   ],
+   [
+    "2007-08-31",
+    1.23352
+   ],
+   [
+    "2007-09-28",
+    1.23815
+   ],
+   [
+    "2007-10-31",
+    1.24513
+   ],
+   [
+    "2007-11-30",
+    1.24422
+   ],
+   [
+    "2007-12-31",
+    1.2482
+   ],
+   [
+    "2008-01-31",
+    1.24747
+   ],
+   [
+    "2008-02-29",
+    1.25036
+   ],
+   [
+    "2008-03-31",
+    1.25831
+   ],
+   [
+    "2008-04-30",
+    1.261
+   ],
+   [
+    "2008-05-30",
+    1.26438
+   ],
+   [
+    "2008-06-30",
+    1.25897
+   ],
+   [
+    "2008-07-31",
+    1.26344
+   ],
+   [
+    "2008-08-29",
+    1.26765
+   ],
+   [
+    "2008-09-30",
+    1.25192
+   ],
+   [
+    "2008-10-31",
+    1.22028
+   ],
+   [
+    "2008-11-28",
+    1.22851
+   ],
+   [
+    "2008-12-31",
+    1.22365
+   ],
+   [
+    "2009-01-30",
+    1.22384
+   ],
+   [
+    "2009-02-27",
+    1.21615
+   ],
+   [
+    "2009-03-31",
+    1.21903
+   ],
+   [
+    "2009-04-30",
+    1.22748
+   ],
+   [
+    "2009-05-29",
+    1.23318
+   ],
+   [
+    "2009-06-30",
+    1.2375
+   ],
+   [
+    "2009-07-31",
+    1.24185
+   ],
+   [
+    "2009-08-31",
+    1.24594
+   ],
+   [
+    "2009-09-30",
+    1.24969
+   ],
+   [
+    "2009-10-30",
+    1.25205
+   ],
+   [
+    "2009-11-30",
+    1.25616
+   ],
+   [
+    "2009-12-31",
+    1.25902
+   ],
+   [
+    "2010-01-29",
+    1.2561
+   ],
+   [
+    "2010-02-26",
+    1.25756
+   ],
+   [
+    "2010-03-31",
+    1.2592
+   ],
+   [
+    "2010-04-30",
+    1.25924
+   ],
+   [
+    "2010-05-28",
+    1.25767
+   ],
+   [
+    "2010-06-30",
+    1.25678
+   ],
+   [
+    "2010-07-30",
+    1.26224
+   ],
+   [
+    "2010-08-31",
+    1.25809
+   ],
+   [
+    "2010-09-30",
+    1.26777
+   ],
+   [
+    "2010-10-29",
+    1.27012
+   ],
+   [
+    "2010-11-30",
+    1.2701
+   ],
+   [
+    "2010-12-31",
+    1.27299
+   ],
+   [
+    "2011-01-31",
+    1.27425
+   ],
+   [
+    "2011-02-28",
+    1.27509
+   ],
+   [
+    "2011-03-31",
+    1.27775
+   ],
+   [
+    "2011-04-29",
+    1.27894
+   ],
+   [
+    "2011-05-31",
+    1.28041
+   ],
+   [
+    "2011-06-30",
+    1.28137
+   ],
+   [
+    "2011-07-29",
+    1.2815
+   ],
+   [
+    "2011-08-31",
+    1.27431
+   ],
+   [
+    "2011-09-30",
+    1.27695
+   ],
+   [
+    "2011-10-31",
+    1.28657
+   ],
+   [
+    "2011-11-30",
+    1.29078
+   ],
+   [
+    "2011-12-30",
+    1.29545
+   ],
+   [
+    "2012-01-31",
+    1.29771
+   ],
+   [
+    "2012-02-29",
+    1.29974
+   ],
+   [
+    "2012-03-30",
+    1.30056
+   ],
+   [
+    "2012-04-30",
+    1.30275
+   ],
+   [
+    "2012-05-31",
+    1.30387
+   ],
+   [
+    "2012-06-29",
+    1.3071
+   ],
+   [
+    "2012-07-31",
+    1.30809
+   ],
+   [
+    "2012-08-31",
+    1.30873
+   ],
+   [
+    "2012-09-28",
+    1.30928
+   ],
+   [
+    "2012-10-31",
+    1.30926
+   ],
+   [
+    "2012-11-30",
+    1.3064
+   ],
+   [
+    "2012-12-31",
+    1.30711
+   ],
+   [
+    "2013-01-31",
+    1.3081
+   ],
+   [
+    "2013-02-28",
+    1.30887
+   ],
+   [
+    "2013-03-28",
+    1.30974
+   ],
+   [
+    "2013-04-30",
+    1.31008
+   ],
+   [
+    "2013-05-31",
+    1.31024
+   ],
+   [
+    "2013-06-28",
+    1.31184
+   ],
+   [
+    "2013-07-31",
+    1.31274
+   ],
+   [
+    "2013-08-30",
+    1.31253
+   ],
+   [
+    "2013-09-30",
+    1.31337
+   ],
+   [
+    "2013-10-31",
+    1.31426
+   ],
+   [
+    "2013-11-29",
+    1.31447
+   ],
+   [
+    "2013-12-31",
+    1.31496
+   ],
+   [
+    "2014-01-31",
+    1.31482
+   ],
+   [
+    "2014-02-28",
+    1.31679
+   ],
+   [
+    "2014-03-31",
+    1.3171
+   ],
+   [
+    "2014-04-30",
+    1.31777
+   ],
+   [
+    "2014-05-30",
+    1.31836
+   ],
+   [
+    "2014-06-30",
+    1.31838
+   ],
+   [
+    "2014-07-31",
+    1.31703
+   ],
+   [
+    "2014-08-29",
+    1.31929
+   ],
+   [
+    "2014-09-30",
+    1.31969
+   ],
+   [
+    "2014-10-31",
+    1.32089
+   ],
+   [
+    "2014-11-28",
+    1.32136
+   ],
+   [
+    "2014-12-31",
+    1.32178
+   ],
+   [
+    "2015-01-30",
+    1.32335
+   ],
+   [
+    "2015-02-27",
+    1.32526
+   ],
+   [
+    "2015-03-31",
+    1.32599
+   ],
+   [
+    "2015-04-30",
+    1.32653
+   ],
+   [
+    "2015-05-29",
+    1.32717
+   ],
+   [
+    "2015-06-30",
+    1.32779
+   ],
+   [
+    "2015-07-31",
+    1.32902
+   ],
+   [
+    "2015-08-31",
+    1.32614
+   ],
+   [
+    "2015-09-30",
+    1.32986
+   ],
+   [
+    "2015-10-30",
+    1.33239
+   ],
+   [
+    "2015-11-30",
+    1.3338
+   ],
+   [
+    "2015-12-31",
+    1.33541
+   ],
+   [
+    "2016-01-29",
+    1.33547
+   ],
+   [
+    "2016-02-29",
+    1.33973
+   ],
+   [
+    "2016-03-31",
+    1.34103
+   ],
+   [
+    "2016-04-29",
+    1.3423
+   ],
+   [
+    "2016-05-31",
+    1.34325
+   ],
+   [
+    "2016-06-30",
+    1.34521
+   ],
+   [
+    "2016-07-29",
+    1.34645
+   ],
+   [
+    "2016-08-31",
+    1.34672
+   ],
+   [
+    "2016-09-30",
+    1.34862
+   ],
+   [
+    "2016-10-31",
+    1.34989
+   ],
+   [
+    "2016-11-30",
+    1.35037
+   ],
+   [
+    "2016-12-30",
+    1.35106
+   ],
+   [
+    "2017-01-31",
+    1.35218
+   ],
+   [
+    "2017-02-28",
+    1.35316
+   ],
+   [
+    "2017-03-31",
+    1.35314
+   ],
+   [
+    "2017-04-28",
+    1.35523
+   ],
+   [
+    "2017-05-31",
+    1.35585
+   ],
+   [
+    "2017-06-30",
+    1.35735
+   ],
+   [
+    "2017-07-31",
+    1.35803
+   ],
+   [
+    "2017-08-31",
+    1.36019
+   ],
+   [
+    "2017-09-29",
+    1.36131
+   ],
+   [
+    "2017-10-31",
+    1.3624
+   ],
+   [
+    "2017-11-30",
+    1.36341
+   ],
+   [
+    "2017-12-29",
+    1.36446
+   ],
+   [
+    "2018-01-31",
+    1.36622
+   ],
+   [
+    "2018-02-28",
+    1.36814
+   ],
+   [
+    "2018-03-29",
+    1.37163
+   ],
+   [
+    "2018-04-30",
+    1.37599
+   ],
+   [
+    "2018-05-31",
+    1.37858
+   ],
+   [
+    "2018-06-29",
+    1.38156
+   ],
+   [
+    "2018-07-31",
+    1.38442
+   ],
+   [
+    "2018-08-31",
+    1.38718
+   ],
+   [
+    "2018-09-28",
+    1.38971
+   ],
+   [
+    "2018-10-31",
+    1.3843
+   ],
+   [
+    "2018-11-30",
+    1.38943
+   ],
+   [
+    "2018-12-31",
+    1.38774
+   ],
+   [
+    "2019-01-31",
+    1.39382
+   ],
+   [
+    "2019-02-28",
+    1.3974
+   ],
+   [
+    "2019-03-29",
+    1.40051
+   ],
+   [
+    "2019-04-30",
+    1.40383
+   ],
+   [
+    "2019-05-31",
+    1.40512
+   ],
+   [
+    "2019-06-28",
+    1.40952
+   ],
+   [
+    "2019-07-31",
+    1.4128
+   ],
+   [
+    "2019-08-30",
+    1.41638
+   ],
+   [
+    "2019-09-30",
+    1.42061
+   ],
+   [
+    "2019-10-31",
+    1.42469
+   ],
+   [
+    "2019-11-29",
+    1.42686
+   ],
+   [
+    "2019-12-31",
+    1.42938
+   ],
+   [
+    "2020-01-31",
+    1.43159
+   ],
+   [
+    "2020-02-28",
+    1.42152
+   ],
+   [
+    "2020-03-31",
+    1.40305
+   ],
+   [
+    "2020-04-30",
+    1.404
+   ],
+   [
+    "2020-05-29",
+    1.41042
+   ],
+   [
+    "2020-06-30",
+    1.41408
+   ],
+   [
+    "2020-07-31",
+    1.41935
+   ],
+   [
+    "2020-08-31",
+    1.4225
+   ],
+   [
+    "2020-09-30",
+    1.42743
+   ],
+   [
+    "2020-10-30",
+    1.43052
+   ],
+   [
+    "2020-11-30",
+    1.43799
+   ],
+   [
+    "2020-12-31",
+    1.44058
+   ],
+   [
+    "2021-01-29",
+    1.44097
+   ],
+   [
+    "2021-02-26",
+    1.44305
+   ],
+   [
+    "2021-03-31",
+    1.44886
+   ],
+   [
+    "2021-04-30",
+    1.45021
+   ],
+   [
+    "2021-05-28",
+    1.4521
+   ],
+   [
+    "2021-06-30",
+    1.45365
+   ],
+   [
+    "2021-07-30",
+    1.45461
+   ],
+   [
+    "2021-08-31",
+    1.45595
+   ],
+   [
+    "2021-09-30",
+    1.4548
+   ],
+   [
+    "2021-10-29",
+    1.45956
+   ],
+   [
+    "2021-11-30",
+    1.45868
+   ],
+   [
+    "2021-12-31",
+    1.46297
+   ],
+   [
+    "2022-01-31",
+    1.46322
+   ],
+   [
+    "2022-02-28",
+    1.46382
+   ],
+   [
+    "2022-03-31",
+    1.47114
+   ],
+   [
+    "2022-04-29",
+    1.46564
+   ],
+   [
+    "2022-05-31",
+    1.46221
+   ],
+   [
+    "2022-06-30",
+    1.46543
+   ],
+   [
+    "2022-07-29",
+    1.47346
+   ],
+   [
+    "2022-08-31",
+    1.46854
+   ],
+   [
+    "2022-09-30",
+    1.47148
+   ],
+   [
+    "2022-10-31",
+    1.48908
+   ],
+   [
+    "2022-11-30",
+    1.49737
+   ],
+   [
+    "2022-12-30",
+    1.5025
+   ],
+   [
+    "2023-01-31",
+    1.5118
+   ],
+   [
+    "2023-02-28",
+    1.51702
+   ],
+   [
+    "2023-03-31",
+    1.52934
+   ],
+   [
+    "2023-04-28",
+    1.53602
+   ],
+   [
+    "2023-05-31",
+    1.54296
+   ],
+   [
+    "2023-06-30",
+    1.55147
+   ],
+   [
+    "2023-07-31",
+    1.55816
+   ],
+   [
+    "2023-08-31",
+    1.56757
+   ],
+   [
+    "2023-09-29",
+    1.57284
+   ],
+   [
+    "2023-10-31",
+    1.58359
+   ],
+   [
+    "2023-11-30",
+    1.59274
+   ],
+   [
+    "2023-12-29",
+    1.60043
+   ],
+   [
+    "2024-01-31",
+    1.60732
+   ],
+   [
+    "2024-02-29",
+    1.61564
+   ],
+   [
+    "2024-03-28",
+    1.62295
+   ],
+   [
+    "2024-04-30",
+    1.6306
+   ],
+   [
+    "2024-05-31",
+    1.63915
+   ],
+   [
+    "2024-06-28",
+    1.6462
+   ],
+   [
+    "2024-07-31",
+    1.65485
+   ],
+   [
+    "2024-08-30",
+    1.66395
+   ],
+   [
+    "2024-09-30",
+    1.67195
+   ],
+   [
+    "2024-10-31",
+    1.67836
+   ],
+   [
+    "2024-11-29",
+    1.68907
+   ],
+   [
+    "2024-12-31",
+    1.69468
+   ],
+   [
+    "2025-01-31",
+    1.70352
+   ],
+   [
+    "2025-02-28",
+    1.71041
+   ],
+   [
+    "2025-03-31",
+    1.7157
+   ],
+   [
+    "2025-04-30",
+    1.72502
+   ],
+   [
+    "2025-05-30",
+    1.73575
+   ],
+   [
+    "2025-06-30",
+    1.7438
+   ],
+   [
+    "2025-07-31",
+    1.75168
+   ],
+   [
+    "2025-08-29",
+    1.75984
+   ],
+   [
+    "2025-09-30",
+    1.76745
+   ],
+   [
+    "2025-10-31",
+    1.7753
+   ],
+   [
+    "2025-11-28",
+    1.78219
+   ],
+   [
+    "2025-12-31",
+    1.78968
+   ],
+   [
+    "2026-01-30",
+    1.79612
+   ],
+   [
+    "2026-02-27",
+    1.80304
+   ],
+   [
+    "2026-03-31",
+    1.81357
+   ],
+   [
+    "2026-04-30",
+    1.82561
+   ],
+   [
+    "2026-05-29",
+    1.83324
+   ],
+   [
+    "2026-06-30",
+    1.84066
+   ],
+   [
+    "2026-07-31",
+    1.84822
+   ],
+   [
+    "2026-08-31",
+    1.85469
+   ],
+   [
+    "2026-09-30",
+    1.86167
+   ],
+   [
+    "2026-10-30",
+    1.86806
+   ],
+   [
+    "2026-11-30",
+    1.87627
+   ],
+   [
+    "2026-12-11",
+    1.87829
+   ]
+  ],
+  "cash-secured put on the whole account (illustration)": [
+   [
+    "1990-03-30",
+    1.00927
+   ],
+   [
+    "1990-04-30",
+    1.01942
+   ],
+   [
+    "1990-05-31",
+    1.02655
+   ],
+   [
+    "1990-06-29",
+    1.03162
+   ],
+   [
+    "1990-07-31",
+    1.03603
+   ],
+   [
+    "1990-08-31",
+    0.99875
+   ],
+   [
+    "1990-09-28",
+    1.00834
+   ],
+   [
+    "1990-10-31",
+    1.03029
+   ],
+   [
+    "1990-11-30",
+    1.05011
+   ],
+   [
+    "1990-12-31",
+    1.06024
+   ],
+   [
+    "1991-01-31",
+    1.07668
+   ],
+   [
+    "1991-02-28",
+    1.0866
+   ],
+   [
+    "1991-03-28",
+    1.09487
+   ],
+   [
+    "1991-04-30",
+    1.10106
+   ],
+   [
+    "1991-05-31",
+    1.10739
+   ],
+   [
+    "1991-06-28",
+    1.10727
+   ],
+   [
+    "1991-07-31",
+    1.11892
+   ],
+   [
+    "1991-08-30",
+    1.12341
+   ],
+   [
+    "1991-09-30",
+    1.12901
+   ],
+   [
+    "1991-10-31",
+    1.13333
+   ],
+   [
+    "1991-11-29",
+    1.13367
+   ],
+   [
+    "1991-12-31",
+    1.14629
+   ],
+   [
+    "1992-01-31",
+    1.15296
+   ],
+   [
+    "1992-02-28",
+    1.16027
+   ],
+   [
+    "1992-03-31",
+    1.1689
+   ],
+   [
+    "1992-04-30",
+    1.17438
+   ],
+   [
+    "1992-05-29",
+    1.17983
+   ],
+   [
+    "1992-06-30",
+    1.18351
+   ],
+   [
+    "1992-07-31",
+    1.18825
+   ],
+   [
+    "1992-08-31",
+    1.19148
+   ],
+   [
+    "1992-09-30",
+    1.19442
+   ],
+   [
+    "1992-10-30",
+    1.20256
+   ],
+   [
+    "1992-11-30",
+    1.20598
+   ],
+   [
+    "1992-12-31",
+    1.20811
+   ],
+   [
+    "1993-01-29",
+    1.21048
+   ],
+   [
+    "1993-02-26",
+    1.21257
+   ],
+   [
+    "1993-03-31",
+    1.21782
+   ],
+   [
+    "1993-04-30",
+    1.21828
+   ],
+   [
+    "1993-05-28",
+    1.22329
+   ],
+   [
+    "1993-06-30",
+    1.22537
+   ],
+   [
+    "1993-07-30",
+    1.22627
+   ],
+   [
+    "1993-08-31",
+    1.22856
+   ],
+   [
+    "1993-09-30",
+    1.23066
+   ],
+   [
+    "1993-10-29",
+    1.23222
+   ],
+   [
+    "1993-11-30",
+    1.23514
+   ],
+   [
+    "1993-12-31",
+    1.23728
+   ],
+   [
+    "1994-01-31",
+    1.2387
+   ],
+   [
+    "1994-02-28",
+    1.24051
+   ],
+   [
+    "1994-03-31",
+    1.22785
+   ],
+   [
+    "1994-04-29",
+    1.25054
+   ],
+   [
+    "1994-05-31",
+    1.25416
+   ],
+   [
+    "1994-06-30",
+    1.24772
+   ],
+   [
+    "1994-07-29",
+    1.25707
+   ],
+   [
+    "1994-08-31",
+    1.25886
+   ],
+   [
+    "1994-09-30",
+    1.25866
+   ],
+   [
+    "1994-10-31",
+    1.26456
+   ],
+   [
+    "1994-11-30",
+    1.26482
+   ],
+   [
+    "1994-12-30",
+    1.27186
+   ],
+   [
+    "1995-01-31",
+    1.27372
+   ],
+   [
+    "1995-02-28",
+    1.27559
+   ],
+   [
+    "1995-03-31",
+    1.27674
+   ],
+   [
+    "1995-04-28",
+    1.27915
+   ],
+   [
+    "1995-05-31",
+    1.28069
+   ],
+   [
+    "1995-06-30",
+    1.28204
+   ],
+   [
+    "1995-07-31",
+    1.28416
+   ],
+   [
+    "1995-08-31",
+    1.28736
+   ],
+   [
+    "1995-09-29",
+    1.28847
+   ],
+   [
+    "1995-10-31",
+    1.29067
+   ],
+   [
+    "1995-11-30",
+    1.29483
+   ],
+   [
+    "1995-12-29",
+    1.2967
+   ],
+   [
+    "1996-01-31",
+    1.29991
+   ],
+   [
+    "1996-02-29",
+    1.29816
+   ],
+   [
+    "1996-03-29",
+    1.30315
+   ],
+   [
+    "1996-04-30",
+    1.31171
+   ],
+   [
+    "1996-05-31",
+    1.31554
+   ],
+   [
+    "1996-06-28",
+    1.32324
+   ],
+   [
+    "1996-07-31",
+    1.31488
+   ],
+   [
+    "1996-08-30",
+    1.31402
+   ],
+   [
+    "1996-09-30",
+    1.32409
+   ],
+   [
+    "1996-10-31",
+    1.32997
+   ],
+   [
+    "1996-11-29",
+    1.33464
+   ],
+   [
+    "1996-12-31",
+    1.33503
+   ],
+   [
+    "1997-01-31",
+    1.35416
+   ],
+   [
+    "1997-02-28",
+    1.35487
+   ],
+   [
+    "1997-03-31",
+    1.35502
+   ],
+   [
+    "1997-04-30",
+    1.3679
+   ],
+   [
+    "1997-05-30",
+    1.3782
+   ],
+   [
+    "1997-06-30",
+    1.38748
+   ],
+   [
+    "1997-07-31",
+    1.40062
+   ],
+   [
+    "1997-08-29",
+    1.40409
+   ],
+   [
+    "1997-09-30",
+    1.42114
+   ],
+   [
+    "1997-10-31",
+    1.44439
+   ],
+   [
+    "1997-11-28",
+    1.47478
+   ],
+   [
+    "1997-12-31",
+    1.49454
+   ],
+   [
+    "1998-01-30",
+    1.51163
+   ],
+   [
+    "1998-02-27",
+    1.52485
+   ],
+   [
+    "1998-03-31",
+    1.53566
+   ],
+   [
+    "1998-04-30",
+    1.54955
+   ],
+   [
+    "1998-05-29",
+    1.56032
+   ],
+   [
+    "1998-06-30",
+    1.57696
+   ],
+   [
+    "1998-07-31",
+    1.5804
+   ],
+   [
+    "1998-08-31",
+    1.48093
+   ],
+   [
+    "1998-09-30",
+    1.55565
+   ],
+   [
+    "1998-10-30",
+    1.60489
+   ],
+   [
+    "1998-11-30",
+    1.62615
+   ],
+   [
+    "1998-12-31",
+    1.64621
+   ],
+   [
+    "1999-01-29",
+    1.6628
+   ],
+   [
+    "1999-02-26",
+    1.686
+   ],
+   [
+    "1999-03-31",
+    1.7133
+   ],
+   [
+    "1999-04-30",
+    1.7263
+   ],
+   [
+    "1999-05-28",
+    1.74128
+   ],
+   [
+    "1999-06-30",
+    1.77614
+   ],
+   [
+    "1999-07-30",
+    1.75975
+   ],
+   [
+    "1999-08-31",
+    1.7643
+   ],
+   [
+    "1999-09-30",
+    1.7659
+   ],
+   [
+    "1999-10-29",
+    1.7986
+   ],
+   [
+    "1999-11-30",
+    1.81422
+   ],
+   [
+    "1999-12-31",
+    1.83183
+   ],
+   [
+    "2000-01-31",
+    1.8394
+   ],
+   [
+    "2000-02-29",
+    1.83915
+   ],
+   [
+    "2000-03-31",
+    1.88248
+   ],
+   [
+    "2000-04-28",
+    1.88732
+   ],
+   [
+    "2000-05-31",
+    1.87831
+   ],
+   [
+    "2000-06-30",
+    1.8957
+   ],
+   [
+    "2000-07-31",
+    1.90015
+   ],
+   [
+    "2000-08-31",
+    1.92482
+   ],
+   [
+    "2000-09-29",
+    1.92172
+   ],
+   [
+    "2000-10-31",
+    1.89341
+   ],
+   [
+    "2000-11-30",
+    1.90156
+   ],
+   [
+    "2000-12-29",
+    1.92385
+   ],
+   [
+    "2001-01-31",
+    1.9706
+   ],
+   [
+    "2001-02-28",
+    1.93909
+   ],
+   [
+    "2001-03-30",
+    1.87689
+   ],
+   [
+    "2001-04-30",
+    1.91661
+   ],
+   [
+    "2001-05-31",
+    1.92401
+   ],
+   [
+    "2001-06-29",
+    1.94414
+   ],
+   [
+    "2001-07-31",
+    1.95921
+   ],
+   [
+    "2001-08-31",
+    1.95751
+   ],
+   [
+    "2001-09-28",
+    1.88257
+   ],
+   [
+    "2001-10-31",
+    1.89603
+   ],
+   [
+    "2001-11-30",
+    1.94472
+   ],
+   [
+    "2001-12-31",
+    1.96494
+   ],
+   [
+    "2002-01-31",
+    1.98228
+   ],
+   [
+    "2002-02-28",
+    1.99667
+   ],
+   [
+    "2002-03-28",
+    2.01469
+   ],
+   [
+    "2002-04-30",
+    2.00718
+   ],
+   [
+    "2002-05-31",
+    2.02328
+   ],
+   [
+    "2002-06-28",
+    1.9811
+   ],
+   [
+    "2002-07-31",
+    1.92191
+   ],
+   [
+    "2002-08-30",
+    1.95746
+   ],
+   [
+    "2002-09-30",
+    1.89006
+   ],
+   [
+    "2002-10-31",
+    1.94663
+   ],
+   [
+    "2002-11-29",
+    1.9824
+   ],
+   [
+    "2002-12-31",
+    1.97772
+   ],
+   [
+    "2003-01-31",
+    2.01394
+   ],
+   [
+    "2003-02-28",
+    2.04737
+   ],
+   [
+    "2003-03-31",
+    2.08469
+   ],
+   [
+    "2003-04-30",
+    2.11728
+   ],
+   [
+    "2003-05-30",
+    2.13434
+   ],
+   [
+    "2003-06-30",
+    2.15192
+   ],
+   [
+    "2003-07-31",
+    2.16684
+   ],
+   [
+    "2003-08-29",
+    2.18559
+   ],
+   [
+    "2003-09-30",
+    2.19766
+   ],
+   [
+    "2003-10-31",
+    2.21627
+   ],
+   [
+    "2003-11-28",
+    2.22613
+   ],
+   [
+    "2003-12-31",
+    2.23642
+   ],
+   [
+    "2004-01-30",
+    2.24814
+   ],
+   [
+    "2004-02-27",
+    2.26072
+   ],
+   [
+    "2004-03-31",
+    2.26613
+   ],
+   [
+    "2004-04-30",
+    2.26888
+   ],
+   [
+    "2004-05-28",
+    2.28359
+   ],
+   [
+    "2004-06-30",
+    2.2946
+   ],
+   [
+    "2004-07-30",
+    2.3026
+   ],
+   [
+    "2004-08-31",
+    2.31945
+   ],
+   [
+    "2004-09-30",
+    2.32554
+   ],
+   [
+    "2004-10-29",
+    2.33204
+   ],
+   [
+    "2004-11-30",
+    2.33851
+   ],
+   [
+    "2004-12-31",
+    2.3436
+   ],
+   [
+    "2005-01-31",
+    2.34903
+   ],
+   [
+    "2005-02-28",
+    2.35197
+   ],
+   [
+    "2005-03-31",
+    2.35363
+   ],
+   [
+    "2005-04-29",
+    2.35509
+   ],
+   [
+    "2005-05-31",
+    2.36664
+   ],
+   [
+    "2005-06-30",
+    2.3699
+   ],
+   [
+    "2005-07-29",
+    2.37243
+   ],
+   [
+    "2005-08-31",
+    2.37573
+   ],
+   [
+    "2005-09-30",
+    2.37905
+   ],
+   [
+    "2005-10-31",
+    2.38792
+   ],
+   [
+    "2005-11-30",
+    2.3912
+   ],
+   [
+    "2005-12-30",
+    2.39231
+   ],
+   [
+    "2006-01-31",
+    2.39567
+   ],
+   [
+    "2006-02-28",
+    2.39968
+   ],
+   [
+    "2006-03-31",
+    2.40304
+   ],
+   [
+    "2006-04-28",
+    2.40799
+   ],
+   [
+    "2006-05-31",
+    2.41485
+   ],
+   [
+    "2006-06-30",
+    2.43032
+   ],
+   [
+    "2006-07-31",
+    2.44349
+   ],
+   [
+    "2006-08-31",
+    2.44743
+   ],
+   [
+    "2006-09-29",
+    2.45083
+   ],
+   [
+    "2006-10-31",
+    2.45407
+   ],
+   [
+    "2006-11-30",
+    2.45542
+   ],
+   [
+    "2006-12-29",
+    2.4561
+   ],
+   [
+    "2007-01-31",
+    2.45913
+   ],
+   [
+    "2007-02-28",
+    2.44157
+   ],
+   [
+    "2007-03-30",
+    2.45768
+   ],
+   [
+    "2007-04-30",
+    2.46496
+   ],
+   [
+    "2007-05-31",
+    2.47532
+   ],
+   [
+    "2007-06-29",
+    2.49691
+   ],
+   [
+    "2007-07-31",
+    2.50461
+   ],
+   [
+    "2007-08-31",
+    2.54956
+   ],
+   [
+    "2007-09-28",
+    2.57673
+   ],
+   [
+    "2007-10-31",
+    2.60832
+   ],
+   [
+    "2007-11-30",
+    2.55857
+   ],
+   [
+    "2007-12-31",
+    2.57438
+   ],
+   [
+    "2008-01-31",
+    2.52808
+   ],
+   [
+    "2008-02-29",
+    2.53962
+   ],
+   [
+    "2008-03-31",
+    2.59387
+   ],
+   [
+    "2008-04-30",
+    2.62597
+   ],
+   [
+    "2008-05-30",
+    2.65006
+   ],
+   [
+    "2008-06-30",
+    2.57064
+   ],
+   [
+    "2008-07-31",
+    2.59547
+   ],
+   [
+    "2008-08-29",
+    2.62903
+   ],
+   [
+    "2008-09-30",
+    2.42249
+   ],
+   [
+    "2008-10-31",
+    2.16322
+   ],
+   [
+    "2008-11-28",
+    2.23628
+   ],
+   [
+    "2008-12-31",
+    2.19076
+   ],
+   [
+    "2009-01-30",
+    2.177
+   ],
+   [
+    "2009-02-27",
+    2.1148
+   ],
+   [
+    "2009-03-31",
+    2.13545
+   ],
+   [
+    "2009-04-30",
+    2.19815
+   ],
+   [
+    "2009-05-29",
+    2.24389
+   ],
+   [
+    "2009-06-30",
+    2.28097
+   ],
+   [
+    "2009-07-31",
+    2.32303
+   ],
+   [
+    "2009-08-31",
+    2.35282
+   ],
+   [
+    "2009-09-30",
+    2.38358
+   ],
+   [
+    "2009-10-30",
+    2.40417
+   ],
+   [
+    "2009-11-30",
+    2.4447
+   ],
+   [
+    "2009-12-31",
+    2.4682
+   ],
+   [
+    "2010-01-29",
+    2.44051
+   ],
+   [
+    "2010-02-26",
+    2.45448
+   ],
+   [
+    "2010-03-31",
+    2.47003
+   ],
+   [
+    "2010-04-30",
+    2.4746
+   ],
+   [
+    "2010-05-28",
+    2.45681
+   ],
+   [
+    "2010-06-30",
+    2.44601
+   ],
+   [
+    "2010-07-30",
+    2.49892
+   ],
+   [
+    "2010-08-31",
+    2.45991
+   ],
+   [
+    "2010-09-30",
+    2.55078
+   ],
+   [
+    "2010-10-29",
+    2.57129
+   ],
+   [
+    "2010-11-30",
+    2.57107
+   ],
+   [
+    "2010-12-31",
+    2.60182
+   ],
+   [
+    "2011-01-31",
+    2.61452
+   ],
+   [
+    "2011-02-28",
+    2.62304
+   ],
+   [
+    "2011-03-31",
+    2.64908
+   ],
+   [
+    "2011-04-29",
+    2.66129
+   ],
+   [
+    "2011-05-31",
+    2.67406
+   ],
+   [
+    "2011-06-30",
+    2.68361
+   ],
+   [
+    "2011-07-29",
+    2.68495
+   ],
+   [
+    "2011-08-31",
+    2.60583
+   ],
+   [
+    "2011-09-30",
+    2.63232
+   ],
+   [
+    "2011-10-31",
+    2.72728
+   ],
+   [
+    "2011-11-30",
+    2.766
+   ],
+   [
+    "2011-12-30",
+    2.81413
+   ],
+   [
+    "2012-01-31",
+    2.83976
+   ],
+   [
+    "2012-02-29",
+    2.85877
+   ],
+   [
+    "2012-03-30",
+    2.87011
+   ],
+   [
+    "2012-04-30",
+    2.8911
+   ],
+   [
+    "2012-05-31",
+    2.9029
+   ],
+   [
+    "2012-06-29",
+    2.94194
+   ],
+   [
+    "2012-07-31",
+    2.95279
+   ],
+   [
+    "2012-08-31",
+    2.95993
+   ],
+   [
+    "2012-09-28",
+    2.96624
+   ],
+   [
+    "2012-10-31",
+    2.96339
+   ],
+   [
+    "2012-11-30",
+    2.9334
+   ],
+   [
+    "2012-12-31",
+    2.94127
+   ],
+   [
+    "2013-01-31",
+    2.95229
+   ],
+   [
+    "2013-02-28",
+    2.96097
+   ],
+   [
+    "2013-03-28",
+    2.97091
+   ],
+   [
+    "2013-04-30",
+    2.97744
+   ],
+   [
+    "2013-05-31",
+    2.97658
+   ],
+   [
+    "2013-06-28",
+    2.99729
+   ],
+   [
+    "2013-07-31",
+    3.00735
+   ],
+   [
+    "2013-08-30",
+    3.00491
+   ],
+   [
+    "2013-09-30",
+    3.01723
+   ],
+   [
+    "2013-10-31",
+    3.03015
+   ],
+   [
+    "2013-11-29",
+    3.03533
+   ],
+   [
+    "2013-12-31",
+    3.04106
+   ],
+   [
+    "2014-01-31",
+    3.03959
+   ],
+   [
+    "2014-02-28",
+    3.0596
+   ],
+   [
+    "2014-03-31",
+    3.06592
+   ],
+   [
+    "2014-04-30",
+    3.07383
+   ],
+   [
+    "2014-05-30",
+    3.08085
+   ],
+   [
+    "2014-06-30",
+    3.08388
+   ],
+   [
+    "2014-07-31",
+    3.07064
+   ],
+   [
+    "2014-08-29",
+    3.09473
+   ],
+   [
+    "2014-09-30",
+    3.0995
+   ],
+   [
+    "2014-10-31",
+    3.11623
+   ],
+   [
+    "2014-11-28",
+    3.12172
+   ],
+   [
+    "2014-12-31",
+    3.1295
+   ],
+   [
+    "2015-01-30",
+    3.15009
+   ],
+   [
+    "2015-02-27",
+    3.17198
+   ],
+   [
+    "2015-03-31",
+    3.18082
+   ],
+   [
+    "2015-04-30",
+    3.19014
+   ],
+   [
+    "2015-05-29",
+    3.2005
+   ],
+   [
+    "2015-06-30",
+    3.2081
+   ],
+   [
+    "2015-07-31",
+    3.22279
+   ],
+   [
+    "2015-08-31",
+    3.18755
+   ],
+   [
+    "2015-09-30",
+    3.23685
+   ],
+   [
+    "2015-10-30",
+    3.26893
+   ],
+   [
+    "2015-11-30",
+    3.28323
+   ],
+   [
+    "2015-12-31",
+    3.30511
+   ],
+   [
+    "2016-01-29",
+    3.30201
+   ],
+   [
+    "2016-02-29",
+    3.35096
+   ],
+   [
+    "2016-03-31",
+    3.36694
+   ],
+   [
+    "2016-04-29",
+    3.37697
+   ],
+   [
+    "2016-05-31",
+    3.38903
+   ],
+   [
+    "2016-06-30",
+    3.41538
+   ],
+   [
+    "2016-07-29",
+    3.42522
+   ],
+   [
+    "2016-08-31",
+    3.42872
+   ],
+   [
+    "2016-09-30",
+    3.44946
+   ],
+   [
+    "2016-10-31",
+    3.46249
+   ],
+   [
+    "2016-11-30",
+    3.47472
+   ],
+   [
+    "2016-12-30",
+    3.48062
+   ],
+   [
+    "2017-01-31",
+    3.48913
+   ],
+   [
+    "2017-02-28",
+    3.49488
+   ],
+   [
+    "2017-03-31",
+    3.49711
+   ],
+   [
+    "2017-04-28",
+    3.51375
+   ],
+   [
+    "2017-05-31",
+    3.51974
+   ],
+   [
+    "2017-06-30",
+    3.52483
+   ],
+   [
+    "2017-07-31",
+    3.52909
+   ],
+   [
+    "2017-08-31",
+    3.54127
+   ],
+   [
+    "2017-09-29",
+    3.54568
+   ],
+   [
+    "2017-10-31",
+    3.55011
+   ],
+   [
+    "2017-11-30",
+    3.55561
+   ],
+   [
+    "2017-12-29",
+    3.55866
+   ],
+   [
+    "2018-01-31",
+    3.56293
+   ],
+   [
+    "2018-02-28",
+    3.5762
+   ],
+   [
+    "2018-03-29",
+    3.60253
+   ],
+   [
+    "2018-04-30",
+    3.64334
+   ],
+   [
+    "2018-05-31",
+    3.65539
+   ],
+   [
+    "2018-06-29",
+    3.67326
+   ],
+   [
+    "2018-07-31",
+    3.69082
+   ],
+   [
+    "2018-08-31",
+    3.70435
+   ],
+   [
+    "2018-09-28",
+    3.71755
+   ],
+   [
+    "2018-10-31",
+    3.61525
+   ],
+   [
+    "2018-11-30",
+    3.65368
+   ],
+   [
+    "2018-12-31",
+    3.60546
+   ],
+   [
+    "2019-01-31",
+    3.65581
+   ],
+   [
+    "2019-02-28",
+    3.67543
+   ],
+   [
+    "2019-03-29",
+    3.69063
+   ],
+   [
+    "2019-04-30",
+    3.70615
+   ],
+   [
+    "2019-05-31",
+    3.69167
+   ],
+   [
+    "2019-06-28",
+    3.7219
+   ],
+   [
+    "2019-07-31",
+    3.73847
+   ],
+   [
+    "2019-08-30",
+    3.76036
+   ],
+   [
+    "2019-09-30",
+    3.79131
+   ],
+   [
+    "2019-10-31",
+    3.82064
+   ],
+   [
+    "2019-11-29",
+    3.83328
+   ],
+   [
+    "2019-12-31",
+    3.85012
+   ],
+   [
+    "2020-01-31",
+    3.86146
+   ],
+   [
+    "2020-02-28",
+    3.71129
+   ],
+   [
+    "2020-03-31",
+    3.46431
+   ],
+   [
+    "2020-04-30",
+    3.46287
+   ],
+   [
+    "2020-05-29",
+    3.53725
+   ],
+   [
+    "2020-06-30",
+    3.57993
+   ],
+   [
+    "2020-07-31",
+    3.64021
+   ],
+   [
+    "2020-08-31",
+    3.67828
+   ],
+   [
+    "2020-09-30",
+    3.73967
+   ],
+   [
+    "2020-10-30",
+    3.77532
+   ],
+   [
+    "2020-11-30",
+    3.86799
+   ],
+   [
+    "2020-12-31",
+    3.90069
+   ],
+   [
+    "2021-01-29",
+    3.90559
+   ],
+   [
+    "2021-02-26",
+    3.93376
+   ],
+   [
+    "2021-03-31",
+    4.01096
+   ],
+   [
+    "2021-04-30",
+    4.02936
+   ],
+   [
+    "2021-05-28",
+    4.05628
+   ],
+   [
+    "2021-06-30",
+    4.08082
+   ],
+   [
+    "2021-07-30",
+    4.09591
+   ],
+   [
+    "2021-08-31",
+    4.11623
+   ],
+   [
+    "2021-09-30",
+    4.09876
+   ],
+   [
+    "2021-10-29",
+    4.16608
+   ],
+   [
+    "2021-11-30",
+    4.15721
+   ],
+   [
+    "2021-12-31",
+    4.21677
+   ],
+   [
+    "2022-01-31",
+    4.22026
+   ],
+   [
+    "2022-02-28",
+    4.23244
+   ],
+   [
+    "2022-03-31",
+    4.32315
+   ],
+   [
+    "2022-04-29",
+    4.24929
+   ],
+   [
+    "2022-05-31",
+    4.19135
+   ],
+   [
+    "2022-06-30",
+    4.2221
+   ],
+   [
+    "2022-07-29",
+    4.32389
+   ],
+   [
+    "2022-08-31",
+    4.2223
+   ],
+   [
+    "2022-09-30",
+    4.23465
+   ],
+   [
+    "2022-10-31",
+    4.44869
+   ],
+   [
+    "2022-11-30",
+    4.51302
+   ],
+   [
+    "2022-12-30",
+    4.52493
+   ],
+   [
+    "2023-01-31",
+    4.61058
+   ],
+   [
+    "2023-02-28",
+    4.62646
+   ],
+   [
+    "2023-03-31",
+    4.73582
+   ],
+   [
+    "2023-04-28",
+    4.77001
+   ],
+   [
+    "2023-05-31",
+    4.80583
+   ],
+   [
+    "2023-06-30",
+    4.84985
+   ],
+   [
+    "2023-07-31",
+    4.87959
+   ],
+   [
+    "2023-08-31",
+    4.92965
+   ],
+   [
+    "2023-09-29",
+    4.93371
+   ],
+   [
+    "2023-10-31",
+    5.01606
+   ],
+   [
+    "2023-11-30",
+    5.06624
+   ],
+   [
+    "2023-12-29",
+    5.10199
+   ],
+   [
+    "2024-01-31",
+    5.12472
+   ],
+   [
+    "2024-02-29",
+    5.16649
+   ],
+   [
+    "2024-03-28",
+    5.19878
+   ],
+   [
+    "2024-04-30",
+    5.23144
+   ],
+   [
+    "2024-05-31",
+    5.27282
+   ],
+   [
+    "2024-06-28",
+    5.30205
+   ],
+   [
+    "2024-07-31",
+    5.34589
+   ],
+   [
+    "2024-08-30",
+    5.39383
+   ],
+   [
+    "2024-09-30",
+    5.43236
+   ],
+   [
+    "2024-10-31",
+    5.4514
+   ],
+   [
+    "2024-11-29",
+    5.54201
+   ],
+   [
+    "2024-12-31",
+    5.54474
+   ],
+   [
+    "2025-01-31",
+    5.61191
+   ],
+   [
+    "2025-02-28",
+    5.65233
+   ],
+   [
+    "2025-03-31",
+    5.66612
+   ],
+   [
+    "2025-04-30",
+    5.73976
+   ],
+   [
+    "2025-05-30",
+    5.83016
+   ],
+   [
+    "2025-06-30",
+    5.88614
+   ],
+   [
+    "2025-07-31",
+    5.93472
+   ],
+   [
+    "2025-08-29",
+    5.98463
+   ],
+   [
+    "2025-09-30",
+    6.03442
+   ],
+   [
+    "2025-10-31",
+    6.0832
+   ],
+   [
+    "2025-11-28",
+    6.13078
+   ],
+   [
+    "2025-12-31",
+    6.17708
+   ],
+   [
+    "2026-01-30",
+    6.21525
+   ],
+   [
+    "2026-02-27",
+    6.26742
+   ],
+   [
+    "2026-03-31",
+    6.37106
+   ],
+   [
+    "2026-04-30",
+    6.50037
+   ],
+   [
+    "2026-05-29",
+    6.55304
+   ],
+   [
+    "2026-06-30",
+    6.61286
+   ],
+   [
+    "2026-07-31",
+    6.65935
+   ],
+   [
+    "2026-08-31",
+    6.70209
+   ],
+   [
+    "2026-09-30",
+    6.75161
+   ],
+   [
+    "2026-10-30",
+    6.77194
+   ],
+   [
+    "2026-11-30",
+    6.83773
+   ],
+   [
+    "2026-12-11",
+    6.8341
+   ]
+  ]
+ },
+ "sources": {
+  "alpaca_levels": "https://docs.alpaca.markets/docs/options-trading-overview",
+  "alpaca_level3_paper": "https://docs.alpaca.markets/us/changelog/multi-leg-level-3-options-trading-in-paper",
+  "orats_near_eod": "https://orats.com/near-eod-data",
+  "cboe_datashop": "https://datashop.cboe.com/option-quotes-end-of-day-with-calcs"
+ },
+ "overlay_only": {
+  "V1 always": {
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.072,
+    "cagr": 0.0019,
+    "vol": 0.0083,
+    "sharpe_raw_not_over_cash": 0.237,
+    "max_dd": -0.0576,
+    "worst_day": -0.0087
+   },
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.042,
+    "cagr": 0.0013,
+    "vol": 0.0083,
+    "sharpe_raw_not_over_cash": 0.165,
+    "max_dd": -0.0576,
+    "worst_day": -0.0087
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0061,
+    "cagr": 0.0031,
+    "vol": 0.0106,
+    "sharpe_raw_not_over_cash": 0.293,
+    "max_dd": -0.0129,
+    "worst_day": -0.0048
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.0225,
+    "cagr": 0.0077,
+    "vol": 0.0068,
+    "sharpe_raw_not_over_cash": 1.138,
+    "max_dd": -0.0076,
+    "worst_day": -0.0042
+   },
+   "replay Dec 2025 on": {
+    "days": 0
+   }
+  },
+  "V2 implied high vs HAR": {
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.1162,
+    "cagr": 0.0031,
+    "vol": 0.0063,
+    "sharpe_raw_not_over_cash": 0.491,
+    "max_dd": -0.0324,
+    "worst_day": -0.0066
+   },
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.0886,
+    "cagr": 0.0028,
+    "vol": 0.0066,
+    "sharpe_raw_not_over_cash": 0.418,
+    "max_dd": -0.0324,
+    "worst_day": -0.0066
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0151,
+    "cagr": 0.0075,
+    "vol": 0.0052,
+    "sharpe_raw_not_over_cash": 1.457,
+    "max_dd": -0.0065,
+    "worst_day": -0.0021
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.01,
+    "cagr": 0.0035,
+    "vol": 0.0014,
+    "sharpe_raw_not_over_cash": 2.422,
+    "max_dd": -0.0007,
+    "worst_day": -0.0005
+   },
+   "replay Dec 2025 on": {
+    "days": 0
+   }
+  },
+  "V3 V2 and curve not inverted": {
+   "1990-2025": {
+    "days": 9004,
+    "total": 0.0422,
+    "cagr": 0.0012,
+    "vol": 0.0039,
+    "sharpe_raw_not_over_cash": 0.296,
+    "max_dd": -0.0175,
+    "worst_day": -0.0066
+   },
+   "fit (to 2020)": {
+    "days": 7771,
+    "total": 0.0135,
+    "cagr": 0.0004,
+    "vol": 0.0039,
+    "sharpe_raw_not_over_cash": 0.114,
+    "max_dd": -0.0175,
+    "worst_day": -0.0066
+   },
+   "validation 2021-22": {
+    "days": 503,
+    "total": 0.0181,
+    "cagr": 0.009,
+    "vol": 0.0065,
+    "sharpe_raw_not_over_cash": 1.388,
+    "max_dd": -0.0068,
+    "worst_day": -0.0023
+   },
+   "holdout 2023 to Nov 2025": {
+    "days": 730,
+    "total": 0.01,
+    "cagr": 0.0035,
+    "vol": 0.0014,
+    "sharpe_raw_not_over_cash": 2.422,
+    "max_dd": -0.0007,
+    "worst_day": -0.0005
+   },
+   "replay Dec 2025 on": {
+    "days": 0
+   }
+  }
+ }
+}

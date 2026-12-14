@@ -179,12 +179,24 @@ def run(registry_path=None, holdout_path=None, out: Path = OUT, write: bool = Tr
         "curves": {(name if sk == C.SKEW else None): _curve(r["returns"]) for (name, sk, nk), r in ct["runs"].items()
                    if sk == C.SKEW},
         "sources": SOURCES,
+        "overlay_only": overlay_only(I),
     }
     res = _clean(res)
     if write:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(res, indent=1, sort_keys=False, default=str) + "\n")
     return res
+
+
+def overlay_only(I=None) -> dict:
+    """The options overlay alone (cash earns nothing), 1990 to Nov 2025 and by window: what selling the premium added."""
+    I = I or C.inputs()
+    zero = [0.0] * len(I["dates"])
+    out = {}
+    for n, a in I["variants"].items():
+        r = C.simulate(I["dates"], I["spx"], I["vix"], zero, a, start="1990-03-01", end=Hh.HOLDOUT_END)
+        out[n] = {"1990-2025": C.stats(r["returns"])} | {w: C.stats(r["returns"], a_, b_) for w, (a_, b_) in Hh.WINDOWS.items()}
+    return _clean(out)
 
 
 def load(path: Path = OUT):

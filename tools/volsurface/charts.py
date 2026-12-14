@@ -131,7 +131,7 @@ def _ramp(t: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * f):02x}" for x, y in zip(ca, cb))
 
 
-def surface_svg(s: dict, w: int = 720, h: int = 440, az: float = -0.9, el: float = 0.45) -> str:
+def surface_svg(s: dict, w: int = 720, h: int = 440, az: float = 2.5, el: float = 0.6) -> str:
     """Static 3D view of the grid: moneyness across, tenor into the page, implied vol up. Cells drawn back to front,
     filled on one blue ramp by implied vol."""
     g = s["grid"]
@@ -142,15 +142,23 @@ def surface_svg(s: dict, w: int = 720, h: int = 440, az: float = -0.9, el: float
     zlo, zhi = min(vals), max(vals)
     nx, ny = len(K), len(Dd)
 
-    def P(i, j, z):
+    def raw(i, j, z):
         x = i / (nx - 1) - 0.5
         y = j / (ny - 1) - 0.5
-        zz = (z - zlo) / (zhi - zlo or 1) * 0.6
+        zz = (z - zlo) / (zhi - zlo or 1) * 0.8
         X = x * math.cos(az) - y * math.sin(az)
         Y = x * math.sin(az) + y * math.cos(az)
-        sxp = w / 2 + X * w * 0.62
-        syp = h * 0.62 - (zz * math.cos(el) - Y * math.sin(el)) * h * 0.9
-        return sxp, syp, Y
+        return X, -(zz * math.cos(el) - Y * math.sin(el)), Y
+
+    corners = [raw(i, j, z) for i in (0, nx - 1) for j in (0, ny - 1) for z in (zlo, zhi)]
+    x0, x1 = min(c[0] for c in corners), max(c[0] for c in corners)
+    y0, y1 = min(c[1] for c in corners), max(c[1] for c in corners)
+    box = (60, 50, w - 70, h - 40)          # left, top, right, bottom
+    sc = min((box[2] - box[0]) / (x1 - x0 or 1), (box[3] - box[1]) / (y1 - y0 or 1))
+
+    def P(i, j, z):
+        X, Yv, depth = raw(i, j, z)
+        return box[0] + (X - x0) * sc, box[1] + (Yv - y0) * sc, depth
 
     cells = []
     for j in range(ny - 1):
@@ -176,12 +184,20 @@ def surface_svg(s: dict, w: int = 720, h: int = 440, az: float = -0.9, el: float
         p.append(f'<polygon points="{pts}" fill="{_ramp((avg - zlo) / (zhi - zlo or 1))}" stroke="{SURF}" '
                  f'stroke-width="1"><title>{Dd[j]}-{Dd[j + 1]}d, {math.exp(K[i]) * 100:.0f}-{math.exp(K[i + 1]) * 100:.0f}%: '
                  f'{avg * 100:.1f}%</title></polygon>')
-    for i in (0, nx // 2, nx - 1):
-        x, y, _ = P(i, 0, zlo)
-        p.append(f'<text x="{x:.1f}" y="{y + 16:.1f}" text-anchor="middle" fill="{TXT2}">{math.exp(K[i]) * 100:.0f}%</text>')
-    for j in (0, ny - 1):
-        x, y, _ = P(nx - 1, j, zlo)
-        p.append(f'<text x="{x + 8:.1f}" y="{y + 4:.1f}" fill="{TXT2}">{Dd[j]}d</text>')
+    def low_point(pairs):
+        pts = [P(i, j, Z[j][i]) for i, j in pairs if Z[j][i] is not None]
+        return max(pts, key=lambda q: q[1]) if pts else None
+
+    cols = [i for i in range(nx) if any(Z[j][i] is not None for j in range(ny))]
+    rows = [j for j in range(ny) if any(v is not None for v in Z[j])]
+    for i in sorted({cols[0], cols[len(cols) // 2], cols[-1]}) if cols else []:
+        q = low_point([(i, j) for j in range(ny)])
+        if q:
+            p.append(f'<text x="{q[0]:.1f}" y="{q[1] + 16:.1f}" text-anchor="middle" fill="{TXT2}">{math.exp(K[i]) * 100:.0f}%</text>')
+    for j in sorted({rows[0], rows[-1]}) if rows else []:
+        q = low_point([(i, j) for i in range(nx)])
+        if q:
+            p.append(f'<text x="{q[0] + 8:.1f}" y="{q[1] + 4:.1f}" fill="{TXT2}">{Dd[j]}d</text>')
     p.append("</svg>")
     return "\n".join(p)
 
@@ -226,13 +242,16 @@ const tip=document.getElementById('tip');
 DATA.forEach(S=>{{
  const h=document.createElement('h3');h.textContent=S.u+' '+S.date;document.getElementById('plots').appendChild(h);
  const cv=document.createElement('canvas');cv.width=760;cv.height=460;document.getElementById('plots').appendChild(cv);
- const ctx=cv.getContext('2d');let az=-0.9,el=0.45,cells=[];
+ const ctx=cv.getContext('2d');let az=2.5,el=0.6,cells=[];
  const vals=S.z.flat().filter(v=>v!==null),lo=Math.min(...vals),hi=Math.max(...vals);
  const nx=S.k.length,ny=S.d.length;
- function P(i,j,z){{const x=i/(nx-1)-.5,y=j/(ny-1)-.5,zz=(z-lo)/((hi-lo)||1)*.6;
-  const X=x*Math.cos(az)-y*Math.sin(az),Y=x*Math.sin(az)+y*Math.cos(az);
-  return [cv.width/2+X*cv.width*.62,cv.height*.62-(zz*Math.cos(el)-Y*Math.sin(el))*cv.height*.9,Y]}}
- function draw(){{const st=getComputedStyle(document.body);ctx.fillStyle=st.getPropertyValue('--surface-1');ctx.fillRect(0,0,cv.width,cv.height);
+ function R(i,j,z){{const x=i/(nx-1)-.5,y=j/(ny-1)-.5,zz=(z-lo)/((hi-lo)||1)*.8;
+  const X=x*Math.cos(az)-y*Math.sin(az),Y=x*Math.sin(az)+y*Math.cos(az);return [X,-(zz*Math.cos(el)-Y*Math.sin(el)),Y]}}
+ let B;function fit(){{const c=[];[0,nx-1].forEach(i=>[0,ny-1].forEach(j=>[lo,hi].forEach(z=>c.push(R(i,j,z)))));
+  const x0=Math.min(...c.map(p=>p[0])),x1=Math.max(...c.map(p=>p[0])),y0=Math.min(...c.map(p=>p[1])),y1=Math.max(...c.map(p=>p[1]));
+  B={{x0,y0,s:Math.min((cv.width-130)/((x1-x0)||1),(cv.height-90)/((y1-y0)||1))}}}}
+ function P(i,j,z){{const r=R(i,j,z);return [60+(r[0]-B.x0)*B.s,50+(r[1]-B.y0)*B.s,r[2]]}}
+ function draw(){{fit();const st=getComputedStyle(document.body);ctx.fillStyle=st.getPropertyValue('--surface-1');ctx.fillRect(0,0,cv.width,cv.height);
   cells=[];for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){{const c=[S.z[j][i],S.z[j][i+1],S.z[j+1][i+1],S.z[j+1][i]];
    if(c.some(v=>v===null))continue;const q=[P(i,j,c[0]),P(i+1,j,c[1]),P(i+1,j+1,c[2]),P(i,j+1,c[3])];
    cells.push({{d:q.reduce((a,b)=>a+b[2],0)/4,q,v:c.reduce((a,b)=>a+b,0)/4,i,j}})}}
@@ -240,8 +259,10 @@ DATA.forEach(S=>{{
   cells.forEach(c=>{{ctx.beginPath();c.q.forEach((p,n)=>n?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
    ctx.fillStyle=ramp((c.v-lo)/((hi-lo)||1));ctx.fill();ctx.strokeStyle=st.getPropertyValue('--surface-1');ctx.lineWidth=1;ctx.stroke()}});
   ctx.fillStyle=st.getPropertyValue('--text-secondary');ctx.font='12px sans-serif';
-  [0,Math.floor(nx/2),nx-1].forEach(i=>{{const p=P(i,0,lo);ctx.fillText(Math.round(Math.exp(S.k[i])*100)+'%',p[0]-12,p[1]+16)}});
-  [0,ny-1].forEach(j=>{{const p=P(nx-1,j,lo);ctx.fillText(S.d[j]+'d',p[0]+8,p[1]+4)}})}}
+  const low=prs=>{{let b=null;prs.forEach(([i,j])=>{{if(S.z[j][i]===null)return;const q=P(i,j,S.z[j][i]);if(!b||q[1]>b[1])b=q}});return b}};
+  const cols=[...Array(nx).keys()].filter(i=>S.z.some(r=>r[i]!==null)),rows=[...Array(ny).keys()].filter(j=>S.z[j].some(v=>v!==null));
+  if(cols.length)[...new Set([cols[0],cols[Math.floor(cols.length/2)],cols[cols.length-1]])].forEach(i=>{{const q=low([...Array(ny).keys()].map(j=>[i,j]));if(q)ctx.fillText(Math.round(Math.exp(S.k[i])*100)+'%',q[0]-12,q[1]+16)}});
+  if(rows.length)[...new Set([rows[0],rows[rows.length-1]])].forEach(j=>{{const q=low([...Array(nx).keys()].map(i=>[i,j]));if(q)ctx.fillText(S.d[j]+'d',q[0]+8,q[1]+4)}})}}
  function inside(q,x,y){{let r=false;for(let a=0,b=q.length-1;a<q.length;b=a++){{const [xa,ya]=q[a],[xb,yb]=q[b];
   if((ya>y)!==(yb>y)&&x<(xb-xa)*(y-ya)/(yb-ya)+xa)r=!r}}return r}}
  let drag=null;cv.onmousedown=e=>{{drag=[e.clientX,e.clientY,az,el]}};
@@ -267,7 +288,7 @@ def line_svg(title: str, series: List[tuple], ylab: str, w: int = 720, h: int = 
     ylo, yhi = min(allv + ([0] if zero else [])), max(allv)
     pad = (yhi - ylo) * 0.05
     ylo, yhi = ylo - pad, yhi + pad
-    m = (34, 80, 40, 60)
+    m = (34, 190, 40, 60)
     sx = lambda v: m[3] + (v - lo) / (hi - lo or 1) * (w - m[1] - m[3])
     sy = lambda v: h - m[2] - (v - ylo) / (yhi - ylo or 1) * (h - m[0] - m[2])
     y0, y1 = _d.fromordinal(lo).year, _d.fromordinal(hi).year
@@ -277,13 +298,20 @@ def line_svg(title: str, series: List[tuple], ylab: str, w: int = 720, h: int = 
     p = _frame(w, h, title, "", ylab, xt, yt, sx, sy, m, None if pct else (lambda v: f"{v:g}"))
     if zero and ylo < 0 < yhi:
         p.append(f'<line x1="{m[3]}" x2="{w - m[1]}" y1="{sy(0):.1f}" y2="{sy(0):.1f}" stroke="{TXT2}"/>')
+    ends = []
     for name, col, pts in series:
         pts = [(d, v) for d, v in pts if v is not None]
         if not pts:
             continue
         d = " ".join(f"{'M' if j == 0 else 'L'}{sx(_d.fromisoformat(a).toordinal()):.1f},{sy(b):.1f}" for j, (a, b) in enumerate(pts))
         p.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.5"><title>{_e(name)}</title></path>')
-        a, b = pts[-1]
-        p.append(f'<text x="{sx(_d.fromisoformat(a).toordinal()) + 6:.1f}" y="{sy(b) + 4:.1f}" fill="{TXT}">{_e(name)}</text>')
+        ends.append((sy(pts[-1][1]), name, col))
+    ends.sort()
+    last = -99
+    for y, name, col in ends:                 # end labels, nudged apart, with a colour key
+        y = max(y, last + 15)
+        last = y
+        p.append(f'<rect x="{w - m[1] + 8}" y="{y - 5:.1f}" width="10" height="3" fill="{col}"/>')
+        p.append(f'<text x="{w - m[1] + 22}" y="{y + 4:.1f}" fill="{TXT}">{_e(name)}</text>')
     p.append("</svg>")
     return "\n".join(p)

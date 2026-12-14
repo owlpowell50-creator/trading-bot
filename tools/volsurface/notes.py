@@ -111,7 +111,7 @@ def write_premium_note(r: dict, vault: Path):
          "> The owner asked for findings before any options strategy is built. Nothing here trades, nothing is proposed "
          "for the paper accounts, and options sit outside the locked risk layer (long only, no leverage).", "",
          "## Answer in four lines", ""]
-    v2 = r["full_period"].get("V2 implied high vs HAR", {}).get("1990-2025", {})
+    v2 = (r.get("overlay_only") or {}).get("V2 implied high vs HAR", {}).get("1990-2025", {})
     cs = r["full_period"].get("cash-secured put on the whole account (illustration)", {})
     ev = r["evaluation"]
     L += [f"- Implied vol was above the vol that followed most of the time: the VIX beat the next 30 days' realised "
@@ -119,13 +119,13 @@ def write_premium_note(r: dict, vault: Path):
           f"{gw['fit (to 2020)']['gap']['share_positive'] * 100:.0f}% of days, and similar since "
           f"({_pp(gw['validation 2021-22']['gap']['mean'])} in 2021-22, {_pp(gw['holdout 2023 to Nov 2025']['gap']['mean'])} in 2023-Nov 2025).",
           f"- The gap turns sharply negative in crashes: as low as {_pp(r['gap']['worst'][0]['gap'], 0)} "
-          f"(from {r['gap']['worst'][0]['date']}). Selling undefined-risk puts on the whole account earned steadily for 17 "
-          f"years and then fell {_p(-cs.get('fit (to 2020)', {}).get('max_dd', 0), 0)} peak to trough (2008); the worst "
+          f"(from {r['gap']['worst'][0]['date']}). Selling undefined-risk puts on the whole account earned steadily for years, "
+          f"then fell {_p(-cs.get('fit (to 2020)', {}).get('max_dd', 0), 0)} peak to trough (2008); the worst "
           f"single day was {_p(cs.get('1990-2025', {}).get('worst_day'))} (March 2020).",
           f"- Defined risk at our 1% risk limit removes the blow-up but also most of the return: the pre-chosen rule (V2) "
-          f"made {_p(v2.get('cagr'), 2)} a year on top of cash over 1990-Nov 2025, worst fall {_p(v2.get('max_dd'))}.",
+          f"added {_p(v2.get('cagr'), 2)} a year on top of cash over 1990-Nov 2025 (the overlay alone), worst fall {_p(v2.get('max_dd'))}. SPY returned about 10% a year over the same years.",
           f"- The registered evaluation (protocol `{r['protocol_id']}`, 2007-Nov 2025, against SPY): **{r['verdict']}**. "
-          f"Sharpe over cash {ev['strategy'].get('sharpe')}, vs SPY's {ev['benchmark'].get('sharpe')}; status: {r['status']}.",
+          f"Sharpe over cash {ev['strategy'].get('sharpe', 0):.2f}, vs SPY's {ev['benchmark'].get('sharpe', 0):.2f}; status: {r['status']}.",
           "", "## 1. Crash tests first", "",
           "Each row is the strategy or illustration started in 1990 and measured inside the window. The spreads are "
           "sized so one trade can lose at most 1% of equity. Option prices are **modelled** from the VIX (see Method).", ""]
@@ -175,7 +175,7 @@ def write_premium_note(r: dict, vault: Path):
     L += [f"  - {x}" for x in r["reasons"][:8]]
     L += [f"- Probability of backtest overfitting across the 3 variants: {(ev.get('pbo') or {}).get('pbo')}",
           f"- Trials counted: {(ev.get('trial_counts') or {}).get('total')} repository-wide.", "",
-          "| Variant (2007-Nov 2025) | Total | A year | Worst fall | Worst day |", "|---|---|---|---|---|"]
+          "| Variant, cash (BIL) included, 2007-Nov 2025 | Total | A year | Worst fall | Worst day |", "|---|---|---|---|---|"]
     for n, s in r["variants_eval"].items():
         L.append(f"| {n} | {_p(s['total'])} | {_p(s['cagr'], 2)} | {_p(s['max_dd'])} | {_p(s['worst_day'], 2)} |")
     L += ["", "## 4. Which options levels the paper accounts support", "",
@@ -187,8 +187,8 @@ def write_premium_note(r: dict, vault: Path):
           "need the owner's change (it allows long stock and ETF positions only).", "",
           "## 5. What the data could not show, and what would", "",
           "- Real historical option quotes are not free. Everything in sections 1 and 3 uses modelled prices from the "
-          "VIX with an assumed skew; real crash-day quotes were wider and the skew steeper, which would make the spread "
-          "seller's results worse, not better.",
+          "VIX with an assumed skew; real crash-day quotes were wider and the skew steeper, which would most likely make the "
+          "spread seller's results worse.",
           f"- ORATS near-end-of-day history (every strike, NBBO, from 2007) costs $599 one time, $99 a month after "
           f"([orats.com]({r['sources']['orats_near_eod']})). Cboe DataShop sells end-of-day quotes per symbol "
           f"([datashop]({r['sources']['cboe_datashop']})). Not bought: spending waits for the owner, and licensed data "
@@ -196,8 +196,8 @@ def write_premium_note(r: dict, vault: Path):
           "- The daily surface from Part A starts collecting real SPY and QQQ skew from 14 Dec 2026. After a few months it "
           "can check the skew assumption here (ATM about 0.87 x VIX, slope 4.4).", "",
           "## Proposed next steps (none started)", "",
-          "1. Leave Part B at findings. At the 1% risk limit the premium is worth about half a point a year, which does "
-          "not clear the evidence bar or beat SPY.",
+          f"1. Leave Part B at findings. At the 1% risk limit the premium added {_p(v2.get('cagr'), 2)} a year on top of "
+          "cash (modelled), which does not clear the evidence bar or come near SPY.",
           "2. Ledger proposal for claude-1 (only claude-1 writes the ledger): \"Sell 1-month SPX put spreads when the VIX "
           "is above a HAR forecast\": dead at our limits (modelled prices); the gap itself is real.",
           "3. Keep the surface running for context, and re-check the skew assumption after three months of data.", "",
