@@ -7,7 +7,7 @@ materiality: MEDIUM
 classification: MIXED IMPACT
 category: restructuring
 published: 2026-12-11T14:32:56+00:00
-updated: 2026-12-11
+updated: 2026-12-14
 tickers:
   - FLEX
 tags:
@@ -20,10 +20,10 @@ tags:
 **EVENT:** Flex Board Approves Spin-Off of Cloud Business Axiom Solutions International (restructuring)  
 **Publication timestamp:** 2026-12-11 14:32 UTC (09:32 New York)  
 **Event timestamp:** 2026-12-11 14:32 UTC (09:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/flex-board-approves-spin-off-of-cloud-business-axiom-solutions-international-ce7850d8d088ff20)  
+**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/flex-board-approves-spin-off-of-cloud-business-axiom-solutions-international-ce7850d8d088ff20) · [Fiscal.Ai](https://www.prnewswire.com/news-releases/flex-board-of-directors-approves-spin-off-of-axiom-302964144.html)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: restructuring ('Spin-Off', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +5.57% (+1.4 standard deviations, FLEX vs SPY)
+**Materiality:** MEDIUM. event type: restructuring ('Spin-Off', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move +6.56% (+1.2 standard deviations, FLEX vs SPY)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -39,13 +39,13 @@ Flex Board Approves Spin-Off of Cloud Business Axiom Solutions International. Cl
 
 ## AFFECTED MARKETS
 
-- FLEX LTD. (FLEX): CIK 866374, Nasdaq, sector Information Technology (SIC 3672 Printed Circuit Boards, approximate mapping)
+- [[FLEX LTD. (FLEX)|FLEX LTD. (FLEX)]]: CIK 866374, Nasdaq, sector Information Technology (SIC 3672 Printed Circuit Boards, approximate mapping)
 - Instruments: FLEX, XLK
 - Countries: —
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** FLEX +6.42% from the 2026-12-10 close to the 2026-12-11 close (1 session(s)); abnormal vs SPY +5.57% (+1.4 standard deviations)
+- **Observed so far:** FLEX +9.76% from the 2026-12-10 close to the 2026-12-14 close (2 session(s)); abnormal vs SPY +6.56% (+1.2 standard deviations)
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -61,22 +61,22 @@ Flex Board Approves Spin-Off of Cloud Business Axiom Solutions International. Cl
 
 ### FLEX
 
-- **Current verified price:** 70.91 (close of 2026-12-11; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** +6.42% since the 2026-12-10 close; abnormal vs SPY +5.57%
+- **Current verified price:** 73.13 (close of 2026-12-14; Alpaca daily bar, SIP, split and dividend adjusted)
+- **Observed post-event move:** +9.76% since the 2026-12-10 close; abnormal vs SPY +6.56%
 - **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 66.96 to 75.09 (+-5.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 62.38 to 80.61 (+-12.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 54.87 to 91.64 (+-25.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, next session:** 69.04 to 77.46 (+-5.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one week:** 64.30 to 83.17 (+-12.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one month:** 56.54 to 94.59 (+-25.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
 - **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
 
 ### XLK
 
-- **Current verified price:** 156.07 (close of 2026-12-11; Alpaca daily bar, SIP, split and dividend adjusted)
+- **Current verified price:** 158.19 (close of 2026-12-14; Alpaca daily bar, SIP, split and dividend adjusted)
 - **Observed post-event move:** not measured (no company-specific reaction for this instrument)
 - **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 152.03 to 160.22 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 147.18 to 165.50 (+-5.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 138.80 to 175.49 (+-11.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, next session:** 154.09 to 162.40 (+-2.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one week:** 149.16 to 167.76 (+-5.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one month:** 140.65 to 177.91 (+-11.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
 - **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
 
 ## TRADING IMPLICATIONS
@@ -119,6 +119,7 @@ Flex Board Approves Spin-Off of Cloud Business Axiom Solutions International. Cl
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-11 14:32 UTC (09:32 New York): [Flex Board Approves Spin-Off of Cloud Business Axiom Solutions International](https://www.marketscreener.com/news/flex-board-approves-spin-off-of-cloud-business-axiom-solutions-international-ce7850d8d088ff20)
+- Fiscal.Ai, 2026-12-11 23:02 UTC (18:02 New York): [Flex Board of Directors Approves Spin-Off of Axiom Solutions International](https://www.prnewswire.com/news-releases/flex-board-of-directors-approves-spin-off-of-axiom-302964144.html) (duplicate of Fiscal.Ai 2026-12-11T14:32:56+00:00)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
@@ -126,4 +127,4 @@ Flex Board Approves Spin-Off of Cloud Business Axiom Solutions International. Cl
 
 - 2026-12-11T22:30:15+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T22:30:15+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · FLEX LTD. (FLEX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[FLEX LTD. (FLEX)]] · [[00 - Trading Opportunity Agent]]

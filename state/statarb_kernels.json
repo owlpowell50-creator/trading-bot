@@ -1,76 +1,76 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-14",
  "synthetic": false,
- "sessions": 2747,
+ "sessions": 2752,
  "from": "2016-01-04",
- "to": "2026-12-04",
+ "to": "2026-12-11",
  "pairs": 16,
  "variants": 12,
- "trades": 136368,
- "mean_bp_per_trade": -2.873,
+ "trades": 136616,
+ "mean_bp_per_trade": -2.846,
  "per_pair": {
   "SPY/QQQ": {
-   "trades_all_variants": 8036,
+   "trades_all_variants": 8054,
    "mean_bp_per_trade_all_variants": -2.27
   },
   "SPY/IWM": {
-   "trades_all_variants": 8340,
-   "mean_bp_per_trade_all_variants": -2.01
+   "trades_all_variants": 8352,
+   "mean_bp_per_trade_all_variants": -1.99
   },
   "SPY/DIA": {
-   "trades_all_variants": 8678,
-   "mean_bp_per_trade_all_variants": -2.57
+   "trades_all_variants": 8682,
+   "mean_bp_per_trade_all_variants": -2.55
   },
   "QQQ/IWM": {
-   "trades_all_variants": 8380,
-   "mean_bp_per_trade_all_variants": -3.84
+   "trades_all_variants": 8400,
+   "mean_bp_per_trade_all_variants": -3.8
   },
   "QQQ/DIA": {
-   "trades_all_variants": 8258,
-   "mean_bp_per_trade_all_variants": -3.74
+   "trades_all_variants": 8262,
+   "mean_bp_per_trade_all_variants": -3.72
   },
   "IWM/DIA": {
-   "trades_all_variants": 9042,
-   "mean_bp_per_trade_all_variants": -1.1
+   "trades_all_variants": 9054,
+   "mean_bp_per_trade_all_variants": -1.09
   },
   "V/MA": {
-   "trades_all_variants": 9088,
-   "mean_bp_per_trade_all_variants": 0.19
+   "trades_all_variants": 9120,
+   "mean_bp_per_trade_all_variants": 0.2
   },
   "JPM/BAC": {
-   "trades_all_variants": 8694,
-   "mean_bp_per_trade_all_variants": -1.71
+   "trades_all_variants": 8718,
+   "mean_bp_per_trade_all_variants": -1.65
   },
   "AMD/NVDA": {
-   "trades_all_variants": 7796,
-   "mean_bp_per_trade_all_variants": -12.91
+   "trades_all_variants": 7802,
+   "mean_bp_per_trade_all_variants": -12.86
   },
   "WMT/COST": {
-   "trades_all_variants": 8334,
-   "mean_bp_per_trade_all_variants": -4.04
+   "trades_all_variants": 8354,
+   "mean_bp_per_trade_all_variants": -3.97
   },
   "GOOGL/META": {
-   "trades_all_variants": 8934,
+   "trades_all_variants": 8938,
    "mean_bp_per_trade_all_variants": -1.39
   },
   "QCOM/AVGO": {
-   "trades_all_variants": 8258,
-   "mean_bp_per_trade_all_variants": -3.26
+   "trades_all_variants": 8262,
+   "mean_bp_per_trade_all_variants": -3.25
   },
   "ORCL/CRM": {
-   "trades_all_variants": 8296,
-   "mean_bp_per_trade_all_variants": -6.45
+   "trades_all_variants": 8308,
+   "mean_bp_per_trade_all_variants": -6.3
   },
   "ADBE/CRM": {
-   "trades_all_variants": 8612,
-   "mean_bp_per_trade_all_variants": -1.7
+   "trades_all_variants": 8656,
+   "mean_bp_per_trade_all_variants": -1.87
   },
   "MU/INTC": {
-   "trades_all_variants": 8796,
-   "mean_bp_per_trade_all_variants": -0.94
+   "trades_all_variants": 8820,
+   "mean_bp_per_trade_all_variants": -0.8
   },
   "AAPL/MSFT": {
-   "trades_all_variants": 8826,
+   "trades_all_variants": 8834,
    "mean_bp_per_trade_all_variants": 0.19
   }
  },
@@ -78,5 +78,5 @@
  "early_close_source": "SPY volume collapse at 13:00",
  "early_close_days_with_after_hours_prints": 0,
  "rule": "tools/statarb_kernels.py docstring; protocol record FB40-PROTOCOL-A1",
- "seconds": 13
+ "seconds": 20
 }
