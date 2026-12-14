@@ -1,0 +1,30 @@
+# Market regime (research only, never trades): refresh the closes of the six regime features, label today with the
+# quarterly-fitted HMM and K-Means (a new quarter adds one fit on past data only), and commit state/regime/ so the
+# home page and the pre-market briefing can read today's regime from GitHub main. Weekdays after the US close.
+name: Market regime
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "30 22 * * 1-5"
+permissions:
+  contents: write
+concurrency:
+  group: regime
+  cancel-in-progress: false
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Closes (Yahoo, same host as the research loop's price job)
+        run: python -m tools.regime.fetch
+      - name: Label today (a new quarter refits on past data only)
+        run: python -m tools.regime today
+      - name: Check the regime files
+        run: python -m tools.regime verify
+      - run: bash tools/save.sh "Market regime $(date -u +%F)" state/regime data/regime "Research Loop/Market Regimes.md"

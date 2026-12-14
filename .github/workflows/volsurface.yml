@@ -1,0 +1,52 @@
+# Implied volatility surface for SPY and QQQ (owner request, ticket 16, 14 Dec 2026). RESEARCH ONLY: reads option
+# chains (GET only, tools/volsurface/chain.py) with the read-only Alpaca keys the news agent and day trader already
+# use, reads each paper account's options level (only the options fields are kept), fetches ^VXN from the Yahoo host
+# the repository already uses, and commits derived numbers only (implied vols, forwards), never feed quotes.
+# It places, changes or cancels nothing and changes no strategy, limit, stop or switch.
+name: Vol surface
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"    # 16:30 New York in winter (17:30 in summer): after the close
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Surface date YYYY-MM-DD (blank = today in New York)"
+        required: false
+        default: ""
+  push:
+    branches: [claude/project-thread-8c7q5z]
+    paths: [tools/volsurface/**, .github/workflows/volsurface.yml]
+permissions:
+  contents: write
+concurrency:
+  group: volsurface
+  cancel-in-progress: false
+jobs:
+  surface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests (no network)
+        run: python -m unittest tests.test_volsurface -q
+      - name: VXN history (Yahoo, already used by the repository)
+        run: python -m tools.volsurface.vxn || echo "::warning::VXN download failed; the QQQ gap waits for the next run"
+      - name: Surface and options levels
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+        run: |
+          d="${{ github.event.inputs.date }}"
+          if [ -n "$d" ]; then python -m tools.volsurface surface --date "$d"; else python -m tools.volsurface surface; fi
+      - name: Checks
+        id: verify
+        if: ${{ !cancelled() }}
+        run: python -m tools.volsurface verify
+      - name: Save
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        run: bash tools/save.sh "Vol surface $(TZ=America/New_York date '+%F')" data/volsurface state/volsurface "Vol Surface"

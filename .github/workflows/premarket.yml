@@ -1,0 +1,61 @@
+# Pre-market briefing (owner request, 14 Dec 2026). CONTEXT ONLY: it reads market data, the calendars, the strategy
+# config, the owner's approvals and the risk layer, and writes a note, a JSON file for the vault home page and one
+# GitHub Issue with the price levels to watch, assigned to the repository owner. It never places, changes or cancels
+# an order and never changes a strategy, a limit, a stop or a switch (bot/premarket/data.py is GET-only).
+# Data: the day trader's read-only Alpaca market-data keys (already used by the news agent); no new service.
+name: Pre-market briefing
+on:
+  schedule:
+    - cron: "20 12 * * 1-5"    # 07:20 New York in winter, 08:20 in summer: before the 08:30 releases and the 09:30 open
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Briefing date YYYY-MM-DD (blank = today in New York)"
+        required: false
+        default: ""
+      alert:
+        description: "Open the levels issue (yes/no)"
+        required: false
+        default: "yes"
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: premarket
+  cancel-in-progress: false
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: numpy
+        run: pip install -q numpy
+      - name: Self-tests (no network)
+        run: python -m unittest tests.test_premarket -q
+      - name: Briefing
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: |
+          if [ -z "$APCA_DT_KEY_ID" ]; then echo "::warning::APCA_DT_KEY_ID is blank: the briefing is built from the repo's price files, without options or pre-market quotes"; fi
+          d="${{ github.event.inputs.date }}"
+          if [ -n "$d" ]; then python -m bot.premarket run --date "$d"; else python -m bot.premarket run; fi
+      - name: Send the levels to the owner (GitHub Issue assigned to the repository owner)
+        if: ${{ (github.event.inputs.alert || 'yes') == 'yes' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/premarket_alert.md" ]; then echo "no alert today (market closed or no levels)"; exit 0; fi
+          gh label create premarket --color 1d76db --description "Pre-market briefing levels" 2>/dev/null || true
+          # one open briefing issue at a time: close yesterday's
+          for n in $(gh issue list --label premarket --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Superseded by the next pre-market briefing." || true
+          done
+          gh issue create --title "$(cat "$RUNNER_TEMP/premarket_alert_title.txt")" --body-file "$RUNNER_TEMP/premarket_alert.md" \
+            --label premarket --assignee "${{ github.repository_owner }}"
+      - name: Save the briefing
+        run: bash tools/save.sh "Pre-market briefing $(TZ=America/New_York date '+%F')" state/premarket Pre-Market

@@ -30,6 +30,23 @@ CASH_LT = {"paper_only": True, "bots": {"day-trader": {"mode": "no-trade", "acti
                                         "long-term": {"mode": "cash", "active": [], "shadow": ["core@v1"]}}}
 
 
+_GUARD = None
+
+
+def setUpModule():
+    """These tests isolate the FB46 risk officer. The locked risk layer that runs before it (bot/risk_guard.pre_order,
+    owner request 14 Dec 2026) needs its own sealed records and approvals, and is tested in tests/test_risk_guard.py,
+    including that the bots call it first; here it is set aside so the risk officer's own checks are what is tested."""
+    global _GUARD
+    from bot import risk_guard
+    _GUARD = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
+    _GUARD.start()
+
+
+def tearDownModule():
+    _GUARD.stop()
+
+
 def trip(state_dir: Path):
     cro.trip("SYNTHETIC test stop", "test", Path(state_dir))
 

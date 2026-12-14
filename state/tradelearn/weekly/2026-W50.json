@@ -1,0 +1,1152 @@
+{
+ "candidates": [],
+ "from": "2026-12-07",
+ "generated": "2026-12-14T00:22:56Z",
+ "groups": {
+  "counterfactual day-trader": {
+   "bot": "day-trader",
+   "class": "counterfactual",
+   "losers_had": [
+    {
+     "feature": "regime strength",
+     "gap": 0.037,
+     "mean": -0.358,
+     "mean_rest": -0.102,
+     "n": 99,
+     "n_rest": 18,
+     "share_of_losses": 0.855,
+     "share_of_wins": 0.818,
+     "value": "range",
+     "win_rate": 0.273
+    },
+    {
+     "feature": "regime stress",
+     "gap": 0.037,
+     "mean": -0.358,
+     "mean_rest": -0.102,
+     "n": 99,
+     "n_rest": 18,
+     "share_of_losses": 0.855,
+     "share_of_wins": 0.818,
+     "value": "calm",
+     "win_rate": 0.273
+    },
+    {
+     "feature": "regime rates",
+     "gap": 0.006,
+     "mean": -0.326,
+     "mean_rest": -0.059,
+     "n": 114,
+     "n_rest": 3,
+     "share_of_losses": 0.976,
+     "share_of_wins": 0.97,
+     "value": "flat",
+     "win_rate": 0.281
+    }
+   ],
+   "regimes": [
+    {
+     "mean": -0.326,
+     "n": 114,
+     "part": "rates",
+     "value": "flat",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.281
+    },
+    {
+     "mean": -0.059,
+     "n": 3,
+     "part": "rates",
+     "value": "rising",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.333
+    },
+    {
+     "mean": -0.358,
+     "n": 99,
+     "part": "strength",
+     "value": "range",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.273
+    },
+    {
+     "mean": -0.102,
+     "n": 18,
+     "part": "strength",
+     "value": "strong trend",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.333
+    },
+    {
+     "mean": -0.358,
+     "n": 99,
+     "part": "stress",
+     "value": "calm",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.273
+    },
+    {
+     "mean": -0.102,
+     "n": 18,
+     "part": "stress",
+     "value": "stress",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.333
+    },
+    {
+     "mean": -0.295,
+     "n": 94,
+     "part": "trend",
+     "value": "down",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.298
+    },
+    {
+     "mean": -0.417,
+     "n": 23,
+     "part": "trend",
+     "value": "up",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.217
+    },
+    {
+     "mean": -0.319,
+     "n": 117,
+     "part": "volatility",
+     "value": "high",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.282
+    }
+   ],
+   "rule_breaks": {
+    "by_kind": {},
+    "cost_of_breaks_usd": 0.0,
+    "list": [],
+    "mean_with_breaks": null,
+    "mean_without": -0.319,
+    "trades": 117,
+    "trades_with_breaks": 0
+   },
+   "slippage": {
+    "measured": 0,
+    "note": "no measured fills (shadow and replayed trades have none; long-term fills store no reference price)"
+   },
+   "summary": {
+    "losses": 83,
+    "mean": -0.319,
+    "metric": "R",
+    "total_pnl_usd": null,
+    "trades": 117,
+    "win_rate": 0.282,
+    "wins": 33
+   },
+   "tested": 17,
+   "week": {
+    "losses": 18,
+    "mean": -0.709,
+    "metric": "R",
+    "total_pnl_usd": null,
+    "trades": 22,
+    "win_rate": 0.182,
+    "wins": 4
+   },
+   "winners_had": [
+    {
+     "feature": "news",
+     "gap": 0.071,
+     "mean": -0.214,
+     "mean_rest": -0.575,
+     "n": 83,
+     "n_rest": 34,
+     "share_of_losses": 0.687,
+     "share_of_wins": 0.758,
+     "value": "no news flagged",
+     "win_rate": 0.301
+    },
+    {
+     "feature": "regime trend",
+     "gap": 0.065,
+     "mean": -0.295,
+     "mean_rest": -0.417,
+     "n": 94,
+     "n_rest": 23,
+     "share_of_losses": 0.783,
+     "share_of_wins": 0.848,
+     "value": "down",
+     "win_rate": 0.298
+    },
+    {
+     "feature": "time machine",
+     "gap": 0.047,
+     "mean": -0.288,
+     "mean_rest": -0.617,
+     "n": 106,
+     "n_rest": 11,
+     "share_of_losses": 0.892,
+     "share_of_wins": 0.939,
+     "value": "time machine p(target) < 30%",
+     "win_rate": 0.292
+    },
+    {
+     "feature": "session",
+     "gap": 0.024,
+     "mean": -0.313,
+     "mean_rest": -0.633,
+     "n": 115,
+     "n_rest": 2,
+     "share_of_losses": 0.976,
+     "share_of_wins": 1.0,
+     "value": "09:30-10:30 NY",
+     "win_rate": 0.287
+    }
+   ]
+  },
+  "paper day-trader": {
+   "bot": "day-trader",
+   "class": "paper",
+   "losers_had": [
+    {
+     "feature": "regime trend",
+     "gap": 0.618,
+     "mean": -0.824,
+     "mean_rest": 0.696,
+     "n": 10,
+     "n_rest": 11,
+     "share_of_losses": 0.8,
+     "share_of_wins": 0.182,
+     "value": "down",
+     "win_rate": 0.2
+    },
+    {
+     "feature": "side",
+     "gap": 0.336,
+     "mean": -0.424,
+     "mean_rest": 0.408,
+     "n": 11,
+     "n_rest": 10,
+     "share_of_losses": 0.7,
+     "share_of_wins": 0.364,
+     "value": "LONG",
+     "win_rate": 0.364
+    },
+    {
+     "feature": "strategy",
+     "gap": 0.064,
+     "mean": -0.04,
+     "mean_rest": -0.003,
+     "n": 14,
+     "n_rest": 7,
+     "share_of_losses": 0.7,
+     "share_of_wins": 0.636,
+     "value": "orb",
+     "win_rate": 0.5
+    },
+    {
+     "feature": "symbol",
+     "gap": 0.045,
+     "mean": -0.104,
+     "mean_rest": 0.042,
+     "n": 10,
+     "n_rest": 11,
+     "share_of_losses": 0.5,
+     "share_of_wins": 0.455,
+     "value": "QQQ",
+     "win_rate": 0.5
+    }
+   ],
+   "regimes": [
+    {
+     "mean": -0.097,
+     "n": 19,
+     "part": "rates",
+     "value": "flat",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.526
+    },
+    {
+     "mean": 0.63,
+     "n": 2,
+     "part": "rates",
+     "value": "rising",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.5
+    },
+    {
+     "mean": 0.097,
+     "n": 19,
+     "part": "strength",
+     "value": "range",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.579
+    },
+    {
+     "mean": -1.21,
+     "n": 2,
+     "part": "strength",
+     "value": "strong trend",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.0
+    },
+    {
+     "mean": 0.097,
+     "n": 19,
+     "part": "stress",
+     "value": "calm",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.579
+    },
+    {
+     "mean": -1.21,
+     "n": 2,
+     "part": "stress",
+     "value": "stress",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.0
+    },
+    {
+     "mean": -0.824,
+     "n": 10,
+     "part": "trend",
+     "value": "down",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.2
+    },
+    {
+     "mean": 0.696,
+     "n": 11,
+     "part": "trend",
+     "value": "up",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.818
+    },
+    {
+     "mean": -0.028,
+     "n": 21,
+     "part": "volatility",
+     "value": "high",
+     "verdict": "enough trades to compare",
+     "win_rate": 0.524
+    }
+   ],
+   "rule_breaks": {
+    "by_kind": {
+     "position carried overnight": 4,
+     "risk-limit violation": 2
+    },
+    "cost_of_breaks_usd": -2653.69,
+    "list": [
+     {
+      "breaks": [
+       "position carried overnight: entered 2026-11-18, closed 2026-11-19 at 10:36 New York; the rule is flat by 15:55"
+      ],
+      "result": 2.22,
+      "trade": "DT-2026-11-18-orb-SPY-1450"
+     },
+     {
+      "breaks": [
+       "position carried overnight: entered 2026-11-23, closed 2026-11-24 at 09:37 New York; the rule is flat by 15:55"
+      ],
+      "result": -1.04,
+      "trade": "DT-2026-11-23-orb-SPY-1525"
+     },
+     {
+      "breaks": [
+       "position carried overnight: entered 2026-11-23, closed 2026-11-24 at 09:37 New York; the rule is flat by 15:55",
+       "risk-limit violation: lost -1.38R, beyond the planned 1R: the stop did not hold (the position was carried overnight)"
+      ],
+      "result": -1.38,
+      "trade": "DT-2026-11-23-orb-QQQ-1525"
+     },
+     {
+      "breaks": [
+       "position carried overnight: entered 2026-11-24, closed 2026-11-25 at 09:42 New York; the rule is flat by 15:55",
+       "risk-limit violation: lost -3.60R, beyond the planned 1R: the stop did not hold (the position was carried overnight)"
+      ],
+      "result": -3.6,
+      "trade": "DT-2026-11-24-orb-SPY-1450"
+     }
+    ],
+    "mean_with_breaks": -0.95,
+    "mean_without": 0.189,
+    "trades": 21,
+    "trades_with_breaks": 4
+   },
+   "slippage": {
+    "above_2x_model": 1,
+    "above_model": 5,
+    "by_strategy": {
+     "orb-pair": {
+      "median_bp": 3.19,
+      "n": 5
+     },
+     "skill-pack": {
+      "median_bp": 4.55,
+      "n": 2
+     }
+    },
+    "mean_cost_r": 0.058,
+    "mean_round_trip_bp": 3.17,
+    "measured": 7,
+    "median_round_trip_bp": 3.19,
+    "model_round_trip_bp": 2.0,
+    "problem": true,
+    "worst": [
+     {
+      "cost_r": 0.177,
+      "round_trip_bp": 7.23,
+      "trade": "DT-2026-12-04-skill-pack-COST-1515"
+     },
+     {
+      "cost_r": 0.033,
+      "round_trip_bp": 3.59,
+      "trade": "DT-2026-12-04-orb-pair-QQQ-1450"
+     },
+     {
+      "cost_r": 0.055,
+      "round_trip_bp": 3.47,
+      "trade": "DT-2026-11-30-orb-pair-QQQ-1515"
+     },
+     {
+      "cost_r": 0.044,
+      "round_trip_bp": 3.19,
+      "trade": "DT-2026-12-04-orb-pair-SPY-1450"
+     },
+     {
+      "cost_r": 0.032,
+      "round_trip_bp": 2.26,
+      "trade": "DT-2026-12-03-orb-pair-QQQ-1500"
+     }
+    ]
+   },
+   "summary": {
+    "losses": 10,
+    "mean": -0.028,
+    "metric": "R",
+    "total_pnl_usd": -1700.87,
+    "trades": 21,
+    "win_rate": 0.524,
+    "wins": 11
+   },
+   "tested": 8,
+   "week": {
+    "losses": 0,
+    "mean": null,
+    "metric": null,
+    "total_pnl_usd": null,
+    "trades": 0,
+    "win_rate": null,
+    "wins": 0
+   },
+   "winners_had": [
+    {
+     "feature": "regime trend",
+     "gap": 0.618,
+     "mean": 0.696,
+     "mean_rest": -0.824,
+     "n": 11,
+     "n_rest": 10,
+     "share_of_losses": 0.2,
+     "share_of_wins": 0.818,
+     "value": "up",
+     "win_rate": 0.818
+    },
+    {
+     "feature": "side",
+     "gap": 0.336,
+     "mean": 0.408,
+     "mean_rest": -0.424,
+     "n": 10,
+     "n_rest": 11,
+     "share_of_losses": 0.3,
+     "share_of_wins": 0.636,
+     "value": "SHORT",
+     "win_rate": 0.7
+    },
+    {
+     "feature": "regime strength",
+     "gap": 0.2,
+     "mean": 0.097,
+     "mean_rest": -1.21,
+     "n": 19,
+     "n_rest": 2,
+     "share_of_losses": 0.8,
+     "share_of_wins": 1.0,
+     "value": "range",
+     "win_rate": 0.579
+    },
+    {
+     "feature": "regime stress",
+     "gap": 0.2,
+     "mean": 0.097,
+     "mean_rest": -1.21,
+     "n": 19,
+     "n_rest": 2,
+     "share_of_losses": 0.8,
+     "share_of_wins": 1.0,
+     "value": "calm",
+     "win_rate": 0.579
+    },
+    {
+     "feature": "same-way trade earlier that day",
+     "gap": 0.2,
+     "mean": 0.075,
+     "mean_rest": -1.0,
+     "n": 19,
+     "n_rest": 2,
+     "share_of_losses": 0.8,
+     "share_of_wins": 1.0,
+     "value": "no",
+     "win_rate": 0.579
+    },
+    {
+     "feature": "session",
+     "gap": 0.1,
+     "mean": 0.019,
+     "mean_rest": -0.96,
+     "n": 20,
+     "n_rest": 1,
+     "share_of_losses": 0.9,
+     "share_of_wins": 1.0,
+     "value": "09:30-10:30 NY",
+     "win_rate": 0.55
+    }
+   ]
+  },
+  "paper long-term": {
+   "bot": "long-term",
+   "class": "paper",
+   "losers_had": [],
+   "regimes": [
+    {
+     "mean": -0.02,
+     "n": 4,
+     "part": "rates",
+     "value": "flat",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.25
+    },
+    {
+     "mean": -0.02,
+     "n": 4,
+     "part": "strength",
+     "value": "range",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.25
+    },
+    {
+     "mean": -0.02,
+     "n": 4,
+     "part": "stress",
+     "value": "calm",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.25
+    },
+    {
+     "mean": -0.02,
+     "n": 4,
+     "part": "trend",
+     "value": "up",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.25
+    },
+    {
+     "mean": -0.02,
+     "n": 4,
+     "part": "volatility",
+     "value": "high",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 0.25
+    }
+   ],
+   "rule_breaks": {
+    "by_kind": {},
+    "cost_of_breaks_usd": 0.0,
+    "list": [],
+    "mean_with_breaks": null,
+    "mean_without": -0.02,
+    "trades": 4,
+    "trades_with_breaks": 0
+   },
+   "slippage": {
+    "measured": 0,
+    "note": "no measured fills (shadow and replayed trades have none; long-term fills store no reference price)"
+   },
+   "summary": {
+    "losses": 3,
+    "mean": -0.02,
+    "metric": "return",
+    "total_pnl_usd": -2481.61,
+    "trades": 4,
+    "win_rate": 0.25,
+    "wins": 1
+   },
+   "tested": 0,
+   "week": {
+    "losses": 1,
+    "mean": -0.01,
+    "metric": "return",
+    "total_pnl_usd": -274.41,
+    "trades": 2,
+    "win_rate": 0.5,
+    "wins": 1
+   },
+   "winners_had": [
+    {
+     "feature": "symbol",
+     "gap": 1.0,
+     "mean": 0.017,
+     "mean_rest": -0.032,
+     "n": 1,
+     "n_rest": 3,
+     "share_of_losses": 0.0,
+     "share_of_wins": 1.0,
+     "value": "VNQ",
+     "win_rate": 1.0
+    }
+   ]
+  },
+  "shadow day-trader": {
+   "bot": "day-trader",
+   "class": "shadow",
+   "losers_had": [],
+   "regimes": [
+    {
+     "mean": 1.163,
+     "n": 2,
+     "part": "rates",
+     "value": "flat",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 1.0
+    },
+    {
+     "mean": 1.163,
+     "n": 2,
+     "part": "strength",
+     "value": "range",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 1.0
+    },
+    {
+     "mean": 1.163,
+     "n": 2,
+     "part": "stress",
+     "value": "calm",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 1.0
+    },
+    {
+     "mean": 1.163,
+     "n": 2,
+     "part": "trend",
+     "value": "down",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 1.0
+    },
+    {
+     "mean": 1.163,
+     "n": 2,
+     "part": "volatility",
+     "value": "high",
+     "verdict": "no verdict (under 20 trades)",
+     "win_rate": 1.0
+    }
+   ],
+   "rule_breaks": {
+    "by_kind": {},
+    "cost_of_breaks_usd": 0.0,
+    "list": [],
+    "mean_with_breaks": null,
+    "mean_without": 1.163,
+    "trades": 2,
+    "trades_with_breaks": 0
+   },
+   "slippage": {
+    "measured": 0,
+    "note": "no measured fills (shadow and replayed trades have none; long-term fills store no reference price)"
+   },
+   "summary": {
+    "losses": 0,
+    "mean": 1.163,
+    "metric": "R",
+    "total_pnl_usd": null,
+    "trades": 2,
+    "win_rate": 1.0,
+    "wins": 2
+   },
+   "tested": 0,
+   "week": {
+    "losses": 0,
+    "mean": 1.163,
+    "metric": "R",
+    "total_pnl_usd": null,
+    "trades": 2,
+    "win_rate": 1.0,
+    "wins": 2
+   },
+   "winners_had": []
+  }
+ },
+ "missing": {
+  "exit reason (stop, target or close-out was not stored)": 13,
+  "per-trade risk (the long-term bot sizes by weight, not by stop)": 4,
+  "signal bar and what the rule saw (not stored before 4 Dec 2026)": 2,
+  "signal time (the fill time is used; backfilled record)": 18,
+  "slippage (market orders; the reference price was not stored)": 4,
+  "slippage (no fill-versus-signal measurement in state/costs.json)": 14,
+  "stop level": 14,
+  "the signal of the buy day (only status and equity were stored)": 4
+ },
+ "new_proposals": [],
+ "rules": {
+  "ALPHA": 0.05,
+  "MIN_GROUP": 20,
+  "MIN_TEST": 5,
+  "PERMUTATIONS": 4000,
+  "SEED": 20261214,
+  "WATCH_P": 0.1
+ },
+ "tests": [
+  {
+   "feature": "news",
+   "mean": -0.575,
+   "mean_rest": -0.214,
+   "n": 34,
+   "n_rest": 83,
+   "p": 0.0895,
+   "p_holm": 1.0,
+   "share_of_losses": 0.313,
+   "share_of_wins": 0.242,
+   "test": "counterfactual day-trader | news = news flagged",
+   "value": "news flagged",
+   "verdict": "not significant after Holm",
+   "win_rate": 0.235
+  },
+  {
+   "feature": "news",
+   "mean": -0.214,
+   "mean_rest": -0.575,
+   "n": 83,
+   "n_rest": 34,
+   "p": 0.084,
+   "p_holm": 1.0,
+   "share_of_losses": 0.687,
+   "share_of_wins": 0.758,
+   "test": "counterfactual day-trader | news = no news flagged",
+   "value": "no news flagged",
+   "verdict": "not significant after Holm",
+   "win_rate": 0.301
+  },
+  {
+   "feature": "regime strength",
+   "mean": -0.358,
+   "mean_rest": -0.102,
+   "n": 99,
+   "n_rest": 18,
+   "p": 0.3319,
+   "p_holm": 1.0,
+   "share_of_losses": 0.855,
+   "share_of_wins": 0.818,
+   "test": "counterfactual day-trader | regime strength = range",
+   "value": "range",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.273
+  },
+  {
+   "feature": "regime strength",
+   "mean": -0.102,
+   "mean_rest": -0.358,
+   "n": 18,
+   "n_rest": 99,
+   "p": 0.3409,
+   "p_holm": 1.0,
+   "share_of_losses": 0.145,
+   "share_of_wins": 0.182,
+   "test": "counterfactual day-trader | regime strength = strong trend",
+   "value": "strong trend",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.333
+  },
+  {
+   "feature": "regime stress",
+   "mean": -0.358,
+   "mean_rest": -0.102,
+   "n": 99,
+   "n_rest": 18,
+   "p": 0.3407,
+   "p_holm": 1.0,
+   "share_of_losses": 0.855,
+   "share_of_wins": 0.818,
+   "test": "counterfactual day-trader | regime stress = calm",
+   "value": "calm",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.273
+  },
+  {
+   "feature": "regime stress",
+   "mean": -0.102,
+   "mean_rest": -0.358,
+   "n": 18,
+   "n_rest": 99,
+   "p": 0.3542,
+   "p_holm": 1.0,
+   "share_of_losses": 0.145,
+   "share_of_wins": 0.182,
+   "test": "counterfactual day-trader | regime stress = stress",
+   "value": "stress",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.333
+  },
+  {
+   "feature": "regime trend",
+   "mean": -0.295,
+   "mean_rest": -0.417,
+   "n": 94,
+   "n_rest": 23,
+   "p": 0.6118,
+   "p_holm": 1.0,
+   "share_of_losses": 0.783,
+   "share_of_wins": 0.848,
+   "test": "counterfactual day-trader | regime trend = down",
+   "value": "down",
+   "verdict": "not significant after Holm",
+   "win_rate": 0.298
+  },
+  {
+   "feature": "regime trend",
+   "mean": -0.417,
+   "mean_rest": -0.295,
+   "n": 23,
+   "n_rest": 94,
+   "p": 0.6273,
+   "p_holm": 1.0,
+   "share_of_losses": 0.217,
+   "share_of_wins": 0.152,
+   "test": "counterfactual day-trader | regime trend = up",
+   "value": "up",
+   "verdict": "not significant after Holm",
+   "win_rate": 0.217
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.194,
+   "mean_rest": -0.327,
+   "n": 7,
+   "n_rest": 110,
+   "p": 0.7613,
+   "p_holm": 1.0,
+   "share_of_losses": 0.048,
+   "share_of_wins": 0.091,
+   "test": "counterfactual day-trader | symbol = ADBE",
+   "value": "ADBE",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.429
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.312,
+   "mean_rest": -0.319,
+   "n": 5,
+   "n_rest": 112,
+   "p": 0.9908,
+   "p_holm": 1.0,
+   "share_of_losses": 0.048,
+   "share_of_wins": 0.03,
+   "test": "counterfactual day-trader | symbol = CAT",
+   "value": "CAT",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.2
+  },
+  {
+   "feature": "symbol",
+   "mean": 0.1,
+   "mean_rest": -0.337,
+   "n": 5,
+   "n_rest": 112,
+   "p": 0.4129,
+   "p_holm": 1.0,
+   "share_of_losses": 0.024,
+   "share_of_wins": 0.091,
+   "test": "counterfactual day-trader | symbol = CRM",
+   "value": "CRM",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.6
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.886,
+   "mean_rest": -0.288,
+   "n": 6,
+   "n_rest": 111,
+   "p": 0.1817,
+   "p_holm": 1.0,
+   "share_of_losses": 0.072,
+   "share_of_wins": 0.0,
+   "test": "counterfactual day-trader | symbol = PLTR",
+   "value": "PLTR",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.0
+  },
+  {
+   "feature": "symbol",
+   "mean": -1.0,
+   "mean_rest": -0.282,
+   "n": 6,
+   "n_rest": 111,
+   "p": 0.1242,
+   "p_holm": 1.0,
+   "share_of_losses": 0.072,
+   "share_of_wins": 0.0,
+   "test": "counterfactual day-trader | symbol = QCOM",
+   "value": "QCOM",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.0
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.8,
+   "mean_rest": -0.297,
+   "n": 5,
+   "n_rest": 112,
+   "p": 0.3232,
+   "p_holm": 1.0,
+   "share_of_losses": 0.048,
+   "share_of_wins": 0.0,
+   "test": "counterfactual day-trader | symbol = UBER",
+   "value": "UBER",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.0
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.257,
+   "mean_rest": -0.322,
+   "n": 6,
+   "n_rest": 111,
+   "p": 0.8985,
+   "p_holm": 1.0,
+   "share_of_losses": 0.048,
+   "share_of_wins": 0.061,
+   "test": "counterfactual day-trader | symbol = XOM",
+   "value": "XOM",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.333
+  },
+  {
+   "feature": "time machine",
+   "mean": -0.617,
+   "mean_rest": -0.288,
+   "n": 11,
+   "n_rest": 106,
+   "p": 0.3307,
+   "p_holm": 1.0,
+   "share_of_losses": 0.108,
+   "share_of_wins": 0.061,
+   "test": "counterfactual day-trader | time machine = time machine p(target) 30-40%",
+   "value": "time machine p(target) 30-40%",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.182
+  },
+  {
+   "feature": "time machine",
+   "mean": -0.288,
+   "mean_rest": -0.617,
+   "n": 106,
+   "n_rest": 11,
+   "p": 0.3222,
+   "p_holm": 1.0,
+   "share_of_losses": 0.892,
+   "share_of_wins": 0.939,
+   "test": "counterfactual day-trader | time machine = time machine p(target) < 30%",
+   "value": "time machine p(target) < 30%",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.292
+  },
+  {
+   "feature": "regime trend",
+   "mean": -0.824,
+   "mean_rest": 0.696,
+   "n": 10,
+   "n_rest": 11,
+   "p": 0.0142,
+   "p_holm": 0.35,
+   "share_of_losses": 0.8,
+   "share_of_wins": 0.182,
+   "test": "paper day-trader | regime trend = down",
+   "value": "down",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.2
+  },
+  {
+   "feature": "regime trend",
+   "mean": 0.696,
+   "mean_rest": -0.824,
+   "n": 11,
+   "n_rest": 10,
+   "p": 0.014,
+   "p_holm": 0.35,
+   "share_of_losses": 0.2,
+   "share_of_wins": 0.818,
+   "test": "paper day-trader | regime trend = up",
+   "value": "up",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.818
+  },
+  {
+   "feature": "side",
+   "mean": -0.424,
+   "mean_rest": 0.408,
+   "n": 11,
+   "n_rest": 10,
+   "p": 0.2009,
+   "p_holm": 1.0,
+   "share_of_losses": 0.7,
+   "share_of_wins": 0.364,
+   "test": "paper day-trader | side = LONG",
+   "value": "LONG",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.364
+  },
+  {
+   "feature": "side",
+   "mean": 0.408,
+   "mean_rest": -0.424,
+   "n": 10,
+   "n_rest": 11,
+   "p": 0.1957,
+   "p_holm": 1.0,
+   "share_of_losses": 0.3,
+   "share_of_wins": 0.636,
+   "test": "paper day-trader | side = SHORT",
+   "value": "SHORT",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.7
+  },
+  {
+   "feature": "strategy",
+   "mean": -0.04,
+   "mean_rest": -0.003,
+   "n": 14,
+   "n_rest": 7,
+   "p": 0.9635,
+   "p_holm": 1.0,
+   "share_of_losses": 0.7,
+   "share_of_wins": 0.636,
+   "test": "paper day-trader | strategy = orb",
+   "value": "orb",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.5
+  },
+  {
+   "feature": "strategy",
+   "mean": -0.164,
+   "mean_rest": 0.015,
+   "n": 5,
+   "n_rest": 16,
+   "p": 0.815,
+   "p_holm": 1.0,
+   "share_of_losses": 0.2,
+   "share_of_wins": 0.273,
+   "test": "paper day-trader | strategy = orb-pair",
+   "value": "orb-pair",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.6
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.104,
+   "mean_rest": 0.042,
+   "n": 10,
+   "n_rest": 11,
+   "p": 0.824,
+   "p_holm": 1.0,
+   "share_of_losses": 0.5,
+   "share_of_wins": 0.455,
+   "test": "paper day-trader | symbol = QQQ",
+   "value": "QQQ",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.5
+  },
+  {
+   "feature": "symbol",
+   "mean": -0.038,
+   "mean_rest": -0.02,
+   "n": 9,
+   "n_rest": 12,
+   "p": 0.981,
+   "p_holm": 1.0,
+   "share_of_losses": 0.4,
+   "share_of_wins": 0.455,
+   "test": "paper day-trader | symbol = SPY",
+   "value": "SPY",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.556
+  }
+ ],
+ "tests_run": 25,
+ "this_week": {
+  "counterfactual day-trader": {
+   "losses": 18,
+   "mean": -0.709,
+   "metric": "R",
+   "total_pnl_usd": null,
+   "trades": 22,
+   "win_rate": 0.182,
+   "wins": 4
+  },
+  "paper long-term": {
+   "losses": 1,
+   "mean": -0.01,
+   "metric": "return",
+   "total_pnl_usd": -274.41,
+   "trades": 2,
+   "win_rate": 0.5,
+   "wins": 1
+  },
+  "shadow day-trader": {
+   "losses": 0,
+   "mean": 1.163,
+   "metric": "R",
+   "total_pnl_usd": null,
+   "trades": 2,
+   "win_rate": 1.0,
+   "wins": 2
+  }
+ },
+ "to": "2026-12-13",
+ "trades_this_week": 26,
+ "trades_to_date": 144,
+ "tries_to_date": 65,
+ "watch": [
+  {
+   "feature": "regime trend",
+   "mean": -0.824,
+   "mean_rest": 0.696,
+   "n": 10,
+   "n_rest": 11,
+   "p": 0.0142,
+   "p_holm": 0.35,
+   "share_of_losses": 0.8,
+   "share_of_wins": 0.182,
+   "test": "paper day-trader | regime trend = down",
+   "value": "down",
+   "verdict": "no verdict (under 20 trades on one side)",
+   "win_rate": 0.2
+  },
+  {
+   "feature": "news",
+   "mean": -0.575,
+   "mean_rest": -0.214,
+   "n": 34,
+   "n_rest": 83,
+   "p": 0.0895,
+   "p_holm": 1.0,
+   "share_of_losses": 0.313,
+   "share_of_wins": 0.242,
+   "test": "counterfactual day-trader | news = news flagged",
+   "value": "news flagged",
+   "verdict": "not significant after Holm",
+   "win_rate": 0.235
+  }
+ ],
+ "week": "2026-W50"
+}

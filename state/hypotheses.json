@@ -989,6 +989,84 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol b8bb8f5588f201f5: CAGR 9.2%, worst fall -40.6%, Sharpe 0.56 vs SPY 0.54; deflated Sharpe (global count) 0.223; grid 12 per version",
    "updated": "2026-12-12",
    "variants": 12
+  },
+  {
+   "id": "H-079",
+   "idea": "Switch strategies or position size by market regime (HMM and K-Means labels from tools/regime: cash in crash, size by regime, one library strategy per regime)",
+   "key": "by cash crash from hmm in k labels library market means one or per position regime size strategies strategy switch tools",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "0 of 78 switching rules (fixed on 2010-2020) beat always-on out of sample 2021 to Nov 2025 after costs and Holm; both switch portfolios rejected by the evidence harness (protocols f2c4830fecb98429, 6ff3b5caa465abd1). Days after stress labels held the rebounds.",
+   "evidence": "HMM switch 7.3%/yr vs SPY 14.7%/yr OOS (Sharpe over cash 0.38 vs 0.70), Holm p 1.0; K-Means switch 0.3%/yr; deflated Sharpe 0.72 (39 trials) and 0.28 (78); state/regime/study.json, 14 Dec 2026",
+   "updated": "2026-12-14",
+   "variants": 78
+  },
+  {
+   "id": "H-080",
+   "idea": "Daily cointegration pairs trading, build universe (35 same-industry pairs, z-score +-k)",
+   "key": "35 build cointegration daily industry k pairs same score trading universe z",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "testing",
+   "why": "insufficient evidence: min_track_record_confidence: the track has 4633 days; its Sharpe ratio needs 13714 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 420 family trial(s) >= threshold (value 0.020488605638840918, threshold 0.95)",
+   "evidence": "2007-07-02 to 2025-11-28, protocol 3ca1ee85fb272d0d, frozen hedge=ols,lookback=60,k=1.5: CAGR 1.6% (cash included), Sharpe 0.22 vs SPY 0.54; holdout excess over cash -0.73%/yr; deflated Sharpe (global) 0.01; 35 pairs x 12 grid = 420 trials",
+   "updated": "2026-12-14",
+   "variants": 420
+  },
+  {
+   "id": "H-081",
+   "idea": "Daily cointegration pairs trading, rolling universe (35 same-industry pairs, z-score +-k)",
+   "key": "35 cointegration daily industry k pairs rolling same score trading universe z",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "rejected: dsr_family_min: deflated Sharpe at 840 family trial(s) >= threshold (value 0.06834542619621464, threshold 0.95); dsr_global_min: deflated Sharpe at 1502 global trial(s) >= threshold (value 0.04925816012966289, threshold 0.95)",
+   "evidence": "2007-07-02 to 2025-11-28, protocol f4f4effc4d31c7e4, frozen hedge=ols,lookback=60,k=2.5: CAGR 2.3% (cash included), Sharpe 0.40 vs SPY 0.54; holdout excess over cash 0.94%/yr; deflated Sharpe (global) 0.049; 35 pairs x 12 grid = 420 trials",
+   "updated": "2026-12-14",
+   "variants": 420
+  },
+  {
+   "id": "H-082",
+   "idea": "Statistical arbitrage: residual OU s-score across S&P 500 stocks, market- and sector-hedged",
+   "key": "500 across arbitrage hedged market ou p residual s score sector statistical stocks",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "testing",
+   "why": "v1 insufficient evidence: min_track_record_confidence: the track has 4634 days; its Sharpe ratio needs 92427 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 6 family trial(s) >= threshold (value 0.17570063473047287, threshold 0.95); dsr_global_min: deflated Sharpe at 668 global trial(s) >= threshold (value 0.0028002008212988927, threshold 0.95)",
+   "evidence": "2007-07-02 to 2025-11-28, protocol 1344bbb7fc73e510: CAGR 1.5%, worst fall -12.9%, Sharpe 0.09 vs SPY 0.54; beta to SPY 0.03; deflated Sharpe (global) 0.003; grid 6",
+   "updated": "2026-12-14",
+   "variants": 6
+  },
+  {
+   "id": "H-083",
+   "idea": "Merger arbitrage: Merger arbitrage, cash deals, long target only",
+   "key": "arbitrage cash deals long merger only target",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "testing",
+   "why": "v1 insufficient evidence: min_track_record_confidence: the track has 2491 days; its Sharpe ratio needs 12027 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.1464009636819214, threshold 0.95); dsr_global_min: deflated Sharpe at 678 global trial(s) >= threshold (value 0.008322219997481894, threshold 0.95)",
+   "evidence": "2016-01-05 to 2025-11-28, protocol a8bbfcef99dc5394: CAGR 2.7%, worst fall -4.5%, Sharpe 0.24 vs SPY 0.76; deflated Sharpe (global count) 0.008; grid 16; fits the long-only accounts",
+   "updated": "2026-12-14",
+   "variants": 16
+  },
+  {
+   "id": "H-084",
+   "idea": "Merger arbitrage: Merger arbitrage, stock deals, long target short acquirer",
+   "key": "acquirer arbitrage deals long merger short stock target",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-14",
+   "status": "dead",
+   "why": "v1 rejected: min_track_record_confidence: the Sharpe ratio is zero or less: no track length would establish it (value 2491, threshold None); dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.004066438241542514, threshold 0.95); dsr_global_min: deflated Sharpe at 695 global trial(s) >= threshold (value 3.217957016099504e-05, threshold 0.95)",
+   "evidence": "2016-01-05 to 2025-11-28, protocol 9bb371cd821aa5fc: CAGR 1.6%, worst fall -5.2%, Sharpe -0.27 vs SPY 0.76; deflated Sharpe (global count) 0.0; grid 16; research only (needs a short)",
+   "updated": "2026-12-14",
+   "variants": 16
   }
  ]
 }

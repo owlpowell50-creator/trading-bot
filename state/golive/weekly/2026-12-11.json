@@ -1,0 +1,80 @@
+{
+ "friday": "2026-12-11",
+ "week": [
+  "2026-12-07",
+  "2026-12-11"
+ ],
+ "generated": "2026-12-11",
+ "accounts": [
+  {
+   "bot": "long-term",
+   "mode": "paper",
+   "active": [
+    "core@v1"
+   ],
+   "last_record": "2026-12-08",
+   "week": {
+    "return": -0.0016707739569313818,
+    "pnl": -153.62938000001304,
+    "benchmarks": {
+     "S&P 500": -0.030331352172858428,
+     "Nasdaq": -0.023797297531957473,
+     "Dow": -0.0333511357880758
+    },
+    "trades": 3
+   },
+   "quarter": null,
+   "drawdown_now": -0.0819264302556727,
+   "targets": [],
+   "clock": [
+    "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (the owner's approval list is not on main yet, so no strategy counts as approved): the clock does not run"
+   ],
+   "rules": {
+    "checked": 3,
+    "compliant": 3,
+    "overrides": 0,
+    "skipped": 0,
+    "rule": 0,
+    "unverifiable": 0,
+    "violations": []
+   }
+  },
+  {
+   "bot": "day-trader",
+   "mode": "no-trade",
+   "active": [],
+   "last_record": "2026-12-11",
+   "week": {
+    "return": -3.978215657340911e-05,
+    "pnl": -3.9100000000034925,
+    "benchmarks": {
+     "S&P 500": -0.030331352172858428,
+     "Nasdaq": -0.023797297531957473,
+     "Dow": -0.0333511357880758
+    },
+    "trades": 0
+   },
+   "quarter": null,
+   "drawdown_now": -0.023663804853082726,
+   "targets": [],
+   "clock": [
+    "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run"
+   ],
+   "rules": {
+    "checked": 0,
+    "compliant": 0,
+    "overrides": 0,
+    "skipped": 0,
+    "rule": 0,
+    "unverifiable": 0,
+    "violations": []
+   }
+  }
+ ],
+ "earliest_review": {
+  "if_first_trade_on": "2026-12-14",
+  "quarter_end": "2027-03-16",
+  "review_on": "2027-03-17"
+ },
+ "thresholds_all_approved": false
+}

@@ -1,0 +1,159 @@
+{
+ "source": "state/backlog/tickets.jsonl",
+ "for": "claude-3 (owner of Company/_coordination/coord.py)",
+ "why": "coord.py accepts only claude-1/2/3 and the oversight roles as senders; the backlog thread is none of them, so it does not post there and does not edit coord.py.",
+ "tickets": [
+  {
+   "id": "T-01",
+   "order": 1,
+   "name": "Backlog T-01: Locked risk rules",
+   "coord_status": "IN REVIEW",
+   "pr": 63,
+   "report": "Backlog/Reports/T-01 Locked risk rules.md"
+  },
+  {
+   "id": "T-02",
+   "order": 2,
+   "name": "Backlog T-02: Overfitting audit",
+   "coord_status": "IN REVIEW",
+   "pr": 68,
+   "report": "Backlog/Reports/T-02 Overfitting audit.md"
+  },
+  {
+   "id": "T-03",
+   "order": 3,
+   "name": "Backlog T-03: Risk scorecard",
+   "coord_status": "IN REVIEW",
+   "pr": 61,
+   "report": "Backlog/Reports/T-03 Risk scorecard.md"
+  },
+  {
+   "id": "T-04",
+   "order": 4,
+   "name": "Backlog T-04: Go-live checklist",
+   "coord_status": "IN REVIEW",
+   "pr": 57,
+   "report": "Backlog/Reports/T-04 Go-live checklist.md"
+  },
+  {
+   "id": "T-05",
+   "order": 5,
+   "name": "Backlog T-05: Version gate",
+   "coord_status": "IN REVIEW",
+   "pr": 60,
+   "report": "Backlog/Reports/T-05 Version gate.md"
+  },
+  {
+   "id": "T-06",
+   "order": 6,
+   "name": "Backlog T-06: Six-agent desk",
+   "coord_status": "IN REVIEW",
+   "pr": 59,
+   "report": "Backlog/Reports/T-06 Six-agent desk.md"
+  },
+  {
+   "id": "T-07",
+   "order": 7,
+   "name": "Backlog T-07: Trade analysis",
+   "coord_status": "IN REVIEW",
+   "pr": 62,
+   "report": "Backlog/Reports/T-07 Trade analysis.md"
+  },
+  {
+   "id": "T-08",
+   "order": 8,
+   "name": "Backlog T-08: Pre-market briefing",
+   "coord_status": "IN REVIEW",
+   "pr": 58,
+   "report": "Backlog/Reports/T-08 Pre-market briefing.md"
+  },
+  {
+   "id": "T-09",
+   "order": 9,
+   "name": "Backlog T-09: Pairs",
+   "coord_status": "IN REVIEW",
+   "pr": 65,
+   "report": "Backlog/Reports/T-09 Pairs.md"
+  },
+  {
+   "id": "T-10",
+   "order": 10,
+   "name": "Backlog T-10: Stat arb",
+   "coord_status": "IN REVIEW",
+   "pr": 67,
+   "report": "Backlog/Reports/T-10 Stat arb.md"
+  },
+  {
+   "id": "T-11",
+   "order": 11,
+   "name": "Backlog T-11: Regime clustering",
+   "coord_status": "IN REVIEW",
+   "pr": 64,
+   "report": "Backlog/Reports/T-11 Regime clustering.md"
+  },
+  {
+   "id": "T-12",
+   "order": 12,
+   "name": "Backlog T-12: Event-driven backtester",
+   "coord_status": "IN REVIEW",
+   "pr": 66,
+   "report": "Backlog/Reports/T-12 Event-driven backtester.md"
+  },
+  {
+   "id": "T-13",
+   "order": 13,
+   "name": "Backlog T-13: Index rebalancing",
+   "coord_status": "IN REVIEW",
+   "pr": 69,
+   "report": "Backlog/Reports/T-13 Index rebalancing.md"
+  },
+  {
+   "id": "T-14",
+   "order": 14,
+   "name": "Backlog T-14: Merger arbitrage",
+   "coord_status": "IN REVIEW",
+   "pr": 72,
+   "report": "Backlog/Reports/T-14 Merger arbitrage.md"
+  },
+  {
+   "id": "T-15",
+   "order": 15,
+   "name": "Backlog T-15: CVaR optimisation",
+   "coord_status": "IN REVIEW",
+   "pr": 71,
+   "report": "Backlog/Reports/T-15 CVaR optimisation.md"
+  },
+  {
+   "id": "T-16",
+   "order": 16,
+   "name": "Backlog T-16: IV surface + volatility premium",
+   "coord_status": "IN REVIEW",
+   "pr": 73,
+   "report": "Backlog/Reports/T-16 IV surface and volatility premium.md"
+  },
+  {
+   "id": "T-17",
+   "order": 17,
+   "name": "Backlog T-17: Candlestick ML",
+   "coord_status": "IN REVIEW",
+   "pr": 76,
+   "report": "Backlog/Reports/T-17 Candlestick ML.md"
+  },
+  {
+   "id": "T-18",
+   "order": 18,
+   "name": "Backlog T-18: Convertible arb feasibility",
+   "coord_status": "IN REVIEW",
+   "pr": 77,
+   "report": "Backlog/Reports/T-18 Convertible arb feasibility.md"
+  },
+  {
+   "id": "T-19",
+   "order": 19,
+   "name": "Backlog T-19: Capital structure feasibility",
+   "coord_status": "IN REVIEW",
+   "pr": 78,
+   "report": "Backlog/Reports/T-19 Capital structure feasibility.md"
+  }
+ ]
+}

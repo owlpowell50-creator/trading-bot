@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -53,6 +53,45 @@ Each month-end, rank 7 asset-class ETFs by the average of their 3-, 6- and 12-mo
 - paper equity misses fund payouts (see L-003)
 
 **Reason for this version:** the long-term rule of the one-quarter paper trial
+
+## Risk
+
+> [!warning] Risk (Long-term bot (paper)): outside range
+> - Beta vs SPY: inside: 0.42 over the latest 18 days; backtest band -0.22 to 1.06, extremes -0.70 to 1.45 · low confidence (under 60 days)
+> - CVaR 95% (1 day): inside: 2.3% over the latest 18 days; backtest band 0.4% to 2.7%, extremes 0.0% to 4.1% · low confidence (under 60 days)
+> - Max drawdown: **OUTSIDE** (higher): 7.0% over the latest 18 days; backtest band 0.5% to 5.6%, extremes 0.0% to 9.7% · low confidence (under 60 days)
+>
+> | live paper account | |
+> |---|---|
+> | Period | 2026-11-12 to 2026-12-08 (18 days) · low confidence |
+> | Volatility (log returns) | 1.13% a day · 18.0% a year |
+> | Rolling 60-day volatility, latest | – (under 60 days) |
+> | VaR 95% (historical · parametric · Monte Carlo) | 2.12% · 1.98% · 1.99% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.26% · 2.73% · 2.78% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 2.29% · 2.44% · 2.50% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.29% · 3.11% · 3.23% |
+> | Max drawdown | 7.0% (peak start of the record, low 2026-11-25, not recovered) |
+> | Current drawdown | 2.5% (18 days below the peak at start of the record) |
+> | Beta vs SPY · alpha a year (t) | 0.42 · -37.1% (-0.8) · R² 0.53 |
+> | Rolling 126-day beta, latest | – (under 126 days) |
+>
+> | CORE backtest 1997-06 to 2026-11-11 | |
+> |---|---|
+> | Period | 1997-06-02 to 2026-11-11 (7409 days) |
+> | Volatility (log returns) | 0.66% a day · 10.5% a year |
+> | Rolling 60-day volatility, latest | 9.1% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.04% · 1.04% · 1.00% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.90% · 1.49% · 1.68% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.57% · 1.32% · 1.43% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.50% · 1.71% · 2.15% |
+> | Max drawdown | 17.6% (peak 2015-01-26, low 2016-01-20, recovered 2018-01-03 after 493 trading days) |
+> | Current drawdown | 2.9% (10 days below the peak at 2026-10-28) |
+> | Beta vs SPY · alpha a year (t) | 0.18 · +8.1% (4.5) · R² 0.12 |
+> | Rolling 126-day beta, latest | 0.54 |
+>
+> fund payouts the paper broker never credits (state/distributions.json) are added back from their ex-date, so a payout is not measured as a loss (lesson L-003)
+>
+> Measurement only: this card never changes a limit and never trades. Source: `state/risk/scorecard.json`.
 
 ## Role changes
 

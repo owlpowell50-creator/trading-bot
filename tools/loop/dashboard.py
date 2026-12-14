@@ -149,6 +149,61 @@ def library_view(h: dict) -> str:
             f'<th>grade</th><th>account</th><th>stage</th></tr>{rows}</table></div></div>')
 
 
+def _risk_lock_card() -> str:
+    """The locked risk layer's card (bot/risk_guard.py, PLAYBOOK section 30): every limit, its value and the last time it
+    triggered. Read-only; a missing layer shows a message, never an error."""
+    try:
+        from bot import risk_guard
+        return risk_guard.limits_html()
+    except Exception as e:  # noqa: BLE001
+        return f'<div class="empty">Locked risk limits unavailable ({_e(type(e).__name__)})</div>'
+
+
+def golive_panel() -> str:
+    """The go-live check's card (tools/golive, owner request 14 Dec 2026), read from state/golive/status.json."""
+    try:
+        from tools.golive import dashboard as GD
+        return GD.panel(json.loads((ROOT / "state" / "golive" / "status.json").read_text()))
+    except Exception:  # noqa: BLE001 - the loop view never fails for a missing panel
+        return '<div class="empty">Go-live check: not run yet</div>'
+
+
+def _version_history() -> str:
+    """The strategy version gate's card (tools/gate/view.py): every version per strategy, its stage and why."""
+    try:
+        from tools.gate import view
+        return view.card()
+    except Exception as e:  # noqa: BLE001 - the dashboard never breaks on one card
+        return f'<div class="empty">Version history unavailable: {_e(type(e).__name__)}</div>'
+
+
+def _trade_lessons() -> str:
+    """The open proposals from the bots' own trades (tools/tradelearn, PLAYBOOK section 36); a short message if absent."""
+    try:
+        from tools.tradelearn import dashboard as TL
+        return TL.panel()
+    except Exception as e:  # noqa: BLE001
+        return f'<div class="card wide" id="trade-lessons"><h2>Learning from paper trades</h2><div class="empty">Not available ({_e(type(e).__name__)})</div></div>'
+
+
+def _tail_risk_card() -> str:
+    """tools/tailrisk's card, read from state/tailrisk/latest.json; a missing or broken run shows a line, never an error."""
+    try:
+        from tools.tailrisk.report import card_html
+        return card_html()
+    except Exception as e:  # noqa: BLE001
+        return f'<div class="empty">Tail-risk card unavailable: {_e(type(e).__name__)}</div>'
+
+
+def _foundations_card() -> str:
+    """Error bars, autocorrelation, volatility drag and Kelly (tools/loop/foundations.py; card id quant-foundations)."""
+    try:
+        from . import foundations
+        return foundations.card()
+    except Exception as e:  # noqa: BLE001 - a broken card never breaks the page
+        return f'<div class="card wide" id="quant-foundations"><div class="empty">quant foundations card unavailable: {_e(e)}</div></div>'
+
+
 def write(status: dict, out: Path = OUT) -> Path:
     a = status.get("accounts") or {}
     bm = a.get("benchmarks") or {}
@@ -172,6 +227,11 @@ def write(status: dict, out: Path = OUT) -> Path:
     rows = "".join(_check_row(c) for c in tr.get("checks") or [])
     m = status.get("memory") or {}
     loop = m.get("loop") or {}
+    try:                                  # the trading desk's view (tools/tradedesk, PLAYBOOK section 33)
+        from tools.tradedesk import view as DV
+        desk_css, desk = DV.CSS, DV.panel()
+    except Exception as x:  # noqa: BLE001
+        desk_css, desk = "", f'<div class="empty">Trading desk view unavailable ({_e(type(x).__name__)})</div>'
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research loop</title><style>
 body{{margin:0;background:#020617;color:{INK};font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}}
@@ -183,7 +243,9 @@ main{{max-width:1180px;margin:0 auto;padding:20px}} h1{{font-size:20px;margin:0 
 table{{width:100%;border-collapse:collapse;font-size:12px}} td,th{{padding:5px 6px;border-bottom:1px solid #1e293b;text-align:left}}
 th{{color:{MUTED};font-weight:600}} .ok{{color:{GREEN}}} .bad{{color:{RED}}} .mut{{color:{MUTED}}} .empty{{color:{MUTED};padding:18px 0}}
 pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bottom:1px solid #1e293b;padding:6px 0}} summary{{cursor:pointer}}
+.chip{{display:inline-block;color:#020617;font-size:11px;font-weight:700;border-radius:9px;padding:1px 7px;margin-right:2px}}
 .agents td:first-child{{white-space:nowrap}} .wide{{grid-column:1/-1}} .table-wrap{{overflow-x:auto}}
+{desk_css}
 </style></head><body><main>
 <h1>Research loop</h1><div class="sub">Updated {_e(status.get("generated") or "–")} · research only: the loop proposes, it never trades</div>
 <div class="grid">
@@ -195,15 +257,40 @@ pre{{white-space:pre-wrap;font-size:12px;color:#cbd5e1}} details.pm{{border-bott
 <h2 style="margin-top:16px">Experiment memory</h2><div class="kpi"><div><b>{sum(loop.values()) if loop else 0}</b><span>loop tested</span></div>
 <div><b>{loop.get("dead", 0)}</b><span>dead</span></div><div><b>{loop.get("survivor", 0)}</b><span>alive (survivors)</span></div>
 <div><b>0</b><span>promoted</span></div><div><b>{_e(m.get("rows", "–"))}</b><span>all registries</span></div></div></div>
+<div class="card wide" id="risk-lock"><h2>Locked risk limits</h2>{_risk_lock_card()}</div>
+
+
+<div class="card wide" id="trading-desk">{desk}</div>
 <div class="card wide"><h2>Live paper P&amp;L against the benchmarks</h2><div class="grid">{acct_charts}</div></div>
 <div class="card wide"><h2>Trial counts and overfitting checks</h2><div class="sub">Repository-wide trials {_e(g.get("total", "–"))}
 ({"complete" if g.get("complete") else "incomplete"}) · pass needs deflated Sharpe ≥ 0.95 at both counts</div><div class="table-wrap"><table>
 <tr><th>idea</th><th>ver</th><th>verdict</th><th>family trials</th><th>DSR family</th><th>global trials</th><th>DSR global</th><th>PBO</th><th>surface</th><th>holdout Sharpe</th></tr>{rows}</table></div></div>
+<div class="card wide" id="go-live"><h2>Go-live check (real-money readiness)</h2>{golive_panel()}</div>
+
+
+{__import__("tools.risk.cards", fromlist=["panel"]).panel()}
+
+
+{_trade_lessons()}
 <div class="card wide" id="strategy-library"><h2>Strategy library</h2>{library_view(status.get("hunt") or {})}</div>
+<div class="card wide" id="version-history"><h2>Version history</h2>{_version_history()}</div>
+
+
+<div class="card wide" id="tail-risk"><h2>Tail-risk portfolio (proposal only)</h2>{_tail_risk_card()}</div>
 <div class="card"><h2>Latest post-mortems</h2>{pms}</div>
 <div class="card"><h2>Memory map</h2>{memory_svg(status.get("memory_map") or {})}<div class="sub">green survivor · red dead · grey other; lines = patch lineage</div></div>
+{_overfit_card(status)}
+
+
+{_foundations_card()}
 </div></main></body></html>
 """
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc)
     return out
+
+
+def _overfit_card(status: dict) -> str:
+    """The "Overfitting check" panel (tools/loop/overfit.py), from the audit's own file."""
+    from . import overfit
+    return overfit.panel()

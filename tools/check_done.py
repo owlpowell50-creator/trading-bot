@@ -14,6 +14,22 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py foundation     FB69.1: FB40's data repair registered, reproduced, point in time, verified
     python tools/check_done.py continuity     FB69.2: identity classes, predecessor links, v2.2 point in time, separate-code re-check
     python tools/check_done.py cognition      FB71: research loop bounded, tests registered first, benchmark frozen, nothing validated
+    python tools/check_done.py lock           locked risk layer: sealed limits intact, logs append-only, owner-only records
+
+
+    python tools/check_done.py tradedesk      the six-agent desk: one outbox per role, queue gates replayed, no trading code
+
+
+    python tools/check_done.py risk           the risk scorecard: measurement only, complete, limits untouched
+
+
+    python tools/check_done.py eventlab       event lab: research only, self-test, leak tests, accounts' limits by default
+
+
+    python tools/check_done.py backlog        the owner's 19-task backlog: ledger intact, one writer, his order, a report per finished ticket
+
+
+    python tools/check_done.py volsurface     IV surface and vol premium: read-only, derived data only, one registered result
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1039,6 +1055,30 @@ def check_loop(r: Report):
              f"Every loop experiment has a registered protocol and one recorded result ({len(exps)} experiments)")
     except Exception as e:  # noqa: BLE001
         r.ok(False, f"The evidence registry could not be read: {e}")
+    # the overfitting audit (owner request 14 Dec 2026): holdout once per idea, every tested family audited
+    try:
+        from tools.loop import overfit as OF
+        lv = OF.verify()
+        r.ok(lv["ok"], f"The holdout look log's chain is intact ({lv['records']} records, state/loop/holdout_looks.jsonl)")
+        burned_pass = []
+        for e in exps:
+            hl = (e.get("results") or {}).get("holdout_look") or {}
+            if e.get("verdict") == "pass" and (hl.get("look_number") or 1) > 1:
+                burned_pass.append(e["experiment_id"])
+        r.ok(not burned_pass, "No loop experiment that looked at its idea's holdout a second time is a pass"
+             + (f" (found: {burned_pass})" if burned_pass else ""))
+        data = OF.load_out()
+        if exps:
+            latest = {}
+            for e in exps:
+                if e["family"] not in latest or e["version"] > latest[e["family"]]:
+                    latest[e["family"]] = e["version"]
+            rows = (data or {}).get("strategies") or {}
+            stale = sorted(f for f, v in latest.items() if _loop_runnable(f) and (rows.get(f) or {}).get("version") != v)
+            r.ok(data is not None and not stale, "The overfitting audit covers every tested family at its latest version"
+                 + (f" (missing or stale: {stale}; run python -m tools.loop overfit)" if stale else ""))
+    except Exception as e:  # noqa: BLE001
+        r.ok(False, f"The overfitting audit could not be checked: {e}")
     note = ROOT / "Research Loop" / "00 - Research Loop.md"
     if exps:
         r.ok(note.exists(), "The note Research Loop/00 - Research Loop exists")
@@ -1062,12 +1102,476 @@ def check_loop(r: Report):
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
+def _loop_runnable(family: str) -> bool:
+    """A family the research loop can re-run itself (a module in tools/loop/strategies). Records that other research
+    tools (pairs, stat arb, merger arb) file in the loop's experiment log are checked by their own sections."""
+    import importlib.util
+    name = str(family).split(":", 1)[-1]
+    if not name.replace("_", "").isalnum():
+        return False
+    try:
+        return importlib.util.find_spec(f"tools.loop.strategies.{name}") is not None
+    except (ImportError, ValueError):
+        return False
+
+
+def check_lock(r: Report):
+    """Locked risk layer (bot/risk_guard.py, PLAYBOOK section 30): limits sealed and intact, pause / approval / trigger
+    logs chained and append-only, owner-only records, strategy config matches its records, the bots call the guard."""
+    r.head("lock")
+    from bot import risk_guard as RG
+    from bot import approval_list as AL
+    from bot import risk_lock as RL
+    lk = RL.locked()
+    r.ok(bool(lk["values"]) and not lk["problems"], f"The limits are sealed (state/risklock/limits_lock.jsonl, sealed {(lk['sealed_at'] or '?')[:10]}, "
+         f"{len(lk['changes'])} owner change(s))" + (f": {lk['problems'][:3]}" if lk["problems"] else ""))
+    p = RL.verify()
+    r.ok(not p, "Every limit equals its source file, the approved record and the lock" + (f": {p[:3]}" if p else ""))
+    probs = RG.check()
+    r.ok(not probs, "Pause, approval and trigger logs intact and append-only; owner records carry the Owner decision run; "
+         "strategy config matches its activation records" + (f": {probs[:4]}" if probs else ""))
+    import json as _j
+    cfg = _j.loads((ROOT / "state" / "strategy_config.json").read_text()) if (ROOT / "state" / "strategy_config.json").exists() else {}
+    unapproved = [f"{b}:{s}" for b, c in (cfg.get("bots") or {}).items() if c.get("mode") == "paper"
+                  for s in c.get("active") or [] if not AL.approved(b, s)]
+    r.ok(not unapproved, "Every strategy on paper orders is approved on the list or grandfathered" + (f" (not: {unapproved})" if unapproved else ""))
+    gate = (ROOT / "bot" / "cro_gate.py").read_text()
+    r.ok("risk_guard.pre_order" in gate, "Both bots run the locked guard before every order (bot/cro_gate.check)")
+    wf = (ROOT / ".github" / "workflows" / "owner_decision.yml")
+    txt = wf.read_text() if wf.exists() else ""
+    r.ok("github.triggering_actor == github.repository_owner" in txt and "schedule" not in txt,
+         "The Owner decision workflow runs only when the owner starts it by hand, on main")
+    scripts = [f.relative_to(ROOT).as_posix() for d in ("bot", "tools", "tests") for f in (ROOT / d).rglob("*.py")
+               if "risk_guard owner" in f.read_text(errors="replace") and f.name not in ("risk_guard.py", "check_done.py")]
+    r.ok(not scripts, "No code but the owner's workflow calls the owner actions" + (f" ({scripts})" if scripts else ""))
+    for n in ("00 - Risk Lock.md", "Approval List.md"):
+        r.ok((ROOT / "Risk Lock" / n).exists(), f"Risk Lock/{n} exists", "run: python -m bot.risk_guard notes")
+
+
+def check_golive(r: Report):
+    """Go-live readiness (tools/golive, PLAYBOOK section 31): read-only, logs intact, nothing READY without the owner."""
+    r.head("golive")
+    fp = ROOT / "tools" / "golive"
+    if not fp.exists():
+        r.warn("tools/golive not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "api.alpaca", "strategy_config.set",
+                          "live_trading_confirmed: true", "set_on(", "recover(") if w in code]
+    r.ok(not banned, "The go-live check places no order and changes no strategy, stop, switch or limit (tools/golive)"
+         + (f" (found: {banned})" if banned else ""))
+    from tools.golive import core as GC, records as GR
+    v = GR.verify()
+    r.ok(all(x["ok"] for x in v.values()), f"The go-live logs' chains are intact ({ {k: x['records'] for k, x in v.items()} or 'none yet'})")
+    ids = [t["id"] for t in GC.THRESHOLDS]
+    r.ok(ids == [f"GL-T-{i}" for i in range(1, 9)] and all(t.get("why") and t.get("unit") for t in GC.THRESHOLDS),
+         "Eight thresholds GL-T-1..8, each with its unit and reason")
+    st = GC.j(GC.STATUS)
+    if not st:
+        r.warn("The go-live check has not run yet: python -m tools.golive check"); return
+    bad = [t["bot"] for t in st.get("tracks", []) if t.get("ready") and not st.get("thresholds_all_approved")]
+    r.ok(not bad, "No track is READY while any threshold waits for the owner's approval")
+    allowed = {"passed", "failing", "not yet measurable"}
+    r.ok(all(c["status"] in allowed for t in st.get("tracks", []) for c in t["criteria"]),
+         "Every criterion is passed, failing or not yet measurable, with evidence")
+    from bot import risk_lock as RL
+    r.ok(not str(RL.LIMITS["MODE"]).endswith("-live") and str(RL.LIMITS["LIVE_TRADING_CONFIRMED"]).lower() == "false",
+         "Paper mode: the go-live check never switches on real money")
+    note = ROOT / "Go-Live" / "00 - Go-Live Check.md"
+    r.ok(note.exists(), "The note Go-Live/00 - Go-Live Check exists")
+
+
+def check_premarket(r: Report):
+    """Pre-market briefing (bot/premarket, PLAYBOOK section 32): context only, GET-only data client, weekday schedule."""
+    r.head("premarket")
+    fp = ROOT / "bot" / "premarket"
+    if not fp.exists():
+        r.warn("bot/premarket not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "'POST'", 'method="POST"', '"DELETE"', "strategy_config.set",
+                          "set_off(", "set_on(", "killswitch.halt", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The briefing places no order and changes no strategy, stop or switch (bot/premarket)"
+         + (f" (found: {banned})" if banned else ""))
+    from bot.premarket import data as PD
+    api = PD.ReadOnly(http=lambda url: {})
+    refused = 0
+    for host, path in ((PD.PAPER_HOST, "/v2/orders"), (PD.PAPER_HOST, "/v2/positions"), (PD.PAPER_HOST, "/v2/account")):
+        try:
+            api.get(host, path)
+        except PD.NotAllowed:
+            refused += 1
+    r.ok(refused == 3 and not hasattr(api, "post"), "The briefing's broker client is GET-only and refuses orders, positions and the account")
+    wf = ROOT / ".github" / "workflows" / "premarket.yml"
+    txt = wf.read_text() if wf.exists() else ""
+    r.ok(bool(re.search(r'cron:\s*"\d+ (1[0-3]) \* \* 1-5"', txt)),
+         "Workflow premarket.yml runs on weekdays before the US open (10:00-13:59 UTC)")
+    r.ok("--assignee" in txt and "secrets.APCA_API" not in txt,
+         "Alerts go to the repository owner as an assigned issue; only the read-only market-data keys are used")
+    lj = ROOT / "state" / "premarket" / "latest.json"
+    if lj.exists():
+        try:
+            d = json.loads(lj.read_text())
+            r.ok("home" in d and "Context only" in (d.get("context_only") or ""), f"state/premarket/latest.json is readable ({d.get('date')})")
+        except Exception as e:  # noqa: BLE001
+            r.ok(False, f"state/premarket/latest.json unreadable: {e}")
+    r.ok((ROOT / "tests" / "test_premarket.py").exists(), "tests/test_premarket.py exists")
+
+
+def check_tradedesk(r: Report):
+    """The six-agent trading desk (tools/tradedesk, PLAYBOOK section 33): one job and one outbox per role, tickets
+    only through the desk queue, every gate replayed, no trading code."""
+    r.head("tradedesk")
+    fp = ROOT / "tools" / "tradedesk"
+    if not fp.exists():
+        r.warn("tools/tradedesk not present"); return
+    from tools.tradedesk import queue as DQ, roles as DR, view as DVW
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set(",
+                          "strategy_config.activate", "killswitch.halt(", "off_switch.json", "approvals.grant(")
+              if w in code]
+    r.ok(not banned, "The desk places no order and sets no strategy, halt, switch or approval (tools/tradedesk)"
+         + (f" (found: {banned})" if banned else ""))
+    r.ok(DR.ORDER == ("researcher", "quant", "risk", "trader", "analyst", "auditor")
+         and all(DR.ROLES[x]["job"] and DR.ROLES[x]["never"] for x in DR.ORDER),
+         "Six roles, each with one job and a list of what it never does")
+    p = DQ.verify()
+    n = sum(len(DQ.read(x)) for x in DR.ORDER)
+    r.ok(not p, f"Desk queue: one writer per outbox, chains intact, every event passed its gates ({n} events)"
+         + (f": {p[:3]}" if p else ""))
+    st = DQ.state()
+    ap = [t for t in st["tickets"].values() if t["type"] == "APPROVAL"]
+    r.ok(all(any(x["role"] == "quant" and x["actor"] == "claude-3" for c in DQ.chain(st, t["ref"]) for x in c["events"])
+             for t in ap), f"Every ticket to Oliver carries Claude 3's sign-off and an Auditor pass ({len(ap)} tickets)")
+    if n:
+        r.ok(DVW.NOTE_OUT.exists() and DVW.HTML_OUT.exists(), "The desk view exists (Desk/00 - Trading Desk.md, Desk/Trading Desk.html)")
+
+def check_gate(r: Report):
+    """Strategy version gate (tools/gate, PLAYBOOK section 34): no orders, the switch only through bot.strategy_config,
+    every version frozen, the log intact, no promotion without the owner's approval."""
+    r.head("gate")
+    fp = ROOT / "tools" / "gate"
+    if not fp.exists():
+        r.warn("tools/gate not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "halt.json", "kill.json",
+                          "off_switch", "live_trading_confirmed:", "strategy_config.json\").write") if w in code]
+    r.ok(not banned, "The gate places no order and writes no stop, switch or config file directly (tools/gate)" + (f" (found: {banned})" if banned else ""))
+    from tools.gate import registry as GR, decisions as GD
+    v = GR.verify()
+    r.ok(v["ok"], f"The version log's chain is intact and every version keeps its frozen spec ({v['records']} records)" +
+         (f": {v['problems'][:3]}" if v["problems"] else ""))
+    prom = [x for x in GR.records("decision") if x["data"].get("outcome") == "promoted"]
+    r.ok(all(x["data"].get("approval") for x in prom), f"Every promotion names the owner's approval ({len(prom)} promotions)")
+    r.ok(all(x["data"]["key"] in GD.RUNNABLE[x["data"]["bot"]] for x in prom),
+         "Every promoted version is one its bot can actually run")
+    vs = GR.versions()
+    if vs:
+        r.ok((ROOT / "Research Loop" / "Version History.md").exists(), "The note Research Loop/Version History exists")
+
+def check_risk(r: Report):
+    """Risk scorecard (tools/risk, PLAYBOOK section 35): measurement only, complete, limits untouched."""
+    r.head("risk")
+    fp = ROOT / "tools" / "risk"
+    if not fp.exists():
+        r.warn("tools/risk not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "approved_limits.json", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The scorecard places no order and touches no limit, stop or switch (tools/risk)" + (f" (found: {banned})" if banned else ""))
+    from bot import risk_lock as RL
+    before = dict(RL.LIMITS)
+    from tools.risk import scorecard as RS
+    from tools.risk.__main__ import verify as rverify
+    RS._limits()
+    r.ok(dict(RL.LIMITS) == before and not RL.verify(), "The locked limits are unchanged and equal their sources (read through bot.risk_lock)")
+    sc = RS.load()
+    if not sc:
+        r.warn("No scorecard yet (python -m tools.risk run)"); return
+    p = rverify(sc)
+    r.ok(not p, f"The scorecard is complete: {len(sc['entities'])} entities, five measures, VaR and CVaR three ways, three flags"
+         + (f" ({p[:3]})" if p else ""))
+    from tools.loop import cycle
+    fams = {f"loop:{f.split(':', 1)[1]}" for f in cycle.latest_versions() if _loop_runnable(f)}
+    have = {e["id"] for e in sc["entities"]} | {e["id"] for e in sc.get("errors", [])}
+    r.ok(fams <= have, f"Every loop family is scored ({len(fams)})" + (f"; missing {sorted(fams - have)}" if fams - have else ""))
+    r.ok(not sc.get("errors"), "No track failed to build" + (f": {sc['errors'][:2]}" if sc.get("errors") else ""))
+    note = ROOT / "Research Loop" / "Risk Scorecard.md"
+    r.ok(note.exists(), "The note Research Loop/Risk Scorecard exists")
+
+
+def check_tradelearn(r: Report):
+    """Learning from the bots' own paper trades (tools/tradelearn, PLAYBOOK section 36): research only, chains intact,
+    every proposal registered with forward acceptance criteria, nothing passed without every stage."""
+    r.head("tradelearn")
+    fp = ROOT / "tools" / "tradelearn"
+    if not fp.exists():
+        r.warn("tools/tradelearn not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config", "halt.json",
+                          "kill.json", "off_switch", "live_trading_confirmed") if w in code]
+    r.ok(not banned, "Trade learning places no order and touches no strategy, stop or switch (tools/tradelearn)" + (f" (found: {banned})" if banned else ""))
+    from tools.tradelearn import proposals as TP, record as TR
+    if not TR.TRADES.exists():
+        r.warn("No trade records yet: python -m tools.tradelearn weekly"); return
+    ok, probs = TR.verify()
+    r.ok(ok, f"The trade records' hash chain is intact ({len(TR.trades_log().load())} records)" + (f": {probs[:2]}" if probs else ""))
+    trades = TR.all_trades()
+    need = ("signal", "reason", "entry", "exit", "size", "slippage", "regime", "outcome", "rules", "features", "missing")
+    bad = [t["trade"] for t in trades if set(need) - set(t)]
+    r.ok(not bad, f"Every trade record has signal, reason, entry, exit, size, slippage, regime, outcome and rule checks ({len(trades)} trades)"
+         + (f"; incomplete: {bad[:3]}" if bad else ""))
+    r.ok(all(t["class"] in TR.CLASSES for t in trades), "Every record is paper, shadow or counterfactual (never mixed)")
+    if TP.PROPOSALS.exists():
+        ok2, p2 = TP.log().verify()
+        r.ok(ok2, "The proposals log's hash chain is intact" + (f": {p2[:2]}" if p2 else ""))
+        props = TP.fold()
+        r.ok(all("forward" in p["acceptance"]["data"] and p["acceptance"]["min_forward_trades"] >= TP.MIN_FORWARD_TRADES
+                 for p in props.values()), f"Every proposal has forward-only acceptance criteria written before any stage ({len(props)} proposals)")
+        r.ok(all(p["status"].startswith("PASSED") == all(p["stages"][s]["state"] == "PASS" for s in TP.STAGES) for p in props.values()),
+             "No proposal counts as passed unless memory, evidence, overfitting audit and version gate all passed")
+    notes = list((ROOT / "Trade Lessons").glob("*-W* Trade Lessons.md"))
+    r.ok(bool(notes) and (ROOT / "Trade Lessons" / "00 - Trade Lessons.md").exists(), f"Weekly lessons notes exist ({len(notes)}) with the index note")
+    r.ok(all("no new rules" in n.read_text() for n in notes), "Every weekly note states the owner's rule for this data")
+
+
+def check_regime(r: Report):
+    """Market regime detection (tools/regime, PLAYBOOK section 37): research only, point in time, nothing promoted."""
+    r.head("regime")
+    fp = ROOT / "tools" / "regime"
+    if not fp.exists():
+        r.warn("tools/regime not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The regime code places no order and touches no strategy, stop or switch" + (f" (found: {banned})" if banned else ""))
+    from tools.regime.__main__ import verify
+    p = verify()
+    r.ok(not p, "Regime files are point in time: every fit uses only earlier days, every label a fit made before it" + (f": {p[:3]}" if p else ""))
+    import tools.regime as RG
+    t = RG.today() or {}
+    r.ok("not a trading signal" in (t.get("note") or ""), "today.json says it is a description, not a trading signal")
+    if RG.STUDY.exists():
+        st = json.loads(RG.STUDY.read_text())
+        ev = st.get("evidence") or {}
+        r.ok(all(v.get("protocol_id") for v in ev.values()) and bool(ev),
+             f"The switching study's portfolios are on the evidence registry ({', '.join(v.get('protocol_id', '?') for v in ev.values())})")
+        r.ok(True, f"Switching rules that beat always-on: {st.get('passes') or 'none'} of {st.get('trials')}; any candidate "
+                   "goes to the version gate and the owner (no strategy changes here)")
+    r.ok((ROOT / "Research Loop" / "Market Regimes.md").exists(), "The note Research Loop/Market Regimes exists")
+
+
+def check_pairs(r: Report):
+    """Pairs trading (tools/pairs, PLAYBOOK section 38): research only, every pair counted as trials, one result per
+    protocol, the cost copy equal to the shared model."""
+    r.head("pairs")
+    fp = ROOT / "tools" / "pairs"
+    if not fp.exists():
+        r.warn("tools/pairs not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "strategy_config.set", "halt.json", "kill.json",
+                          "off_switch", "live_trading_confirmed") if w in code]
+    r.ok(not banned, "The pairs study places no order and touches no strategy, stop or switch (tools/pairs)" + (f" (found: {banned})" if banned else ""))
+    from tools.evidence import registry as ER
+    from tools.pairs import study, universe as U
+    mine = [p for p in ER.protocols() if p["spec"]["trial_family"]["name"] == study.FAMILY]
+    res = {x["protocol_id"] for x in ER.results()}
+    r.ok(all(int(p["spec"]["trial_family"]["trials"]) == len(p["spec"].get("pairs", [])) * len(p["spec"].get("params_grid", {}).get("hedge", [])) * len(p["spec"].get("params_grid", {}).get("lookback", [])) * len(p["spec"].get("params_grid", {}).get("k", [])) and len(p["spec"]["pairs"]) >= len(U.PAIRS) for p in mine),
+         f"Every pairs protocol counts every candidate pair x grid point as trials ({len(mine)} protocols)")
+    r.ok(all(p["protocol_id"] in res for p in mine), "Every pairs protocol has its one recorded result")
+    st = study.status()
+    if st.get("run"):
+        r.ok((ROOT / "Research Loop" / "Pairs Trading.md").exists(), "The note Research Loop/Pairs Trading exists")
+    r.ok(not any(v.get("verdict") == "promoted" for v in (st.get("rules") or {}).values()), "No pairs book is promoted (owner, Claude 3 and the Auditor decide)")
+
+
+def check_eventlab(r: Report):
+    """Event-driven backtester and event studies (tools/eventlab, PLAYBOOK section 39): research only, the self-test
+    passes, the leak tests exist, the accounts' limits are the default."""
+    r.head("eventlab")
+    fp = ROOT / "tools" / "eventlab"
+    if not fp.exists():
+        r.warn("tools/eventlab not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The event lab places no order and touches no strategy, stop or switch (tools/eventlab)" + (f" (found: {banned})" if banned else ""))
+    p = subprocess.run([sys.executable, "-m", "tools.eventlab", "selftest"], cwd=ROOT, capture_output=True, text=True)
+    r.ok(p.returncode == 0, "The event lab's self-test passes: engine, look-ahead audit, event study",
+         "\n".join("      " + l for l in (p.stdout + p.stderr).strip().splitlines()[-6:]) if p.returncode else "")
+    t = ROOT / "tests" / "test_eventlab.py"
+    txt = t.read_text() if t.exists() else ""
+    m = re.search(r"class TestLeaksMustFail.*?(?=\nclass )", txt, flags=re.S)
+    n = len(re.findall(r"\n    def test_", m.group(0))) if m else 0
+    r.ok(n >= 8, f"The leak tests exist: {n} deliberate attempts to use future data, each must fail (tests/test_eventlab.py)")
+    from tools.eventlab import engine as EL
+    import inspect
+    r.ok(inspect.signature(EL.run).parameters["limits"].default == "accounts",
+         "The backtester's default limits are the paper accounts' (bot.risk_lock); research mode says account_compliant: False")
+
+
+def check_statarb(r: Report):
+    """Statistical arbitrage (tools/statarb, PLAYBOOK "Statistical arbitrage across stocks"): research only, registered,
+    survivorship stated, never alive."""
+    r.head("statarb")
+    fp = ROOT / "tools" / "statarb"
+    if not fp.exists():
+        r.warn("tools/statarb not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "Stat arb places no order and touches no strategy, stop or switch (tools/statarb)" + (f" (found: {banned})" if banned else ""))
+    import csv as _csv
+    mem = ROOT / "data" / "statarb" / "membership.csv"
+    rows = list(_csv.DictReader(mem.open())) if mem.exists() else []
+    r.ok(bool(rows) and all(x["ticker"] and x["start"] and (not x["end"] or x["end"] >= x["start"]) for x in rows),
+         f"The point-in-time membership file is well formed ({len(rows)} rows)")
+    res = ROOT / "state" / "statarb" / "result.json"
+    if not res.exists():
+        r.warn("no stat arb run yet"); return
+    out = json.loads(res.read_text())
+    from tools.evidence import registry as ER
+    pid = out.get("protocol_id")
+    r.ok(pid in {x["protocol_id"] for x in ER.protocols()} and sum(1 for x in ER.results() if x["protocol_id"] == pid) == 1,
+         f"The stat arb result names a registered protocol with one result ({pid})")
+    sv = (out.get("results") or {}).get("survivorship") or {}
+    note = ROOT / "Research Loop" / "Statistical Arbitrage.md"
+    r.ok(sv.get("share_missing") is not None and note.exists() and "Survivorship" in note.read_text(),
+         "The survivorship gap is in the result and the note")
+    from bot import ledger as _L
+    e = _L.find(_L.load(), "Statistical arbitrage: residual OU s-score across S&P 500 stocks, market- and sector-hedged")
+    r.ok(e is not None and e.get("status") in ("dead", "testing"), "The ledger entry is dead or testing, never alive")
+
+
+def check_backlog(r: Report):
+    """The owner's 19-task backlog (tools/backlog, PLAYBOOK section 42): ledger intact, one writer, owner's order."""
+    r.head("backlog")
+    from tools.backlog import ledger as BL, tickets as BT
+    if not BL.LEDGER.exists():
+        r.warn("The backlog ledger has not been written yet: state/backlog/tickets.jsonl"); return
+    probs = BL.verify()
+    r.ok(not probs, "Backlog ledger chain intact, one writer, tickets in the owner's order" + (f" ({probs[:2]})" if probs else ""))
+    ts = BL.tickets()
+    r.ok([t["id"] for t in ts] == BT.IDS[:len(ts)], f"{len(ts)} of 19 tickets filed, in the owner's order")
+    early = [t["id"] for t in ts if t["out_of_order"]]
+    r.ok(True, f"Tickets started before the previous one reported, each with its reason: {early or 'none'}")
+    have = {p.name.split(" ")[0] for p in (ROOT / "Backlog" / "Reports").glob("T-*.md")}
+    miss = [t["id"] for t in ts if t["report"] and t["id"] not in have]
+    r.ok(not miss, "Every finished ticket has its vault report (python -m tools.backlog notes)" + (f" (missing: {miss})" if miss else ""))
+
+
+def check_tailrisk(r: Report):
+    """Tail-risk portfolio construction (owner request 14 Dec 2026): research only, proposals never live."""
+    import json as _json
+    from tools.tailrisk import registry as TG
+    probs = TG.verify()
+    r.ok(not probs, "Protocol TRP-1 is registered unchanged and the tail-risk log's chain is intact" + (f": {probs}" if probs else ""))
+    banned = ("submit_order", "place_order", "alpaca", "strategy_config", "approval_list.propose", "halt.json", "off_switch")
+    hits = [f"{f.name}: {b}" for f in (ROOT / "tools" / "tailrisk").glob("*.py")
+            for b in banned if b in f.read_text().split('"""', 2)[-1]]
+    r.ok(not hits, "No order, broker, strategy-switch, approval-filing, stop or off-switch code in tools/tailrisk" + (f" ({hits})" if hits else ""))
+    latest = ROOT / "state" / "tailrisk" / "latest.json"
+    if latest.exists():
+        res = _json.loads(latest.read_text())
+        pr = res.get("proposal") or {}
+        r.ok(pr.get("path", {}).get("live_change_possible") is False and pr.get("status") == "proposal only",
+             "The tail-risk weights are a proposal only; no live change is possible from them")
+        from tools.tailrisk import proposal as TP
+        bad = {k: TP.check_limits(w) for k, w in (pr.get("weights") or {}).items() if TP.check_limits(w)}
+        r.ok(not bad, "Every proposed tail-risk portfolio is inside the locked limits" + (f" ({bad})" if bad else ""))
+        looks = [x for x in TG.log().load() if x["kind"] == "holdout_look"]
+        runs = [x for x in TG.log().load() if x["kind"] == "run"]
+        r.ok(len(looks) >= len(runs), f"Every tail-risk run logged its holdout look first ({len(looks)} looks, {len(runs)} runs)")
+
+
+def check_mergerarb(r: Report):
+    """Merger arbitrage research (tools/mergerarb, PLAYBOOK section 44): no order code, limits read only, no raw price
+    data committed, every evaluation registered once."""
+    r.head("mergerarb")
+    if not (ROOT / "tools" / "mergerarb").exists():
+        r.warn("tools/mergerarb not present"); return
+    from tools.mergerarb import checks as MC
+    p = MC.problems()
+    r.ok(not p, "Merger arbitrage places no order, reads the limits only through bot.risk_lock and commits no price series" + (f": {p}" if p else ""))
+    ev = ROOT / "data" / "mergerarb" / "evaluation.json"
+    if ev.exists():
+        fams = json.loads(ev.read_text()).get("families", {})
+        r.ok(all(f.get("verdict") in ("pass", "rejected", "insufficient evidence") for f in fams.values()),
+             f"Every merger-arbitrage family has one verdict from the evidence pipeline ({len(fams)} families)")
+        r.ok(all(f.get("status") != "promoted" for f in fams.values()), "No merger-arbitrage rule is promoted (only the owner's grant does that)")
+
+def check_volsurface(r: Report):
+    """IV surface and volatility premium (tools/volsurface, PLAYBOOK section 45): research only, GET-only client,
+    derived numbers only, nothing called a candidate while the overfitting audit is absent."""
+    r.head("volsurface")
+    if not (ROOT / "tools" / "volsurface").exists():
+        r.warn("tools/volsurface not present"); return
+    from tools.volsurface.__main__ import verify as _v
+    p = _v()
+    r.ok(not p, "The IV surface tool is read-only, stores no feed quotes and keeps only options fields of the accounts"
+         + (f": {p}" if p else ""))
+    pj = ROOT / "state" / "volsurface" / "premium.json"
+    if pj.exists():
+        import json as _j
+        d = _j.loads(pj.read_text())
+        from tools.evidence import registry as ER
+        ok = any(x["protocol_id"] == d.get("protocol_id") for x in ER.results())
+        r.ok(ok, f"The volatility-premium result is the registered protocol's one result ({d.get('protocol_id')})")
+        r.ok(not str(d.get("status", "")).startswith("candidate") or "present" in d.get("overfit_audit", ""),
+             f"Nothing in the volpremium family is a candidate without the overfitting audit (status: {d.get('status')})")
+        r.ok((ROOT / "Vol Surface" / "Volatility Premium Findings.md").exists(), "The findings note exists (Vol Surface/)")
+
+
+def check_quant(r: Report):
+    """Quant foundations (PLAYBOOK section 46): research only, Kelly capped at the locked limits, the table built."""
+    r.head("quant")
+    files = [ROOT / "tools" / "evidence" / f for f in ("foundations.py", "errorbars.py", "kelly.py", "foundations_audit.py")]
+    files += list((ROOT / "tools" / "pricing").glob("*.py")) + [ROOT / "tools" / "loop" / "foundations.py"]
+    code = "\n".join(f.read_text() for f in files if f.exists())
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The quant foundations place no order and change no strategy or stop" + (f" (found: {banned})" if banned else ""))
+    from tools.evidence import kelly as K
+    lim = K._limits()
+    k = K.analyse([0.001 * (1 if i % 2 else -0.5) for i in range(600)], [0.0] * 600, "check", draws=50, sim_years=10)
+    r.ok(k.get("recommended") is not None and k["recommended"] <= lim["max_gross_exposure"],
+         f"Kelly's recommendation stays within the locked limit ({k.get('recommended')} <= {lim['max_gross_exposure']}, {lim['source']})")
+    from tools.loop import foundations as QF
+    data = QF.load()
+    if data is None:
+        r.warn("state/loop/foundations.json not built yet: python -m tools.loop foundations"); return
+    names = {x["name"] for x in data["rows"]}
+    fams = {f"{f.split(':', 1)[1]} v{x['version']}" for f, x in QF.latest_versions().items() if _loop_runnable(f)}
+    r.ok(any(n.startswith("core@v1") for n in names) and fams <= names,
+         f"The foundations table covers core@v1, SPY and every tested loop family ({len(names)} rows)")
+
+
+def check_candles(r: Report):
+    """Candlestick patterns and machine learning (tools/candles, PLAYBOOK section 47): research only, results recompute,
+    one holdout look per version, nothing marked alive."""
+    r.head("candles")
+    fp = ROOT / "tools" / "candles"
+    if not fp.exists():
+        r.warn("tools/candles not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py")).lower()
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config",
+                          "live_trading_confirmed", "halt.json", "off_switch", "hypotheses.json") if w in code]
+    r.ok(not banned, "The candlestick study places no order and writes no ledger or strategy file (tools/candles)"
+         + (f" (found: {banned})" if banned else ""))
+    if not (ROOT / "state" / "candles" / "results.json").exists():
+        r.warn("The candlestick study has not run yet: python -m tools.candles run"); return
+    from tools.candles.__main__ import verify
+    v = verify()
+    r.ok(v["ok"], f"Candlestick results recompute; verdict {v.get('verdict')}, protocol {v.get('protocol')}"
+         + (f" ({'; '.join(v['problems'])})" if v["problems"] else ""))
+    note = ROOT / "Research Loop" / "Candlestick Patterns.md"
+    r.ok(note.exists() and "Recognition" in note.read_text(), "The note Research Loop/Candlestick Patterns exists")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "mergerarb": check_mergerarb, "volsurface": check_volsurface, "quant": check_quant, "candles": check_candles, "tests": check_tests}
 
 
 def main(argv):

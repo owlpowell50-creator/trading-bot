@@ -716,6 +716,10 @@ class Test19UnauthorizedActivationBlocked(unittest.TestCase):
 
     def test_promotion_needs_a_recorded_grant(self):
         from bot import strategy_config as SC
+        import unittest.mock
+        _al = unittest.mock.patch.object(SC, "_require_approval_list", lambda *a, **k: None)   # tested in test_risk_guard
+        _al.start()
+        self.addCleanup(_al.stop)
         SC.activate("day-trader", "no-trade", why="test", approval="test", path=self.cfg, approvals_path=self.ap)   # de-risking: free
         with self.assertRaises(AP.NotApproved) as e:
             SC.activate("day-trader", "paper", active=["orb-pair@v2"], why="test", approval="I think the owner would like it",

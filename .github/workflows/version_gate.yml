@@ -1,0 +1,36 @@
+# Strategy version gate (tools/gate, PLAYBOOK section 34; owner request 14 Dec 2026). Every weekday before the
+# research loop: freeze any new strategy version, gate the versions their evidence pipeline passed (beat the version
+# live on paper out of sample, after costs, same days, overfitting audit passed, trials counted), log one shadow day
+# per new close for versions in shadow (signals only, nothing traded), file finished shadows on the owner's approval
+# list and act on his decisions there. No keys, no broker, no orders; a bot is switched only through
+# bot.strategy_config.activate after the owner's approval. About a minute a run (public repo: free minutes).
+name: Version gate
+on:
+  schedule:
+    - cron: "0 5 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: version-gate
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests of the gate
+        run: python -m unittest tests.test_gate -v
+      - name: Version log chain and frozen specs (stops here if anything was edited)
+        run: python -m tools.gate verify
+      - name: Seed, gate, shadow, approval list
+        run: python -m tools.gate daily
+      - name: Playbook checks for the gate
+        if: always()
+        run: python tools/check_done.py gate
+      - name: Save
+        if: always()
+        run: bash tools/save.sh "Version gate $(date -u +%F)" state/gate "Research Loop/Version History.md"
