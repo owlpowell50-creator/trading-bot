@@ -39,7 +39,7 @@ Houlihan Lokey Serves as Investment Banker in GenieRx Acquisition of Omnicare. C
 
 ## AFFECTED MARKETS
 
-- HOULIHAN LOKEY, INC. (HLI): CIK 1302215, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[HOULIHAN LOKEY, INC. (HLI)|HOULIHAN LOKEY, INC. (HLI)]]: CIK 1302215, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: HLI, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Houlihan Lokey Serves as Investment Banker in GenieRx Acquisition of Omnicare. C
 
 - 2026-12-11T22:30:15+00:00: materiality pending -> MEDIUM (analysis 2026-12-11T22:30:15+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · HOULIHAN LOKEY, INC. (HLI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[HOULIHAN LOKEY, INC. (HLI)]] · [[00 - Trading Opportunity Agent]]
