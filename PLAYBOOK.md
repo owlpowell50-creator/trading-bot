@@ -636,6 +636,16 @@ The free eBook *Quantitative Finance From Scratch* (QuantFinanceToGo) used as a 
 - [ ] `auto: tests` `tests/test_quant_foundations.py` passes: each chapter's worked example, the fixes, seeded simulations, the tree converging to Black-Scholes
 - [ ] Say what Kelly was computed on (no strategy has survived the pipeline: core@v1 and the tested back-tests, for study)
 - [ ] A formula fix that changes recorded numbers is reported with before-and-after values; registries stay append-only
+## 39. Candlestick patterns and machine learning (owner request, ticket 17, 14 Dec 2026)
+
+`tools/candles` ([[Candlestick Patterns]]): can machine learning recognise candlestick patterns, and does recognising them predict anything? Candles as numbers (wick and body shares of the day's range, size against the last 20 days, three candles stacked; the `full` set adds each price's place in the 3-day range and the trend before), 17 rule-based patterns with thresholds frozen in `tools/candles/PREREG.md`, multinomial logistic regression and a 64-unit neural network in numpy trained on candles to 2020 and scored on unseen candles 2021 to Nov 2025 (accuracy, balanced accuracy, confusion matrix). The real test: entry next open, exit close 1/5/20 days later, against the same ETF's average over the same calendar year and `tools.regime` label, 20 bp a round trip (40 bp double), random-date and Newey-West p values, Holm over 102 trading trials declared on the evidence registry; choose on 2010-2020, confirm 2021-2022, holdout 2023 to 28 Nov 2025 looked at once, replay after. `python -m tools.candles run | status | note | verify`.
+
+- [ ] `auto: candles` No order, broker, ledger-file, strategy-switch, kill-switch or off-switch code in tools/candles
+- [ ] `auto: candles` The results recompute: 102 trials, Holm p values, every pass/fail decision and the verdict
+- [ ] `auto: candles` The holdout was looked at once per version (`state/learn/holdout.jsonl`); the ledger proposal is never *alive*
+- [ ] `auto: tests` `tests/test_candles.py` passes: no look-ahead in the encoding or labels, entry at the next open, a planted edge found and random events mostly not, costs charged, fail closed without regime labels, one holdout look per version
+- [ ] Recognition accuracy is reported as recognition only; only a pattern that passes every window and the overfitting audit goes to the strategy library
+- [ ] The ledger verdict is proposed for claude-1, not written by this tool
 
 ---
 

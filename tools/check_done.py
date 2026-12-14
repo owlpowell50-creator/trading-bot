@@ -1531,12 +1531,34 @@ def check_quant(r: Report):
          f"The foundations table covers core@v1, SPY and every tested loop family ({len(names)} rows)")
 
 
+def check_candles(r: Report):
+    """Candlestick patterns and machine learning (tools/candles, PLAYBOOK section 39): research only, results recompute,
+    one holdout look per version, nothing marked alive."""
+    r.head("candles")
+    fp = ROOT / "tools" / "candles"
+    if not fp.exists():
+        r.warn("tools/candles not present"); return
+    code = "\n".join(f.read_text() for f in fp.glob("*.py")).lower()
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config",
+                          "live_trading_confirmed", "halt.json", "off_switch", "hypotheses.json") if w in code]
+    r.ok(not banned, "The candlestick study places no order and writes no ledger or strategy file (tools/candles)"
+         + (f" (found: {banned})" if banned else ""))
+    if not (ROOT / "state" / "candles" / "results.json").exists():
+        r.warn("The candlestick study has not run yet: python -m tools.candles run"); return
+    from tools.candles.__main__ import verify
+    v = verify()
+    r.ok(v["ok"], f"Candlestick results recompute; verdict {v.get('verdict')}, protocol {v.get('protocol')}"
+         + (f" ({'; '.join(v['problems'])})" if v["problems"] else ""))
+    note = ROOT / "Research Loop" / "Candlestick Patterns.md"
+    r.ok(note.exists() and "Recognition" in note.read_text(), "The note Research Loop/Candlestick Patterns exists")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "mergerarb": check_mergerarb, "volsurface": check_volsurface, "quant": check_quant, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tradelearn": check_tradelearn, "regime": check_regime, "pairs": check_pairs, "eventlab": check_eventlab, "statarb": check_statarb, "backlog": check_backlog, "tailrisk": check_tailrisk, "mergerarb": check_mergerarb, "volsurface": check_volsurface, "quant": check_quant, "candles": check_candles, "tests": check_tests}
 
 
 def main(argv):
