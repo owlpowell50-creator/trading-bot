@@ -1,0 +1,32 @@
+# Risk scorecard (tools/risk, PLAYBOOK section 30): volatility, VaR and CVaR three ways, drawdown and beta for every
+# research-loop strategy, both paper bots and the two accounts together; flags any strategy whose beta, CVaR or drawdown
+# left its backtest range. MEASUREMENT ONLY: no keys, no broker, no orders, never changes a limit. It reads files
+# already in the repository. Under a minute a run.
+# Run by hand for now (Actions -> Risk scorecard -> Run workflow). A daily schedule is the owner's decision
+# (schedules are owner-only); the line to add after his yes is:   schedule: [{cron: "50 21 * * 1-5"}]
+name: Risk scorecard
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: risk-scorecard
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests of the risk measures
+        run: python -m unittest tests.test_risk_scorecard -v
+      - name: Score everything
+        run: python -m tools.risk run
+      - name: Check the scorecard
+        if: always()
+        run: python -m tools.risk verify && python tools/check_done.py risk
+      - name: Save
+        if: always()
+        run: bash tools/save.sh "Risk scorecard $(date -u +%F)" state/risk "Research Loop/Risk Scorecard.md" "Research Loop/Risk Scorecard.html" "Research Loop/Research Loop Dashboard.html"

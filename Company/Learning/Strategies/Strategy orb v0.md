@@ -3,7 +3,7 @@ type: strategy-version
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -54,6 +54,31 @@ Opening-range breakout on SPY and QQQ separately: a 5-minute close outside the 0
 - single-symbol breakouts were a coin flip after costs
 
 **Reason for this version:** the first live day-trading rule (paper)
+
+## Risk
+
+> [!note] Risk (ORB rules, one-year replay (SPY and QQQ)): not judged
+> - Beta vs SPY: not judged (no backtest range)
+> - CVaR 95% (1 day): not judged (no backtest range)
+> - Max drawdown: not judged (no backtest range)
+>
+> | one-year replay (learning only) | |
+> |---|---|
+> | Period | 2025-12-09 to 2026-12-08 (251 days) |
+> | Volatility (log returns) | 0.18% a day · 2.9% a year |
+> | Rolling 60-day volatility, latest | 3.7% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.25% · 0.30% · 0.29% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 0.31% · 0.42% · 0.44% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.29% · 0.37% · 0.39% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 0.35% · 0.48% · 0.57% |
+> | Max drawdown | 4.2% (peak 2026-03-02, low 2026-11-04, not recovered) |
+> | Current drawdown | 3.1% (195 days below the 2026-03-02 peak) |
+> | Beta vs SPY · alpha a year (t) | -0.03 · -0.2% (-0.1) · R² 0.02 |
+> | Rolling 126-day beta, latest | -0.04 |
+>
+> the replay is the only daily track of these rules, so there is no separate backtest range and nothing is flagged
+>
+> Measurement only: this card never changes a limit and never trades. Source: `state/risk/scorecard.json`.
 
 Versions are never overwritten: a change is a new version with its own record.
 
