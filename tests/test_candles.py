@@ -5,7 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # the bots' bare Python 3.11 (daily run) has no numpy: this research tool's tests skip there
+    raise unittest.SkipTest("numpy not installed: tools/candles is research only")
 
 from tools.candles import data as D, forward as F, ml, patterns as P, run as R
 
