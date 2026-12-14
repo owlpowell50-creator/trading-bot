@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-14 · **Last successful refresh:** 2026-12-14 14:40 UTC (09:40 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-14 · **Last successful refresh:** 2026-12-14 22:37 UTC (17:37 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,25 +20,31 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1541 | 2026-12-14 14:34 UTC (09:34 New York) |
-| fed_press | working | 2 | 2026-12-11 16:00 UTC (11:00 New York) |
-| sec_8k | working | 100 | 2026-12-14 14:37 UTC (09:37 New York) |
+| alpaca_news | working | 605 | 2026-12-14 22:32 UTC (17:32 New York) |
+| fed_press | working | 0 | — |
+| sec_8k | working | 99 | 2026-12-14 22:30 UTC (17:30 New York) |
 
-Last run: 1643 items processed, 790 new events, 7 duplicate copies linked instead of re-reported, 12 follow-ups linked.
+Last run: 704 items processed, 338 new events, 3 duplicate copies linked instead of re-reported, 16 follow-ups linked.
 
 ## Most important developments
 
 - **HIGH** [[EV-20261214-BMY-clinical-trial-result-4b9fe7|Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary Endpoint]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-14 13:01 UTC)
 - **HIGH** [[EV-20261214-BHF-merger-or-acquisition-a494a9|Brighthouse Financial Announces CFO Transition and Reinitiation of Sale Process]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-14 14:02 UTC)
+- **HIGH** [[EV-20261214-NET-results-d8ef2c|Cloudflare Signs $8.6 Billion Compute Infrastructure Deal and Updates 2026 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-14 22:32 UTC)
 - **MEDIUM** [[EV-20261214-BP-merger-or-acquisition-073268|BP Agrees to Sell North Sea Oil and Gas Business to Serica Energy]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-14 09:31 UTC)
 - **MEDIUM** [[EV-20261214-BA-contract-award-077dbd|Boeing Secures Orders and Lease Agreements in Vietnam]] (contract award; ALREADY REFLECTED IN PRICE; 2026-12-14 11:32 UTC)
+- **MEDIUM** [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; INSUFFICIENT EVIDENCE; 2026-12-14 21:15 UTC)
+- **MEDIUM** [[EV-20261214-MMM-enforcement-or-litigation-fa872d|Utah Files Lawsuit Against 3M Over PFAS Contamination]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-14 21:32 UTC)
 
 ## Equities
 
 - **HIGH** [[EV-20261214-BMY-clinical-trial-result-4b9fe7|Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary Endpoint]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-14 13:01 UTC)
 - **HIGH** [[EV-20261214-BHF-merger-or-acquisition-a494a9|Brighthouse Financial Announces CFO Transition and Reinitiation of Sale Process]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-14 14:02 UTC)
+- **HIGH** [[EV-20261214-NET-results-d8ef2c|Cloudflare Signs $8.6 Billion Compute Infrastructure Deal and Updates 2026 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-14 22:32 UTC)
 - **MEDIUM** [[EV-20261214-BP-merger-or-acquisition-073268|BP Agrees to Sell North Sea Oil and Gas Business to Serica Energy]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-14 09:31 UTC)
 - **MEDIUM** [[EV-20261214-BA-contract-award-077dbd|Boeing Secures Orders and Lease Agreements in Vietnam]] (contract award; ALREADY REFLECTED IN PRICE; 2026-12-14 11:32 UTC)
+- **MEDIUM** [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; INSUFFICIENT EVIDENCE; 2026-12-14 21:15 UTC)
+- **MEDIUM** [[EV-20261214-MMM-enforcement-or-litigation-fa872d|Utah Files Lawsuit Against 3M Over PFAS Contamination]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-14 21:32 UTC)
 
 ## Fixed income
 
@@ -64,15 +70,19 @@ Last run: 1643 items processed, 790 new events, 7 duplicate copies linked instea
 
 - Energy: BP
 - Financials: BHF
-- Health Care: BMY
+- Health Care: BMY, MMM
 - Industrials: BA
+- Information Technology: NET, ORCL
 
 ## Trading implications
 
 - [[EV-20261214-BMY-clinical-trial-result-4b9fe7|Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261214-BHF-merger-or-acquisition-a494a9|Brighthouse Financial Announces CFO Transition and Reinitiation of Sale Process]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261214-NET-results-d8ef2c|Cloudflare Signs $8.6 Billion Compute Infrastructure Deal and Updates 2026 Outlo]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261214-BP-merger-or-acquisition-073268|BP Agrees to Sell North Sea Oil and Gas Business to Serica Energy]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261214-BA-contract-award-077dbd|Boeing Secures Orders and Lease Agreements in Vietnam]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other eve]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261214-MMM-enforcement-or-litigation-fa872d|Utah Files Lawsuit Against 3M Over PFAS Contamination]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 

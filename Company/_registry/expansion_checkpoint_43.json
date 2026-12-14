@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-14T14:40:57+00:00",
+ "updated": "2026-12-14T22:37:18+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 1541,
-   "newest": "2026-12-14T14:34:02+00:00",
-   "checked": "2026-12-14T14:40:57+00:00"
+   "items": 605,
+   "newest": "2026-12-14T22:32:35+00:00",
+   "checked": "2026-12-14T22:37:18+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 2,
-   "newest": "2026-12-11T16:00:00+00:00",
-   "checked": "2026-12-14T14:40:57+00:00"
+   "items": 0,
+   "newest": null,
+   "checked": "2026-12-14T22:37:18+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 100,
-   "newest": "2026-12-14T14:37:00+00:00",
-   "checked": "2026-12-14T14:40:57+00:00"
+   "items": 99,
+   "newest": "2026-12-14T22:30:30+00:00",
+   "checked": "2026-12-14T22:37:18+00:00"
   }
  },
- "last_refresh": "2026-12-14T14:40:57+00:00",
+ "last_refresh": "2026-12-14T22:37:18+00:00",
  "totals": {
-  "processed": 11888,
-  "no_event_type": 5471,
-  "new_events": 5680,
-  "linked_follow_ups": 328,
-  "duplicates_removed": 52,
-  "already_known": 357,
+  "processed": 12592,
+  "no_event_type": 5747,
+  "new_events": 6018,
+  "linked_follow_ups": 344,
+  "duplicates_removed": 55,
+  "already_known": 428,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 5800,
- "material_events": 112,
+ "events_stored": 6138,
+ "material_events": 115,
  "materiality_counts": {
-  "HIGH": 23,
-  "MEDIUM": 89,
-  "LOW": 5688,
+  "HIGH": 24,
+  "MEDIUM": 91,
+  "LOW": 6023,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261214-BHF-merger-or-acquisition-a494a9",
- "assessments": 367,
+ "latest_material_event": "EV-20261214-NET-results-d8ef2c",
+ "assessments": 373,
  "outcomes": 610,
  "chain_intact": true,
  "interfaces": {

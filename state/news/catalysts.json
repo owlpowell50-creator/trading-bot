@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T14:40:57+00:00",
+ "generated": "2026-12-14T22:37:18+00:00",
  "for_session": "2026-12-14",
  "upcoming": [
   {
@@ -85,35 +85,11 @@
  ],
  "watch_news": [
   {
-   "symbol": "COST",
-   "event_id": "EV-20261212-COST-analyst-action-4bbc99",
-   "headline": "Wall Street Analysts Update Ratings and Price Targets for Costco Wholesale Corporation",
-   "category": "analyst action",
-   "materiality": "pending",
-   "published_at": "2026-12-13T02:01:23+00:00"
-  },
-  {
-   "symbol": "DIS",
-   "event_id": "EV-20261212-DIS-technology-or-product-e7dfeb",
-   "headline": "James Cameron Departs Disney for Skydance Partnership",
-   "category": "technology or product",
-   "materiality": "pending",
-   "published_at": "2026-12-13T02:01:43+00:00"
-  },
-  {
-   "symbol": "AMD",
-   "event_id": "EV-20261213-AMD-technology-or-product-4d4372",
-   "headline": "AMD Joins Tech Industry Lobbying Effort Against AI Model Restrictions",
-   "category": "technology or product",
-   "materiality": "pending",
-   "published_at": "2026-12-13T14:01:30+00:00"
-  },
-  {
    "symbol": "TSLA",
    "event_id": "EV-20261213-TSLA-regulatory-or-legal-update-e81ac5",
    "headline": "Tesla Faces Regulatory Impasse for FSD in South Korea",
    "category": "regulatory or legal update",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T02:01:35+00:00"
   },
   {
@@ -121,7 +97,7 @@
    "event_id": "EV-20261213-PLTR-technology-or-product-8d4734",
    "headline": "Palantir Technologies Unveils Sovereign AI Tools at AIPCon 12",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T02:01:37+00:00"
   },
   {
@@ -129,7 +105,7 @@
    "event_id": "EV-20261214-COST-analyst-action-d3ba62",
    "headline": "Jefferies Downgrades Costco Wholesale to Hold From Buy",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T11:31:59+00:00"
   },
   {
@@ -137,7 +113,7 @@
    "event_id": "EV-20261214-BA-contract-award-077dbd",
    "headline": "Boeing Secures Orders and Lease Agreements in Vietnam",
    "category": "contract award",
-   "materiality": "pending",
+   "materiality": "MEDIUM",
    "published_at": "2026-12-14T11:32:11+00:00"
   },
   {
@@ -145,7 +121,7 @@
    "event_id": "EV-20261214-TSLA-third-party-forecast-a0f24c",
    "headline": "Investor Gary Black Urges Tesla to Shift Marketing Strategy for FSD",
    "category": "third-party forecast",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T12:31:23+00:00"
   },
   {
@@ -153,7 +129,7 @@
    "event_id": "EV-20261214-AMD-analyst-action-c54283",
    "headline": "BofA Global Research Adjusts AMD Price Target",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T12:31:30+00:00"
   },
   {
@@ -161,7 +137,7 @@
    "event_id": "EV-20261214-MU-analyst-action-699469",
    "headline": "Wedbush Cuts Price Target on Micron Technology to $1,200 From $1,400",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T12:31:48+00:00"
   },
   {
@@ -169,7 +145,7 @@
    "event_id": "EV-20261214-AAPL-analyst-action-95a84f",
    "headline": "Citigroup Raises Apple Price Target to $400",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T12:31:50+00:00"
   },
   {
@@ -177,7 +153,7 @@
    "event_id": "EV-20261214-AMZN-technology-or-product-d00cfe",
    "headline": "Merry Maids Partners with Amazon MGM Studios for Holiday Campaign",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T14:31:27+00:00"
   },
   {
@@ -185,8 +161,104 @@
    "event_id": "EV-20261214-CAT-analyst-action-e60101",
    "headline": "Truist Securities Adjusts Caterpillar Price Target",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-14T14:32:14+00:00"
+  },
+  {
+   "symbol": "MA",
+   "event_id": "EV-20261214-he14707-technology-or-product-5beb2f",
+   "headline": "PayRewards Announces Partnership with FrequentFan",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-14T16:01:30+00:00"
+  },
+  {
+   "symbol": "ADBE",
+   "event_id": "EV-20261214-ADBE-technology-or-product-ca69c0",
+   "headline": "Meta Integrates Adobe Tools into Muse AI Agent",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-14T16:01:40+00:00"
+  },
+  {
+   "symbol": "CRM",
+   "event_id": "EV-20261214-CRM-analyst-action-1eb5af",
+   "headline": "Stephens Adjusts Price Target on Salesforce",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-14T16:02:18+00:00"
+  },
+  {
+   "symbol": "COST",
+   "event_id": "EV-20261214-COST-technology-or-product-4f50ba",
+   "headline": "Nutrione BB LAB Wellness Products Launch on Costco.com",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:01:35+00:00"
+  },
+  {
+   "symbol": "NFLX",
+   "event_id": "EV-20261214-NFLX-earnings-date-2edfff",
+   "headline": "Netflix Announces Date for Fourth Quarter 2026 Financial Results",
+   "category": "earnings date",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:01:51+00:00"
+  },
+  {
+   "symbol": "MA",
+   "event_id": "EV-20261214-MA-analyst-action-4fe14b",
+   "headline": "UBS Adjusts Price Target on Mastercard to $800",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:02:02+00:00"
+  },
+  {
+   "symbol": "AAPL",
+   "event_id": "EV-20261214-AAPL-regulatory-or-legal-update-8641fe",
+   "headline": "US Supreme Court Declines to Hear Apple-Masimo Patent Dispute",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:02:04+00:00"
+  },
+  {
+   "symbol": "JPM",
+   "event_id": "EV-20261214-ha35acb-analyst-action-46d816",
+   "headline": "JPMorgan Chase Issues Sell Rating for Helmerich & Payne",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:02:18+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261214-DIS-analyst-action-5272c5",
+   "headline": "Jefferies Adjusts Price Target on The Walt Disney Company",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:03:10+00:00"
+  },
+  {
+   "symbol": "UBER",
+   "event_id": "EV-20261214-UBER-analyst-action-a7243a",
+   "headline": "Jefferies Adjusts Price Target on Uber Technologies",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-14T19:03:12+00:00"
+  },
+  {
+   "symbol": "LLY",
+   "event_id": "EV-20261214-LLY-analyst-action-13dfc3",
+   "headline": "Wells Fargo Adjusts Eli Lilly Price Target",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-14T20:02:24+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261214-ORCL-results-7f25ca",
+   "headline": "ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events",
+   "category": "results",
+   "materiality": "pending",
+   "published_at": "2026-12-14T21:15:02+00:00"
   }
  ],
  "company_dates": [
@@ -213,6 +285,17 @@
    "bots_symbol": false
   },
   {
+   "date": "2027-01-05",
+   "symbol": "ANGO",
+   "name": "ANGIODYNAMICS INC",
+   "event_id": "EV-20261214-ANGO-earnings-date-8356bd",
+   "headline": "AngioDynamics to Report Fiscal 2027 Second Quarter Results on January 5, 2027",
+   "url": "https://www.businesswire.com/newsroom",
+   "published_at": "2026-12-14T22:31:53+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
    "date": "2027-01-06",
    "symbol": "CAG",
    "name": "CONAGRA BRANDS INC.",
@@ -231,6 +314,28 @@
    "headline": "Lamb Weston to Announce Fiscal Year 2027 Second Quarter Financial Results on January 7, 2027",
    "url": "https://www.businesswire.com/newsroom/subject/earnings",
    "published_at": "2026-12-10T19:03:03+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-19",
+   "symbol": "DHI",
+   "name": "HORTON D R INC /DE/",
+   "event_id": "EV-20261214-DHI-earnings-date-78edb5",
+   "headline": "D.R. Horton, Inc. to Release 2027 First Quarter Earnings on January 19, 2027",
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate",
+   "published_at": "2026-12-14T19:01:48+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-19",
+   "symbol": "FOR",
+   "name": "Forestar Group Inc.",
+   "event_id": "EV-20261214-FOR-earnings-date-f7f745",
+   "headline": "Forestar Group Inc. to Release 2027 First Quarter Earnings on January 19, 2027",
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate",
+   "published_at": "2026-12-14T22:31:41+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   },
