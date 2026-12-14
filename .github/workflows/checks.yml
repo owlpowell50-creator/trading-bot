@@ -17,6 +17,8 @@ on:
       - "Hypotheses/**"
       - "Research Desk/**"
       - "state/hypotheses.json"
+      - "state/risklock/**"
+      - "state/strategy_config.json"
       - "vault-kit/**"
       - ".claude/**"
       - ".github/workflows/**"
@@ -24,6 +26,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: read
+  actions: read          # the locked risk layer asks GitHub to confirm every recorded Owner decision run
 concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
@@ -44,6 +47,10 @@ jobs:
         run: |
           python tools/check_done.py all | tee checks.md
           exit ${PIPESTATUS[0]}
+      - name: Every owner record came from the owner's own Owner decision run (bot/owner.py)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m bot.risk_guard verify-runs
       - name: Show the checklist on the run page
         if: always()
         run: cat checks.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

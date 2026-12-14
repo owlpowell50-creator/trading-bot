@@ -14,6 +14,7 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
     python tools/check_done.py foundation     FB69.1: FB40's data repair registered, reproduced, point in time, verified
     python tools/check_done.py continuity     FB69.2: identity classes, predecessor links, v2.2 point in time, separate-code re-check
     python tools/check_done.py cognition      FB71: research loop bounded, tests registered first, benchmark frozen, nothing validated
+    python tools/check_done.py lock           locked risk layer: sealed limits intact, logs append-only, owner-only records
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1062,12 +1063,45 @@ def check_loop(r: Report):
     r.ok(True, f"Grade D (social media) entries are ideas only; coded: {d_tested or 'none'}")
 
 
+def check_lock(r: Report):
+    """Locked risk layer (bot/risk_guard.py, PLAYBOOK section 31): limits sealed and intact, pause / approval / trigger
+    logs chained and append-only, owner-only records, strategy config matches its records, the bots call the guard."""
+    r.head("lock")
+    from bot import risk_guard as RG
+    from bot import approval_list as AL
+    from bot import risk_lock as RL
+    lk = RL.locked()
+    r.ok(bool(lk["values"]) and not lk["problems"], f"The limits are sealed (state/risklock/limits_lock.jsonl, sealed {(lk['sealed_at'] or '?')[:10]}, "
+         f"{len(lk['changes'])} owner change(s))" + (f": {lk['problems'][:3]}" if lk["problems"] else ""))
+    p = RL.verify()
+    r.ok(not p, "Every limit equals its source file, the approved record and the lock" + (f": {p[:3]}" if p else ""))
+    probs = RG.check()
+    r.ok(not probs, "Pause, approval and trigger logs intact and append-only; owner records carry the Owner decision run; "
+         "strategy config matches its activation records" + (f": {probs[:4]}" if probs else ""))
+    import json as _j
+    cfg = _j.loads((ROOT / "state" / "strategy_config.json").read_text()) if (ROOT / "state" / "strategy_config.json").exists() else {}
+    unapproved = [f"{b}:{s}" for b, c in (cfg.get("bots") or {}).items() if c.get("mode") == "paper"
+                  for s in c.get("active") or [] if not AL.approved(b, s)]
+    r.ok(not unapproved, "Every strategy on paper orders is approved on the list or grandfathered" + (f" (not: {unapproved})" if unapproved else ""))
+    gate = (ROOT / "bot" / "cro_gate.py").read_text()
+    r.ok("risk_guard.pre_order" in gate, "Both bots run the locked guard before every order (bot/cro_gate.check)")
+    wf = (ROOT / ".github" / "workflows" / "owner_decision.yml")
+    txt = wf.read_text() if wf.exists() else ""
+    r.ok("github.triggering_actor == github.repository_owner" in txt and "schedule" not in txt,
+         "The Owner decision workflow runs only when the owner starts it by hand, on main")
+    scripts = [f.relative_to(ROOT).as_posix() for d in ("bot", "tools", "tests") for f in (ROOT / d).rglob("*.py")
+               if "risk_guard owner" in f.read_text(errors="replace") and f.name not in ("risk_guard.py", "check_done.py")]
+    r.ok(not scripts, "No code but the owner's workflow calls the owner actions" + (f" ({scripts})" if scripts else ""))
+    for n in ("00 - Risk Lock.md", "Approval List.md"):
+        r.ok((ROOT / "Risk Lock" / n).exists(), f"Risk Lock/{n} exists", "run: python -m bot.risk_guard notes")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "tests": check_tests}
 
 
 def main(argv):
