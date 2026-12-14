@@ -40,6 +40,10 @@ jobs:
           python-version: "3.11"
       - name: PyYAML for the base-file checks, numpy and pandas for the evolution engine's tests
         run: pip install -q pyyaml numpy pandas
+      - name: Re-check the shared data contracts on the bots' current outputs (offline, research only)
+        # No schedule refreshes state/fb66/contracts.json, so its "checked within 7 days" row turned red by itself
+        # (8 days old on 14 Dec 2026). Re-running it here makes that row judge today's outputs; nothing is committed.
+        run: python -m tools.fb66 contracts
       - name: Done-checks (safety, desk, ledger, wiki, vault kit, tests)
         run: |
           python tools/check_done.py all | tee checks.md
