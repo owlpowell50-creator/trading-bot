@@ -167,9 +167,10 @@ def _sentence(ctx: str) -> str:
     return out[-200:]
 
 
-def pick_ticker(mentions: List[dict], company_name: str, other_name: Optional[str] = None) -> Optional[str]:
+def pick_ticker(mentions: List[dict], company_name: str, other_name: Optional[str] = None, own_doc: bool = True) -> Optional[str]:
     """The company's own symbol: the mention whose preceding text names the company (or says "our common stock")
-    most often; a mention next to the other party's name counts against it."""
+    most often; a mention next to the other party's name counts against it. own_doc=False when the filing is the OTHER
+    party's (an acquirer's symbol read from the target's proxy): "our common stock" then points away."""
     own, oth = _tokens(company_name), _tokens(other_name or "")
     score = Counter()
     for mm in mentions:
@@ -179,7 +180,7 @@ def pick_ticker(mentions: List[dict], company_name: str, other_name: Optional[st
         if own & words:
             s += 2
         if re.search(r"\b(our|company's|the company|partnership's)\b[^.]{0,80}(common stock|shares|common units|units|ads)", ctx):
-            s += 2
+            s += 2 if own_doc else -3
         if oth and (oth & words) and not (own & words):
             s -= 3
         score[mm["symbol"]] += s + 0.1

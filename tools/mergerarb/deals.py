@@ -86,17 +86,15 @@ def is_termination_candidate(f: dict) -> bool:
 
 
 def announcement(filings: List[dict], t0: str) -> dict:
-    """The announcement before the first deal filing: the earliest 425 or SC14D9C in the 150 days before (they are filed
-    the day a deal is announced), else the latest 8-K with item 1.01 (the merger agreement), else the first filing."""
-    lo = (_d(t0) - timedelta(days=150)).isoformat()
-    early = sorted(f["filingDate"] for f in filings if f.get("form") in ("425", "SC14D9C", "SC 14D9C")
-                   and lo <= f["filingDate"] <= t0)
-    if early:
-        return {"date": early[0], "source": "425/SC14D9C (filed on announcement)"}
-    ag = sorted(f["filingDate"] for f in filings if f.get("form") == "8-K" and "1.01" in _items(f)
-                and lo <= f["filingDate"] <= t0)
-    if ag:
-        return {"date": ag[-1], "source": "8-K item 1.01 (merger agreement)"}
+    """The announcement before the first deal filing: the EARLIEST of a 425, a SC14D9C (both filed the day a deal is
+    announced) or an 8-K with item 1.01 (the merger agreement; later 1.01s are usually amendments or financing) in the
+    120 days before, else the first deal filing itself."""
+    lo = (_d(t0) - timedelta(days=120)).isoformat()
+    c = sorted((f["filingDate"], f.get("form")) for f in filings
+               if lo <= f.get("filingDate", "") <= t0 and (f.get("form") in ("425", "SC14D9C", "SC 14D9C")
+                                                           or (f.get("form") == "8-K" and "1.01" in _items(f))))
+    if c:
+        return {"date": c[0][0], "source": f"earliest {c[0][1]}" + (" item 1.01" if c[0][1] == "8-K" else "")}
     return {"date": t0, "source": "first deal filing (no earlier announcement filing found)"}
 
 
@@ -236,7 +234,7 @@ def build_deal(ep: List[dict], sub: dict, fetch_doc: Callable[[int, str, str], O
                 if s2 and s2.get("tickers"):
                     acq["ticker"] = s2["tickers"][0]
                 else:
-                    acq["ticker"] = P.pick_ticker(ment, acq["name"] or "", sub.get("name"))
+                    acq["ticker"] = P.pick_ticker(ment, acq["name"] or "", sub.get("name"), own_doc=False)
                 rec["acquirer"] = acq
                 break
     rec["excluded"] = exclusions(rec)
