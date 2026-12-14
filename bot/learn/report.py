@@ -202,6 +202,7 @@ def strategy_note(v: dict, evals: list | None = None) -> str:
                f"{e['validation']['challenger']['sharpe']} (champion {e['validation']['champion']['sharpe']}) |",
                f"| champion vs challenger | {e['decision']}: {e['reason']} |"]
     L_ += ["", "## Limitations", ""] + [f"- {x}" for x in v.get("limitations", [])] + ["", f"**Reason for this version:** {v.get('reason')}", ""]
+    L_ += __import__("tools.risk.cards", fromlist=["card_for_strategy"]).card_for_strategy(v["strategy"], v["version"])
     if v.get("roles"):
         L_ += ["## Role changes", ""] + [f"- {r['at'][:10]}: {r['role']} - {r['why']}" for r in v["roles"]] + [""]
     L_ += ["Versions are never overwritten: a change is a new version with its own record.", "",

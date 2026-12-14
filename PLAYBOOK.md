@@ -514,6 +514,16 @@ The strategy path is Researcher → Quant → Risk → Auditor → Oliver. Olive
 - [ ] The gate is spent only on versions their own pipeline passed; one evaluation per candidate and live version (re-runs return the same record, so the holdout is not re-read)
 - [ ] Every version that stops says why: the pipeline's reason, the gate's failed criteria, the shadow's checks or the owner's reason
 - [ ] The live version changing during a shadow voids the shadow: the candidate goes through the gate again against the new one
+## 30. Risk scorecard (owner request, 14 Dec 2026)
+
+`tools/risk` ([[Risk Scorecard]]): the same five risk measures for every research-loop strategy (each family's latest version, re-run with its frozen parameters), both paper bots and the two accounts together. Volatility of log returns (daily and ×√252, rolling 60-day line); one-day VaR at 95% and 99% three ways (historical, parametric normal, Monte Carlo Student-t fitted to the track's fat tails, seeded); CVaR beyond each VaR the same three ways; max drawdown with peak, low, recovery date and time, and the current drawdown; beta against SPY from R = α + βRm + ε with alpha, its t and R², and a rolling 126-day beta. Each strategy's beta, CVaR 95% and drawdown on its latest window are flagged when they leave the backtest range (the 5th-95th percentile of the same measure on every same-length window of the backtest; "beyond extremes" when outside anything the backtest saw). Outputs: `state/risk/scorecard.json`, the note [[Risk Scorecard]] (portfolio table and every card), a *Risk* card on each strategy page in `Company/Learning/Strategies/` (written by `bot.learn`), and the *Risk scorecard* card on the loop dashboard. `python -m tools.risk run | show | verify`; GitHub: Actions -> *Risk scorecard*, weekdays 21:50 UTC (owner's decision, 14 Dec 2026) and by hand.
+
+- [ ] `auto: risk` No order, broker, limit, stop or switch code in tools/risk; the locked limits are read only through `bot.risk_lock` and are unchanged by a run
+- [ ] `auto: risk` The scorecard covers both bots, the combined accounts and every loop family; every entity has the five measures, VaR and CVaR three ways, and the three flags
+- [ ] `auto: tests` `tests/test_risk_scorecard.py` passes: the measures against hand-worked and textbook values, gap days paired with the market's move over the same span, the flags, missing data shown as a dash
+- [ ] A live record under 15 days is measured, not judged; under 60 days every flag says low confidence
+- [ ] Fund payouts the paper broker never credits are added back from their ex-date (L-003), so a payout is not measured as a loss
+- [ ] The Dec 2025 onward replay is read for measurement only: nothing selects, tunes or changes a rule, and no limit moves because of a flag (only the owner sets limits)
 
 ---
 

@@ -18,6 +18,9 @@ check_done.py - the "Done looks like" checks from PLAYBOOK.md, run in code.
 
 
     python tools/check_done.py tradedesk      the six-agent desk: one outbox per role, queue gates replayed, no trading code
+
+
+    python tools/check_done.py risk           the risk scorecard: measurement only, complete, limits untouched
     python tools/check_done.py tests          the self-tests pass
 
 Prints a checklist (✅ pass, ❌ fail, ⚠️ warning) to paste into a report. Exit code 1 if anything failed.
@@ -1242,12 +1245,43 @@ def check_gate(r: Report):
     if vs:
         r.ok((ROOT / "Research Loop" / "Version History.md").exists(), "The note Research Loop/Version History exists")
 
+def check_risk(r: Report):
+    """Risk scorecard (tools/risk, PLAYBOOK section 30): measurement only, complete, limits untouched."""
+    r.head("risk")
+    fp = ROOT / "tools" / "risk"
+    if not fp.exists():
+        r.warn("tools/risk not present"); return
+    code = "\n".join(f.read_text() for f in fp.rglob("*.py"))
+    banned = [w for w in ("submit_order", "place_order", "/v2/orders", "paper-api.alpaca", "strategy_config.set",
+                          "halt.json", "kill.json", "off_switch", "approved_limits.json", "live_trading_confirmed:") if w in code]
+    r.ok(not banned, "The scorecard places no order and touches no limit, stop or switch (tools/risk)" + (f" (found: {banned})" if banned else ""))
+    from bot import risk_lock as RL
+    before = dict(RL.LIMITS)
+    from tools.risk import scorecard as RS
+    from tools.risk.__main__ import verify as rverify
+    RS._limits()
+    r.ok(dict(RL.LIMITS) == before and not RL.verify(), "The locked limits are unchanged and equal their sources (read through bot.risk_lock)")
+    sc = RS.load()
+    if not sc:
+        r.warn("No scorecard yet (python -m tools.risk run)"); return
+    p = rverify(sc)
+    r.ok(not p, f"The scorecard is complete: {len(sc['entities'])} entities, five measures, VaR and CVaR three ways, three flags"
+         + (f" ({p[:3]})" if p else ""))
+    from tools.loop import cycle
+    fams = {f"loop:{f.split(':', 1)[1]}" for f in cycle.latest_versions()}
+    have = {e["id"] for e in sc["entities"]} | {e["id"] for e in sc.get("errors", [])}
+    r.ok(fams <= have, f"Every loop family is scored ({len(fams)})" + (f"; missing {sorted(fams - have)}" if fams - have else ""))
+    r.ok(not sc.get("errors"), "No track failed to build" + (f": {sc['errors'][:2]}" if sc.get("errors") else ""))
+    note = ROOT / "Research Loop" / "Risk Scorecard.md"
+    r.ok(note.exists(), "The note Research Loop/Risk Scorecard exists")
+
+
 CHECKS = {"safety": check_safety, "desk": check_desk, "ledger": check_ledger, "wiki": check_wiki,
           "vault-kit": check_vault_kit, "evolution": check_evolution, "learning": check_learning, "news": check_news,
           "opportunity": check_opportunity, "technical": check_technical,
           "reality": check_reality, "titan": check_titan, "validation": check_validation, "atlas": check_atlas,
           "foundation": check_foundation, "discovery": check_discovery, "cognition": check_cognition, "continuity": check_continuity,
-          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "tests": check_tests}
+          "autopsy": check_autopsy, "loop": check_loop, "lock": check_lock, "golive": check_golive, "premarket": check_premarket, "tradedesk": check_tradedesk, "gate": check_gate, "risk": check_risk, "tests": check_tests}
 
 
 def main(argv):

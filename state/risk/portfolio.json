@@ -1,0 +1,2146 @@
+{
+ "generated": "2026-12-14T00:11:50Z",
+ "rule": "measurement only: never changes a limit, never trades, chooses nothing",
+ "counts": {
+  "entities": 22,
+  "outside": 4,
+  "inside": 16,
+  "not_judged": 2
+ },
+ "limits": {
+  "day_trader_max_drawdown": 0.08,
+  "day_trader_max_daily_loss": 0.02,
+  "long_term_drawdown_halt": 0.25,
+  "source": "bot/risk_lock.py (read-only)"
+ },
+ "rows": [
+  {
+   "id": "bot:long-term",
+   "name": "Long-term bot (paper)",
+   "kind": "bot",
+   "period": "live paper account",
+   "from": "2026-11-12",
+   "to": "2026-12-08",
+   "days": 18,
+   "vol_annual": 0.179693,
+   "var95": {
+    "historical": 0.021185,
+    "parametric": 0.019802,
+    "monte_carlo": 0.019921
+   },
+   "var99": {
+    "historical": 0.022582,
+    "parametric": 0.027334,
+    "monte_carlo": 0.027843
+   },
+   "cvar95": {
+    "historical": 0.022931,
+    "parametric": 0.024427,
+    "monte_carlo": 0.024967
+   },
+   "cvar99": {
+    "historical": 0.022931,
+    "parametric": 0.031058,
+    "monte_carlo": 0.032327
+   },
+   "max_dd": 0.070317,
+   "dd_peak": "start of the record",
+   "dd_low": "2026-11-25",
+   "dd_recovered": null,
+   "current_dd": 0.024557,
+   "beta": 0.419479,
+   "alpha_annual": -0.370865,
+   "alpha_t": -0.826765,
+   "rolling_beta_126": null,
+   "low_confidence": true,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.419479,
+     "band": [
+      -0.215313,
+      1.05744
+     ],
+     "extremes": [
+      -0.698179,
+      1.445271
+     ],
+     "window_days": 18,
+     "low_confidence": true,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.022931,
+     "band": [
+      0.003916,
+      0.027486
+     ],
+     "extremes": [
+      -8.8e-05,
+      0.040592
+     ],
+     "window_days": 18,
+     "low_confidence": true,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "outside",
+     "direction": "higher",
+     "current": 0.070317,
+     "band": [
+      0.005253,
+      0.055948
+     ],
+     "extremes": [
+      -0.0,
+      0.09684
+     ],
+     "window_days": 18,
+     "low_confidence": true,
+     "why": null
+    }
+   ],
+   "flag": "outside range"
+  },
+  {
+   "id": "bot:day-trader",
+   "name": "Day-trader bot (paper)",
+   "kind": "bot",
+   "period": "live paper account",
+   "from": "2026-11-17",
+   "to": "2026-12-11",
+   "days": 16,
+   "vol_annual": 0.084225,
+   "var95": {
+    "historical": 0.008657,
+    "parametric": 0.009763,
+    "monte_carlo": 0.009728
+   },
+   "var99": {
+    "historical": 0.010682,
+    "parametric": 0.013337,
+    "monte_carlo": 0.013564
+   },
+   "cvar95": {
+    "historical": 0.011188,
+    "parametric": 0.011955,
+    "monte_carlo": 0.012105
+   },
+   "cvar99": {
+    "historical": 0.011188,
+    "parametric": 0.015109,
+    "monte_carlo": 0.015655
+   },
+   "max_dd": 0.031767,
+   "dd_peak": "2026-11-19",
+   "dd_low": "2026-12-02",
+   "dd_recovered": null,
+   "current_dd": 0.023664,
+   "beta": -0.068978,
+   "alpha_annual": -0.336634,
+   "alpha_t": -0.866845,
+   "rolling_beta_126": null,
+   "low_confidence": true,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": -0.068978,
+     "band": [
+      -0.103726,
+      0.097377
+     ],
+     "extremes": [
+      -0.110563,
+      0.136326
+     ],
+     "window_days": 16,
+     "low_confidence": true,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "beyond extremes",
+     "direction": "higher",
+     "current": 0.011188,
+     "band": [
+      0.001605,
+      0.003813
+     ],
+     "extremes": [
+      0.001583,
+      0.003813
+     ],
+     "window_days": 16,
+     "low_confidence": true,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "beyond extremes",
+     "direction": "higher",
+     "current": 0.031767,
+     "band": [
+      0.001915,
+      0.013206
+     ],
+     "extremes": [
+      0.001605,
+      0.015028
+     ],
+     "window_days": 16,
+     "low_confidence": true,
+     "why": null
+    }
+   ],
+   "flag": "outside range"
+  },
+  {
+   "id": "strategy:orb-v0",
+   "name": "ORB rules, one-year replay (SPY and QQQ)",
+   "kind": "strategy",
+   "period": "one-year replay (learning only)",
+   "from": "2025-12-09",
+   "to": "2026-12-08",
+   "days": 251,
+   "vol_annual": 0.028679,
+   "var95": {
+    "historical": 0.00249,
+    "parametric": 0.002984,
+    "monte_carlo": 0.002899
+   },
+   "var99": {
+    "historical": 0.003142,
+    "parametric": 0.004211,
+    "monte_carlo": 0.004449
+   },
+   "cvar95": {
+    "historical": 0.002916,
+    "parametric": 0.003736,
+    "monte_carlo": 0.003929
+   },
+   "cvar99": {
+    "historical": 0.003541,
+    "parametric": 0.00482,
+    "monte_carlo": 0.00569
+   },
+   "max_dd": 0.041981,
+   "dd_peak": "2026-03-02",
+   "dd_low": "2026-11-04",
+   "dd_recovered": null,
+   "current_dd": 0.031488,
+   "beta": -0.025589,
+   "alpha_annual": -0.001776,
+   "alpha_t": -0.062158,
+   "rolling_beta_126": [
+    [
+     "2026-12-08",
+     -0.0352
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "not judged",
+     "direction": null,
+     "current": -0.035176,
+     "band": null,
+     "extremes": null,
+     "window_days": 126,
+     "low_confidence": false,
+     "why": "no backtest range"
+    },
+    {
+     "measure": "cvar95",
+     "status": "not judged",
+     "direction": null,
+     "current": 0.002916,
+     "band": null,
+     "extremes": null,
+     "window_days": 251,
+     "low_confidence": false,
+     "why": "no backtest range"
+    },
+    {
+     "measure": "drawdown",
+     "status": "not judged",
+     "direction": null,
+     "current": 0.041981,
+     "band": null,
+     "extremes": null,
+     "window_days": 251,
+     "low_confidence": false,
+     "why": "no backtest range"
+    }
+   ],
+   "flag": "not judged"
+  },
+  {
+   "id": "portfolio:paper",
+   "name": "Both paper accounts together",
+   "kind": "portfolio",
+   "period": "both live paper accounts",
+   "from": "2026-11-18",
+   "to": "2026-12-08",
+   "days": 11,
+   "vol_annual": 0.134636,
+   "var95": {
+    "historical": 0.011717,
+    "parametric": 0.014569,
+    "monte_carlo": 0.014592
+   },
+   "var99": {
+    "historical": 0.012522,
+    "parametric": 0.020248,
+    "monte_carlo": 0.020885
+   },
+   "cvar95": {
+    "historical": 0.012723,
+    "parametric": 0.018055,
+    "monte_carlo": 0.01848
+   },
+   "cvar99": {
+    "historical": 0.012723,
+    "parametric": 0.02306,
+    "monte_carlo": 0.024295
+   },
+   "max_dd": 0.031361,
+   "dd_peak": "start of the record",
+   "dd_low": "2026-11-25",
+   "dd_recovered": null,
+   "current_dd": 0.00795,
+   "beta": 0.233827,
+   "alpha_annual": -0.128134,
+   "alpha_t": -0.237623,
+   "rolling_beta_126": null,
+   "low_confidence": true,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "not judged",
+     "direction": null,
+     "current": 0.233827,
+     "band": null,
+     "extremes": null,
+     "window_days": 11,
+     "low_confidence": true,
+     "why": "only 11 live days (needs 15)"
+    },
+    {
+     "measure": "cvar95",
+     "status": "not judged",
+     "direction": null,
+     "current": 0.012723,
+     "band": null,
+     "extremes": null,
+     "window_days": 11,
+     "low_confidence": true,
+     "why": "only 11 live days (needs 15)"
+    },
+    {
+     "measure": "drawdown",
+     "status": "not judged",
+     "direction": null,
+     "current": 0.031361,
+     "band": null,
+     "extremes": null,
+     "window_days": 11,
+     "low_confidence": true,
+     "why": "only 11 live days (needs 15)"
+    }
+   ],
+   "flag": "not judged"
+  },
+  {
+   "id": "loop:bll_ma",
+   "name": "Variable-length moving-average rule v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.109081,
+   "var95": {
+    "historical": 0.011883,
+    "parametric": 0.011377,
+    "monte_carlo": 0.010919
+   },
+   "var99": {
+    "historical": 0.018563,
+    "parametric": 0.015996,
+    "monte_carlo": 0.01788
+   },
+   "cvar95": {
+    "historical": 0.017514,
+    "parametric": 0.014212,
+    "monte_carlo": 0.015308
+   },
+   "cvar99": {
+    "historical": 0.028766,
+    "parametric": 0.018284,
+    "monte_carlo": 0.023095
+   },
+   "max_dd": 0.095693,
+   "dd_peak": "2026-10-06",
+   "dd_low": "2026-12-01",
+   "dd_recovered": null,
+   "current_dd": 0.094967,
+   "beta": 0.648226,
+   "alpha_annual": -0.077517,
+   "alpha_t": -1.584802,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.6342
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.634153,
+     "band": [
+      -0.00395,
+      0.851903
+     ],
+     "extremes": [
+      -0.033797,
+      0.865232
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.017514,
+     "band": [
+      0.002629,
+      0.025831
+     ],
+     "extremes": [
+      0.000903,
+      0.029932
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.095693,
+     "band": [
+      0.007727,
+      0.166369
+     ],
+     "extremes": [
+      0.001739,
+      0.166752
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:country_mom",
+   "name": "Country momentum (single-country ETFs) v3 (patched: market_below_200d, stretched)",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.239891,
+   "var95": {
+    "historical": 0.014138,
+    "parametric": 0.023945,
+    "monte_carlo": 0.022105
+   },
+   "var99": {
+    "historical": 0.04458,
+    "parametric": 0.033946,
+    "monte_carlo": 0.039787
+   },
+   "cvar95": {
+    "historical": 0.034024,
+    "parametric": 0.030089,
+    "monte_carlo": 0.033203
+   },
+   "cvar99": {
+    "historical": 0.075399,
+    "parametric": 0.03888,
+    "monte_carlo": 0.052516
+   },
+   "max_dd": 0.247577,
+   "dd_peak": "2026-08-17",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.136657,
+   "beta": 1.024946,
+   "alpha_annual": 0.108616,
+   "alpha_t": 0.597357,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     1.4714
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "outside",
+     "direction": "higher",
+     "current": 1.471446,
+     "band": [
+      -0.000756,
+      1.230798
+     ],
+     "extremes": [
+      -0.025536,
+      1.503906
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "outside",
+     "direction": "higher",
+     "current": 0.034024,
+     "band": [
+      0.011636,
+      0.029859
+     ],
+     "extremes": [
+      0.002629,
+      0.034074
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "outside",
+     "direction": "higher",
+     "current": 0.247577,
+     "band": [
+      0.060701,
+      0.187842
+     ],
+     "extremes": [
+      0.007727,
+      0.268255
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "outside range"
+  },
+  {
+   "id": "loop:country_reversal",
+   "name": "Long-horizon country mean reversion v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.177754,
+   "var95": {
+    "historical": 0.017263,
+    "parametric": 0.017837,
+    "monte_carlo": 0.017621
+   },
+   "var99": {
+    "historical": 0.028828,
+    "parametric": 0.025303,
+    "monte_carlo": 0.027107
+   },
+   "cvar95": {
+    "historical": 0.025344,
+    "parametric": 0.022422,
+    "monte_carlo": 0.023465
+   },
+   "cvar99": {
+    "historical": 0.032665,
+    "parametric": 0.028995,
+    "monte_carlo": 0.032126
+   },
+   "max_dd": 0.11893,
+   "dd_peak": "2026-08-25",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.06252,
+   "beta": 0.966158,
+   "alpha_annual": 0.049776,
+   "alpha_t": 0.484496,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.8231
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.823114,
+     "band": [
+      -0.00403,
+      1.371283
+     ],
+     "extremes": [
+      -0.033797,
+      1.904084
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.025344,
+     "band": [
+      0.000339,
+      0.05217
+     ],
+     "extremes": [
+      0.000227,
+      0.056149
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.11893,
+     "band": [
+      0.000654,
+      0.349233
+     ],
+     "extremes": [
+      0.000437,
+      0.349233
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:donchian",
+   "name": "Channel (Donchian) breakout v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.051442,
+   "var95": {
+    "historical": 0.00522,
+    "parametric": 0.005265,
+    "monte_carlo": 0.005124
+   },
+   "var99": {
+    "historical": 0.008456,
+    "parametric": 0.007459,
+    "monte_carlo": 0.008146
+   },
+   "cvar95": {
+    "historical": 0.007996,
+    "parametric": 0.006611,
+    "monte_carlo": 0.007048
+   },
+   "cvar99": {
+    "historical": 0.012067,
+    "parametric": 0.008549,
+    "monte_carlo": 0.010192
+   },
+   "max_dd": 0.039485,
+   "dd_peak": "2026-02-27",
+   "dd_low": "2026-11-17",
+   "dd_recovered": null,
+   "current_dd": 0.032502,
+   "beta": 0.126965,
+   "alpha_annual": 0.004782,
+   "alpha_t": 0.101082,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.0857
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.085725,
+     "band": [
+      -0.034093,
+      0.352557
+     ],
+     "extremes": [
+      -0.079055,
+      0.468027
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.007996,
+     "band": [
+      0.00516,
+      0.012259
+     ],
+     "extremes": [
+      0.00413,
+      0.013512
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.039485,
+     "band": [
+      0.026091,
+      0.101981
+     ],
+     "extremes": [
+      0.023318,
+      0.14293
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:halloween",
+   "name": "Halloween indicator (sell in May) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.097344,
+   "var95": {
+    "historical": 0.010055,
+    "parametric": 0.009929,
+    "monte_carlo": 0.009376
+   },
+   "var99": {
+    "historical": 0.015886,
+    "parametric": 0.014058,
+    "monte_carlo": 0.016142
+   },
+   "cvar95": {
+    "historical": 0.016012,
+    "parametric": 0.012463,
+    "monte_carlo": 0.013513
+   },
+   "cvar99": {
+    "historical": 0.026836,
+    "parametric": 0.016105,
+    "monte_carlo": 0.020708
+   },
+   "max_dd": 0.080193,
+   "dd_peak": "2026-11-04",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.04749,
+   "beta": 0.533195,
+   "alpha_annual": -0.00786,
+   "alpha_t": -0.142034,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.4706
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.470636,
+     "band": [
+      0.015584,
+      0.772809
+     ],
+     "extremes": [
+      -0.020543,
+      0.81381
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.016012,
+     "band": [
+      0.006029,
+      0.040878
+     ],
+     "extremes": [
+      0.004209,
+      0.041296
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.080193,
+     "band": [
+      0.021293,
+      0.275003
+     ],
+     "extremes": [
+      0.017032,
+      0.275003
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:high52",
+   "name": "52-week-high momentum (sector ETFs) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.127901,
+   "var95": {
+    "historical": 0.012459,
+    "parametric": 0.012847,
+    "monte_carlo": 0.012354
+   },
+   "var99": {
+    "historical": 0.022675,
+    "parametric": 0.018253,
+    "monte_carlo": 0.01951
+   },
+   "cvar95": {
+    "historical": 0.018847,
+    "parametric": 0.016165,
+    "monte_carlo": 0.016964
+   },
+   "cvar99": {
+    "historical": 0.026357,
+    "parametric": 0.020929,
+    "monte_carlo": 0.024514
+   },
+   "max_dd": 0.072743,
+   "dd_peak": "2026-08-19",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.046973,
+   "beta": 0.467566,
+   "alpha_annual": 0.054564,
+   "alpha_t": 0.514552,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.4317
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.431746,
+     "band": [
+      -0.00395,
+      1.023285
+     ],
+     "extremes": [
+      -0.033797,
+      1.059426
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.018847,
+     "band": [
+      0.002629,
+      0.046844
+     ],
+     "extremes": [
+      0.000903,
+      0.049818
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.072743,
+     "band": [
+      0.007727,
+      0.307401
+     ],
+     "extremes": [
+      0.001739,
+      0.307401
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:industry_lead",
+   "name": "Industries lead the stock market v2 (patched: high_vol)",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.062769,
+   "var95": {
+    "historical": 0.00573,
+    "parametric": 0.006284,
+    "monte_carlo": 0.005877
+   },
+   "var99": {
+    "historical": 0.013278,
+    "parametric": 0.008958,
+    "monte_carlo": 0.009869
+   },
+   "cvar95": {
+    "historical": 0.010785,
+    "parametric": 0.007925,
+    "monte_carlo": 0.008502
+   },
+   "cvar99": {
+    "historical": 0.017072,
+    "parametric": 0.010285,
+    "monte_carlo": 0.013361
+   },
+   "max_dd": 0.036159,
+   "dd_peak": "2026-06-02",
+   "dd_low": "2026-06-10",
+   "dd_recovered": "2026-09-21",
+   "current_dd": 0.023543,
+   "beta": 0.216617,
+   "alpha_annual": 0.036241,
+   "alpha_t": 0.681249,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.204
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.204,
+     "band": [
+      -0.00403,
+      0.62842
+     ],
+     "extremes": [
+      -0.033797,
+      0.738934
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.010785,
+     "band": [
+      0.001244,
+      0.01331
+     ],
+     "extremes": [
+      0.000186,
+      0.015537
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.036159,
+     "band": [
+      0.007727,
+      0.071117
+     ],
+     "extremes": [
+      0.000328,
+      0.079316
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:intermediate_mom",
+   "name": "Intermediate-horizon momentum (12 to 7 months ago) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.266591,
+   "var95": {
+    "historical": 0.027605,
+    "parametric": 0.026962,
+    "monte_carlo": 0.026023
+   },
+   "var99": {
+    "historical": 0.05007,
+    "parametric": 0.038034,
+    "monte_carlo": 0.041717
+   },
+   "cvar95": {
+    "historical": 0.038836,
+    "parametric": 0.033766,
+    "monte_carlo": 0.035802
+   },
+   "cvar99": {
+    "historical": 0.054985,
+    "parametric": 0.043493,
+    "monte_carlo": 0.051864
+   },
+   "max_dd": 0.215335,
+   "dd_peak": "2026-10-05",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.14957,
+   "beta": 1.392601,
+   "alpha_annual": 0.005216,
+   "alpha_t": 0.031729,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     1.3291
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "outside",
+     "direction": "higher",
+     "current": 1.329143,
+     "band": [
+      0.646453,
+      1.23189
+     ],
+     "extremes": [
+      -0.034,
+      1.38401
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.038836,
+     "band": [
+      0.015416,
+      0.076032
+     ],
+     "extremes": [
+      0.000903,
+      0.07818
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.215335,
+     "band": [
+      0.05433,
+      0.404119
+     ],
+     "extremes": [
+      0.001739,
+      0.423908
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "outside range"
+  },
+  {
+   "id": "loop:low_beta_sectors",
+   "name": "Low beta, long only (sector ETFs) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.123266,
+   "var95": {
+    "historical": 0.012353,
+    "parametric": 0.012263,
+    "monte_carlo": 0.012364
+   },
+   "var99": {
+    "historical": 0.016213,
+    "parametric": 0.017476,
+    "monte_carlo": 0.017684
+   },
+   "cvar95": {
+    "historical": 0.014984,
+    "parametric": 0.015463,
+    "monte_carlo": 0.015701
+   },
+   "cvar99": {
+    "historical": 0.017659,
+    "parametric": 0.020058,
+    "monte_carlo": 0.020647
+   },
+   "max_dd": 0.083127,
+   "dd_peak": "2026-02-27",
+   "dd_low": "2026-03-20",
+   "dd_recovered": "2026-08-19",
+   "current_dd": 0.013735,
+   "beta": 0.12588,
+   "alpha_annual": 0.107464,
+   "alpha_t": 0.889298,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.089
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.089037,
+     "band": [
+      -0.004024,
+      0.851182
+     ],
+     "extremes": [
+      -0.033797,
+      0.906855
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.014913,
+     "band": [
+      0.002629,
+      0.045246
+     ],
+     "extremes": [
+      0.000903,
+      0.047584
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.083127,
+     "band": [
+      0.007727,
+      0.287325
+     ],
+     "extremes": [
+      0.001739,
+      0.287325
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:min_var",
+   "name": "Volatility timing across stocks, bonds and gold v3 (patched: down_month, high_vol)",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.024408,
+   "var95": {
+    "historical": 0.002553,
+    "parametric": 0.002499,
+    "monte_carlo": 0.002379
+   },
+   "var99": {
+    "historical": 0.005346,
+    "parametric": 0.003544,
+    "monte_carlo": 0.003948
+   },
+   "cvar95": {
+    "historical": 0.004192,
+    "parametric": 0.00314,
+    "monte_carlo": 0.003368
+   },
+   "cvar99": {
+    "historical": 0.006415,
+    "parametric": 0.004063,
+    "monte_carlo": 0.005038
+   },
+   "max_dd": 0.027788,
+   "dd_peak": "2026-02-25",
+   "dd_low": "2026-03-26",
+   "dd_recovered": "2026-09-03",
+   "current_dd": 0.002255,
+   "beta": 0.079947,
+   "alpha_annual": 0.001159,
+   "alpha_t": 0.054982,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.0341
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.034113,
+     "band": [
+      -0.055719,
+      0.287017
+     ],
+     "extremes": [
+      -0.08002,
+      0.358784
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.004077,
+     "band": [
+      0.003056,
+      0.008298
+     ],
+     "extremes": [
+      0.002555,
+      0.009089
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.027788,
+     "band": [
+      0.015638,
+      0.058189
+     ],
+     "extremes": [
+      0.012575,
+      0.060829
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:oil_signal",
+   "name": "Oil price changes predict stock returns v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.115322,
+   "var95": {
+    "historical": 0.012351,
+    "parametric": 0.012049,
+    "monte_carlo": 0.011542
+   },
+   "var99": {
+    "historical": 0.019043,
+    "parametric": 0.016928,
+    "monte_carlo": 0.019504
+   },
+   "cvar95": {
+    "historical": 0.017629,
+    "parametric": 0.015043,
+    "monte_carlo": 0.016731
+   },
+   "cvar99": {
+    "historical": 0.028222,
+    "parametric": 0.019345,
+    "monte_carlo": 0.026225
+   },
+   "max_dd": 0.093311,
+   "dd_peak": "2026-01-27",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.06121,
+   "beta": 0.728657,
+   "alpha_annual": -0.091104,
+   "alpha_t": -2.438005,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.7439
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.743854,
+     "band": [
+      0.674316,
+      0.882654
+     ],
+     "extremes": [
+      0.443248,
+      0.896916
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.017629,
+     "band": [
+      0.011593,
+      0.044461
+     ],
+     "extremes": [
+      0.007897,
+      0.046498
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.093311,
+     "band": [
+      0.042792,
+      0.346967
+     ],
+     "extremes": [
+      0.021438,
+      0.41968
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:risk_parity",
+   "name": "Risk parity (unlevered) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.065472,
+   "var95": {
+    "historical": 0.007018,
+    "parametric": 0.006552,
+    "monte_carlo": 0.006591
+   },
+   "var99": {
+    "historical": 0.01138,
+    "parametric": 0.00934,
+    "monte_carlo": 0.009851
+   },
+   "cvar95": {
+    "historical": 0.009528,
+    "parametric": 0.008263,
+    "monte_carlo": 0.008708
+   },
+   "cvar99": {
+    "historical": 0.01329,
+    "parametric": 0.010724,
+    "monte_carlo": 0.0119
+   },
+   "max_dd": 0.049303,
+   "dd_peak": "2026-08-25",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.033027,
+   "beta": 0.275119,
+   "alpha_annual": 0.034715,
+   "alpha_t": 0.688364,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.2095
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.20947,
+     "band": [
+      0.062488,
+      0.420417
+     ],
+     "extremes": [
+      -0.085847,
+      0.473693
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.009528,
+     "band": [
+      0.006257,
+      0.020661
+     ],
+     "extremes": [
+      0.005262,
+      0.022556
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.049303,
+     "band": [
+      0.028334,
+      0.162565
+     ],
+     "extremes": [
+      0.02384,
+      0.162565
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:seasonality",
+   "name": "Same-calendar-month seasonality v2 (patched: stretched)",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.123778,
+   "var95": {
+    "historical": 0.011031,
+    "parametric": 0.012464,
+    "monte_carlo": 0.011787
+   },
+   "var99": {
+    "historical": 0.020441,
+    "parametric": 0.017697,
+    "monte_carlo": 0.019363
+   },
+   "cvar95": {
+    "historical": 0.017922,
+    "parametric": 0.015676,
+    "monte_carlo": 0.01665
+   },
+   "cvar99": {
+    "historical": 0.026812,
+    "parametric": 0.020289,
+    "monte_carlo": 0.025177
+   },
+   "max_dd": 0.084755,
+   "dd_peak": "2026-11-04",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.031924,
+   "beta": 0.670839,
+   "alpha_annual": 0.02916,
+   "alpha_t": 0.404902,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.6934
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.693402,
+     "band": [
+      -0.004281,
+      1.022547
+     ],
+     "extremes": [
+      -0.033797,
+      1.059187
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.017922,
+     "band": [
+      0.000267,
+      0.050808
+     ],
+     "extremes": [
+      0.000227,
+      0.052139
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.084755,
+     "band": [
+      0.000654,
+      0.320786
+     ],
+     "extremes": [
+      0.000437,
+      0.320786
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:sector_mom_ma",
+   "name": "Sector momentum with a market moving-average filter (SPDRs) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.116268,
+   "var95": {
+    "historical": 0.012154,
+    "parametric": 0.011495,
+    "monte_carlo": 0.011062
+   },
+   "var99": {
+    "historical": 0.019302,
+    "parametric": 0.016417,
+    "monte_carlo": 0.017279
+   },
+   "cvar95": {
+    "historical": 0.017525,
+    "parametric": 0.014516,
+    "monte_carlo": 0.015053
+   },
+   "cvar99": {
+    "historical": 0.024414,
+    "parametric": 0.018855,
+    "monte_carlo": 0.021863
+   },
+   "max_dd": 0.067913,
+   "dd_peak": "2026-10-29",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.032484,
+   "beta": 0.487885,
+   "alpha_annual": 0.092746,
+   "alpha_t": 1.035949,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.4179
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.417935,
+     "band": [
+      -0.00395,
+      1.160229
+     ],
+     "extremes": [
+      -0.033797,
+      1.308269
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.0174,
+     "band": [
+      0.002629,
+      0.02931
+     ],
+     "extremes": [
+      0.000903,
+      0.032074
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.067913,
+     "band": [
+      0.007727,
+      0.203538
+     ],
+     "extremes": [
+      0.001739,
+      0.226034
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:term_spread",
+   "name": "Bond duration timing on the yield-curve slope v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.042525,
+   "var95": {
+    "historical": 0.00412,
+    "parametric": 0.00445,
+    "monte_carlo": 0.004395
+   },
+   "var99": {
+    "historical": 0.006939,
+    "parametric": 0.006266,
+    "monte_carlo": 0.006666
+   },
+   "cvar95": {
+    "historical": 0.006126,
+    "parametric": 0.005564,
+    "monte_carlo": 0.005836
+   },
+   "cvar99": {
+    "historical": 0.008579,
+    "parametric": 0.007168,
+    "monte_carlo": 0.008046
+   },
+   "max_dd": 0.050435,
+   "dd_peak": "2026-02-27",
+   "dd_low": "2026-10-05",
+   "dd_recovered": null,
+   "current_dd": 0.026934,
+   "beta": 0.039153,
+   "alpha_annual": -0.01561,
+   "alpha_t": -0.374208,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     -0.0092
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": -0.009166,
+     "band": [
+      -0.140336,
+      0.034391
+     ],
+     "extremes": [
+      -0.258979,
+      0.068702
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.006113,
+     "band": [
+      0.000542,
+      0.007957
+     ],
+     "extremes": [
+      0.000389,
+      0.008927
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.050435,
+     "band": [
+      0.002815,
+      0.101784
+     ],
+     "extremes": [
+      0.00127,
+      0.129443
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:trend_broad",
+   "name": "Trend following on a broad ETF set v2 (patched: falling_knife)",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.054666,
+   "var95": {
+    "historical": 0.005279,
+    "parametric": 0.005485,
+    "monte_carlo": 0.005245
+   },
+   "var99": {
+    "historical": 0.010017,
+    "parametric": 0.007816,
+    "monte_carlo": 0.008489
+   },
+   "cvar95": {
+    "historical": 0.008839,
+    "parametric": 0.006915,
+    "monte_carlo": 0.007338
+   },
+   "cvar99": {
+    "historical": 0.013483,
+    "parametric": 0.008973,
+    "monte_carlo": 0.010967
+   },
+   "max_dd": 0.041494,
+   "dd_peak": "2026-02-27",
+   "dd_low": "2026-03-20",
+   "dd_recovered": "2026-08-12",
+   "current_dd": 0.021414,
+   "beta": 0.24766,
+   "alpha_annual": 0.024446,
+   "alpha_t": 0.615036,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.1896
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.189551,
+     "band": [
+      -0.016199,
+      0.372912
+     ],
+     "extremes": [
+      -0.051919,
+      0.414715
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.008839,
+     "band": [
+      0.00276,
+      0.010715
+     ],
+     "extremes": [
+      0.000903,
+      0.010887
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.041494,
+     "band": [
+      0.012364,
+      0.088964
+     ],
+     "extremes": [
+      0.00239,
+      0.088964
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:tsmom",
+   "name": "Time-series momentum across asset classes v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.088629,
+   "var95": {
+    "historical": 0.009978,
+    "parametric": 0.009172,
+    "monte_carlo": 0.008775
+   },
+   "var99": {
+    "historical": 0.017119,
+    "parametric": 0.012935,
+    "monte_carlo": 0.01353
+   },
+   "cvar95": {
+    "historical": 0.0143,
+    "parametric": 0.011481,
+    "monte_carlo": 0.011789
+   },
+   "cvar99": {
+    "historical": 0.019204,
+    "parametric": 0.014801,
+    "monte_carlo": 0.016579
+   },
+   "max_dd": 0.113283,
+   "dd_peak": "2026-08-14",
+   "dd_low": "2026-11-24",
+   "dd_recovered": null,
+   "current_dd": 0.110682,
+   "beta": 0.289551,
+   "alpha_annual": -0.025443,
+   "alpha_t": -0.33283,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.2039
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.203854,
+     "band": [
+      -0.082864,
+      0.662235
+     ],
+     "extremes": [
+      -0.236769,
+      0.796317
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.0143,
+     "band": [
+      0.008047,
+      0.018973
+     ],
+     "extremes": [
+      0.005462,
+      0.020472
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.113283,
+     "band": [
+      0.038243,
+      0.151212
+     ],
+     "extremes": [
+      0.026416,
+      0.185058
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:volmanaged",
+   "name": "Volatility-managed stock market exposure v3 (patched: below_200d, high_vol)",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-09",
+   "days": 258,
+   "vol_annual": 0.097659,
+   "var95": {
+    "historical": 0.009487,
+    "parametric": 0.010008,
+    "monte_carlo": 0.009518
+   },
+   "var99": {
+    "historical": 0.018236,
+    "parametric": 0.014149,
+    "monte_carlo": 0.016024
+   },
+   "cvar95": {
+    "historical": 0.016346,
+    "parametric": 0.012549,
+    "monte_carlo": 0.013634
+   },
+   "cvar99": {
+    "historical": 0.028222,
+    "parametric": 0.016202,
+    "monte_carlo": 0.021187
+   },
+   "max_dd": 0.090969,
+   "dd_peak": "2026-10-06",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.049307,
+   "beta": 0.531457,
+   "alpha_annual": -0.019393,
+   "alpha_t": -0.345664,
+   "rolling_beta_126": [
+    [
+     "2026-12-09",
+     0.6474
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.647413,
+     "band": [
+      -0.001633,
+      0.814151
+     ],
+     "extremes": [
+      -0.033797,
+      0.833178
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.016346,
+     "band": [
+      0.004719,
+      0.018372
+     ],
+     "extremes": [
+      0.000207,
+      0.021815
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.090969,
+     "band": [
+      0.016733,
+      0.101238
+     ],
+     "extremes": [
+      0.000328,
+      0.122677
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  }
+ ],
+ "full": "state/risk/scorecard.json"
+}
