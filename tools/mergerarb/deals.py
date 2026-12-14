@@ -175,7 +175,14 @@ def build_deal(ep: List[dict], sub: dict, fetch_doc: Callable[[int, str, str], O
     if c["type"] is None and doc0 and docd:      # the definitive parse failed: fall back to the first document
         c, rec["terms_source"] = c0, first["accession"]
     fl_ = P.flags(main)
-    rec["terms"] = {k: c[k] for k in ("type", "cash", "ratio", "acquirer_name_in_ratio", "cvr", "collar", "election")}
+    keys = ("type", "cash", "ratio", "acquirer_name_in_ratio", "cvr", "collar", "election")
+    rec["terms"] = {k: c[k] for k in keys}
+    # what was knowable on the FIRST filing day (the back-test enters on these, never on the later definitive text)
+    rec["definitive"] = ({"form": defin[0]["form"], "date": defin[0]["filingDate"], "accession": defin[0]["accessionNumber"]}
+                         if docd else None)
+    rec["terms_first"] = {k: c0[k] for k in keys} if doc0 else None
+    rec["flags_first"] = P.flags(doc0) if doc0 else None
+    rec["expected_close_first"] = P.expected_close(doc0, t0)["date"] if doc0 else None
     rec["terms_snippet"] = (c.get("snippet_cash") or c.get("snippet_ratio") or "")[:400]
     rec["flags"] = fl_
     own = P._tokens(sub.get("name") or "")
@@ -204,11 +211,11 @@ def build_deal(ep: List[dict], sub: dict, fetch_doc: Callable[[int, str, str], O
     rec["final_cash"] = (reneg or {}).get("to") or c["cash"]
     # tickers
     ment = P.tickers(main) + (P.tickers(doc0) if doc0 and docd else [])
-    rec["target_ticker"] = (sub.get("tickers") or [None])[0] or P.pick_ticker(ment, sub.get("name") or "", an)
-    if not (sub.get("tickers") or []) and rec["target_ticker"]:
-        rec["target_ticker_source"] = "proxy text"
-    else:
-        rec["target_ticker_source"] = "SEC submissions (current)" if sub.get("tickers") else None
+    # the symbol from the filing text is used whatever the outcome (SEC's current ticker list only knows companies that
+    # still trade, i.e. mostly broken deals: using it would make the sample depend on the outcome)
+    rec["target_ticker"] = P.pick_ticker(ment, sub.get("name") or "", an)
+    rec["target_ticker_source"] = "filing text" if rec["target_ticker"] else None
+    rec["sec_current_tickers"] = sub.get("tickers") or []
     rec["announcement"] = announcement(fl, t0)
     def _term(f):
         tx = fetch_doc(cik, f["accessionNumber"], f.get("primaryDocument"))
