@@ -1,0 +1,53 @@
+# Go-live readiness (tools/golive, PLAYBOOK section 30; owner request 14 Dec 2026).
+# Every weekday evening, after the bots' close and daily jobs: the GO-LIVE CHECK (each criterion passed / failing /
+# not yet measurable, with evidence), the dashboard view and its note. Fridays also: the kill-switch drill (the real
+# stop code against temporary files only) and the Friday report. When a track is READY, the evidence package is built
+# and the check waits for the owner. Research only: no keys, no broker, no orders, no strategy, stop or limit change,
+# never a real-money mode. 22:40 UTC = 17:40 New York in winter (18:40 in summer), before the heartbeat (23:20 UTC).
+name: Go-live check
+on:
+  schedule:
+    - cron: "40 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      drill: { description: "Run the kill-switch drill now", required: true, default: "yes" }
+permissions:
+  contents: write
+concurrency:
+  group: golive
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests of the go-live check
+        run: python -m unittest tests.test_golive -v
+      - name: Kill-switch drill (Fridays, or on request)
+        id: drill
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "5" ]; then echo "not Friday: no drill"; exit 0; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.drill }}" != "yes" ]; then echo "drill not requested"; exit 0; fi
+          python -m tools.golive drill
+      - name: GO-LIVE CHECK and dashboard
+        run: python -m tools.golive check
+      - name: Friday report
+        run: |
+          if [ "$(date -u +%u)" = "5" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python -m tools.golive weekly; else echo "not Friday"; fi
+      - name: Evidence package (only when a track is READY; then it waits for the owner)
+        run: python -m tools.golive package
+      - name: Logs' chains intact
+        if: always()
+        run: python -m tools.golive verify && python tools/check_done.py golive
+      - name: Save
+        if: always()
+        run: bash tools/save.sh "Go-live check $(date -u +%F)" state/golive Go-Live
+      - name: Fail loudly when the drill failed
+        if: steps.drill.outcome == 'failure'
+        run: |
+          echo "The kill-switch drill FAILED: see state/golive/drills.jsonl" >&2
+          exit 1

@@ -15,7 +15,7 @@ How work gets done on the two paper-trading bots, by the owner, by Claude in a c
 **The rule:** nobody, human or AI, says a task is done or shows a result until every box on its checklist is checked. Boxes marked `auto` are checked by code:
 
 ```
-python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | news | opportunity | technical | tests
+python tools/check_done.py all          # or: safety | desk | ledger | wiki | vault-kit | evolution | learning | news | opportunity | technical | loop | golive | tests
 ```
 
 It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if anything is wrong. GitHub runs the same checks on every push that touches code, notes or the ledger (workflow *Checks*).
@@ -133,7 +133,9 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 - [ ] `auto: safety` No secrets or personal data, no orders placed, no real money
 - [ ] The final report lists this checklist with the result of each item
 
-## 10. Go-live gate: real money (owner's rule, 2 Dec 2026)
+## 10. Go-live gate: real money (owner's rule, 2 Dec 2026; replaced 14 Dec 2026)
+
+> [!warning] Replaced by section 30 (owner, 14 Dec 2026): the quarter clock now starts only when an **approved** strategy begins paper trading, not on a fixed date. The fixed quarter below is kept for the record; `tools/scoreboard.py` still shows it, the decision follows [[00 - Go-Live Check]].
 
 No real money before a **full quarter of paper trading: 1 Dec 2026 to 26 Feb 2027, reviewed on 1 Mar 2027**. `tools/scoreboard.py` tracks each condition every trading day in [[19 - Scoreboard]].
 
@@ -430,6 +432,21 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] Forum and social-media ideas are grade D and never evidence
 - [ ] A memory match is overridden only with the reason written to the loop log before the test (`cycle.run(overrides=...)`)
 - [ ] The arXiv watcher runs only under the owner's recorded grant (GRANT-0003, 13 Dec 2026); it stores ids and titles, and a paper is catalogued only after it is read
+
+
+## 30. Go-live readiness (owner request, 14 Dec 2026)
+
+`tools/golive` ([[00 - Go-Live Check]]): the plan for the owner's real-money decision. **No agent ever switches to real money, opens or connects a real-money account, or changes a risk limit; the owner decides after a full quarter of paper results.** The quarter clock for a paper track (one bot, one strategy version) starts at that version's first paper trade, only when it is active on paper in `state/strategy_config.json` AND approved on the owner's approval list (`bot/approval_list.py`, the risk-lock thread's); never while an account sits in cash or no-trade, and a new version or re-activation starts a new clock. The GO-LIVE CHECK has eight criteria with PROPOSED thresholds (`tools/golive/core.py` THRESHOLDS, GL-T-1..8: 63 trading days; 50 day trades or 3 monthly rebalances; paper not more than 1.96 standard errors below the backtest expectation frozen before the quarter; drawdown inside the hard limits and the backtest's worst, no kill switch tripped; at most 2 missed runs, all misses and errors explained; a passed kill-switch drill every week; costs at most 2x the model; every trade followed its strategy exactly). Each criterion is shown as passed / failing / not yet measurable with its evidence (`Go-Live/Go-Live Check.html`, the research-loop dashboard's Go-live card, this note). Every Friday a report (`Go-Live/Weekly/`): paper P&L for the week and the quarter against the S&P 500, Nasdaq and Dow, progress against the targets, drawdown, trade count and rule-following. When every criterion passes and every threshold is approved, the evidence package (`Go-Live/Evidence/`, hashes in `state/golive/packages.jsonl`) is built, and the check waits. Scheduled weekdays 22:40 UTC (Actions -> *Go-live check*). `python -m tools.golive status | check | drill | weekly | package | propose | verify | explain BOT DATE "..." --by NAME | expect BOT VERSION ...`.
+
+- [ ] `auto: golive` No order, broker, strategy-switch, stop-clearing or off-switch code in tools/golive; paper mode intact
+- [ ] `auto: golive` The drill, explanation, expectation and package logs' chains are intact
+- [ ] `auto: golive` No track is READY while any threshold waits for the owner's approval
+- [ ] `auto: tests` `tests/test_golive.py` passes: cash and unapproved strategies never start the clock, a clean quarter passes all eight, each failure mode fails, the drill touches no real file, READY needs every threshold approved
+- [ ] A backtest expectation is frozen (`expect`) before an approved strategy's first paper trade; it is never changed for a running quarter
+- [ ] Every missed run and error gets a written explanation (`explain`); an explanation never turns a rule violation into a pass
+- [ ] The Friday report's numbers come from the bots' own records, with their dates
+- [ ] A threshold changed after approval is put back on the approval list (`propose`); the old approval no longer counts
+- [ ] When a package is built, the owner is told and nothing else happens
 
 ---
 
