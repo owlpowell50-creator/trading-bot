@@ -58,8 +58,8 @@ Each month-end, rank 7 asset-class ETFs by the average of their 3-, 6- and 12-mo
 
 > [!warning] Risk (Long-term bot (paper)): outside range
 > - Beta vs SPY: inside: 0.42 over the latest 18 days; backtest band -0.22 to 1.06, extremes -0.70 to 1.45 · low confidence (under 60 days)
-> - CVaR 95% (1 day): inside: 2.3% over the latest 18 days; backtest band 0.4% to 2.7%, extremes -0.0% to 4.1% · low confidence (under 60 days)
-> - Max drawdown: **OUTSIDE** (higher): 7.0% over the latest 18 days; backtest band 0.5% to 5.6%, extremes -0.0% to 9.7% · low confidence (under 60 days)
+> - CVaR 95% (1 day): inside: 2.3% over the latest 18 days; backtest band 0.4% to 2.7%, extremes 0.0% to 4.1% · low confidence (under 60 days)
+> - Max drawdown: **OUTSIDE** (higher): 7.0% over the latest 18 days; backtest band 0.5% to 5.6%, extremes 0.0% to 9.7% · low confidence (under 60 days)
 >
 > | live paper account | |
 > |---|---|
@@ -70,8 +70,8 @@ Each month-end, rank 7 asset-class ETFs by the average of their 3-, 6- and 12-mo
 > | VaR 99% (historical · parametric · Monte Carlo) | 2.26% · 2.73% · 2.78% |
 > | CVaR 95% (historical · parametric · Monte Carlo) | 2.29% · 2.44% · 2.50% |
 > | CVaR 99% (historical · parametric · Monte Carlo) | 2.29% · 3.11% · 3.23% |
-> | Max drawdown | 7.0% (peak 2026-11-12 (start), low 2026-11-25, not recovered) |
-> | Current drawdown | 2.5% (18 days below the 2026-11-12 (start) peak) |
+> | Max drawdown | 7.0% (peak start of the record, low 2026-11-25, not recovered) |
+> | Current drawdown | 2.5% (18 days below the peak at start of the record) |
 > | Beta vs SPY · alpha a year (t) | 0.42 · -37.1% (-0.8) · R² 0.53 |
 > | Rolling 126-day beta, latest | – (under 126 days) |
 >
@@ -85,7 +85,7 @@ Each month-end, rank 7 asset-class ETFs by the average of their 3-, 6- and 12-mo
 > | CVaR 95% (historical · parametric · Monte Carlo) | 1.57% · 1.32% · 1.43% |
 > | CVaR 99% (historical · parametric · Monte Carlo) | 2.50% · 1.71% · 2.15% |
 > | Max drawdown | 17.6% (peak 2015-01-26, low 2016-01-20, recovered 2018-01-03 after 493 trading days) |
-> | Current drawdown | 2.9% (10 days below the 2026-10-28 peak) |
+> | Current drawdown | 2.9% (10 days below the peak at 2026-10-28) |
 > | Beta vs SPY · alpha a year (t) | 0.18 · +8.1% (4.5) · R² 0.12 |
 > | Rolling 126-day beta, latest | 0.54 |
 >

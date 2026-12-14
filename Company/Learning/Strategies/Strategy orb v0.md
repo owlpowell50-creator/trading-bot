@@ -72,7 +72,7 @@ Opening-range breakout on SPY and QQQ separately: a 5-minute close outside the 0
 > | CVaR 95% (historical · parametric · Monte Carlo) | 0.29% · 0.37% · 0.39% |
 > | CVaR 99% (historical · parametric · Monte Carlo) | 0.35% · 0.48% · 0.57% |
 > | Max drawdown | 4.2% (peak 2026-03-02, low 2026-11-04, not recovered) |
-> | Current drawdown | 3.1% (195 days below the 2026-03-02 peak) |
+> | Current drawdown | 3.1% (195 days below the peak at 2026-03-02) |
 > | Beta vs SPY · alpha a year (t) | -0.03 · -0.2% (-0.1) · R² 0.02 |
 > | Rolling 126-day beta, latest | -0.04 |
 >
