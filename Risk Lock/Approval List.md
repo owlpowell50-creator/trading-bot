@@ -17,6 +17,14 @@ Every strategy update must pass the evidence pipeline before it can be filed her
 
 | ID | Status | Bot | Strategy / item | Evidence | Filed | Decided |
 |---|---|---|---|---|---|---|
+| SA-0008 | **PENDING** | – | GL-T-8 Every trade followed its strategy exactly | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0007 | **PENDING** | – | GL-T-7 Paper costs and slippage at most 2x the model | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0006 | **PENDING** | – | GL-T-6 Kill switches drilled weekly, every drill passed | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0005 | **PENDING** | – | GL-T-5 No unexplained errors; at most 2 missed runs, each explained | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0004 | **PENDING** | – | GL-T-4 Drawdown inside the limits and inside the backtest's worst | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0003 | **PENDING** | – | GL-T-3 Paper not worse than the backtest: z >= -1.96 | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0002 | **PENDING** | – | GL-T-2 Minimum trades: 50 day trades / 3 monthly rebalances | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
+| SA-0001 | **PENDING** | – | GL-T-1 Full quarter: 63 trading days | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
 | GF-0001 | grandfathered | long-term | core@v1 | owner grant GRANT-0002, ACT-long-term-2 | 2026-12-14 | – |
 
 Evidence ids: `loop:...` = research-loop experiment ([[00 - Research Loop]]); a protocol id = evidence registry (`state/evidence/registry.jsonl`); `GV-...` = version gate. Grandfathered: put on paper by Oliver before this list existed; any change goes through the list. See [[00 - Risk Lock]].
