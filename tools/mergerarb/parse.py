@@ -321,9 +321,19 @@ def price_change(text: str, window: int = 200_000) -> Optional[dict]:
             "from": float(m.group(2)) if m.group(2) else None, "to": float(m.group(3)), "sentence": m.group(0)[:300]}
 
 
+_AGR = r"(?:merger\s+agreement|agreement\s+and\s+plan\s+of\s+merger|plan\s+of\s+merger|acquisition\s+agreement|transaction\s+agreement|arrangement\s+agreement|offer\s+agreement)"
+_TERM_DONE = [
+    re.compile(r"(?:has|have|had|was|were|been|mutually\s+agreed\s+to|agreed\s+to|elected\s+to|exercised\s+its\s+right\s+to|"
+               r"delivered\s+(?:a\s+)?(?:written\s+)?notice\s+(?:of\s+its\s+intent\s+)?to)\s+(?:\w+\s+){0,2}terminat\w*\s+(?:the\s+)?"
+               r"(?:[\w\s,]{0,40}?)" + _AGR, re.I),
+    re.compile(_AGR + r"(?:(?!agreement)[^.]){0,80}?\b(?:was|has\s+been|had\s+been)\s+(?:\w+\s+)?terminated", re.I),
+    re.compile(r"\bterminated\s+(?:the\s+|its\s+|their\s+)?(?:(?!agreement)[\w\s,]){0,40}?" + _AGR, re.I),
+    re.compile(r"(?:announced|entered\s+into|executed)\s+(?:a\s+|an\s+)?(?:mutual\s+)?termination\s+(?:agreement|of\s+the\s+" + _AGR + ")", re.I),
+]
+
+
 def merger_termination(text: str, window: int = 120_000) -> bool:
-    """An 8-K item 1.02 whose text says the MERGER agreement was terminated (not a credit agreement at closing)."""
+    """The text says the MERGER agreement HAS BEEN terminated (past tense or a termination agreement), not that it may
+    be (boilerplate) and not that another agreement (a credit agreement at closing) was."""
     t = text[:window]
-    return bool(re.search(r"terminat\w*[^.]{0,200}(?:merger\s+agreement|agreement\s+and\s+plan\s+of\s+merger|plan\s+of\s+merger|"
-                          r"acquisition\s+agreement|transaction\s+agreement|arrangement\s+agreement)", t, re.I) or
-                re.search(r"(?:merger\s+agreement|agreement\s+and\s+plan\s+of\s+merger)[^.]{0,200}terminat", t, re.I))
+    return any(rx.search(t) for rx in _TERM_DONE)

@@ -12,10 +12,12 @@ What is recorded (each with the filing it came from):
                (parse.consideration on the definitive document, else the first)
   dates        first deal filing (entry signal), announcement (the merger-agreement 8-K item 1.01, a 425 or a SC14D9C
                in the 150 days before), expected close (parse.expected_close), outcome date
-  outcome      completed            an 8-K with item 2.01 (or 3.01 with 5.01), else an exchange Form 25 / a Form 15
-                                    deregistration, after the first filing
-               broken               an 8-K item 1.02 whose text says the merger agreement was terminated, and no
-                                    completion within 400 days after it
+  outcome      completed            an 8-K with item 5.01 (change in control) or 2.01 with 3.01, else an exchange
+                                    Form 25 / a Form 15 deregistration, after the first filing
+               completed_late       the same, but more than max(540 days, expected close + 365 days) after the first
+                                    filing: probably a later, different transaction (counted with the breaks)
+               broken               an 8-K (item 1.02, or a news 8-K with 8.01/7.01 only) whose text says the merger
+                                    agreement HAS BEEN terminated, and no completion within 400 days after it
                terminated_then_acquired  terminated, then completed within 400 days (usually a higher bid)
                broken_inferred      no completion and no termination 8-K, but the company still filed 10-Q/10-K more
                                     than 15 months after the first deal filing
@@ -41,6 +43,8 @@ INFER_DAYS = 456          # 15 months
 BLANK_CHECK_SIC = "6770"
 COMPLETE_FORMS = ("25-NSE", "25", "15-12B", "15-12G", "15-15D")
 PERIODIC = ("10-Q", "10-K", "10-K405", "10-KT", "20-F", "40-F")
+NEW_DEAL_FORMS = ("PREM14A", "PREM14C", "SC14D9C")
+DEFINITIVE_FORMS = ("DEFM14A", "DEFM14C", "SC 14D9")
 
 
 def _d(s: str) -> date:
@@ -63,10 +67,14 @@ def episodes(rows: Iterable[dict]) -> Dict[int, List[List[dict]]]:
         rs.sort(key=lambda r: (r["date"], r["accession"]))
         eps: List[List[dict]] = []
         for r in rs:
-            if eps and (_d(r["date"]) - _d(eps[-1][0]["date"])).days <= EPISODE_DAYS:
-                eps[-1].append(r)
-            else:
+            new = not eps or (_d(r["date"]) - _d(eps[-1][0]["date"])).days > EPISODE_DAYS
+            if not new and r["form"] in NEW_DEAL_FORMS:
+                # a fresh preliminary proxy or announcement after a definitive one is a new deal (e.g. a second bidder)
+                new = any(x["form"] in DEFINITIVE_FORMS and (_d(r["date"]) - _d(x["date"])).days > 30 for x in eps[-1])
+            if new:
                 eps.append([r])
+            else:
+                eps[-1].append(r)
         out[cik] = eps
     return out
 
@@ -76,13 +84,19 @@ def _items(f: dict) -> List[str]:
 
 
 def is_completion_8k(f: dict) -> bool:
+    """A change in control (item 5.01), or a completed acquisition WITH a delisting notice (2.01 and 3.01). Item 2.01
+    alone is not enough: a company also files it when it sells a division."""
     it = _items(f)
-    return f.get("form") in ("8-K", "8-K/A") and ("2.01" in it or ("3.01" in it and "5.01" in it) or "5.01" in it)
+    return f.get("form") in ("8-K", "8-K/A") and ("5.01" in it or ("2.01" in it and "3.01" in it))
 
 
 def is_termination_candidate(f: dict) -> bool:
-    it = _items(f)
-    return f.get("form") == "8-K" and "1.02" in it and "2.01" not in it and "5.01" not in it
+    """An 8-K that may announce the end of the merger agreement: item 1.02, or a plain news 8-K (8.01 / 7.01 only).
+    Its text decides (parse.merger_termination)."""
+    it = set(_items(f))
+    if f.get("form") != "8-K" or is_completion_8k(f):
+        return False
+    return "1.02" in it or (bool(it & {"8.01", "7.01"}) and it <= {"8.01", "7.01", "9.01"})
 
 
 def announcement(filings: List[dict], t0: str) -> dict:
@@ -98,7 +112,11 @@ def announcement(filings: List[dict], t0: str) -> dict:
     return {"date": t0, "source": "first deal filing (no earlier announcement filing found)"}
 
 
-def outcome(filings: List[dict], t0: str, data_end: str, is_merger_termination: Callable[[dict], Optional[bool]]) -> dict:
+MAX_TEXT_CHECKS = 10
+
+
+def outcome(filings: List[dict], t0: str, data_end: str, is_merger_termination: Callable[[dict], Optional[bool]],
+            expected_close: Optional[str] = None) -> dict:
     """Outcome after the first deal filing t0, from the company's filing list (see the module docstring)."""
     after = sorted((f for f in filings if f.get("filingDate", "") > t0), key=lambda f: f["filingDate"])
     comp = None
@@ -111,14 +129,16 @@ def outcome(filings: List[dict], t0: str, data_end: str, is_merger_termination: 
             if f.get("form") in COMPLETE_FORMS and (_d(f["filingDate"]) - _d(t0)).days <= 730:
                 comp = {"date": f["filingDate"], "evidence": f"{f['form']} ({f['accessionNumber']})"}
                 break
-    term = None
+    term, checked = None, 0
+    horizon = (_d(t0) + timedelta(days=900)).isoformat()
     for f in after:
-        if comp and f["filingDate"] > comp["date"]:
+        if (comp and f["filingDate"] > comp["date"]) or f["filingDate"] > horizon or checked >= MAX_TEXT_CHECKS:
             break
         if is_termination_candidate(f):
+            checked += 1
             ok = is_merger_termination(f)
             if ok:
-                term = {"date": f["filingDate"], "evidence": f"8-K item 1.02, merger agreement terminated ({f['accessionNumber']})"}
+                term = {"date": f["filingDate"], "evidence": f"8-K items {f.get('items')}: merger agreement terminated ({f['accessionNumber']})"}
                 break
     if term:
         if comp and (_d(comp["date"]) - _d(term["date"])).days <= OUTCOME_WINDOW:
@@ -126,6 +146,11 @@ def outcome(filings: List[dict], t0: str, data_end: str, is_merger_termination: 
                     "evidence": term["evidence"] + "; then " + comp["evidence"]}
         return {"status": "broken", "date": term["date"], "evidence": term["evidence"]}
     if comp:
+        late = max(540, ((_d(expected_close) - _d(t0)).days + 365) if expected_close else 540)
+        if (_d(comp["date"]) - _d(t0)).days > late:
+            return {"status": "completed_late", "date": comp["date"],
+                    "evidence": comp["evidence"] + f"; more than {late} days after the first filing: probably a later, "
+                                                   "different transaction (the original deal likely failed)"}
         return {"status": "completed", "date": comp["date"], "evidence": comp["evidence"]}
     late = [f for f in after if f.get("form") in PERIODIC and (_d(f["filingDate"]) - _d(t0)).days > INFER_DAYS]
     if late:
@@ -219,7 +244,7 @@ def build_deal(ep: List[dict], sub: dict, fetch_doc: Callable[[int, str, str], O
     def _term(f):
         tx = fetch_doc(cik, f["accessionNumber"], f.get("primaryDocument"))
         return None if tx is None else P.merger_termination(tx)
-    rec["outcome"] = outcome(fl, t0, data_end, _term)
+    rec["outcome"] = outcome(fl, t0, data_end, _term, rec.get("expected_close_first") or rec["expected_close"].get("date"))
     od = rec["outcome"].get("completed_date") or rec["outcome"].get("date")
     rec["days_first_filing_to_outcome"] = (_d(od) - _d(t0)).days if od else None
     # acquirer for stock deals: the filer of the first 425 about the target
@@ -269,13 +294,18 @@ def summary(deals: List[dict]) -> dict:
     """Counts the report quotes: by status, by type, by year of first filing, breaks and renegotiations."""
     tgt = [d for d in deals if not d["excluded"]]
     by = lambda key: {k: sum(1 for d in tgt if key(d) == k) for k in sorted({key(d) for d in tgt}, key=str)}
-    resolved = [d for d in tgt if d["outcome"]["status"] in ("completed", "broken", "terminated_then_acquired", "broken_inferred")]
-    br = [d for d in resolved if d["outcome"]["status"] in ("broken", "broken_inferred")]
+    resolved = [d for d in tgt if d["outcome"]["status"] in ("completed", "broken", "terminated_then_acquired", "broken_inferred",
+                                                              "completed_late")]
+    br = [d for d in resolved if d["outcome"]["status"] in ("broken", "broken_inferred", "completed_late")]
+    br_strict = [d for d in resolved if d["outcome"]["status"] == "broken"]
     return {"records": len(deals), "target_deals": len(tgt),
             "excluded": {r: sum(1 for d in deals if r in d["excluded"]) for r in sorted({r for d in deals for r in d["excluded"]})},
             "by_status": by(lambda d: d["outcome"]["status"]), "by_type": by(lambda d: d["terms"]["type"]),
             "by_year": by(lambda d: d["first_filing"]["date"][:4]),
             "resolved": len(resolved), "broken": len(br), "break_rate": (len(br) / len(resolved)) if resolved else None,
+            "broken_with_termination_filing": len(br_strict),
+            "break_rate_termination_filing_only": (len(br_strict) / len(resolved)) if resolved else None,
+            "topped_or_terminated_then_acquired": sum(1 for d in resolved if d["outcome"]["status"] == "terminated_then_acquired"),
             "renegotiated": sum(1 for d in tgt if d.get("renegotiated")),
             "with_ticker": sum(1 for d in tgt if d.get("target_ticker")),
             "with_expected_close": sum(1 for d in tgt if (d.get("expected_close") or {}).get("date"))}

@@ -116,6 +116,26 @@ class TestDeals(unittest.TestCase):
         same = [f8k("2019-05-01", "1.02,2.01,3.01,5.01")]
         self.assertEqual(DL.outcome(same, "2019-02-01", "2026-12-01", yes)["status"], "completed")
 
+    def test_outcome_edge_cases(self):
+        yes = lambda f: True  # noqa: E731
+        # item 2.01 alone is a divestiture, not the target being acquired
+        self.assertNotEqual(DL.outcome([f8k("2019-05-01", "2.01")], "2019-02-01", "2026-12-01", yes)["status"], "completed")
+        # a change of control three years later is a different transaction
+        late = DL.outcome([f8k("2022-05-01", "5.01")], "2019-02-01", "2026-12-01", yes, expected_close="2019-06-30")
+        self.assertEqual(late["status"], "completed_late")
+        # a long regulatory review inside expected close + 365 days is still a completion
+        ok = DL.outcome([f8k("2020-09-01", "2.01,3.01,5.01")], "2019-02-01", "2026-12-01", yes, expected_close="2020-06-30")
+        self.assertEqual(ok["status"], "completed")
+        # a news 8-K (item 8.01) can carry the termination
+        brk = DL.outcome([f8k("2019-04-01", "8.01,9.01"), f8k("2020-08-01", "", form="10-Q")], "2019-02-01", "2026-12-01", yes)
+        self.assertEqual(brk["status"], "broken")
+
+    def test_second_bidder_is_a_new_deal(self):
+        rows = [{"cik": 2, "accession": "a", "date": "2017-09-01", "form": "PREM14A"},
+                {"cik": 2, "accession": "b", "date": "2017-10-01", "form": "DEFM14A"},
+                {"cik": 2, "accession": "c", "date": "2019-01-10", "form": "PREM14A"}]
+        self.assertEqual([len(e) for e in DL.episodes(rows)[2]], [2, 1])
+
     def test_announcement(self):
         fl = [f8k("2018-12-01", "1.01"), f8k("2019-01-05", "1.01"), {"form": "425", "filingDate": "2019-01-04"}]
         self.assertEqual(DL.announcement(fl, "2019-02-01")["date"], "2018-12-01")
