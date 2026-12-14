@@ -2,7 +2,7 @@
 type: evaluation
 categories:
   - "[[Research]]"
-updated: 2026-12-11
+updated: 2026-12-14
 tags:
   - financial-brain-39
   - learning
@@ -27,6 +27,35 @@ Acceptance criteria are written to `state/learn/challengers.jsonl` before each c
 | daytrade_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader (any kernel) | 4 (reused: no longer independent) |
 | statarb_kernels@2026-12-02 | 2023-01-10 to 2026-12-02 | day-trader (pairs) | 4 (reused: no longer independent) |
 | fb40_factors@2026-11 | 2017-01 to 2026-11 | long-term (stock factors) | 3 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:tsmom | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:volmanaged | 3 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:bll_ma | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:donchian | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:halloween | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:risk_parity | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:country_mom | 3 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:country_reversal | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:trend_broad | 2 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:high52 | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:seasonality | 2 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:industry_lead | 2 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:term_spread | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:min_var | 3 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:intermediate_mom | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:sector_mom_ma | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:low_beta_sectors | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:oil_signal | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | regime:switch | 2 (reused: no longer independent) |
+| data/pairs/prices.csv (daily stock closes) | 2023-01-01 to 2025-11-28 | pairs:cointegration | 2 (reused: no longer independent) |
+| data/statarb/closes.csv.gz (daily S&P 500 member closes) | 2023-01-01 to 2025-11-28 | statarb:residual-ou | 1 |
+| data/history.csv and the index-rebalancing data | 2023-01-01 to 2025-11-28 | indexrebal:russell_runup | 1 |
+| data/history.csv and the index-rebalancing data | 2023-01-01 to 2025-11-28 | indexrebal:month_end_flows | 1 |
+| data/history.csv and the index-rebalancing data | 2023-01-01 to 2025-11-28 | indexrebal:sp_add_run | 1 |
+| data/history.csv and the index-rebalancing data | 2023-01-01 to 2025-11-28 | indexrebal:sp_del_rebound | 1 |
+| data/mergerarb/tracks.json (derived daily returns) | 2023-01-01 to 2025-11-28 | loop:merger_arb_cash | 1 |
+| data/mergerarb/tracks.json (derived daily returns) | 2023-01-01 to 2025-11-28 | loop:merger_arb_hedged | 1 |
+| data/loop/prices.csv (^GSPC, ^VIX, ^VIX3M, SPY, BIL) | 2023-01-01 to 2025-11-28 | volpremium | 1 |
+| data/loop/prices.csv (daily ETF OHLC) | 2023-01-01 to 2025-11-28 | candles:patterns | 1 |
 
 ## Independent risk review: orb-pair@v1
 
