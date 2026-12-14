@@ -682,8 +682,13 @@ def main():
           "off": cmd_off, "on": cmd_on}[args.cmd]
     try:
         return fn(args)
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         traceback.print_exc()
+        from bot.broker import BrokerKeysRefused
+        if isinstance(e, BrokerKeysRefused) or isinstance(e.__cause__, BrokerKeysRefused):
+            # exit code 3: the broker refused or never got the keys; the workflow turns this into a plain alert
+            print("BROKER KEYS REFUSED: " + str(e).split(" Put them in")[0], file=sys.stderr)
+            return 3
         return 2
 
 
