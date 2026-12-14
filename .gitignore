@@ -38,3 +38,6 @@ data/fb692/
 firm/lean/*/
 # Research loop: the experiment memory database is rebuilt from state/loop/experiments.jsonl and the registries
 state/loop/memory.sqlite
+
+# merger-arbitrage downloads (SEC text, Alpaca bars): Actions cache only, never committed
+data/mergerarb/cache/
