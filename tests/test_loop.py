@@ -299,5 +299,23 @@ class ReportNoShadowedImports(unittest.TestCase):
                              f"{fn.name}() re-imports a module-level name locally: {sorted(local & module_names)}")
 
 
+class OtherToolsRecordsAreNotLoopTracks(unittest.TestCase):
+    """Regression (Research loop runs of 15 Dec 2026): pairs, stat arb and merger arb file their results in the loop's
+    experiment log, but they have no module in tools/loop/strategies. The cycle tried to rebuild a track for each and
+    reported 4 errors (exit 1), which skipped the overfitting audit; the foundations table would crash the same way."""
+
+    def test_runnable_filter(self):
+        from tools.loop import pipeline as P
+        self.assertTrue(P.loop_runnable("loop:three_ma"))
+        for fam in ("pairs:cointegration", "loop:statarb:residual-ou", "loop:merger_arb_cash", "loop:not_a_module"):
+            self.assertFalse(P.loop_runnable(fam), fam)
+
+    def test_cycle_and_foundations_use_the_filter(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1] / "tools" / "loop"
+        self.assertIn("loop_runnable", (root / "cycle.py").read_text())
+        self.assertIn("loop_runnable", (root / "foundations.py").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

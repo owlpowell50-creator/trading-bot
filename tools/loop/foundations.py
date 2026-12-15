@@ -98,6 +98,9 @@ def build(only: Optional[List[str]] = None, draws: Optional[int] = None, sim_yea
         sid = fam.split(":", 1)[1]
         if only and sid not in only:
             continue
+        from . import pipeline as P
+        if not P.loop_runnable(fam):        # pairs / stat arb / merger arb records: not a loop module
+            continue
         t = loop_track(rec)
         x = row(f"{sid} v{rec['version']}", "loop", t, draws=draws, sim_years=sim_years)
         x.update(verdict=rec.get("verdict"), family=fam, version=rec["version"])

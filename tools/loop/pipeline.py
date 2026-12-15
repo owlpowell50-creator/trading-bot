@@ -396,6 +396,13 @@ def critique(rec: dict, *, log_path: Path = M.LOG, **kw) -> List[dict]:
     return out
 
 
+def loop_runnable(family: str) -> bool:
+    """True for a family the loop can rebuild itself (a module in tools/loop/strategies). Pairs, stat arb and merger
+    arb file their results in the same experiment log, but their tracks live in their own tools, not here."""
+    from .strategies import all_ids
+    return str(family).split(":", 1)[-1] in set(all_ids())
+
+
 def track_for(sid: str, patches: List[str], frozen: str, end: str = D.LAST_USABLE) -> dict:
     """One version's frozen-parameter back-test (for the portfolio and the dashboard; registers nothing)."""
     m = load(sid)

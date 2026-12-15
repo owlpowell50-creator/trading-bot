@@ -116,6 +116,8 @@ def _finish(rep: dict, log: Path, write: bool):
             rep["survivors"].append(f)
     tracks, weights, sharpe = {}, {}, {}
     for f, r in lat.items():
+        if not P.loop_runnable(f):          # filed by pairs / stat arb / merger arb; their own tools own the track
+            continue
         try:
             t = P.track_for(f.split(":", 1)[1], r.get("patches", []), r["params"])
         except Exception as e:  # noqa: BLE001
