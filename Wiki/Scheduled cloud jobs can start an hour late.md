@@ -2,7 +2,7 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026)"
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-15 Dec 2026"
 tags:
   - evergreen
 ---
@@ -37,6 +37,12 @@ Delays of 1-2 hours are now normal around the US open. Source: GitHub Actions ru
 - The first run reached its self-tests and stopped there (see [[A check on live data must not block the trading run]]).
 - The backup run arrived 4 minutes after the window closed. It printed "outside the 13:00-15:50 window: skipping this slot" and ended **green**.
 - The result was a missed day that looks like a success in the Actions list (run 48645240922). A late backup run can hide a failure instead of covering for it.
+
+**A whole weekday can be lost, 15 Dec 2026.** Up to 21:50 UTC, GitHub had started none of the weekday crons that fall on 15 Dec, for any workflow. That includes the day trader's eight triggers (11:20-19:20 UTC), the daily run's two (19:20 and 19:40), the pre-market briefing, the opportunity scan, the news agent, the trading desk and the version gate. The research loop ran only because it was started by hand. The crons that do run arrived from the *previous* evening, and the delays grew over the week:
+- FB46 health (cron 22:13 UTC): about 1 hour late on 9-12 Dec, about 12 hours late for 13 Dec (it ran 14 Dec at 09:58), and about 18 hours late for 14 Dec (it ran 15 Dec at 16:00).
+- Vol surface (21:30), risk scorecard (21:50), market regime (22:30) and go-live check (22:40) for 14 Dec all ran between 15:32 and 16:13 UTC on 15 Dec, 17-18 hours late.
+
+Extra cron lines do not help when the scheduler itself is that far behind: all of them were for the same day. The cause is not confirmed. The workflow files parse and all 58 workflows are `active`, so the repository did not switch them off. Source: `gh api repos/.../actions/runs` and `.../workflows/<file>/runs`, read 15 Dec 2026 21:45-22:00 UTC.
 
 ## Why it matters
 

@@ -1106,6 +1106,19 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol 08c549b8c919301d: CAGR 3.4%, worst fall -26.6%, Sharpe 0.24 vs SPY 0.54; deflated Sharpe (global count) 0.0; grid 12 per version",
    "updated": "2026-12-14",
    "variants": 12
+  },
+  {
+   "id": "H-088",
+   "idea": "Smoothed month-end signal for CORE: average the 3/6/12-month momentum scores over the last 5 trading days of the month instead of using the month-end close alone",
+   "key": "12 3 5 6 alone average close core days end for instead last momentum month over scores signal smoothed trading using",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-15",
+   "status": "dead",
+   "why": "Pre-registered K0 (duplicate) and K6 (robustness) failed: the 5-day average changes CORE's picks at only 11.5% of 348 month-ends (<15%), and the 10-day version's Sharpe (0.920) is below CORE's (0.923). The 5-day version's small lead (+0.026 Sharpe) is the size of noise from 2 variants; it was 5.3 points worse in 2008.",
+   "evidence": "31 Dec 1997 - 14 Dec 2026, live config (vol cap 22.3%, max 80%, 10% band, 10 bp). Sharpe (total-return) CORE vs smooth-5: full 0.923 vs 0.949 (CAGR 9.61% vs 9.80%, worst fall -17.6% vs -16.7%); 1st half 1.000 vs 1.038; 2nd half 0.842 vs 0.858; last 30% (from 6 Apr 2018) 0.936 vs 0.946; 2x costs 0.878 vs 0.904; 2008/2020/2022 +17.7/+9.7/-6.9% vs +12.4/+9.4/-6.7%. Smooth-10 full 0.920. Turnover 2.33 vs 2.36 a year. Picks differ 11.5% of month-ends.",
+   "updated": "2026-12-15",
+   "variants": 2
   }
  ]
 }

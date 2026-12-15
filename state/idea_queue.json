@@ -77,6 +77,13 @@
    "why": "A buffer cuts turnover from assets flickering around rank 3; costs are the skeptic's first argument (added by the research desk 2026-12-14)",
    "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE's in either half, the last 30% or at double costs; >2 points worse in 2+ of 2008/2020/2022; worst fall >2 points deeper; top-5 version below CORE",
    "status": "H-085"
+  },
+  {
+   "idea": "Smoothed month-end signal for CORE: average the 3/6/12-month scores over the last 5 trading days instead of the month-end close alone",
+   "data": "daily",
+   "why": "The skeptic's brief cites rebalance timing luck (~150 bp a year between rebalance days, Newfound 2018); averaging the signal over a week should make picks less hostage to one close, without trading twice like the dead H-017 (added by the research desk 2026-12-15)",
+   "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE's in either half, the last 30% or at double costs; >2 points worse in 2+ of 2008/2020/2022; worst fall >2 points deeper; 10-day version below CORE",
+   "status": "H-088"
   }
  ]
 }
