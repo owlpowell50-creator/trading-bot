@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-12T17:39:47Z",
+ "generated": "2026-12-15T17:45:06Z",
  "cycle": {
-  "started": "2026-12-12T17:39:37Z",
-  "finished": "2026-12-12T17:39:47Z",
-  "tested": 2,
-  "killed": 2,
+  "started": "2026-12-15T17:45:02Z",
+  "finished": "2026-12-15T17:45:06Z",
+  "tested": 0,
+  "killed": 0,
   "patched": 0,
   "survivors": 0,
   "skipped": 0,
-  "errors": 0,
+  "errors": 4,
   "stopped": null
  },
  "agents": [
@@ -17,7 +17,7 @@
    "name": "Library",
    "role": "strategies from published research",
    "online": true,
-   "detail": "58 entries, 17 coded"
+   "detail": "60 entries, 17 coded"
   },
   {
    "id": "coder",
@@ -30,22 +30,22 @@
    "id": "backtester",
    "name": "Backtester",
    "role": "walk-forward, costs, holdout, regimes",
-   "online": true,
-   "detail": "prices to 2026-12-09; 0 errors this cycle"
+   "online": false,
+   "detail": "prices to 2026-12-14; 4 errors this cycle"
   },
   {
    "id": "critic",
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "2 post-mortems this cycle"
+   "detail": "0 post-mortems this cycle"
   },
   {
    "id": "memory",
    "name": "Memory",
    "role": "every experiment ever run",
    "online": true,
-   "detail": "log chain intact, 67 records"
+   "detail": "log chain intact, 77 records"
   },
   {
    "id": "risk",
@@ -55,12 +55,12 @@
    "detail": "limits as approved; no stop active"
   }
  ],
- "online": 6,
+ "online": 5,
  "of": 6,
  "current": {
-  "experiment": "Oil price changes predict stock returns v1",
-  "stage": "cycle finished",
-  "next": "low_beta_sectors"
+  "experiment": "idle",
+  "stage": "idle",
+  "next": "ibs"
  },
  "accounts": {
   "long-term": [
@@ -201,6 +201,10 @@
    [
     "2026-12-11",
     98281.36
+   ],
+   [
+    "2026-12-14",
+    98281.36
    ]
   ],
   "benchmarks": {
@@ -287,7 +291,11 @@
     ],
     [
      "2026-12-11",
-     49067.86
+     48993.88
+    ],
+    [
+     "2026-12-14",
+     48572.83
     ]
    ],
    "^GSPC": [
@@ -373,7 +381,11 @@
     ],
     [
      "2026-12-11",
-     7075.74
+     7066.17
+    ],
+    [
+     "2026-12-14",
+     6998.96
     ]
    ],
    "^IXIC": [
@@ -459,7 +471,11 @@
     ],
     [
      "2026-12-11",
-     23611.2
+     23587.96
+    ],
+    [
+     "2026-12-14",
+     23365.83
     ]
    ]
   },
@@ -471,9 +487,9 @@
   "long-term return": -0.08192638901320792,
   "day-trader return": -0.019496466325337525,
   "benchmarks_return": {
-   "^DJI": -0.061747795145007056,
-   "^GSPC": -0.06804962857594432,
-   "^IXIC": -0.06918251886672322
+   "^DJI": -0.07121352258796798,
+   "^GSPC": -0.0781623728992149,
+   "^IXIC": -0.0788556691236213
   }
  },
  "postmortems": [
@@ -815,6 +831,69 @@
     "verdict": "rejected",
     "patches": [],
     "protocol_id": "b8bb8f5588f201f5"
+   },
+   {
+    "id": "pairs:cointegration@v1",
+    "family": "pairs:cointegration",
+    "version": 1,
+    "status": "inconclusive",
+    "verdict": "insufficient evidence",
+    "patches": [],
+    "protocol_id": "3ca1ee85fb272d0d"
+   },
+   {
+    "id": "pairs:cointegration@v1",
+    "family": "pairs:cointegration",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "f4f4effc4d31c7e4"
+   },
+   {
+    "id": "loop:statarb:residual-ou@v1",
+    "family": "loop:statarb:residual-ou",
+    "version": 1,
+    "status": "inconclusive",
+    "verdict": "insufficient evidence",
+    "patches": [],
+    "protocol_id": "1344bbb7fc73e510"
+   },
+   {
+    "id": "loop:merger_arb_cash@v1",
+    "family": "loop:merger_arb_cash",
+    "version": 1,
+    "status": "inconclusive",
+    "verdict": "insufficient evidence",
+    "patches": [],
+    "protocol_id": "a8bbfcef99dc5394"
+   },
+   {
+    "id": "loop:merger_arb_hedged@v1",
+    "family": "loop:merger_arb_hedged",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "9bb371cd821aa5fc"
+   },
+   {
+    "id": "loop:three_ma@v1",
+    "family": "loop:three_ma",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "0928c97ee781c0e4"
+   },
+   {
+    "id": "loop:vix_reversal@v1",
+    "family": "loop:vix_reversal",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "08c549b8c919301d"
    }
   ],
   "edges": [
@@ -857,30 +936,37 @@
   ]
  },
  "memory": {
-  "rows": 282,
+  "rows": 341,
   "by_status": {
-   "dead": 157,
+   "dead": 190,
    "idea": 62,
-   "inconclusive": 33,
+   "inconclusive": 59,
    "lesson": 10,
    "promoted": 2,
-   "survivor": 5,
-   "testing": 13
+   "testing": 18
   },
   "loop": {
-   "dead": 26,
-   "inconclusive": 1
+   "dead": 30,
+   "inconclusive": 4
   },
   "failures": 258,
-  "postmortems": 27,
+  "postmortems": 29,
   "problems": []
  },
  "trials": {
   "global": {
-   "total": 662,
-   "research_index": 319,
-   "evidence_registry": 343,
-   "by_unit": null,
+   "total": 247499,
+   "research_index": 246037,
+   "evidence_registry": 1462,
+   "by_unit": {
+    "variant": 2439,
+    "challenger": 3,
+    "kernel": 5242,
+    "track": 73,
+    "configuration": 40,
+    "test": 53,
+    "bot": 238187
+   },
    "complete": true,
    "problems": []
   },
@@ -1057,6 +1143,44 @@
     "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.7607489842893578, threshold 0.95); dsr_global_min: deflated Sharpe at 648 global trial(s) >= threshold (value 0.22479113365828557, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.01800500831139673, threshold 0.1)"
    },
    {
+    "family": "loop:merger_arb_cash",
+    "version": 1,
+    "verdict": "insufficient evidence",
+    "trials_family": 16,
+    "dsr_family": 0.1464009636819214,
+    "trials_global": 678,
+    "dsr_global": 0.008322219997481894,
+    "pbo": 0.24603174603174602,
+    "surface": "narrow ridge",
+    "holdout_sharpe": -0.2605549546207805,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": 0.24208386299814466,
+    "cagr": 0.026808478594799068,
+    "worst_fall": -0.04503801909291816,
+    "bench_sharpe": 0.7558823637179386,
+    "params": "max_spread=0.1,min_adv=10000000.0,min_spread=0.005,reg=all",
+    "reason": "min_track_record_confidence: the track has 2491 days; its Sharpe ratio needs 12027 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.1464009636819214, threshold 0.95); dsr_global_min: deflated Sharpe at 678 global trial(s) >= threshold (value 0.008322219997481894, threshold 0.95)"
+   },
+   {
+    "family": "loop:merger_arb_hedged",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 16,
+    "dsr_family": 0.004066438241542514,
+    "trials_global": 695,
+    "dsr_global": 3.217957016099504e-05,
+    "pbo": 0.5992063492063492,
+    "surface": "narrow ridge",
+    "holdout_sharpe": 0.2278248171653107,
+    "holdout_bench_sharpe": 1.1268676903586212,
+    "sharpe": -0.2683544408836542,
+    "cagr": 0.015924408697202797,
+    "worst_fall": -0.05174682158993649,
+    "bench_sharpe": 0.7558823637179386,
+    "params": "max_spread=0.25,min_adv=10000000.0,min_spread=0.005,reg=exclude_high",
+    "reason": "min_track_record_confidence: the Sharpe ratio is zero or less: no track length would establish it (value 2491, threshold None); dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.004066438241542514, threshold 0.95); dsr_global_min: deflated Sharpe at 695 global trial(s) >= threshold (value 3.217957016099504e-05, threshold 0.95)"
+   },
+   {
     "family": "loop:min_var",
     "version": 3,
     "verdict": "rejected",
@@ -1152,6 +1276,25 @@
     "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.8436691574777323, threshold 0.95); dsr_global_min: deflated Sharpe at 635 global trial(s) >= threshold (value 0.3266418919765855, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.09442432574076332, threshold 0.1)"
    },
    {
+    "family": "loop:statarb:residual-ou",
+    "version": 1,
+    "verdict": "insufficient evidence",
+    "trials_family": 6,
+    "dsr_family": 0.17570063473047287,
+    "trials_global": 668,
+    "dsr_global": 0.0028002008212988927,
+    "pbo": null,
+    "surface": "broad plateau",
+    "holdout_sharpe": null,
+    "holdout_bench_sharpe": null,
+    "sharpe": 0.0855734067964164,
+    "cagr": 0.015421256696702912,
+    "worst_fall": -0.12854656183081004,
+    "bench_sharpe": 0.5398282226037644,
+    "params": "method=etf,s_open=1.5",
+    "reason": "min_track_record_confidence: the track has 4634 days; its Sharpe ratio needs 92427 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 6 family trial(s) >= threshold (value 0.17570063473047287, threshold 0.95); dsr_global_min: deflated Sharpe at 668 global trial(s) >= threshold (value 0.0028002008212988927, threshold 0.95)"
+   },
+   {
     "family": "loop:term_spread",
     "version": 1,
     "verdict": "insufficient evidence",
@@ -1169,6 +1312,25 @@
     "bench_sharpe": 0.537532651508173,
     "params": "window_months=60,bond=1",
     "reason": "min_track_record_confidence: the track has 4633 days; its Sharpe ratio needs 16555 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 8 family trial(s) >= threshold (value 0.2779546257965424, threshold 0.95); dsr_global_min: deflated Sharpe at 575 global trial(s) >= threshold (value 0.013067092056674279, threshold 0.95)"
+   },
+   {
+    "family": "loop:three_ma",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 13,
+    "dsr_family": 0.7656955396378238,
+    "trials_global": 247462,
+    "dsr_global": 0.015544119906801435,
+    "pbo": 0.4642857142857143,
+    "surface": "narrow ridge",
+    "holdout_sharpe": 1.2584123554343092,
+    "holdout_bench_sharpe": 1.1268686345391261,
+    "sharpe": 0.5743156965240331,
+    "cagr": 0.056581783153898835,
+    "worst_fall": -0.18065400892257233,
+    "bench_sharpe": 0.53753276504412,
+    "params": "short=10,pair=3",
+    "reason": "dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.7656955396378238, threshold 0.95); dsr_global_min: deflated Sharpe at 247462 global trial(s) >= threshold (value 0.015544119906801435, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.03678293147991318, threshold 0.1)"
    },
    {
     "family": "loop:trend_broad",
@@ -1209,6 +1371,25 @@
     "reason": "dsr_family_min: deflated Sharpe at 15 family trial(s) >= threshold (value 0.7401560207763838, threshold 0.95); dsr_global_min: deflated Sharpe at 316 global trial(s) >= threshold (value 0.309491403079151, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.031035093861592533, threshold 0.1)"
    },
    {
+    "family": "loop:vix_reversal",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 13,
+    "dsr_family": 0.2444055346303743,
+    "trials_global": 247487,
+    "dsr_global": 0.0001765194833899808,
+    "pbo": 0.4166666666666667,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.5715258124739225,
+    "holdout_bench_sharpe": 1.1268686345391261,
+    "sharpe": 0.23555835850629037,
+    "cagr": 0.03398289454804204,
+    "worst_fall": -0.2659879436153889,
+    "bench_sharpe": 0.53753276504412,
+    "params": "drop=-0.02,hold_days=5",
+    "reason": "worst_fall_limit: worst fall > limit (value -0.2659879436153889, threshold -0.25)"
+   },
+   {
     "family": "loop:volmanaged",
     "version": 3,
     "verdict": "rejected",
@@ -1226,6 +1407,25 @@
     "bench_sharpe": 0.537532651508173,
     "params": "var_days=21,target_vol=0.18",
     "reason": "dsr_family_min: deflated Sharpe at 60 family trial(s) >= threshold (value 0.6472576909286889, threshold 0.95); dsr_global_min: deflated Sharpe at 378 global trial(s) >= threshold (value 0.40355449807084826, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.3362495881125461, threshold 0.0)"
+   },
+   {
+    "family": "pairs:cointegration",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 840,
+    "dsr_family": 0.06834542619621464,
+    "trials_global": 1502,
+    "dsr_global": 0.04925816012966289,
+    "pbo": 0.49206349206349204,
+    "surface": null,
+    "holdout_sharpe": null,
+    "holdout_bench_sharpe": null,
+    "sharpe": 0.3983858052172598,
+    "cagr": 0.023200993778602408,
+    "worst_fall": -0.08879903202435036,
+    "bench_sharpe": 0.5375326153150886,
+    "params": "hedge=ols,lookback=60,k=2.5",
+    "reason": "dsr_family_min: deflated Sharpe at 840 family trial(s) >= threshold (value 0.06834542619621464, threshold 0.95); dsr_global_min: deflated Sharpe at 1502 global trial(s) >= threshold (value 0.04925816012966289, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.13914681009782875, threshold 0.1)"
    }
   ]
  },
@@ -1236,14 +1436,14 @@
  },
  "benchmarks_backtest": {
   "SPY": {
-   "cagr": 0.10560051577134799,
-   "sharpe": 0.6027485700096477,
-   "worst_fall": -0.5518944168458517
+   "cagr": 0.10560051577134755,
+   "sharpe": 0.6027487964523764,
+   "worst_fall": -0.5518944168458519
   },
   "60/40 SPY/IEF": {
-   "cagr": 0.08087206255300239,
-   "sharpe": 0.7528800837502141,
-   "worst_fall": -0.3258497493881334
+   "cagr": 0.08087206331687002,
+   "sharpe": 0.7528799501487988,
+   "worst_fall": -0.32584936221721683
   },
   "first": "2007-07-03",
   "last": "2025-11-28"
@@ -1253,9 +1453,9 @@
   "counts": {
    "sources_checked": 18,
    "ideas_found": 62,
-   "catalogued": 58,
+   "catalogued": 60,
    "shortlisted": 20,
-   "tested": 18,
+   "tested": 20,
    "survivors": 0,
    "promoted": 0,
    "by_family_grade": {
@@ -1315,7 +1515,7 @@
     },
     "other": {
      "A": 0,
-     "B": 2,
+     "B": 4,
      "C": 3,
      "D": 0
     }
@@ -1688,6 +1888,19 @@
     "grade_why": "replicated: implied volatility exceeds realised on average (Carr & Wu 2009 and many others)"
    },
    {
+    "id": "AFLN2011-CONVARB",
+    "name": "Convertible arbitrage (long convertible bond, short the stock)",
+    "family": "other",
+    "grade": "B",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 9,
+    "module": null,
+    "status": "out of scope: no convertibles on Alpaca and needs a short; verdict 14 Dec 2026 (T-18): not feasible on our accounts, research test only with paid data (TRACE, $2,000 set-up + $2,000 a year), free ETF proxy testable now but research only",
+    "grade_why": "several studies agree convertibles were issued cheap and a buy-and-delta-hedge factor explains the funds' returns; but the return pays for liquidity and leverage, and it crashed in 2005 and 2008"
+   },
+   {
     "id": "AFP2012-RP",
     "name": "Risk parity (unlevered)",
     "family": "other",
@@ -1836,12 +2049,25 @@
     "family": "mean reversion",
     "grade": "B",
     "account": "long-term",
-    "stage": "coded, queued",
+    "stage": "tested: dead (v1)",
     "rank": null,
     "score": 10,
     "module": "vix_reversal",
     "status": "implemented",
     "grade_why": "one strong study (liquidity provision); short-term reversal itself is replicated but cost-sensitive"
+   },
+   {
+    "id": "YU2006-CAPSTRUCT",
+    "name": "Capital structure arbitrage (credit vs equity of the same company)",
+    "family": "other",
+    "grade": "B",
+    "account": "neither",
+    "stage": "out of scope",
+    "rank": null,
+    "score": 8,
+    "module": null,
+    "status": "out of scope: no CDS or bonds on Alpaca and needs a short; verdict 14 Dec 2026 (T-19): not feasible on our accounts, research test only with paid data (TRACE, $2,000 set-up + $2,000 a year; CDS licence price not public), the free index proxy is already catalogued as GZ2012-CREDIT-LEAD (coded, queued)",
+    "grade_why": "one solid study of the CDS-equity trade (Yu 2006) and a broader fixed-income arbitrage study that finds alpha (Duarte, Longstaff & Yu 2007); but single trades rarely converged and the two markets often stay apart (Kapadia & Pu 2012)"
    },
    {
     "id": "A2012-GEM",
@@ -1979,7 +2205,7 @@
     "family": "trend",
     "grade": "C",
     "account": "long-term",
-    "stage": "coded, queued",
+    "stage": "tested: dead (v1)",
     "rank": null,
     "score": 10,
     "module": "three_ma",
