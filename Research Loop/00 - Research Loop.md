@@ -12,13 +12,13 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-15T17:45:06Z. Agents online: **5/6**.
+Updated 2026-12-15T17:49:16Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
 | Library | yes | 60 entries, 17 coded |
 | Coder | yes | 23 modules import |
-| Backtester | **no** | prices to 2026-12-14; 4 errors this cycle |
+| Backtester | yes | prices to 2026-12-14; 0 errors this cycle |
 | Critic | yes | 0 post-mortems this cycle |
 | Memory | yes | log chain intact, 77 records |
 | Risk lock | yes | limits as approved; no stop active |
