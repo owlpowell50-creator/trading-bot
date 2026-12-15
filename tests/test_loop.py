@@ -283,5 +283,21 @@ class Pipeline(unittest.TestCase):
                            write_notes=False, skip_check=True, bootstrap_n=200)
 
 
+class ReportNoShadowedImports(unittest.TestCase):
+    """Regression (Research loop run of 14 Dec 2026): a `from . import memory as M` inside report.write()
+    made M local to the whole function, so `M.records(...)` near its top raised UnboundLocalError and the cycle crashed."""
+
+    def test_write_does_not_rebind_module_imports(self):
+        import ast
+        from pathlib import Path
+        src = (Path(__file__).resolve().parents[1] / "tools" / "loop" / "report.py").read_text()
+        tree = ast.parse(src)
+        module_names = {a.asname or a.name for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+        for fn in (n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "write"):
+            local = {a.asname or a.name for n in ast.walk(fn) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+            self.assertFalse(local & module_names & {"M", "D", "RL", "library"},
+                             f"{fn.name}() re-imports a module-level name locally: {sorted(local & module_names)}")
+
+
 if __name__ == "__main__":
     unittest.main()
