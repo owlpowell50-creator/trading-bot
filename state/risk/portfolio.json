@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-15T15:49:43Z",
+ "generated": "2026-12-16T09:39:37Z",
  "rule": "measurement only: never changes a limit, never trades, chooses nothing",
  "counts": {
-  "entities": 24,
-  "outside": 4,
-  "inside": 18,
+  "entities": 26,
+  "outside": 5,
+  "inside": 19,
   "not_judged": 2
  },
  "limits": {
@@ -952,6 +952,105 @@
     }
    ],
    "flag": "inside range"
+  },
+  {
+   "id": "loop:ibs",
+   "name": "Internal bar strength (SPY) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.10005,
+   "var95": {
+    "historical": 0.010035,
+    "parametric": 0.010333,
+    "monte_carlo": 0.009718
+   },
+   "var99": {
+    "historical": 0.015843,
+    "parametric": 0.014575,
+    "monte_carlo": 0.016319
+   },
+   "cvar95": {
+    "historical": 0.015859,
+    "parametric": 0.012936,
+    "monte_carlo": 0.014133
+   },
+   "cvar99": {
+    "historical": 0.026784,
+    "parametric": 0.016677,
+    "monte_carlo": 0.022053
+   },
+   "max_dd": 0.093143,
+   "dd_peak": "2026-06-15",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.071827,
+   "beta": 0.544,
+   "alpha_annual": -0.022681,
+   "alpha_t": -0.408287,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     0.6213
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "outside",
+     "direction": "higher",
+     "current": 0.621297,
+     "band": [
+      0.219265,
+      0.482856
+     ],
+     "extremes": [
+      0.002657,
+      0.633138
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.016306,
+     "band": [
+      0.006317,
+      0.030363
+     ],
+     "extremes": [
+      0.005058,
+      0.03712
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.093143,
+     "band": [
+      0.019967,
+      0.214813
+     ],
+     "extremes": [
+      0.015359,
+      0.217707
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "outside range"
   },
   {
    "id": "loop:industry_lead",
@@ -2232,6 +2331,105 @@
      "extremes": [
       0.000438,
       0.286734
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:vix_ts",
+   "name": "Equity timing on the VIX term structure v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.126678,
+   "var95": {
+    "historical": 0.012525,
+    "parametric": 0.012918,
+    "monte_carlo": 0.012444
+   },
+   "var99": {
+    "historical": 0.022777,
+    "parametric": 0.018272,
+    "monte_carlo": 0.020274
+   },
+   "cvar95": {
+    "historical": 0.018439,
+    "parametric": 0.016204,
+    "monte_carlo": 0.017582
+   },
+   "cvar99": {
+    "historical": 0.030631,
+    "parametric": 0.020923,
+    "monte_carlo": 0.026207
+   },
+   "max_dd": 0.096063,
+   "dd_peak": "2026-10-06",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.087412,
+   "beta": 0.834066,
+   "alpha_annual": 0.004491,
+   "alpha_t": 3.976578,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     0.8372
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.837189,
+     "band": [
+      0.182745,
+      0.879991
+     ],
+     "extremes": [
+      0.070671,
+      0.889507
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.018893,
+     "band": [
+      0.01176,
+      0.02982
+     ],
+     "extremes": [
+      0.007998,
+      0.032005
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.096063,
+     "band": [
+      0.044477,
+      0.218239
+     ],
+     "extremes": [
+      0.021722,
+      0.297944
      ],
      "window_days": 252,
      "low_confidence": false,
