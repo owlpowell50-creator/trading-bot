@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-16 06:08 UTC (01:08 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-16 09:31 UTC (04:31 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -26,35 +26,35 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-16 06
 
 ## News today on symbols the bots trade
 
-- META: UK CMA Orders Meta to Maintain WhatsApp Interoperability with Rival AI Agents (pending)
-- AAPL: Apple Launches Apple Intelligence in China with Alibaba Integration (pending)
-- V: Dragonpass Launches Visa Padel Program in Asia-Pacific (pending)
-- META: Meta Platforms Fined €275 Million by French Competition Authority (pending)
-- INTC: Intel Partners with Toray Engineering for Chip-Packaging Technology (pending)
-- ORCL: [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (pending)
-- UNH: UnitedHealth Wins Dismissal of Federal Lawsuit Over Medicaid Premiums (pending)
-- BA: Lesha Bank to Sell Five Boeing 777-300ER Aircraft (pending)
-- TSLA: Tesla Assisted Driving Receives EU-Wide Approval (pending)
-- MA: AppZen Expands Partnership with Mastercard to Provide AI-Powered Spend Intelligence (pending)
-- AMD: Jefferies Maintains Buy Rating on AMD (pending)
-- JPM: JPMorgan Chase Reports Change in Voting Rights in Irish Residential Properties REIT plc (pending)
-- ADBE: Phillip Securities Downgrades Adobe to Reduce (pending)
-- MSFT: Vensure Employer Solutions Announces Strategic Collaboration with Microsoft (pending)
-- XOM: [[EV-20261215-XOM-contract-award-33756b|SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited]] (pending)
-- PLTR: Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure (pending)
-- COST: Daiwa Securities Raises Costco Wholesale Price Target (pending)
-- COST: [[EV-20261215-COST-technology-or-product-b3e289|Japanese Haircare Brand &honey Launches New Product Set at Costco]] (pending)
-- LLY: Tampa General Hospital Amends Lawsuit Against Eli Lilly Over 340B Discounts (pending)
-- DIS: BofA Securities Raises Price Target on The Walt Disney Company (pending)
-- UNH: Federal Judge Dismisses Medicare-Fraud Lawsuit Against UnitedHealth Group (pending)
-- AAPL: UK Regulator Finds Apple Effectively Executing App Store Commitments (pending)
-- LLY: Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596 (pending)
-- JPM: JPMORGAN CHASE & CO: 8-K Item 8.01 other events (pending)
-- INTC: Intel Faces Expanded Securities Class Action Lawsuit (pending)
-- JPM: JPMorgan Chase Declares Preferred Stock Dividends (pending)
-- WMT: Walmart's Myntra Secures Court Relief in India Foreign Investment Case (pending)
-- QCOM: Sabi Collaborates with Qualcomm Technologies on Brain-Computer Interface Wearable (pending)
-- ADBE: [[EV-20261215-ADBE-merger-or-acquisition-9c8d0d|Narayen Family Trust Files to Sell Adobe Shares]] (pending)
+- META: UK CMA Orders Meta to Maintain WhatsApp Interoperability with Rival AI Agents (LOW)
+- AAPL: Apple Launches Apple Intelligence in China with Alibaba Integration (LOW)
+- V: Dragonpass Launches Visa Padel Program in Asia-Pacific (LOW)
+- META: Meta Platforms Fined €275 Million by French Competition Authority (LOW)
+- INTC: Intel Partners with Toray Engineering for Chip-Packaging Technology (LOW)
+- ORCL: [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (HIGH)
+- UNH: UnitedHealth Wins Dismissal of Federal Lawsuit Over Medicaid Premiums (LOW)
+- BA: Lesha Bank to Sell Five Boeing 777-300ER Aircraft (LOW)
+- TSLA: Tesla Assisted Driving Receives EU-Wide Approval (LOW)
+- MA: AppZen Expands Partnership with Mastercard to Provide AI-Powered Spend Intelligence (LOW)
+- AMD: Jefferies Maintains Buy Rating on AMD (LOW)
+- JPM: JPMorgan Chase Reports Change in Voting Rights in Irish Residential Properties REIT plc (LOW)
+- ADBE: Phillip Securities Downgrades Adobe to Reduce (LOW)
+- MSFT: Vensure Employer Solutions Announces Strategic Collaboration with Microsoft (LOW)
+- XOM: [[EV-20261215-XOM-contract-award-33756b|SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited]] (MEDIUM)
+- PLTR: Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure (LOW)
+- COST: Daiwa Securities Raises Costco Wholesale Price Target (LOW)
+- COST: [[EV-20261215-COST-technology-or-product-b3e289|Japanese Haircare Brand &honey Launches New Product Set at Costco]] (MEDIUM)
+- LLY: Tampa General Hospital Amends Lawsuit Against Eli Lilly Over 340B Discounts (LOW)
+- DIS: BofA Securities Raises Price Target on The Walt Disney Company (LOW)
+- UNH: Federal Judge Dismisses Medicare-Fraud Lawsuit Against UnitedHealth Group (LOW)
+- AAPL: UK Regulator Finds Apple Effectively Executing App Store Commitments (LOW)
+- LLY: Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596 (LOW)
+- JPM: JPMORGAN CHASE & CO: 8-K Item 8.01 other events (LOW)
+- INTC: Intel Faces Expanded Securities Class Action Lawsuit (LOW)
+- JPM: JPMorgan Chase Declares Preferred Stock Dividends (LOW)
+- WMT: Walmart's Myntra Secures Court Relief in India Foreign Investment Case (LOW)
+- QCOM: Sabi Collaborates with Qualcomm Technologies on Brain-Computer Interface Wearable (LOW)
+- ADBE: [[EV-20261215-ADBE-merger-or-acquisition-9c8d0d|Narayen Family Trust Files to Sell Adobe Shares]] (MEDIUM)
 
 ## Results dates announced by companies (8)
 

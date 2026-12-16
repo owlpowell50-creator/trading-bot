@@ -39,7 +39,7 @@ Abivax Reports Q3 2026 Financial Results and Business Update. Classified **INSUF
 
 ## AFFECTED MARKETS
 
-- Abivax S.A. (ABVX): CIK 1956827, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Abivax S.A. (ABVX)|Abivax S.A. (ABVX)]]: CIK 1956827, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: ABVX, XLV
 - Countries: —
 
@@ -127,4 +127,4 @@ Abivax Reports Q3 2026 Financial Results and Business Update. Classified **INSUF
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Abivax S.A. (ABVX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Abivax S.A. (ABVX)]] · [[00 - Trading Opportunity Agent]]

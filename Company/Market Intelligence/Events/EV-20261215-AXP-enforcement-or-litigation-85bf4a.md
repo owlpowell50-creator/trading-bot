@@ -39,7 +39,7 @@ American Express Agrees to $180 Million Settlement in Antitrust Class Actions. C
 
 ## AFFECTED MARKETS
 
-- AMERICAN EXPRESS CO (AXP): CIK 4962, NYSE, sector Financials (SIC 6199 Finance Services, approximate mapping)
+- [[AMERICAN EXPRESS CO (AXP)|AMERICAN EXPRESS CO (AXP)]]: CIK 4962, NYSE, sector Financials (SIC 6199 Finance Services, approximate mapping)
 - Instruments: AXP, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ American Express Agrees to $180 Million Settlement in Antitrust Class Actions. C
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · AMERICAN EXPRESS CO (AXP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[AMERICAN EXPRESS CO (AXP)]] · [[00 - Trading Opportunity Agent]]

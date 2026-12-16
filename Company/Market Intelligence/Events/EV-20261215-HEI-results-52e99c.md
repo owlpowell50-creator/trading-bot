@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-15  AccNo:  0000046619-26-000023  Size:
 
 ## AFFECTED MARKETS
 
-- HEICO CORP (HEI): CIK 46619, NYSE, sector Industrials (SIC 3724 Aircraft Engines & Engine Parts, approximate mapping)
+- [[HEICO CORP (HEI)|HEICO CORP (HEI)]]: CIK 46619, NYSE, sector Industrials (SIC 3724 Aircraft Engines & Engine Parts, approximate mapping)
 - Instruments: HEI, XLI
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-15  AccNo:  0000046619-26-000023  Size:
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · HEICO CORP (HEI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[HEICO CORP (HEI)]] · [[00 - Trading Opportunity Agent]]

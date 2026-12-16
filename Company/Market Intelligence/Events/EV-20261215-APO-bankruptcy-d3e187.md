@@ -40,7 +40,7 @@ Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy. Classified **BEARISH 
 
 ## AFFECTED MARKETS
 
-- Apollo Global Management, Inc. (APO): CIK 1858681, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Apollo Global Management, Inc. (APO)|Apollo Global Management, Inc. (APO)]]: CIK 1858681, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: APO, HYG, LQD, XLF
 - Countries: —
 
@@ -147,4 +147,4 @@ Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy. Classified **BEARISH 
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Apollo Global Management, Inc. (APO) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Apollo Global Management, Inc. (APO)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ Marvell Technology Raises Fiscal 2028 Revenue Outlook. Classified **BULLISH SCEN
 
 ## AFFECTED MARKETS
 
-- Marvell Technology, Inc. (MRVL): CIK 1835632, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[Marvell Technology, Inc. (MRVL)|Marvell Technology, Inc. (MRVL)]]: CIK 1835632, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: MRVL, XLK
 - Countries: —
 
@@ -130,4 +130,4 @@ Marvell Technology Raises Fiscal 2028 Revenue Outlook. Classified **BULLISH SCEN
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Marvell Technology, Inc. (MRVL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Marvell Technology, Inc. (MRVL)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ FDA Approves GRAIL's Galleri as First Multi-Cancer Detection Test. Classified **
 
 ## AFFECTED MARKETS
 
-- GRAIL, Inc. (GRAL): CIK 1699031, Nasdaq, sector Health Care (SIC 8071 Services-Medical Laboratories, approximate mapping)
+- [[GRAIL, Inc. (GRAL)|GRAIL, Inc. (GRAL)]]: CIK 1699031, Nasdaq, sector Health Care (SIC 8071 Services-Medical Laboratories, approximate mapping)
 - Instruments: GRAL, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ FDA Approves GRAIL's Galleri as First Multi-Cancer Detection Test. Classified **
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GRAIL, Inc. (GRAL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GRAIL, Inc. (GRAL)]] · [[00 - Trading Opportunity Agent]]

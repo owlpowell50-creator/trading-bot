@@ -39,7 +39,7 @@ Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss. C
 
 ## AFFECTED MARKETS
 
-- Absci Corp (ABSI): CIK 1672688, Nasdaq, sector unmapped (SIC 8731) (SIC 8731 Services-Commercial Physical & Biological Research, approximate mapping)
+- [[Absci Corp (ABSI)|Absci Corp (ABSI)]]: CIK 1672688, Nasdaq, sector unmapped (SIC 8731) (SIC 8731 Services-Commercial Physical & Biological Research, approximate mapping)
 - Instruments: ABSI
 - Countries: —
 
@@ -120,4 +120,4 @@ Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss. C
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Absci Corp (ABSI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Absci Corp (ABSI)]] · [[00 - Trading Opportunity Agent]]

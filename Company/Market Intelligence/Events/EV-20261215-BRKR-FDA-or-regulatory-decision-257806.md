@@ -39,7 +39,7 @@ Bruker Receives FDA Clearance for Bruker Wave™ Rapid AST System. Classified **
 
 ## AFFECTED MARKETS
 
-- BRUKER CORP (BRKR): CIK 1109354, Nasdaq, sector unmapped (SIC 3826) (SIC 3826 Laboratory Analytical Instruments, approximate mapping)
+- [[BRUKER CORP (BRKR)|BRUKER CORP (BRKR)]]: CIK 1109354, Nasdaq, sector unmapped (SIC 3826) (SIC 3826 Laboratory Analytical Instruments, approximate mapping)
 - Instruments: BRKR
 - Countries: —
 
@@ -116,4 +116,4 @@ Bruker Receives FDA Clearance for Bruker Wave™ Rapid AST System. Classified **
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · BRUKER CORP (BRKR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BRUKER CORP (BRKR)]] · [[00 - Trading Opportunity Agent]]

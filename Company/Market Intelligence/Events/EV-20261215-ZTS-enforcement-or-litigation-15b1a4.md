@@ -39,7 +39,7 @@ Zoetis Faces Potential EU Antitrust Charges Regarding Dog Pain Medication. Class
 
 ## AFFECTED MARKETS
 
-- Zoetis Inc. (ZTS): CIK 1555280, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Zoetis Inc. (ZTS)|Zoetis Inc. (ZTS)]]: CIK 1555280, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: XLV, ZTS
 - Countries: —
 
@@ -126,4 +126,4 @@ Zoetis Faces Potential EU Antitrust Charges Regarding Dog Pain Medication. Class
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Zoetis Inc. (ZTS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Zoetis Inc. (ZTS)]] · [[00 - Trading Opportunity Agent]]

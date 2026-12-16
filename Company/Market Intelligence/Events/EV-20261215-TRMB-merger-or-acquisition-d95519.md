@@ -39,7 +39,7 @@ Trimble to Divest Transportation & Logistics Segment for $2.2 Billion. Classifie
 
 ## AFFECTED MARKETS
 
-- TRIMBLE INC. (TRMB): CIK 864749, Nasdaq, sector unmapped (SIC 3829) (SIC 3829 Measuring & Controlling Devices, NEC, approximate mapping)
+- [[TRIMBLE INC. (TRMB)|TRIMBLE INC. (TRMB)]]: CIK 864749, Nasdaq, sector unmapped (SIC 3829) (SIC 3829 Measuring & Controlling Devices, NEC, approximate mapping)
 - Instruments: TRMB
 - Countries: —
 
@@ -116,4 +116,4 @@ Trimble to Divest Transportation & Logistics Segment for $2.2 Billion. Classifie
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · TRIMBLE INC. (TRMB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TRIMBLE INC. (TRMB)]] · [[00 - Trading Opportunity Agent]]

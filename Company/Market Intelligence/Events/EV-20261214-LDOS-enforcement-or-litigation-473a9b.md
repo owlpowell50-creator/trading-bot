@@ -39,7 +39,7 @@ LSB Industries Secures Favorable Jury Verdict Against Leidos Engineering. Classi
 
 ## AFFECTED MARKETS
 
-- Leidos Holdings, Inc. (LDOS): CIK 1336920, NYSE, sector Information Technology (SIC 7373 Services-Computer Integrated Systems Design, approximate mapping)
+- [[Leidos Holdings, Inc. (LDOS)|Leidos Holdings, Inc. (LDOS)]]: CIK 1336920, NYSE, sector Information Technology (SIC 7373 Services-Computer Integrated Systems Design, approximate mapping)
 - Instruments: LDOS, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ LSB Industries Secures Favorable Jury Verdict Against Leidos Engineering. Classi
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Leidos Holdings, Inc. (LDOS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Leidos Holdings, Inc. (LDOS)]] · [[00 - Trading Opportunity Agent]]

@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-15  AccNo:  0000072331-26-000085  Size:
 
 ## AFFECTED MARKETS
 
-- NORDSON CORP (NDSN): CIK 72331, Nasdaq, sector Industrials (SIC 3569 General Industrial Machinery & Equipment, NEC, approximate mapping)
+- [[NORDSON CORP (NDSN)|NORDSON CORP (NDSN)]]: CIK 72331, Nasdaq, sector Industrials (SIC 3569 General Industrial Machinery & Equipment, NEC, approximate mapping)
 - Instruments: NDSN, XLI
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-15  AccNo:  0000072331-26-000085  Size:
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NORDSON CORP (NDSN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NORDSON CORP (NDSN)]] · [[00 - Trading Opportunity Agent]]

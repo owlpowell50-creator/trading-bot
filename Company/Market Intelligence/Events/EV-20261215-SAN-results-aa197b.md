@@ -39,7 +39,7 @@ Santander Announces 2026 Profit Outlook and Exchange Offer for Santander Brasil 
 
 ## AFFECTED MARKETS
 
-- Banco Santander, S.A. (SAN): CIK 891478, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
+- [[Banco Santander, S.A. (SAN)|Banco Santander, S.A. (SAN)]]: CIK 891478, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
 - Instruments: SAN, XLF
 - Countries: —
 
@@ -127,4 +127,4 @@ Santander Announces 2026 Profit Outlook and Exchange Offer for Santander Brasil 
 
 - 2026-12-16T06:08:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T06:08:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Banco Santander, S.A. (SAN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Banco Santander, S.A. (SAN)]] · [[00 - Trading Opportunity Agent]]

@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-16 · **Last successful refresh:** 2026-12-16 06:08 UTC (01:08 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-16 · **Last successful refresh:** 2026-12-16 09:31 UTC (04:31 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 2201 | 2026-12-16 05:02 UTC (00:02 New York) |
+| alpaca_news | working | 211 | 2026-12-16 09:02 UTC (04:02 New York) |
 | fed_press | working | 0 | — |
-| sec_8k | working | 100 | 2026-12-15 22:30 UTC (17:30 New York) |
+| sec_8k | working | 0 | — |
 
-Last run: 2301 items processed, 1188 new events, 10 duplicate copies linked instead of re-reported, 42 follow-ups linked.
+Last run: 211 items processed, 85 new events, 1 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
@@ -33,13 +33,13 @@ Last run: 2301 items processed, 1188 new events, 10 duplicate copies linked inst
 - **HIGH** [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]] (results; ALREADY REFLECTED IN PRICE; 2026-12-15 12:32 UTC)
 - **HIGH** [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]] (deal break; ALREADY REFLECTED IN PRICE; 2026-12-15 19:02 UTC)
 - **HIGH** [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]] (results; BULLISH SCENARIO; 2026-12-16 03:01 UTC)
-- **MEDIUM** [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; INSUFFICIENT EVIDENCE; 2026-12-14 21:15 UTC)
 - **MEDIUM** [[EV-20261214-MMM-enforcement-or-litigation-fa872d|Utah Files Lawsuit Against 3M Over PFAS Contamination]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-14 21:32 UTC)
 - **MEDIUM** [[EV-20261214-LDOS-enforcement-or-litigation-473a9b|LSB Industries Secures Favorable Jury Verdict Against Leidos Engineering]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-14 23:02 UTC)
 - **MEDIUM** [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]] (bankruptcy; BEARISH SCENARIO; 2026-12-15 11:32 UTC)
 - **MEDIUM** [[EV-20261215-BRKR-FDA-or-regulatory-decision-257806|Bruker Receives FDA Clearance for Bruker Wave™ Rapid AST System]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-15 12:32 UTC)
 - **MEDIUM** [[EV-20261215-ABVX-results-0a59ee|Abivax Reports Q3 2026 Financial Results and Business Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-15 13:02 UTC)
 - **MEDIUM** [[EV-20261215-SAN-results-aa197b|Santander Announces 2026 Profit Outlook and Exchange Offer for Santander Brasil Shares]] (results; INSUFFICIENT EVIDENCE; 2026-12-15 14:02 UTC)
+- **MEDIUM** [[EV-20261215-XOM-contract-award-33756b|SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited]] (contract award; ALREADY REFLECTED IN PRICE; 2026-12-15 14:31 UTC)
 
 ## Equities
 
@@ -48,9 +48,9 @@ Last run: 2301 items processed, 1188 new events, 10 duplicate copies linked inst
 - **HIGH** [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]] (results; ALREADY REFLECTED IN PRICE; 2026-12-15 12:32 UTC)
 - **HIGH** [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]] (deal break; ALREADY REFLECTED IN PRICE; 2026-12-15 19:02 UTC)
 - **HIGH** [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]] (results; BULLISH SCENARIO; 2026-12-16 03:01 UTC)
-- **MEDIUM** [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (results; INSUFFICIENT EVIDENCE; 2026-12-14 21:15 UTC)
 - **MEDIUM** [[EV-20261214-MMM-enforcement-or-litigation-fa872d|Utah Files Lawsuit Against 3M Over PFAS Contamination]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-14 21:32 UTC)
 - **MEDIUM** [[EV-20261214-LDOS-enforcement-or-litigation-473a9b|LSB Industries Secures Favorable Jury Verdict Against Leidos Engineering]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-14 23:02 UTC)
+- **MEDIUM** [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]] (bankruptcy; BEARISH SCENARIO; 2026-12-15 11:32 UTC)
 
 ## Fixed income
 
@@ -80,7 +80,7 @@ Last run: 2301 items processed, 1188 new events, 10 duplicate copies linked inst
 - Financials: APO, AXP, SAN
 - Health Care: ABVX, GRAL, MMM, ZTS
 - Industrials: HEI, NDSN
-- Information Technology: ADBE, LDOS, MRVL, NET, ORCL
+- Information Technology: ADBE, LDOS, MRVL, NET, ORCL, STM
 - Real Estate: O
 - unmapped (SIC 3826): BRKR
 - unmapped (SIC 3829): TRMB
@@ -93,11 +93,11 @@ Last run: 2301 items processed, 1188 new events, 10 duplicate copies linked inst
 - [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other eve]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261214-MMM-enforcement-or-litigation-fa872d|Utah Files Lawsuit Against 3M Over PFAS Contamination]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261214-LDOS-enforcement-or-litigation-473a9b|LSB Industries Secures Favorable Jury Verdict Against Leidos Engineering]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 - [[EV-20261215-BRKR-FDA-or-regulatory-decision-257806|Bruker Receives FDA Clearance for Bruker Wave™ Rapid AST System]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261215-ABVX-results-0a59ee|Abivax Reports Q3 2026 Financial Results and Business Update]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
