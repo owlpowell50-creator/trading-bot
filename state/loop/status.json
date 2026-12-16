@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-15T17:49:16Z",
+ "generated": "2026-12-16T01:21:11Z",
  "cycle": {
-  "started": "2026-12-15T17:49:13Z",
-  "finished": "2026-12-15T17:49:16Z",
-  "tested": 0,
-  "killed": 0,
+  "started": "2026-12-16T01:20:44Z",
+  "finished": "2026-12-16T01:21:11Z",
+  "tested": 2,
+  "killed": 2,
   "patched": 0,
   "survivors": 0,
   "skipped": 0,
@@ -38,14 +38,14 @@
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "0 post-mortems this cycle"
+   "detail": "2 post-mortems this cycle"
   },
   {
    "id": "memory",
    "name": "Memory",
    "role": "every experiment ever run",
    "online": true,
-   "detail": "log chain intact, 77 records"
+   "detail": "log chain intact, 81 records"
   },
   {
    "id": "risk",
@@ -58,8 +58,8 @@
  "online": 6,
  "of": 6,
  "current": {
-  "experiment": "idle",
-  "stage": "idle",
+  "experiment": "Equity timing on the VIX term structure v1",
+  "stage": "cycle finished",
   "next": "ibs"
  },
  "accounts": {
@@ -894,6 +894,24 @@
     "verdict": "rejected",
     "patches": [],
     "protocol_id": "08c549b8c919301d"
+   },
+   {
+    "id": "loop:ibs@v1",
+    "family": "loop:ibs",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "e5c78559095a84e4"
+   },
+   {
+    "id": "loop:vix_ts@v1",
+    "family": "loop:vix_ts",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "8d16be2a3437c6ec"
    }
   ],
   "edges": [
@@ -936,9 +954,9 @@
   ]
  },
  "memory": {
-  "rows": 341,
+  "rows": 348,
   "by_status": {
-   "dead": 190,
+   "dead": 197,
    "idea": 62,
    "inconclusive": 59,
    "lesson": 10,
@@ -946,20 +964,20 @@
    "testing": 18
   },
   "loop": {
-   "dead": 30,
+   "dead": 32,
    "inconclusive": 4
   },
   "failures": 258,
-  "postmortems": 29,
+  "postmortems": 31,
   "problems": []
  },
  "trials": {
   "global": {
-   "total": 247499,
-   "research_index": 246037,
-   "evidence_registry": 1462,
+   "total": 247551,
+   "research_index": 246063,
+   "evidence_registry": 1488,
    "by_unit": {
-    "variant": 2439,
+    "variant": 2465,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1084,6 +1102,25 @@
     "bench_sharpe": 0.537532651508173,
     "params": "window_days=504,top_k=4",
     "reason": "dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.6987055920840821, threshold 0.95); dsr_global_min: deflated Sharpe at 522 global trial(s) >= threshold (value 0.2283435171044912, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.00758438341137857, threshold 0.1)"
+   },
+   {
+    "family": "loop:ibs",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 13,
+    "dsr_family": 0.9414760485685567,
+    "trials_global": 247514,
+    "dsr_global": 0.0945167180374562,
+    "pbo": 0.023809523809523808,
+    "surface": "narrow ridge",
+    "holdout_sharpe": 0.8121785760302294,
+    "holdout_bench_sharpe": 1.1268686345391261,
+    "sharpe": 0.7296029072249839,
+    "cagr": 0.08887761448136566,
+    "worst_fall": -0.21217185081421852,
+    "bench_sharpe": 0.53753276504412,
+    "params": "buy_below=0.1,sell_above=0.9",
+    "reason": "dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.9414760485685567, threshold 0.95); dsr_global_min: deflated Sharpe at 247514 global trial(s) >= threshold (value 0.0945167180374562, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.2784740900873165, threshold 0.0)"
    },
    {
     "family": "loop:industry_lead",
@@ -1390,6 +1427,25 @@
     "reason": "worst_fall_limit: worst fall > limit (value -0.2659879436153889, threshold -0.25)"
    },
    {
+    "family": "loop:vix_ts",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 13,
+    "dsr_family": 0.6011084463128913,
+    "trials_global": 247539,
+    "dsr_global": 0.004338387566350521,
+    "pbo": 0.7896825396825397,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.9576271679321848,
+    "holdout_bench_sharpe": 1.1268686345391261,
+    "sharpe": 0.4605750113590149,
+    "cagr": 0.06152726373403494,
+    "worst_fall": -0.3355411482315387,
+    "bench_sharpe": 0.53753276504412,
+    "params": "threshold=1.05,smooth_days=10",
+    "reason": "dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.6011084463128913, threshold 0.95); dsr_global_min: deflated Sharpe at 247539 global trial(s) >= threshold (value 0.004338387566350521, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.07695775368510505, threshold 0.1)"
+   },
+   {
     "family": "loop:volmanaged",
     "version": 3,
     "verdict": "rejected",
@@ -1455,7 +1511,7 @@
    "ideas_found": 62,
    "catalogued": 60,
    "shortlisted": 20,
-   "tested": 20,
+   "tested": 22,
    "survivors": 0,
    "promoted": 0,
    "by_family_grade": {
@@ -2179,7 +2235,7 @@
     "family": "volatility",
     "grade": "C",
     "account": "long-term",
-    "stage": "coded, queued",
+    "stage": "tested: dead (v1)",
     "rank": null,
     "score": 9,
     "module": "vix_ts",
@@ -2244,7 +2300,7 @@
     "family": "mean reversion",
     "grade": "C",
     "account": "day trading / long-term",
-    "stage": "coded, queued",
+    "stage": "tested: dead (v1)",
     "rank": null,
     "score": 9,
     "module": "ibs",
@@ -2307,8 +2363,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-15T17:52:59Z",
-  "tries": 247520,
+  "generated": "2026-12-16T01:26:57Z",
+  "tries": 247572,
   "verdicts": {
    "loop:bll_ma": {
     "version": 1,
@@ -2346,8 +2402,8 @@
     "passed": false
    },
    "loop:ibs": {
-    "version": null,
-    "verdict": "not tested by the pipeline yet",
+    "version": 1,
+    "verdict": "not significant after 247572 tries",
     "passed": false
    },
    "loop:industry_lead": {
@@ -2416,8 +2472,8 @@
     "passed": false
    },
    "loop:vix_ts": {
-    "version": null,
-    "verdict": "not tested by the pipeline yet",
+    "version": 1,
+    "verdict": "looks like noise",
     "passed": false
    },
    "loop:volmanaged": {

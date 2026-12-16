@@ -1119,6 +1119,32 @@
    "evidence": "31 Dec 1997 - 14 Dec 2026, live config (vol cap 22.3%, max 80%, 10% band, 10 bp). Sharpe (total-return) CORE vs smooth-5: full 0.923 vs 0.949 (CAGR 9.61% vs 9.80%, worst fall -17.6% vs -16.7%); 1st half 1.000 vs 1.038; 2nd half 0.842 vs 0.858; last 30% (from 6 Apr 2018) 0.936 vs 0.946; 2x costs 0.878 vs 0.904; 2008/2020/2022 +17.7/+9.7/-6.9% vs +12.4/+9.4/-6.7%. Smooth-10 full 0.920. Turnover 2.33 vs 2.36 a year. Picks differ 11.5% of month-ends.",
    "updated": "2026-12-15",
    "variants": 2
+  },
+  {
+   "id": "H-089",
+   "idea": "Research loop: Internal bar strength (SPY) (KS2018-4.4-IBS)",
+   "key": "4 bar ibs internal ks2018 loop research spy strength",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-16",
+   "status": "dead",
+   "why": "v1 rejected: dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.9414760485685567, threshold 0.95); dsr_global_min: deflated Sharpe at 247514 global trial(s) >= threshold (value 0.0945167180374562, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.2784740900873165, threshold 0.0)",
+   "evidence": "2007-07-03 to 2025-11-28, protocol e5c78559095a84e4: CAGR 8.9%, worst fall -21.2%, Sharpe 0.73 vs SPY 0.54; deflated Sharpe (global count) 0.095; grid 12 per version",
+   "updated": "2026-12-16",
+   "variants": 12
+  },
+  {
+   "id": "H-090",
+   "idea": "Research loop: Equity timing on the VIX term structure (J2017-VIXTS-TIMING)",
+   "key": "equity j2017 loop research structure term timing vix vixts",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-16",
+   "status": "dead",
+   "why": "v1 rejected: dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.6011084463128913, threshold 0.95); dsr_global_min: deflated Sharpe at 247539 global trial(s) >= threshold (value 0.004338387566350521, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.07695775368510505, threshold 0.1)",
+   "evidence": "2007-07-03 to 2025-11-28, protocol 8d16be2a3437c6ec: CAGR 6.2%, worst fall -33.6%, Sharpe 0.46 vs SPY 0.54; deflated Sharpe (global count) 0.004; grid 12 per version",
+   "updated": "2026-12-16",
+   "variants": 12
   }
  ]
 }
