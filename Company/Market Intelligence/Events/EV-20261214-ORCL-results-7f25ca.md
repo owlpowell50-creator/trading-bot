@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-14  AccNo:  0001193125-26-495937  Size:
 
 ## AFFECTED MARKETS
 
-- ORACLE CORP (ORCL): CIK 1341439, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[ORACLE CORP (ORCL)|ORACLE CORP (ORCL)]]: CIK 1341439, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: ORCL, XLK
 - Countries: United States
 
@@ -136,4 +136,4 @@ Official text (excerpt): Filed:  2026-12-14  AccNo:  0001193125-26-495937  Size:
 
 - 2026-12-14T22:37:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-14T22:37:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ORACLE CORP (ORCL) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ORACLE CORP (ORCL)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

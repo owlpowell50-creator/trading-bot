@@ -39,7 +39,7 @@ Cloudflare Signs $8.6 Billion Compute Infrastructure Deal and Updates 2026 Outlo
 
 ## AFFECTED MARKETS
 
-- Cloudflare, Inc. (NET): CIK 1477333, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Cloudflare, Inc. (NET)|Cloudflare, Inc. (NET)]]: CIK 1477333, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: NET, XLK
 - Countries: —
 
@@ -130,4 +130,4 @@ Cloudflare Signs $8.6 Billion Compute Infrastructure Deal and Updates 2026 Outlo
 
 - 2026-12-14T22:37:18+00:00: materiality pending -> HIGH (analysis 2026-12-14T22:37:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Cloudflare, Inc. (NET) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Cloudflare, Inc. (NET)]] · [[00 - Trading Opportunity Agent]]

@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-15 [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (HIGH, ALREADY REFLECTED IN PRICE)
 - 2026-12-14 [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

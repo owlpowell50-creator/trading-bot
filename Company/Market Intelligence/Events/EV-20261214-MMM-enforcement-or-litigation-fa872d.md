@@ -39,7 +39,7 @@ Utah Files Lawsuit Against 3M Over PFAS Contamination. Classified **INSUFFICIENT
 
 ## AFFECTED MARKETS
 
-- 3M CO (MMM): CIK 66740, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
+- [[3M CO (MMM)|3M CO (MMM)]]: CIK 66740, NYSE, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
 - Instruments: MMM, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Utah Files Lawsuit Against 3M Over PFAS Contamination. Classified **INSUFFICIENT
 
 - 2026-12-14T22:37:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-14T22:37:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · 3M CO (MMM) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[3M CO (MMM)]] · [[00 - Trading Opportunity Agent]]
