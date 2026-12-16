@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "thresholds": [
   {
    "id": "GL-T-1",
@@ -222,17 +222,17 @@
      "name": "No unexplained errors; at most 2 missed runs, each explained",
      "status": "not yet measurable",
      "value": {
-      "missed": 4,
+      "missed": 5,
       "errors": 0,
-      "unexplained": 4
+      "unexplained": 5
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
-      "4 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14",
+      "5 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15",
       "runs reporting an error: none",
-      "unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14 (explain with python -m tools.golive explain)"
+      "unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15 (explain with python -m tools.golive explain)"
      ],
      "preview_status": "failing"
     },
@@ -243,14 +243,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 0,
-      "last_age_days": 1
+      "last_age_days": 2
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
       "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-14T00:11:12Z: passed, 1 days old (max 7)",
+      "latest drill 2026-12-14T00:11:12Z: passed, 2 days old (max 7)",
       "weeks without a passed drill: 2026-W50"
      ],
      "preview_status": "failing"
@@ -376,17 +376,17 @@
      "name": "No unexplained errors; at most 2 missed runs, each explained",
      "status": "not yet measurable",
      "value": {
-      "missed": 1,
+      "missed": 2,
       "errors": 0,
-      "unexplained": 1
+      "unexplained": 2
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
       "Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):",
-      "10 trading days due since 2026-12-01; missed: 2026-12-01",
+      "11 trading days due since 2026-12-01; missed: 2026-12-01, 2026-12-15",
       "runs reporting an error: none",
-      "unexplained: 2026-12-01 (explain with python -m tools.golive explain)"
+      "unexplained: 2026-12-01, 2026-12-15 (explain with python -m tools.golive explain)"
      ],
      "preview_status": "failing"
     },
@@ -397,14 +397,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 1,
-      "last_age_days": 1
+      "last_age_days": 2
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
       "Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):",
       "1 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-14T00:11:12Z: passed, 1 days old (max 7)",
+      "latest drill 2026-12-14T00:11:12Z: passed, 2 days old (max 7)",
       "weeks without a passed drill: 2026-W49, 2026-W50"
      ],
      "preview_status": "failing"
@@ -464,13 +464,15 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
    ],
    "last_record": "2026-12-08"
   },
   "day-trader": {
    "missed_since_1_dec": [
-    "2026-12-01"
+    "2026-12-01",
+    "2026-12-15"
    ],
    "last_record": "2026-12-14"
   },
@@ -480,9 +482,9 @@
   }
  },
  "earliest_review": {
-  "if_first_trade_on": "2026-12-16",
-  "quarter_end": "2027-03-18",
-  "review_on": "2027-03-19"
+  "if_first_trade_on": "2026-12-17",
+  "quarter_end": "2027-03-19",
+  "review_on": "2027-03-22"
  },
  "rule": "The owner decides on real money after a full quarter of paper results. No agent switches to real money, opens or connects a real-money account, or changes a risk limit."
 }
