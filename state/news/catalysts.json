@@ -1,23 +1,7 @@
 {
- "generated": "2026-12-16T09:31:25+00:00",
+ "generated": "2026-12-16T21:25:28+00:00",
  "for_session": "2026-12-16",
  "upcoming": [
-  {
-   "at": "2026-12-16T15:00:00+00:00",
-   "at_ny": "2026-12-16T10:00:00-05:00",
-   "name": "Census of Fatal Occupational Injuries",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-16T15:00:00+00:00",
-   "at_ny": "2026-12-16T10:00:00-05:00",
-   "name": "Employer Costs for Employee Compensation",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
   {
    "at": "2026-12-17T13:30:00+00:00",
    "at_ny": "2026-12-17T08:30:00-05:00",
@@ -73,217 +57,17 @@
    "publisher": "U.S. Bureau of Economic Analysis",
    "note": "08:30 New York, before the open: GDP and PCE inflation can move rates and stocks",
    "major": true
+  },
+  {
+   "at": "2026-12-30T15:00:00+00:00",
+   "at_ny": "2026-12-30T10:00:00-05:00",
+   "name": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "scheduled release",
+   "major": false
   }
  ],
  "watch_news": [
-  {
-   "symbol": "META",
-   "event_id": "EV-20261214-META-enforcement-or-litigation-f839b7",
-   "headline": "UK CMA Orders Meta to Maintain WhatsApp Interoperability with Rival AI Agents",
-   "category": "enforcement or litigation",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T00:02:16+00:00"
-  },
-  {
-   "symbol": "AAPL",
-   "event_id": "EV-20261215-AAPL-technology-or-product-6703dd",
-   "headline": "Apple Launches Apple Intelligence in China with Alibaba Integration",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:31:31+00:00"
-  },
-  {
-   "symbol": "V",
-   "event_id": "EV-20261215-V-technology-or-product-327878",
-   "headline": "Dragonpass Launches Visa Padel Program in Asia-Pacific",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:31:32+00:00"
-  },
-  {
-   "symbol": "META",
-   "event_id": "EV-20261215-META-enforcement-or-litigation-68c88d",
-   "headline": "Meta Platforms Fined €275 Million by French Competition Authority",
-   "category": "enforcement or litigation",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:31:37+00:00"
-  },
-  {
-   "symbol": "INTC",
-   "event_id": "EV-20261215-INTC-technology-or-product-a33849",
-   "headline": "Intel Partners with Toray Engineering for Chip-Packaging Technology",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:32:17+00:00"
-  },
-  {
-   "symbol": "ORCL",
-   "event_id": "EV-20261215-ORCL-technology-or-product-7ebce3",
-   "headline": "Oracle Launches New Purchasing Model for AI and Cloud Portfolio",
-   "category": "technology or product",
-   "materiality": "HIGH",
-   "published_at": "2026-12-15T11:32:20+00:00"
-  },
-  {
-   "symbol": "UNH",
-   "event_id": "EV-20261215-UNH-regulatory-or-legal-update-46de0e",
-   "headline": "UnitedHealth Wins Dismissal of Federal Lawsuit Over Medicaid Premiums",
-   "category": "regulatory or legal update",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:32:33+00:00"
-  },
-  {
-   "symbol": "BA",
-   "event_id": "EV-20261215-BA-merger-or-acquisition-2f1cf6",
-   "headline": "Lesha Bank to Sell Five Boeing 777-300ER Aircraft",
-   "category": "merger or acquisition",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:32:46+00:00"
-  },
-  {
-   "symbol": "TSLA",
-   "event_id": "EV-20261215-TSLA-regulatory-or-legal-update-14722d",
-   "headline": "Tesla Assisted Driving Receives EU-Wide Approval",
-   "category": "regulatory or legal update",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T11:33:07+00:00"
-  },
-  {
-   "symbol": "MA",
-   "event_id": "EV-20261215-MA-technology-or-product-bea8f8",
-   "headline": "AppZen Expands Partnership with Mastercard to Provide AI-Powered Spend Intelligence",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T12:31:44+00:00"
-  },
-  {
-   "symbol": "AMD",
-   "event_id": "EV-20261215-AMD-analyst-action-687c27",
-   "headline": "Jefferies Maintains Buy Rating on AMD",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T12:31:48+00:00"
-  },
-  {
-   "symbol": "JPM",
-   "event_id": "EV-20261215-JPM-holdings-disclosure-481732",
-   "headline": "JPMorgan Chase Reports Change in Voting Rights in Irish Residential Properties REIT plc",
-   "category": "holdings disclosure",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T13:01:28+00:00"
-  },
-  {
-   "symbol": "ADBE",
-   "event_id": "EV-20261215-ADBE-analyst-action-e1f325",
-   "headline": "Phillip Securities Downgrades Adobe to Reduce",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T13:02:09+00:00"
-  },
-  {
-   "symbol": "MSFT",
-   "event_id": "EV-20261215-MSFT-technology-or-product-29cd92",
-   "headline": "Vensure Employer Solutions Announces Strategic Collaboration with Microsoft",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T14:31:29+00:00"
-  },
-  {
-   "symbol": "XOM",
-   "event_id": "EV-20261215-XOM-contract-award-33756b",
-   "headline": "SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited",
-   "category": "contract award",
-   "materiality": "MEDIUM",
-   "published_at": "2026-12-15T14:31:31+00:00"
-  },
-  {
-   "symbol": "PLTR",
-   "event_id": "EV-20261215-PLTR-technology-or-product-0feaee",
-   "headline": "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure",
-   "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T14:32:10+00:00"
-  },
-  {
-   "symbol": "COST",
-   "event_id": "EV-20261215-COST-analyst-action-8e77cd",
-   "headline": "Daiwa Securities Raises Costco Wholesale Price Target",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T16:02:15+00:00"
-  },
-  {
-   "symbol": "COST",
-   "event_id": "EV-20261215-COST-technology-or-product-b3e289",
-   "headline": "Japanese Haircare Brand &honey Launches New Product Set at Costco",
-   "category": "technology or product",
-   "materiality": "MEDIUM",
-   "published_at": "2026-12-15T16:02:15+00:00"
-  },
-  {
-   "symbol": "LLY",
-   "event_id": "EV-20261215-LLY-enforcement-or-litigation-dd640d",
-   "headline": "Tampa General Hospital Amends Lawsuit Against Eli Lilly Over 340B Discounts",
-   "category": "enforcement or litigation",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T16:02:29+00:00"
-  },
-  {
-   "symbol": "DIS",
-   "event_id": "EV-20261215-DIS-analyst-action-4c5262",
-   "headline": "BofA Securities Raises Price Target on The Walt Disney Company",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T16:03:12+00:00"
-  },
-  {
-   "symbol": "UNH",
-   "event_id": "EV-20261215-UNH-enforcement-or-litigation-b6974d",
-   "headline": "Federal Judge Dismisses Medicare-Fraud Lawsuit Against UnitedHealth Group",
-   "category": "enforcement or litigation",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T19:01:40+00:00"
-  },
-  {
-   "symbol": "AAPL",
-   "event_id": "EV-20261215-AAPL-regulatory-or-legal-update-a6f336",
-   "headline": "UK Regulator Finds Apple Effectively Executing App Store Commitments",
-   "category": "regulatory or legal update",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T19:01:45+00:00"
-  },
-  {
-   "symbol": "LLY",
-   "event_id": "EV-20261215-LLY-analyst-action-9d168f",
-   "headline": "Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T19:02:15+00:00"
-  },
-  {
-   "symbol": "JPM",
-   "event_id": "EV-20261215-JPM-disclosure-db5496",
-   "headline": "JPMORGAN CHASE & CO: 8-K Item 8.01 other events",
-   "category": "disclosure",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T21:15:31+00:00"
-  },
-  {
-   "symbol": "INTC",
-   "event_id": "EV-20261215-INTC-law-firm-solicitation-4b3150",
-   "headline": "Intel Faces Expanded Securities Class Action Lawsuit",
-   "category": "law-firm solicitation",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T21:31:33+00:00"
-  },
-  {
-   "symbol": "JPM",
-   "event_id": "EV-20261215-JPM-capital-return-8da3c5",
-   "headline": "JPMorgan Chase Declares Preferred Stock Dividends",
-   "category": "capital return",
-   "materiality": "LOW",
-   "published_at": "2026-12-15T21:31:34+00:00"
-  },
   {
    "symbol": "WMT",
    "event_id": "EV-20261215-WMT-regulatory-or-legal-update-175a45",
@@ -307,6 +91,230 @@
    "category": "merger or acquisition",
    "materiality": "MEDIUM",
    "published_at": "2026-12-16T03:02:27+00:00"
+  },
+  {
+   "symbol": "UNH",
+   "event_id": "EV-20261216-UNH-results-50eaa1",
+   "headline": "UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance",
+   "category": "results",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:31:24+00:00"
+  },
+  {
+   "symbol": "AMZN",
+   "event_id": "EV-20261216-AMZN-technology-or-product-a94a9f",
+   "headline": "Amazon signs contract with Relativity Space for 70+ satellite launches",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:31:24+00:00"
+  },
+  {
+   "symbol": "BAC",
+   "event_id": "EV-20261216-hf44dac-third-party-forecast-503760",
+   "headline": "Bank of America Raises Estimates for Oracle",
+   "category": "third-party forecast",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:31:42+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261216-ORCL-restructuring-06d0e0",
+   "headline": "Oracle Releases VirtualBox Security Update Amid Reported Layoffs",
+   "category": "restructuring",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:31:54+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261216-NVDA-regulatory-or-legal-update-c1d909",
+   "headline": "EU Court Annuls Commission Review of NVIDIA's Run:ai Acquisition",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:32:03+00:00"
+  },
+  {
+   "symbol": "CAT",
+   "event_id": "EV-20261216-CAT-analyst-action-b5a625",
+   "headline": "Barclays Upgrades Caterpillar to Overweight",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:32:20+00:00"
+  },
+  {
+   "symbol": "ADBE",
+   "event_id": "EV-20261216-ADBE-analyst-action-3dee0e",
+   "headline": "KeyBanc Upgrades Adobe to Sector Weight",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:32:20+00:00"
+  },
+  {
+   "symbol": "CRM",
+   "event_id": "EV-20261216-CRM-analyst-action-bc5bf1",
+   "headline": "KeyBanc Downgrades Salesforce to Underweight",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:32:29+00:00"
+  },
+  {
+   "symbol": "META",
+   "event_id": "EV-20261216-META-technology-or-product-c49e73",
+   "headline": "Meta Platforms Launches Muse AI in India",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:32:35+00:00"
+  },
+  {
+   "symbol": "MSFT",
+   "event_id": "EV-20261216-MSFT-technology-or-product-e2e128",
+   "headline": "Oracle Leases AI Chips Previously Used by Microsoft at a Premium",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T11:32:35+00:00"
+  },
+  {
+   "symbol": "INTC",
+   "event_id": "EV-20261216-INTC-analyst-action-c65f19",
+   "headline": "Cantor Fitzgerald Lowers Intel Price Target to $60.00",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-16T12:31:35+00:00"
+  },
+  {
+   "symbol": "QCOM",
+   "event_id": "EV-20261216-QCOM-deal-update-3a5032",
+   "headline": "Qualcomm Completes Acquisition of aiMotive",
+   "category": "deal update",
+   "materiality": "pending",
+   "published_at": "2026-12-16T12:31:46+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261216-DIS-technology-or-product-8cf086",
+   "headline": "Hong Kong Disneyland Resort Launches New Pass for Hong Kong Sevens",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T12:31:48+00:00"
+  },
+  {
+   "symbol": "PLTR",
+   "event_id": "EV-20261216-PLTR-analyst-action-3d9891",
+   "headline": "Mizuho Adjusts Palantir Price Target to $230",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-16T12:32:01+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261216-DIS-regulatory-or-legal-update-0dac8c",
+   "headline": "Disney+ Subject to New UK Content and Accessibility Regulations",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-16T13:02:10+00:00"
+  },
+  {
+   "symbol": "LLY",
+   "event_id": "EV-20261216-LLY-regulatory-or-legal-update-22ee2e",
+   "headline": "Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:31:34+00:00"
+  },
+  {
+   "symbol": "MU",
+   "event_id": "EV-20261216-MU-technology-or-product-a94a30",
+   "headline": "Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:31:36+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261216-ORCL-technology-or-product-75a4e0",
+   "headline": "Oracle Collaborates with ObvioHealth for Clinical Trial Solutions",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:31:45+00:00"
+  },
+  {
+   "symbol": "BAC",
+   "event_id": "EV-20261216-BAC-technology-or-product-7d43ab",
+   "headline": "Bank of America Announces New Rewards Partnership with Shell",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:31:46+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261216-NVDA-technology-or-product-1e1fc5",
+   "headline": "NVIDIA and HERE Technologies Collaborate on Automotive AI Stack",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:31:53+00:00"
+  },
+  {
+   "symbol": "BA",
+   "event_id": "EV-20261216-BA-analyst-action-e31650",
+   "headline": "Morgan Stanley Adjusts Boeing Price Target to $185",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:32:03+00:00"
+  },
+  {
+   "symbol": "ADBE",
+   "event_id": "EV-20261216-ADBE-technology-or-product-59e658",
+   "headline": "Adobe Launches New Tools for Personal AI Agent Engagement",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T14:32:30+00:00"
+  },
+  {
+   "symbol": "WMT",
+   "event_id": "EV-20261216-WMT-technology-or-product-60a27f",
+   "headline": "Wet Brush and Goody Launch Limited-Edition Hair Collection Exclusively at Walmart",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T19:01:38+00:00"
+  },
+  {
+   "symbol": "V",
+   "event_id": "EV-20261216-V-technology-or-product-07bf93",
+   "headline": "Bitget Wallet and Reap Partner to Launch USD-Denominated Visa Credit Card",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T19:01:49+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261216-ORCL-regulatory-or-legal-update-66b1e8",
+   "headline": "Oracle to Refund $13.3 Billion in Customer Prepayments Following Regulatory Changes",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-16T19:01:51+00:00"
+  },
+  {
+   "symbol": "UBER",
+   "event_id": "EV-20261216-UBER-technology-or-product-488efe",
+   "headline": "Rivian Achieves Second Milestone in Autonomous Vehicle Partnership with Uber",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-16T19:02:01+00:00"
+  },
+  {
+   "symbol": "TSLA",
+   "event_id": "EV-20261216-TSLA-regulatory-or-legal-update-9801d3",
+   "headline": "Tesla Applies for California Permit to Test Driverless Vehicles",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-16T19:02:27+00:00"
+  },
+  {
+   "symbol": "UNH",
+   "event_id": "EV-20261216-UNH-capital-return-37862b",
+   "headline": "UnitedHealth Group Announces $5 Billion Share Repurchase Plan for 2027",
+   "category": "capital return",
+   "materiality": "pending",
+   "published_at": "2026-12-16T20:01:42+00:00"
   }
  ],
  "company_dates": [
@@ -340,6 +348,17 @@
    "headline": "Conagra Brands to Release Fiscal 2027 Second Quarter Earnings on January 6, 2027",
    "url": "https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027",
    "published_at": "2026-12-04T19:01:57+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-06",
+   "symbol": "UNF",
+   "name": "UNIFIRST CORP",
+   "event_id": "EV-20261216-UNF-earnings-date-afbb3e",
+   "headline": "UniFirst Corporation to Report First Quarter Fiscal 2027 Results on January 6, 2027",
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html",
+   "published_at": "2026-12-16T14:32:22+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   },

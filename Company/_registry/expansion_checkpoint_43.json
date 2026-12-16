@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-16T09:31:25+00:00",
+ "updated": "2026-12-16T21:25:28+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 211,
-   "newest": "2026-12-16T09:02:44+00:00",
-   "checked": "2026-12-16T09:31:25+00:00"
+   "items": 1102,
+   "newest": "2026-12-16T21:03:20+00:00",
+   "checked": "2026-12-16T21:25:28+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-16T09:31:25+00:00"
+   "checked": "2026-12-16T21:25:28+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 0,
-   "newest": null,
-   "checked": "2026-12-16T09:31:25+00:00"
+   "items": 100,
+   "newest": "2026-12-16T21:24:54+00:00",
+   "checked": "2026-12-16T21:25:28+00:00"
   }
  },
- "last_refresh": "2026-12-16T09:31:25+00:00",
+ "last_refresh": "2026-12-16T21:25:28+00:00",
  "totals": {
-  "processed": 15104,
-  "no_event_type": 6888,
-  "new_events": 7291,
-  "linked_follow_ups": 386,
-  "duplicates_removed": 66,
+  "processed": 16306,
+  "no_event_type": 7385,
+  "new_events": 7969,
+  "linked_follow_ups": 409,
+  "duplicates_removed": 70,
   "already_known": 473,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 7411,
- "material_events": 135,
+ "events_stored": 8089,
+ "material_events": 148,
  "materiality_counts": {
-  "HIGH": 28,
-  "MEDIUM": 107,
-  "LOW": 7276,
+  "HIGH": 33,
+  "MEDIUM": 115,
+  "LOW": 7941,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261216-STM-merger-or-acquisition-589010",
- "assessments": 412,
- "outcomes": 654,
+ "latest_material_event": "EV-20261216-TTC-results-03755b",
+ "assessments": 436,
+ "outcomes": 712,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

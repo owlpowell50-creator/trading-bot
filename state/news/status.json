@@ -1,33 +1,33 @@
 {
  "probe": {
-  "checked_at": "2026-12-16T09:31:25+00:00",
+  "checked_at": "2026-12-16T21:25:28+00:00",
   "alpaca_news": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-16T09:02:44+00:00",
-   "seconds": 0.4
+   "newest": "2026-12-16T21:03:20+00:00",
+   "seconds": 0.1
   },
   "alpaca_bars": {
    "ok": true,
-   "items": 7,
-   "newest": "2026-12-15",
-   "seconds": 0.2
+   "items": 8,
+   "newest": "2026-12-16",
+   "seconds": 0.0
   },
   "fed_press": {
    "ok": true,
    "items": 20,
    "newest": "2026-12-11T16:00:00+00:00",
-   "seconds": 0.1
+   "seconds": 0.0
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-15T22:30:54+00:00",
-   "seconds": 1.0
+   "newest": "2026-12-16T21:24:54+00:00",
+   "seconds": 0.0
   },
   "sec_tickers": {
    "ok": true,
-   "items": 10348,
+   "items": 10344,
    "newest": "",
    "seconds": 0.1
   },
@@ -35,13 +35,13 @@
    "ok": true,
    "items": 313,
    "newest": "2026-12-30T15:00:00+00:00",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   "bea_calendar": {
    "ok": true,
    "items": 121,
    "newest": "2027-12-22T13:30:00+00:00",
-   "seconds": 0.2
+   "seconds": 0.1
   },
   "fomc_calendar": {
    "ok": true,
@@ -50,44 +50,44 @@
    "seconds": 0.1
   }
  },
- "last_scan_until": "2026-12-16T09:31:25+00:00",
+ "last_scan_until": "2026-12-16T21:25:28+00:00",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 211,
-   "newest": "2026-12-16T09:02:44+00:00",
-   "checked": "2026-12-16T09:31:25+00:00"
+   "items": 1102,
+   "newest": "2026-12-16T21:03:20+00:00",
+   "checked": "2026-12-16T21:25:28+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-16T09:31:25+00:00"
+   "checked": "2026-12-16T21:25:28+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 0,
-   "newest": null,
-   "checked": "2026-12-16T09:31:25+00:00"
+   "items": 100,
+   "newest": "2026-12-16T21:24:54+00:00",
+   "checked": "2026-12-16T21:25:28+00:00"
   }
  },
  "last_stats": {
-  "processed": 211,
-  "no_event_type": 125,
-  "new_events": 85,
-  "linked_follow_ups": 0,
-  "duplicates_removed": 1,
+  "processed": 1202,
+  "no_event_type": 497,
+  "new_events": 678,
+  "linked_follow_ups": 23,
+  "duplicates_removed": 4,
   "already_known": 0,
   "pruned": 0
  },
  "totals": {
-  "processed": 15104,
-  "no_event_type": 6888,
-  "new_events": 7291,
-  "linked_follow_ups": 386,
-  "duplicates_removed": 66,
+  "processed": 16306,
+  "no_event_type": 7385,
+  "new_events": 7969,
+  "linked_follow_ups": 409,
+  "duplicates_removed": 70,
   "already_known": 473,
   "pruned": 0
  },
- "last_refresh": "2026-12-16T09:31:25+00:00"
+ "last_refresh": "2026-12-16T21:25:28+00:00"
 }

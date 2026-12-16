@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-16 [[EV-20261216-UNH-results-50eaa1|UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-07 [[EV-20261207-UNH-enforcement-or-litigation-0dfc83|Washington Supreme Court Allows Lawsuit Against Optum Care to Proceed]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

@@ -10,12 +10,10 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-16 09:31 UTC (04:31 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-16 21:25 UTC (16:25 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
-| 2026-12-16 10:00 | Census of Fatal Occupational Injuries | U.S. Bureau of Labor Statistics | scheduled release |
-| 2026-12-16 10:00 | Employer Costs for Employee Compensation | U.S. Bureau of Labor Statistics | scheduled release |
 | 2026-12-17 08:30 | U.S. Import and Export Price Indexes | U.S. Bureau of Labor Statistics | scheduled release |
 | 2026-12-18 08:30 | U.S. International Transactions and Investment Position, 3rd Quarter 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2026-12-18 10:00 | Work Experience of the Population (Annual) | U.S. Bureau of Labor Statistics | scheduled release |
@@ -23,46 +21,50 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-16 09
 | 2026-12-18 10:00 | Experimental Quarterly Consumer Spending by State | U.S. Bureau of Economic Analysis | scheduled release |
 | 2026-12-23 08:30 | GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 | U.S. Bureau of Economic Analysis | 08:30 New York, before the open: GDP and PCE inflation can move rates and stocks |
 | 2026-12-23 08:30 | Personal Income and Outlays, November 2026 | U.S. Bureau of Economic Analysis | 08:30 New York, before the open: GDP and PCE inflation can move rates and stocks |
+| 2026-12-30 10:00 | Metropolitan Area Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
 
 ## News today on symbols the bots trade
 
-- META: UK CMA Orders Meta to Maintain WhatsApp Interoperability with Rival AI Agents (LOW)
-- AAPL: Apple Launches Apple Intelligence in China with Alibaba Integration (LOW)
-- V: Dragonpass Launches Visa Padel Program in Asia-Pacific (LOW)
-- META: Meta Platforms Fined €275 Million by French Competition Authority (LOW)
-- INTC: Intel Partners with Toray Engineering for Chip-Packaging Technology (LOW)
-- ORCL: [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (HIGH)
-- UNH: UnitedHealth Wins Dismissal of Federal Lawsuit Over Medicaid Premiums (LOW)
-- BA: Lesha Bank to Sell Five Boeing 777-300ER Aircraft (LOW)
-- TSLA: Tesla Assisted Driving Receives EU-Wide Approval (LOW)
-- MA: AppZen Expands Partnership with Mastercard to Provide AI-Powered Spend Intelligence (LOW)
-- AMD: Jefferies Maintains Buy Rating on AMD (LOW)
-- JPM: JPMorgan Chase Reports Change in Voting Rights in Irish Residential Properties REIT plc (LOW)
-- ADBE: Phillip Securities Downgrades Adobe to Reduce (LOW)
-- MSFT: Vensure Employer Solutions Announces Strategic Collaboration with Microsoft (LOW)
-- XOM: [[EV-20261215-XOM-contract-award-33756b|SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited]] (MEDIUM)
-- PLTR: Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infrastructure (LOW)
-- COST: Daiwa Securities Raises Costco Wholesale Price Target (LOW)
-- COST: [[EV-20261215-COST-technology-or-product-b3e289|Japanese Haircare Brand &honey Launches New Product Set at Costco]] (MEDIUM)
-- LLY: Tampa General Hospital Amends Lawsuit Against Eli Lilly Over 340B Discounts (LOW)
-- DIS: BofA Securities Raises Price Target on The Walt Disney Company (LOW)
-- UNH: Federal Judge Dismisses Medicare-Fraud Lawsuit Against UnitedHealth Group (LOW)
-- AAPL: UK Regulator Finds Apple Effectively Executing App Store Commitments (LOW)
-- LLY: Morgan Stanley Adjusts Price Target on Eli Lilly to $1,795 From $1,596 (LOW)
-- JPM: JPMORGAN CHASE & CO: 8-K Item 8.01 other events (LOW)
-- INTC: Intel Faces Expanded Securities Class Action Lawsuit (LOW)
-- JPM: JPMorgan Chase Declares Preferred Stock Dividends (LOW)
 - WMT: Walmart's Myntra Secures Court Relief in India Foreign Investment Case (LOW)
 - QCOM: Sabi Collaborates with Qualcomm Technologies on Brain-Computer Interface Wearable (LOW)
 - ADBE: [[EV-20261215-ADBE-merger-or-acquisition-9c8d0d|Narayen Family Trust Files to Sell Adobe Shares]] (MEDIUM)
+- UNH: [[EV-20261216-UNH-results-50eaa1|UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance]] (pending)
+- AMZN: Amazon signs contract with Relativity Space for 70+ satellite launches (pending)
+- BAC: Bank of America Raises Estimates for Oracle (pending)
+- ORCL: Oracle Releases VirtualBox Security Update Amid Reported Layoffs (pending)
+- NVDA: EU Court Annuls Commission Review of NVIDIA's Run:ai Acquisition (pending)
+- CAT: Barclays Upgrades Caterpillar to Overweight (pending)
+- ADBE: KeyBanc Upgrades Adobe to Sector Weight (pending)
+- CRM: KeyBanc Downgrades Salesforce to Underweight (pending)
+- META: Meta Platforms Launches Muse AI in India (pending)
+- MSFT: Oracle Leases AI Chips Previously Used by Microsoft at a Premium (pending)
+- INTC: Cantor Fitzgerald Lowers Intel Price Target to $60.00 (pending)
+- QCOM: Qualcomm Completes Acquisition of aiMotive (pending)
+- DIS: Hong Kong Disneyland Resort Launches New Pass for Hong Kong Sevens (pending)
+- PLTR: Mizuho Adjusts Palantir Price Target to $230 (pending)
+- DIS: Disney+ Subject to New UK Content and Accessibility Regulations (pending)
+- LLY: Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo (pending)
+- MU: Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment (pending)
+- ORCL: Oracle Collaborates with ObvioHealth for Clinical Trial Solutions (pending)
+- BAC: Bank of America Announces New Rewards Partnership with Shell (pending)
+- NVDA: NVIDIA and HERE Technologies Collaborate on Automotive AI Stack (pending)
+- BA: Morgan Stanley Adjusts Boeing Price Target to $185 (pending)
+- ADBE: Adobe Launches New Tools for Personal AI Agent Engagement (pending)
+- WMT: Wet Brush and Goody Launch Limited-Edition Hair Collection Exclusively at Walmart (pending)
+- V: Bitget Wallet and Reap Partner to Launch USD-Denominated Visa Credit Card (pending)
+- ORCL: Oracle to Refund $13.3 Billion in Customer Prepayments Following Regulatory Changes (pending)
+- UBER: Rivian Achieves Second Milestone in Autonomous Vehicle Partnership with Uber (pending)
+- TSLA: Tesla Applies for California Permit to Test Driverless Vehicles (pending)
+- UNH: UnitedHealth Group Announces $5 Billion Share Repurchase Plan for 2027 (pending)
 
-## Results dates announced by companies (8)
+## Results dates announced by companies (9)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
 - 2026-12-17: Yuanbao Inc. (YB), [announcement](https://quantisnow.com/insight/yuanbao-inc-to-announce-third-quarter-2026-financial-results-on-6823287) published 2026-12-11
 - 2027-01-05: ANGIODYNAMICS INC (ANGO), [announcement](https://www.businesswire.com/newsroom) published 2026-12-14
 - 2027-01-06: CONAGRA BRANDS INC. (CAG), [announcement](https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027) published 2026-12-04
+- 2027-01-06: UNIFIRST CORP (UNF), [announcement](https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html) published 2026-12-16
 - 2027-01-07: Lamb Weston Holdings, Inc. (LW), [announcement](https://www.businesswire.com/newsroom/subject/earnings) published 2026-12-10
 - 2027-01-19: HORTON D R INC /DE/ (DHI), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14
 - 2027-01-19: Forestar Group Inc. (FOR), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14

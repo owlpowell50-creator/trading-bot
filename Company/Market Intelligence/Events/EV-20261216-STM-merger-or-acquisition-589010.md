@@ -39,7 +39,7 @@ STMicroelectronics Expands AWS Partnership and Acquires Almae Technologies. Clas
 
 ## AFFECTED MARKETS
 
-- STMicroelectronics N.V. (STM): CIK 932787, NYSE, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[STMicroelectronics N.V. (STM)|STMicroelectronics N.V. (STM)]]: CIK 932787, NYSE, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: STM, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ STMicroelectronics Expands AWS Partnership and Acquires Almae Technologies. Clas
 
 - 2026-12-16T09:31:25+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T09:31:25+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · STMicroelectronics N.V. (STM) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[STMicroelectronics N.V. (STM)]] · [[00 - Trading Opportunity Agent]]
