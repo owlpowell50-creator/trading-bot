@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T01:21:11Z",
+ "generated": "2026-12-16T16:05:45Z",
  "cycle": {
-  "started": "2026-12-16T01:20:44Z",
-  "finished": "2026-12-16T01:21:11Z",
-  "tested": 2,
-  "killed": 2,
+  "started": "2026-12-16T16:05:34Z",
+  "finished": "2026-12-16T16:05:45Z",
+  "tested": 1,
+  "killed": 1,
   "patched": 0,
   "survivors": 0,
   "skipped": 0,
@@ -38,14 +38,14 @@
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "2 post-mortems this cycle"
+   "detail": "1 post-mortems this cycle"
   },
   {
    "id": "memory",
    "name": "Memory",
    "role": "every experiment ever run",
    "online": true,
-   "detail": "log chain intact, 81 records"
+   "detail": "log chain intact, 83 records"
   },
   {
    "id": "risk",
@@ -58,9 +58,9 @@
  "online": 6,
  "of": 6,
  "current": {
-  "experiment": "Equity timing on the VIX term structure v1",
+  "experiment": "Credit leads stocks (HYG vs IEF) v1",
   "stage": "cycle finished",
-  "next": "ibs"
+  "next": "credit_lead"
  },
  "accounts": {
   "long-term": [
@@ -912,6 +912,15 @@
     "verdict": "rejected",
     "patches": [],
     "protocol_id": "8d16be2a3437c6ec"
+   },
+   {
+    "id": "loop:credit_lead@v1",
+    "family": "loop:credit_lead",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "0c9a71322b4d10f3"
    }
   ],
   "edges": [
@@ -954,9 +963,9 @@
   ]
  },
  "memory": {
-  "rows": 348,
+  "rows": 351,
   "by_status": {
-   "dead": 197,
+   "dead": 200,
    "idea": 62,
    "inconclusive": 59,
    "lesson": 10,
@@ -964,20 +973,20 @@
    "testing": 18
   },
   "loop": {
-   "dead": 32,
+   "dead": 33,
    "inconclusive": 4
   },
   "failures": 258,
-  "postmortems": 31,
+  "postmortems": 32,
   "problems": []
  },
  "trials": {
   "global": {
-   "total": 247551,
-   "research_index": 246063,
-   "evidence_registry": 1488,
+   "total": 247568,
+   "research_index": 246071,
+   "evidence_registry": 1497,
    "by_unit": {
-    "variant": 2465,
+    "variant": 2473,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1045,6 +1054,25 @@
     "bench_sharpe": 0.537532651508173,
     "params": "lookback_months=48,top_k=4",
     "reason": "worst_fall_limit: worst fall > limit (value -0.38323051037700495, threshold -0.25)"
+   },
+   {
+    "family": "loop:credit_lead",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 9,
+    "dsr_family": 0.642423191348046,
+    "trials_global": 247560,
+    "dsr_global": 0.0034838886386348022,
+    "pbo": 0.5238095238095238,
+    "surface": "sharp peak",
+    "holdout_sharpe": 0.5573644617445188,
+    "holdout_bench_sharpe": 1.1268686345391261,
+    "sharpe": 0.4430421151346971,
+    "cagr": 0.054262574815420406,
+    "worst_fall": -0.3217706383809502,
+    "bench_sharpe": 0.53753276504412,
+    "params": "lookback_days=126,off_asset=1",
+    "reason": "dsr_family_min: deflated Sharpe at 9 family trial(s) >= threshold (value 0.642423191348046, threshold 0.95); dsr_global_min: deflated Sharpe at 247560 global trial(s) >= threshold (value 0.0034838886386348022, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.09449064990942285, threshold 0.1)"
    },
    {
     "family": "loop:donchian",
@@ -1507,11 +1535,11 @@
  "rule": "research only: the loop proposes; nothing here trades or changes a bot",
  "hunt": {
   "counts": {
-   "sources_checked": 18,
-   "ideas_found": 62,
+   "sources_checked": 19,
+   "ideas_found": 125,
    "catalogued": 60,
    "shortlisted": 20,
-   "tested": 22,
+   "tested": 23,
    "survivors": 0,
    "promoted": 0,
    "by_family_grade": {
@@ -1576,7 +1604,7 @@
      "D": 0
     }
    },
-   "arxiv_seen": 0
+   "arxiv_seen": 200
   },
   "table": [
    {
@@ -2209,7 +2237,7 @@
     "family": "other",
     "grade": "C",
     "account": "long-term",
-    "stage": "coded, queued",
+    "stage": "tested: dead (v1)",
     "rank": null,
     "score": 11,
     "module": "credit_lead",
@@ -2363,8 +2391,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-16T01:26:57Z",
-  "tries": 247572,
+  "generated": "2026-12-16T16:09:26Z",
+  "tries": 247589,
   "verdicts": {
    "loop:bll_ma": {
     "version": 1,
@@ -2382,8 +2410,8 @@
     "passed": false
    },
    "loop:credit_lead": {
-    "version": null,
-    "verdict": "not tested by the pipeline yet",
+    "version": 1,
+    "verdict": "looks like noise",
     "passed": false
    },
    "loop:donchian": {
@@ -2403,7 +2431,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247572 tries",
+    "verdict": "not significant after 247589 tries",
     "passed": false
    },
    "loop:industry_lead": {

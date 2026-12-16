@@ -1145,6 +1145,19 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol 8d16be2a3437c6ec: CAGR 6.2%, worst fall -33.6%, Sharpe 0.46 vs SPY 0.54; deflated Sharpe (global count) 0.004; grid 12 per version",
    "updated": "2026-12-16",
    "variants": 12
+  },
+  {
+   "id": "H-091",
+   "idea": "Research loop: Credit leads stocks (HYG vs IEF) (GZ2012-CREDIT-LEAD)",
+   "key": "credit gz2012 hyg ief lead leads loop research stocks vs",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-16",
+   "status": "dead",
+   "why": "v1 rejected: dsr_family_min: deflated Sharpe at 9 family trial(s) >= threshold (value 0.642423191348046, threshold 0.95); dsr_global_min: deflated Sharpe at 247560 global trial(s) >= threshold (value 0.0034838886386348022, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.09449064990942285, threshold 0.1)",
+   "evidence": "2007-07-03 to 2025-11-28, protocol 0c9a71322b4d10f3: CAGR 5.4%, worst fall -32.2%, Sharpe 0.44 vs SPY 0.54; deflated Sharpe (global count) 0.003; grid 8 per version",
+   "updated": "2026-12-16",
+   "variants": 8
   }
  ]
 }
