@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [volatility, options, research-only]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Implied volatility surface (SPY, QQQ)
@@ -10,12 +10,12 @@ updated: 2026-12-15
 > [!info] Context only, research only
 > Built every weekday after the close from the free Alpaca indicative options feed (delayed 15 minutes, quotes modified), by inverting Black-Scholes on out-of-the-money mid prices. It trades nothing and no bot reads it. Code: `tools/volsurface` (PLAYBOOK section 45). Part B findings: [[Volatility Premium Findings]].
 
-## Latest: 2026-12-15
+## Latest: 2026-12-16
 
 | | Spot | ATM vol 30d | ATM vol 1y | Put skew 30d (90% minus ATM) | Term slope (1y minus 30d) | Expiries | Contracts used | Matches Alpaca's own IV (median gap) |
 |---|---|---|---|---|---|---|---|---|
-| SPY | 695.42 | 21.1% | 20.9% | +9.2 pts | -0.1 pts | 26 | 3230 of 8394 | +0.73 pts |
-| QQQ | 632.61 | 28.8% | 26.3% | +7.8 pts | -2.6 pts | 24 | 2651 of 6954 | +0.44 pts |
+| SPY | 689.42 | 22.3% | 20.8% | +7.9 pts | -1.4 pts | 25 | 3079 of 8304 | +2.02 pts |
+| QQQ | 627.07 | 29.0% | 26.2% | +7.3 pts | -2.9 pts | 23 | 2553 of 6860 | +2.58 pts |
 
 Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%20Surface.html)
 
@@ -43,10 +43,12 @@ Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%2
 | 2026-12-11 | SPY | 19.8% | 19.9% | +8.5 pts | +0.1 pts |
 | 2026-12-15 | QQQ | 28.8% | 26.3% | +7.8 pts | -2.6 pts |
 | 2026-12-15 | SPY | 21.1% | 20.9% | +9.2 pts | -0.1 pts |
+| 2026-12-16 | QQQ | 29.0% | 26.2% | +7.3 pts | -2.9 pts |
+| 2026-12-16 | SPY | 22.3% | 20.8% | +7.9 pts | -1.4 pts |
 
 ## Options level of the paper accounts
 
-Checked 2026-12-15T15:32:35Z (read only, GET /v2/account; only the options fields are kept).
+Checked 2026-12-16T09:33:26Z (read only, GET /v2/account; only the options fields are kept).
 
 | Account | Approved level | Trading level | Meaning |
 |---|---|---|---|
