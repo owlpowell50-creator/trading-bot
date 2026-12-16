@@ -73,6 +73,12 @@ How a version moves: frozen spec → evidence pipeline → gate (beats the live 
 |---|---|---|---|---|---|---|---|---|
 | v1 | rejected | 2026-12-14 | `75e86ac904` | rejected | 0.34 | – | – | evidence pipeline rejected it (loop:high52@v1:cc2a01a8b95e6e24): dsr_family_min: deflated Sharpe at 16 family trial(s) >= threshold (value 0.6987055920840821, threshold 0.95); dsr_global_min: deflated |
 
+## ibs
+
+| ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
+|---|---|---|---|---|---|---|---|---|
+| v1 | rejected | 2026-12-16 | `ead260e5d4` | rejected | 0.81 | – | – | evidence pipeline rejected it (loop:ibs@v1:e5c78559095a84e4): dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.9414760485685567, threshold 0.95); dsr_global_min: deflated Sh |
+
 ## industry-lead
 
 | ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
@@ -167,6 +173,12 @@ How a version moves: frozen spec → evidence pipeline → gate (beats the live 
 | ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
 |---|---|---|---|---|---|---|---|---|
 | v1 | rejected | 2026-12-16 | `5dc4555359` | rejected | 0.57 | – | – | evidence pipeline rejected it (loop:vix_reversal@v1:08c549b8c919301d): worst_fall_limit: worst fall > limit (value -0.2659879436153889, threshold -0.25) |
+
+## vix-ts
+
+| ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
+|---|---|---|---|---|---|---|---|---|
+| v1 | rejected | 2026-12-16 | `a31f88302c` | rejected | 0.96 | – | – | evidence pipeline rejected it (loop:vix_ts@v1:8d16be2a3437c6ec): dsr_family_min: deflated Sharpe at 13 family trial(s) >= threshold (value 0.6011084463128913, threshold 0.95); dsr_global_min: deflated |
 
 ## volmanaged
 
