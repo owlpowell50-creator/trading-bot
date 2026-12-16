@@ -2,7 +2,7 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-15 Dec 2026"
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-16 Dec 2026"
 tags:
   - evergreen
 ---
@@ -43,6 +43,16 @@ Delays of 1-2 hours are now normal around the US open. Source: GitHub Actions ru
 - Vol surface (21:30), risk scorecard (21:50), market regime (22:30) and go-live check (22:40) for 14 Dec all ran between 15:32 and 16:13 UTC on 15 Dec, 17-18 hours late.
 
 Extra cron lines do not help when the scheduler itself is that far behind: all of them were for the same day. The cause is not confirmed. The workflow files parse and all 58 workflows are `active`, so the repository did not switch them off. Source: `gh api repos/.../actions/runs` and `.../workflows/<file>/runs`, read 15 Dec 2026 21:45-22:00 UTC.
+
+**Late runs land outside their windows, 16 Dec 2026.** The weekday crons for 15 Dec did run eventually, but between 05:01 and 10:12 UTC on 16 Dec, 11 to 18 hours late:
+- The day trader's morning jobs ran at 00:01-01:48 New York, its close jobs at 03:04-03:57, and the daily run at 03:56 and 03:59. Each one found itself outside its trading window and ended **green** without trading.
+- The crons for 16 Dec were about 9 hours late. The four morning triggers that had arrived by 21:40 UTC started between 20:17 and 21:38 UTC, after the US close. Each exited with "not this trigger's hour".
+
+So 15 and 16 Dec were both missed days, and the Actions list shows only green day-trader runs for them.
+
+**A late check reads the wrong day.** The 15 Dec Heartbeat (cron 23:20 UTC) ran at 10:12 UTC on 16 Dec. It took *16 Dec* in New York as its date, and at 05:12 New York nothing for that day could have run yet. It reported the desk note as missing, even though the 15 Dec note had been committed at 22:08 UTC, while it never checked 15 Dec at all (Issue #98). A watchdog must check the day it was scheduled for, not the day it happens to start.
+
+Source: `gh api repos/.../actions/runs` and job steps for runs 49723006685, 49758408248, 49895070940 and 49772288271, read 16 Dec 2026 21:40-22:00 UTC.
 
 ## Why it matters
 

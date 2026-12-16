@@ -1158,6 +1158,19 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol 0c9a71322b4d10f3: CAGR 5.4%, worst fall -32.2%, Sharpe 0.44 vs SPY 0.54; deflated Sharpe (global count) 0.003; grid 8 per version",
    "updated": "2026-12-16",
    "variants": 8
+  },
+  {
+   "id": "H-092",
+   "idea": "Monthly confirmation filter for CORE: do not open a new position in an asset whose last 1-month return is negative at the month-end, even if its 3/6/12-month score beats T-bills; held assets unaffected",
+   "key": "1 12 3 6 an asset assets at beats bills confirmation core do end even filter for held if in is its last month monthly negative new not open position return score t unaffected whose",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-16",
+   "status": "dead",
+   "why": "Failed 5 of 7 pre-registered kill tests (desk 16 Dec 2026): K0 duplicate - it changed CORE's targets at only 12 of 355 month-ends (3.4%); only 13 of 150 new entries had a negative last month, because the 3/6/12-month score already filters them; K1 second half below CORE; K2 last 30% below; K3 double costs below; K6 the T-bill-hurdle version is below CORE too. K4 (2008/2020/2022) and K5 (worst fall 1.4 pt deeper) passed.",
+   "evidence": "Live config (vol cap 22.3%, max 80%, 10% band, 10 bp), 30 May 1997-14 Dec 2026, Sharpe on total returns. Full: CORE 0.949 (9.87%, -17.6%) vs V1 0.938 (9.71%, -19.0%), V2 0.929. First half to 6 Mar 2012: 1.061 vs 1.063. Second half: 0.833 vs 0.809. Last 30% from 31 Jan 2018: 0.855 vs 0.824. Double costs: 0.905 vs 0.893. 2008 +17.7/+17.7, 2020 +9.7/+10.0, 2022 -6.9/-6.9. Turnover 2.3/yr both.",
+   "updated": "2026-12-16",
+   "variants": 2
   }
  ]
 }
