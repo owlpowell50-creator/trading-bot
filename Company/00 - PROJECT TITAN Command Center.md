@@ -3,7 +3,7 @@ categories:
   - "[[Decisions]]"
 type: dashboard
 generated: tools/titan
-updated: 2026-12-16
+updated: 2026-12-17
 tags:
   - titan
   - financial-brain
@@ -64,7 +64,7 @@ tags:
 ## 4. Market regimes
 
 - As of 2026-12-14: trend **sideways / transition**, volatility **high**, rates **stable**, credit **calm**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**
-- SPY vs 200-day -4.9%, 20-day vol 27.1% (percentile 96%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5, Baa credit label calm (2026-11; licensed series: labels only), NFCI -0.422, sector correlation 0.275, breadth 50%
+- SPY vs 200-day -4.9%, 20-day vol 27.1% (percentile 96%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5, Baa credit label calm (2026-11; licensed series: labels only), NFCI -0.429, sector correlation 0.275, breadth 50%
 - Change points (weekly volatility): 2021-12-10 (10% -> 21%), 2023-04-20 (20% -> 11%), 2024-07-30 (10% -> 13%), 2025-06-16 (18% -> 10%)
 - Analogues: 2000-12-29 (SPY next 63 sessions -12.7%), 2025-03-31 (SPY next 63 sessions +10.7%), 2002-05-31 (SPY next 63 sessions -13.8%)
 - Uncertainty: trend is between thresholds: a small move changes the label
@@ -82,7 +82,7 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 1343 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 1382 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
@@ -113,11 +113,11 @@ tags:
 ## 8. Production readiness
 
 - ACTIVE 16, DEGRADED 2, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 3, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 3 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpd7zhpfww/test_titan_release_demo.py failed: FAILED (failures=1))
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpa9fzsrlz/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 1648 notes in the repo, 1153 substantive (300+ words), 1770 broken links, 529 orphans
+- 1690 notes in the repo, 1178 substantive (300+ words), 1814 broken links, 538 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -137,7 +137,7 @@ tags:
 
 ## Questions the Brain can now answer (Phase 10)
 
-1. **Which companies have improving fundamentals but elevated valuation risk?** ANSWERED WITH LIMITATIONS: 70 of 500 S&P 500 companies (price as of 2026-12-15) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most 
+1. **Which companies have improving fundamentals but elevated valuation risk?** ANSWERED WITH LIMITATIONS: 72 of 500 S&P 500 companies (price as of 2026-12-16) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most 
 2. **How would a sharp increase in Treasury yields affect my portfolio?** ANSWERED: The long-term paper account (PDBC, SGOV, VNQ) loses -0.0% in FB42's 2022-style rate scenario and 0.7% replaying Jan-Oct 2022; VNQ (real estate) carries most of it. Measured sector rate sensitivity that is stable in both halves: Consumer Staples (-). Current ra
 3. **Which financial sectors are most exposed to tightening credit conditions?** ANSWERED: Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.436 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6058 / -0.3964 (t 3.27 / -1.88). Only st
 4. **Which trading strategies remain robust across multiple market regimes?** ANSWERED WITH LIMITATIONS: Positive average month in every regime with 20+ months (trend, volatility, rates, credit): CORE (bot engine), SPY (bot engine), 60/40 (bot engine), GEM (bot engine), long Treasuries (duration), high-yield bonds (liquidity / credit); not in every regime: none. 
@@ -145,7 +145,7 @@ tags:
 6. **Which investment thesis has the weakest supporting evidence?** ANSWERED: H-043 REJECTED (3 high-severity points: the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis); H-006 CONTESTED (2 high-severity points: chosen from 54 variants: the best of many tries is expected to look better than it is;
 7. **Which trading bots have demonstrated genuine out-of-sample improvement?** INSUFFICIENT EVIDENCE: None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospectiv
 8. **Which portfolio allocation is more resilient under the specified stress scenario?** ANSWERED: Under FB42 scenario A (S&P 500 -20% with crisis correlations): A. Current loses 0.0% vs the current 0.0%; turnover 0%, cost $0; the CRO gate rejects the implied orders under the cash policy.
-9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (10 series OK, 46 to inv
+9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (7 series OK, 49 to inve
 10. **Which research conclusions are based on stale or contradictory evidence?** ANSWERED: Contradicted by another record: H-006: Live rule: SPY+QQQ confirmed breakout, 2, H-007: Skill-pack time machine (third-party bre, H-008: CORE: top 3 of 7 assets by 3/6/12-month . Stale outputs: Price files (Yahoo daily: data/history.csv, universe.csv, indexes.
 
 ## Before and after (measured)
@@ -156,7 +156,7 @@ tags:
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 21 workflow runs with identical stage verdicts: False; 15 review rounds with identical statuses: False
+- research reproducibility: before no journal of research runs to compare; after 22 workflow runs with identical stage verdicts: False; 16 review rounds with identical statuses: False
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related

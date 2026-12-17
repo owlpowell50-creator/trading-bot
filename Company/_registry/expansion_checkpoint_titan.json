@@ -1,7 +1,7 @@
 {
  "project": "PROJECT TITAN",
  "versions": "47.0-54.0",
- "updated": "2026-12-16T10:01:27Z",
+ "updated": "2026-12-17T02:54:37Z",
  "owner_session": "claude-2 (T-018)",
  "branch": "claude-2/titan",
  "baseline": {
@@ -14,7 +14,7 @@
    "DEGRADED": 2
   },
   "requirements_unmet": 21,
-  "computed": "2026-12-16T10:00:26Z",
+  "computed": "2026-12-17T02:53:28Z",
   "note": "same moment, without Titan's security scan and performance audit as evidence",
   "after_titan_evidence": {
    "requirements_unmet": 19
@@ -177,7 +177,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "21 workflow runs with identical stage verdicts: False; 15 review rounds with identical statuses: False"
+   "after": "22 workflow runs with identical stage verdicts: False; 16 review rounds with identical statuses: False"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
