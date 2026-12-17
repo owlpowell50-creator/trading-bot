@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T16:05:45Z",
+ "generated": "2026-12-17T11:45:44Z",
  "cycle": {
-  "started": "2026-12-16T16:05:34Z",
-  "finished": "2026-12-16T16:05:45Z",
-  "tested": 1,
-  "killed": 1,
+  "started": "2026-12-17T11:45:41Z",
+  "finished": "2026-12-17T11:45:44Z",
+  "tested": 0,
+  "killed": 0,
   "patched": 0,
   "survivors": 0,
   "skipped": 0,
@@ -38,7 +38,7 @@
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "1 post-mortems this cycle"
+   "detail": "0 post-mortems this cycle"
   },
   {
    "id": "memory",
@@ -58,9 +58,9 @@
  "online": 6,
  "of": 6,
  "current": {
-  "experiment": "Credit leads stocks (HYG vs IEF) v1",
-  "stage": "cycle finished",
-  "next": "credit_lead"
+  "experiment": "idle",
+  "stage": "idle",
+  "next": null
  },
  "accounts": {
   "long-term": [
@@ -963,9 +963,9 @@
   ]
  },
  "memory": {
-  "rows": 351,
+  "rows": 352,
   "by_status": {
-   "dead": 200,
+   "dead": 201,
    "idea": 62,
    "inconclusive": 59,
    "lesson": 10,
@@ -982,11 +982,11 @@
  },
  "trials": {
   "global": {
-   "total": 247568,
-   "research_index": 246071,
+   "total": 247570,
+   "research_index": 246073,
    "evidence_registry": 1497,
    "by_unit": {
-    "variant": 2473,
+    "variant": 2475,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1535,8 +1535,8 @@
  "rule": "research only: the loop proposes; nothing here trades or changes a bot",
  "hunt": {
   "counts": {
-   "sources_checked": 19,
-   "ideas_found": 125,
+   "sources_checked": 20,
+   "ideas_found": 126,
    "catalogued": 60,
    "shortlisted": 20,
    "tested": 23,
@@ -1604,7 +1604,7 @@
      "D": 0
     }
    },
-   "arxiv_seen": 200
+   "arxiv_seen": 202
   },
   "table": [
    {
@@ -2391,8 +2391,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-16T16:09:26Z",
-  "tries": 247589,
+  "generated": "2026-12-17T11:48:52Z",
+  "tries": 247591,
   "verdicts": {
    "loop:bll_ma": {
     "version": 1,
@@ -2431,7 +2431,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247589 tries",
+    "verdict": "not significant after 247591 tries",
     "passed": false
    },
    "loop:industry_lead": {

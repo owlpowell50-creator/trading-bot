@@ -12,25 +12,25 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-16T16:05:45Z. Agents online: **6/6**.
+Updated 2026-12-17T11:45:44Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
 | Library | yes | 60 entries, 17 coded |
 | Coder | yes | 23 modules import |
 | Backtester | yes | prices to 2026-12-14; 0 errors this cycle |
-| Critic | yes | 1 post-mortems this cycle |
+| Critic | yes | 0 post-mortems this cycle |
 | Memory | yes | log chain intact, 83 records |
 | Risk lock | yes | limits as approved; no stop active |
 
 ## Experiment memory
 
-Loop experiments: tested 37, dead 33, survivors 0, inconclusive 4, promoted 0. Whole memory: 351 experiments and ideas from every registry, 258 failure records, 32 post-mortems.
+Loop experiments: tested 37, dead 33, survivors 0, inconclusive 4, promoted 0. Whole memory: 352 experiments and ideas from every registry, 258 failure records, 32 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
 | loop | 37 | 1277 |
-| ledger | 91 | 88421 |
+| ledger | 92 | 88423 |
 | evidence | 45 | 1497 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
@@ -81,7 +81,7 @@ Loop experiments: tested 37, dead 33, survivors 0, inconclusive 4, promoted 0. W
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 | pairs:cointegration | 1 | rejected | 2.3% | 0.40 | 0.54 | -8.9% | 0.068 at 840 | 0.049 at 1502 | 0.49 | None | - |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 247568 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 247570 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
