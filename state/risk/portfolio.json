@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-16T09:39:37Z",
+ "generated": "2026-12-17T01:58:09Z",
  "rule": "measurement only: never changes a limit, never trades, chooses nothing",
  "counts": {
-  "entities": 26,
+  "entities": 27,
   "outside": 5,
-  "inside": 19,
+  "inside": 20,
   "not_judged": 2
  },
  "limits": {
@@ -648,6 +648,105 @@
      "extremes": [
       0.000436,
       0.349233
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:credit_lead",
+   "name": "Credit leads stocks (HYG vs IEF) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.110751,
+   "var95": {
+    "historical": 0.011394,
+    "parametric": 0.011409,
+    "monte_carlo": 0.01101
+   },
+   "var99": {
+    "historical": 0.018198,
+    "parametric": 0.016098,
+    "monte_carlo": 0.018409
+   },
+   "cvar95": {
+    "historical": 0.016999,
+    "parametric": 0.014287,
+    "monte_carlo": 0.015681
+   },
+   "cvar99": {
+    "historical": 0.028904,
+    "parametric": 0.018422,
+    "monte_carlo": 0.023849
+   },
+   "max_dd": 0.102223,
+   "dd_peak": "2026-10-06",
+   "dd_low": "2026-12-03",
+   "dd_recovered": null,
+   "current_dd": 0.089005,
+   "beta": 0.629091,
+   "alpha_annual": -0.019811,
+   "alpha_t": -0.361725,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     0.5626
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.56262,
+     "band": [
+      -0.149611,
+      0.830292
+     ],
+     "extremes": [
+      -0.211875,
+      0.842033
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.017429,
+     "band": [
+      0.007289,
+      0.023945
+     ],
+     "extremes": [
+      0.0058,
+      0.026177
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.102223,
+     "band": [
+      0.029246,
+      0.221546
+     ],
+     "extremes": [
+      0.021308,
+      0.321771
      ],
      "window_days": 252,
      "low_confidence": false,
