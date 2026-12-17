@@ -55,6 +55,12 @@ How a version moves: frozen spec → evidence pipeline → gate (beats the live 
 |---|---|---|---|---|---|---|---|---|
 | v1 | rejected | 2026-12-14 | `a3c61df599` | rejected | 0.91 | – | – | evidence pipeline rejected it (loop:country_reversal@v1:5a46a17e992b7bc1): worst_fall_limit: worst fall > limit (value -0.38323051037700495, threshold -0.25) |
 
+## credit-lead
+
+| ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
+|---|---|---|---|---|---|---|---|---|
+| v1 | rejected | 2026-12-17 | `6f0acb29e8` | rejected | 0.56 | – | – | evidence pipeline rejected it (loop:credit_lead@v1:0c9a71322b4d10f3): dsr_family_min: deflated Sharpe at 9 family trial(s) >= threshold (value 0.642423191348046, threshold 0.95); dsr_global_min: defla |
+
 ## donchian
 
 | ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
