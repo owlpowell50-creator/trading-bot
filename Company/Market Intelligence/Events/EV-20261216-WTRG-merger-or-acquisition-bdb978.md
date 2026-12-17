@@ -39,7 +39,7 @@ American Water and Essential Utilities Receive Merger Approval from New Jersey B
 
 ## AFFECTED MARKETS
 
-- Essential Utilities, Inc. (WTRG): CIK 78128, NYSE, sector Utilities (SIC 4941 Water Supply, approximate mapping)
+- [[Essential Utilities, Inc. (WTRG)|Essential Utilities, Inc. (WTRG)]]: CIK 78128, NYSE, sector Utilities (SIC 4941 Water Supply, approximate mapping)
 - Instruments: WTRG, XLU
 - Countries: —
 
@@ -126,4 +126,4 @@ American Water and Essential Utilities Receive Merger Approval from New Jersey B
 
 - 2026-12-17T01:50:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T01:50:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Essential Utilities, Inc. (WTRG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Essential Utilities, Inc. (WTRG)]] · [[00 - Trading Opportunity Agent]]

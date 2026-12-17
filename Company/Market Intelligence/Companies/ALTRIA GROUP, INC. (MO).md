@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-17 [[EV-20261217-MO-merger-or-acquisition-dcf94c|Altria and Japan Tobacco's Takeover Bid for Imperial Brands Rejected]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-16 [[EV-20261216-MO-merger-or-acquisition-33a82a|Altria and Japan Tobacco Submit Third Takeover Offer for Imperial Brands]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-15 [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]] (HIGH, ALREADY REFLECTED IN PRICE)
 

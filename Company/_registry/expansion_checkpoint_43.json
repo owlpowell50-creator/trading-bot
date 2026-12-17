@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-17T01:50:01+00:00",
+ "updated": "2026-12-17T18:05:18+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 279,
-   "newest": "2026-12-17T01:03:52+00:00",
-   "checked": "2026-12-17T01:50:01+00:00"
+   "items": 1417,
+   "newest": "2026-12-17T18:02:25+00:00",
+   "checked": "2026-12-17T18:05:18+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 0,
-   "newest": null,
-   "checked": "2026-12-17T01:50:01+00:00"
+   "items": 2,
+   "newest": "2026-12-17T16:00:00+00:00",
+   "checked": "2026-12-17T18:05:18+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-16T22:30:16+00:00",
-   "checked": "2026-12-17T01:50:01+00:00"
+   "newest": "2026-12-17T18:03:49+00:00",
+   "checked": "2026-12-17T18:05:18+00:00"
   }
  },
- "last_refresh": "2026-12-17T01:50:01+00:00",
+ "last_refresh": "2026-12-17T18:05:18+00:00",
  "totals": {
-  "processed": 16685,
-  "no_event_type": 7521,
-  "new_events": 8163,
-  "linked_follow_ups": 425,
-  "duplicates_removed": 70,
+  "processed": 18204,
+  "no_event_type": 8199,
+  "new_events": 8975,
+  "linked_follow_ups": 448,
+  "duplicates_removed": 76,
   "already_known": 506,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 8283,
- "material_events": 156,
+ "events_stored": 9095,
+ "material_events": 171,
  "materiality_counts": {
-  "HIGH": 34,
-  "MEDIUM": 122,
-  "LOW": 8127,
+  "HIGH": 37,
+  "MEDIUM": 134,
+  "LOW": 8924,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261216-ZS-merger-or-acquisition-c4723a",
- "assessments": 449,
- "outcomes": 712,
+ "latest_material_event": "EV-20261217-GFI-merger-or-acquisition-e5f07f",
+ "assessments": 483,
+ "outcomes": 777,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

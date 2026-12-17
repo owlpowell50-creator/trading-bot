@@ -39,7 +39,7 @@ GSK to Acquire Clement Therapeutics From TCG Labs Soleil. Classified **INSUFFICI
 
 ## AFFECTED MARKETS
 
-- GSK plc (GSK): CIK 1131399, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[GSK plc (GSK)|GSK plc (GSK)]]: CIK 1131399, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: GSK, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ GSK to Acquire Clement Therapeutics From TCG Labs Soleil. Classified **INSUFFICI
 
 - 2026-12-17T01:50:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T01:50:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GSK plc (GSK) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GSK plc (GSK)]] · [[00 - Trading Opportunity Agent]]

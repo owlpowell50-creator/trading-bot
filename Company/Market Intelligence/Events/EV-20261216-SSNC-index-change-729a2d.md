@@ -39,7 +39,7 @@ SS&C Technologies to Join S&P MidCap 400. Classified **INSUFFICIENT EVIDENCE**: 
 
 ## AFFECTED MARKETS
 
-- SS&C Technologies Holdings Inc (SSNC): CIK 1402436, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[SS&C Technologies Holdings Inc (SSNC)|SS&C Technologies Holdings Inc (SSNC)]]: CIK 1402436, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: SSNC, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ SS&C Technologies to Join S&P MidCap 400. Classified **INSUFFICIENT EVIDENCE**: 
 
 - 2026-12-17T01:50:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T01:50:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SS&C Technologies Holdings Inc (SSNC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SS&C Technologies Holdings Inc (SSNC)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ Constellation Research Recognizes CrowdStrike and Zscaler Acquisition as Best Te
 
 ## AFFECTED MARKETS
 
-- Zscaler, Inc. (ZS): CIK 1713683, Nasdaq, sector Information Technology (SIC 7371 Services-Computer Programming Services, approximate mapping)
+- [[Zscaler, Inc. (ZS)|Zscaler, Inc. (ZS)]]: CIK 1713683, Nasdaq, sector Information Technology (SIC 7371 Services-Computer Programming Services, approximate mapping)
 - Instruments: XLK, ZS
 - Countries: —
 
@@ -126,4 +126,4 @@ Constellation Research Recognizes CrowdStrike and Zscaler Acquisition as Best Te
 
 - 2026-12-17T01:50:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T01:50:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Zscaler, Inc. (ZS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Zscaler, Inc. (ZS)]] · [[00 - Trading Opportunity Agent]]

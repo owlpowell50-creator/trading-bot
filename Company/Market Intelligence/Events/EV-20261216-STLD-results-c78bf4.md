@@ -39,7 +39,7 @@ Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update. C
 
 ## AFFECTED MARKETS
 
-- STEEL DYNAMICS INC (STLD): CIK 1022671, Nasdaq, sector unmapped (SIC 3312) (SIC 3312 Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens), approximate mapping)
+- [[STEEL DYNAMICS INC (STLD)|STEEL DYNAMICS INC (STLD)]]: CIK 1022671, Nasdaq, sector unmapped (SIC 3312) (SIC 3312 Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens), approximate mapping)
 - Instruments: STLD
 - Countries: —
 
@@ -120,4 +120,4 @@ Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update. C
 
 - 2026-12-17T01:50:01+00:00: materiality pending -> HIGH (analysis 2026-12-17T01:50:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · STEEL DYNAMICS INC (STLD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[STEEL DYNAMICS INC (STLD)]] · [[00 - Trading Opportunity Agent]]
