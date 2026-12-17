@@ -39,7 +39,7 @@ Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter
 
 ## AFFECTED MARKETS
 
-- MOLINA HEALTHCARE, INC. (MOH): CIK 1179929, NYSE, sector Financials (SIC 6324 Hospital & Medical Service Plans, approximate mapping)
+- [[MOLINA HEALTHCARE, INC. (MOH)|MOLINA HEALTHCARE, INC. (MOH)]]: CIK 1179929, NYSE, sector Financials (SIC 6324 Hospital & Medical Service Plans, approximate mapping)
 - Instruments: MOH, XLF
 - Countries: —
 
@@ -130,4 +130,4 @@ Molina Healthcare Announces Updated Date and Time for Issuance of Fourth Quarter
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MOLINA HEALTHCARE, INC. (MOH) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MOLINA HEALTHCARE, INC. (MOH)]] · [[00 - Trading Opportunity Agent]]

@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-16 [[EV-20261216-KBR-restructuring-e66b05|KBR Board Approves Spin-Off of Mission Technology Solutions into Trinzic, Inc.]] (MEDIUM, MIXED IMPACT)
 - 2026-12-04 [[EV-20261204-KBR-restructuring-cb12bf|KBR, Inc. Closes $500 Million Senior Notes Offering for Trinzic Spin-Off]] (LOW, NO ACTION)
 - 2026-12-04 [[EV-20261204-KBR-merger-or-acquisition-ca721f|KBR, INC.: 8-K Item 1.01 material agreement; Item 2.03 new direct financial obligation; It]] (LOW, NO ACTION)
 

@@ -39,7 +39,7 @@ Xenon Pharmaceuticals Announces Positive Topline Results from Phase 3 X-NOVA2 Tr
 
 ## AFFECTED MARKETS
 
-- Xenon Pharmaceuticals Inc. (XENE): CIK 1582313, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Xenon Pharmaceuticals Inc. (XENE)|Xenon Pharmaceuticals Inc. (XENE)]]: CIK 1582313, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: XENE, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Xenon Pharmaceuticals Announces Positive Topline Results from Phase 3 X-NOVA2 Tr
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Xenon Pharmaceuticals Inc. (XENE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Xenon Pharmaceuticals Inc. (XENE)]] · [[00 - Trading Opportunity Agent]]

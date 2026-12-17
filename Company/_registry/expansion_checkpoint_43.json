@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-16T21:25:28+00:00",
+ "updated": "2026-12-17T01:50:01+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 1102,
-   "newest": "2026-12-16T21:03:20+00:00",
-   "checked": "2026-12-16T21:25:28+00:00"
+   "items": 279,
+   "newest": "2026-12-17T01:03:52+00:00",
+   "checked": "2026-12-17T01:50:01+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-16T21:25:28+00:00"
+   "checked": "2026-12-17T01:50:01+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-16T21:24:54+00:00",
-   "checked": "2026-12-16T21:25:28+00:00"
+   "newest": "2026-12-16T22:30:16+00:00",
+   "checked": "2026-12-17T01:50:01+00:00"
   }
  },
- "last_refresh": "2026-12-16T21:25:28+00:00",
+ "last_refresh": "2026-12-17T01:50:01+00:00",
  "totals": {
-  "processed": 16306,
-  "no_event_type": 7385,
-  "new_events": 7969,
-  "linked_follow_ups": 409,
+  "processed": 16685,
+  "no_event_type": 7521,
+  "new_events": 8163,
+  "linked_follow_ups": 425,
   "duplicates_removed": 70,
-  "already_known": 473,
+  "already_known": 506,
   "pruned": 0
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 8089,
- "material_events": 148,
+ "events_stored": 8283,
+ "material_events": 156,
  "materiality_counts": {
-  "HIGH": 33,
-  "MEDIUM": 115,
-  "LOW": 7941,
+  "HIGH": 34,
+  "MEDIUM": 122,
+  "LOW": 8127,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261216-TTC-results-03755b",
- "assessments": 436,
+ "latest_material_event": "EV-20261216-ZS-merger-or-acquisition-c4723a",
+ "assessments": 449,
  "outcomes": 712,
  "chain_intact": true,
  "interfaces": {

@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-16
+updated: 2026-12-17
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-16 21:25 UTC (16:25 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-17 01:50 UTC (20:50 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -28,41 +28,45 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-16 21
 - WMT: Walmart's Myntra Secures Court Relief in India Foreign Investment Case (LOW)
 - QCOM: Sabi Collaborates with Qualcomm Technologies on Brain-Computer Interface Wearable (LOW)
 - ADBE: [[EV-20261215-ADBE-merger-or-acquisition-9c8d0d|Narayen Family Trust Files to Sell Adobe Shares]] (MEDIUM)
-- UNH: [[EV-20261216-UNH-results-50eaa1|UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance]] (pending)
-- AMZN: Amazon signs contract with Relativity Space for 70+ satellite launches (pending)
-- BAC: Bank of America Raises Estimates for Oracle (pending)
-- ORCL: Oracle Releases VirtualBox Security Update Amid Reported Layoffs (pending)
-- NVDA: EU Court Annuls Commission Review of NVIDIA's Run:ai Acquisition (pending)
-- CAT: Barclays Upgrades Caterpillar to Overweight (pending)
-- ADBE: KeyBanc Upgrades Adobe to Sector Weight (pending)
-- CRM: KeyBanc Downgrades Salesforce to Underweight (pending)
-- META: Meta Platforms Launches Muse AI in India (pending)
-- MSFT: Oracle Leases AI Chips Previously Used by Microsoft at a Premium (pending)
-- INTC: Cantor Fitzgerald Lowers Intel Price Target to $60.00 (pending)
-- QCOM: Qualcomm Completes Acquisition of aiMotive (pending)
-- DIS: Hong Kong Disneyland Resort Launches New Pass for Hong Kong Sevens (pending)
-- PLTR: Mizuho Adjusts Palantir Price Target to $230 (pending)
-- DIS: Disney+ Subject to New UK Content and Accessibility Regulations (pending)
-- LLY: Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo (pending)
-- MU: Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment (pending)
-- ORCL: Oracle Collaborates with ObvioHealth for Clinical Trial Solutions (pending)
-- BAC: Bank of America Announces New Rewards Partnership with Shell (pending)
-- NVDA: NVIDIA and HERE Technologies Collaborate on Automotive AI Stack (pending)
-- BA: Morgan Stanley Adjusts Boeing Price Target to $185 (pending)
-- ADBE: Adobe Launches New Tools for Personal AI Agent Engagement (pending)
-- WMT: Wet Brush and Goody Launch Limited-Edition Hair Collection Exclusively at Walmart (pending)
-- V: Bitget Wallet and Reap Partner to Launch USD-Denominated Visa Credit Card (pending)
-- ORCL: Oracle to Refund $13.3 Billion in Customer Prepayments Following Regulatory Changes (pending)
-- UBER: Rivian Achieves Second Milestone in Autonomous Vehicle Partnership with Uber (pending)
-- TSLA: Tesla Applies for California Permit to Test Driverless Vehicles (pending)
-- UNH: UnitedHealth Group Announces $5 Billion Share Repurchase Plan for 2027 (pending)
+- UNH: [[EV-20261216-UNH-results-50eaa1|UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance]] (MEDIUM)
+- AMZN: Amazon signs contract with Relativity Space for 70+ satellite launches (LOW)
+- BAC: Bank of America Raises Estimates for Oracle (LOW)
+- ORCL: Oracle Releases VirtualBox Security Update Amid Reported Layoffs (LOW)
+- NVDA: EU Court Annuls Commission Review of NVIDIA's Run:ai Acquisition (LOW)
+- CAT: Barclays Upgrades Caterpillar to Overweight (LOW)
+- ADBE: KeyBanc Upgrades Adobe to Sector Weight (LOW)
+- CRM: KeyBanc Downgrades Salesforce to Underweight (LOW)
+- META: Meta Platforms Launches Muse AI in India (LOW)
+- MSFT: Oracle Leases AI Chips Previously Used by Microsoft at a Premium (LOW)
+- INTC: Cantor Fitzgerald Lowers Intel Price Target to $60.00 (LOW)
+- QCOM: Qualcomm Completes Acquisition of aiMotive (LOW)
+- DIS: Hong Kong Disneyland Resort Launches New Pass for Hong Kong Sevens (LOW)
+- PLTR: Mizuho Adjusts Palantir Price Target to $230 (LOW)
+- DIS: Disney+ Subject to New UK Content and Accessibility Regulations (LOW)
+- LLY: Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo (LOW)
+- MU: Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment (LOW)
+- ORCL: Oracle Collaborates with ObvioHealth for Clinical Trial Solutions (LOW)
+- BAC: Bank of America Announces New Rewards Partnership with Shell (LOW)
+- NVDA: NVIDIA and HERE Technologies Collaborate on Automotive AI Stack (LOW)
+- BA: Morgan Stanley Adjusts Boeing Price Target to $185 (LOW)
+- ADBE: Adobe Launches New Tools for Personal AI Agent Engagement (LOW)
+- WMT: Wet Brush and Goody Launch Limited-Edition Hair Collection Exclusively at Walmart (LOW)
+- V: Bitget Wallet and Reap Partner to Launch USD-Denominated Visa Credit Card (LOW)
+- ORCL: Oracle to Refund $13.3 Billion in Customer Prepayments Following Regulatory Changes (LOW)
+- UBER: Rivian Achieves Second Milestone in Autonomous Vehicle Partnership with Uber (LOW)
+- TSLA: Tesla Applies for California Permit to Test Driverless Vehicles (LOW)
+- UNH: UnitedHealth Group Announces $5 Billion Share Repurchase Plan for 2027 (LOW)
+- NFLX: JPMorgan Maintains Overweight Rating on Netflix (pending)
+- BAC: Bank of America Declares Preferred Stock Dividends (pending)
+- META: [[EV-20261216-META-enforcement-or-litigation-6eb2fa|Four US States File Lawsuit Against Meta and Other AI Firms]] (pending)
 
-## Results dates announced by companies (9)
+## Results dates announced by companies (10)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
 - 2026-12-17: Yuanbao Inc. (YB), [announcement](https://quantisnow.com/insight/yuanbao-inc-to-announce-third-quarter-2026-financial-results-on-6823287) published 2026-12-11
 - 2027-01-05: ANGIODYNAMICS INC (ANGO), [announcement](https://www.businesswire.com/newsroom) published 2026-12-14
+- 2027-01-06: AAR CORP (AIR), [announcement](https://news.futunn.com/en/post/1007584714/aar-to-announce-second-quarter-fiscal-year-2027-results-on) published 2026-12-16
 - 2027-01-06: CONAGRA BRANDS INC. (CAG), [announcement](https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027) published 2026-12-04
 - 2027-01-06: UNIFIRST CORP (UNF), [announcement](https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html) published 2026-12-16
 - 2027-01-07: Lamb Weston Holdings, Inc. (LW), [announcement](https://www.businesswire.com/newsroom/subject/earnings) published 2026-12-10

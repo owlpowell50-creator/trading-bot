@@ -39,7 +39,7 @@ Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Ali
 
 ## AFFECTED MARKETS
 
-- Alkermes plc. (ALKS): CIK 1520262, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Alkermes plc. (ALKS)|Alkermes plc. (ALKS)]]: CIK 1520262, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: ALKS, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Ali
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Alkermes plc. (ALKS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Alkermes plc. (ALKS)]] · [[00 - Trading Opportunity Agent]]

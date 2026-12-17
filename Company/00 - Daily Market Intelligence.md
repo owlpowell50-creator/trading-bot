@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-16 · **Last successful refresh:** 2026-12-16 21:25 UTC (16:25 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-16 · **Last successful refresh:** 2026-12-17 01:50 UTC (20:50 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,16 +20,14 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1102 | 2026-12-16 21:03 UTC (16:03 New York) |
+| alpaca_news | working | 279 | 2026-12-17 01:03 UTC (20:03 New York) |
 | fed_press | working | 0 | — |
-| sec_8k | working | 100 | 2026-12-16 21:24 UTC (16:24 New York) |
+| sec_8k | working | 100 | 2026-12-16 22:30 UTC (17:30 New York) |
 
-Last run: 1202 items processed, 678 new events, 4 duplicate copies linked instead of re-reported, 23 follow-ups linked.
+Last run: 379 items processed, 194 new events, 0 duplicate copies linked instead of re-reported, 16 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (technology or product; ALREADY REFLECTED IN PRICE; 2026-12-15 11:32 UTC)
-- **HIGH** [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]] (results; ALREADY REFLECTED IN PRICE; 2026-12-15 12:32 UTC)
 - **HIGH** [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]] (deal break; ALREADY REFLECTED IN PRICE; 2026-12-15 19:02 UTC)
 - **HIGH** [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]] (results; BULLISH SCENARIO; 2026-12-16 03:01 UTC)
 - **HIGH** [[EV-20261216-AG-merger-or-acquisition-1d18f5|First Majestic Silver Announces Acquisition of Endeavour Silver]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
@@ -37,20 +35,22 @@ Last run: 1202 items processed, 678 new events, 4 duplicate copies linked instea
 - **HIGH** [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-16 13:01 UTC)
 - **HIGH** [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idio]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 14:02 UTC)
 - **HIGH** [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 14:31 UTC)
-- **MEDIUM** [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]] (bankruptcy; BEARISH SCENARIO; 2026-12-15 11:32 UTC)
-- **MEDIUM** [[EV-20261215-BRKR-FDA-or-regulatory-decision-257806|Bruker Receives FDA Clearance for Bruker Wave™ Rapid AST System]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-15 12:32 UTC)
-- **MEDIUM** [[EV-20261215-ABVX-results-0a59ee|Abivax Reports Q3 2026 Financial Results and Business Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-15 13:02 UTC)
+- **HIGH** [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 23:02 UTC)
+- **MEDIUM** [[EV-20261215-SAN-results-aa197b|Santander Announces 2026 Profit Outlook and Exchange Offer for Santander Brasil Shares]] (results; INSUFFICIENT EVIDENCE; 2026-12-15 14:02 UTC)
+- **MEDIUM** [[EV-20261215-XOM-contract-award-33756b|SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana Limited]] (contract award; ALREADY REFLECTED IN PRICE; 2026-12-15 14:31 UTC)
+- **MEDIUM** [[EV-20261215-AXP-enforcement-or-litigation-85bf4a|American Express Agrees to $180 Million Settlement in Antitrust Class Actions]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-15 16:02 UTC)
+- **MEDIUM** [[EV-20261215-COST-technology-or-product-b3e289|Japanese Haircare Brand &honey Launches New Product Set at Costco]] (technology or product; ALREADY REFLECTED IN PRICE; 2026-12-15 16:02 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (technology or product; ALREADY REFLECTED IN PRICE; 2026-12-15 11:32 UTC)
-- **HIGH** [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]] (results; ALREADY REFLECTED IN PRICE; 2026-12-15 12:32 UTC)
 - **HIGH** [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]] (deal break; ALREADY REFLECTED IN PRICE; 2026-12-15 19:02 UTC)
 - **HIGH** [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]] (results; BULLISH SCENARIO; 2026-12-16 03:01 UTC)
 - **HIGH** [[EV-20261216-AG-merger-or-acquisition-1d18f5|First Majestic Silver Announces Acquisition of Endeavour Silver]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
 - **HIGH** [[EV-20261216-XENE-clinical-trial-result-e0ec71|Xenon Pharmaceuticals Announces Positive Topline Results from Phase 3 X-NOVA2 Trial of Azetukalner in Major De]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
 - **HIGH** [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-16 13:01 UTC)
 - **HIGH** [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idio]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 14:02 UTC)
+- **HIGH** [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 14:31 UTC)
+- **HIGH** [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 23:02 UTC)
 
 ## Fixed income
 
@@ -58,7 +58,7 @@ Last run: 1202 items processed, 678 new events, 4 duplicate copies linked instea
 
 ## Credit
 
-- **MEDIUM** [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]] (bankruptcy; BEARISH SCENARIO; 2026-12-15 11:32 UTC)
+- nothing material in the window
 
 ## Macroeconomics
 
@@ -77,22 +77,22 @@ Last run: 1202 items processed, 678 new events, 4 duplicate copies linked instea
 - Consumer Discretionary: COST
 - Consumer Staples: MO
 - Energy: XOM
-- Financials: APO, AXP, MOH, PGR, SAN, UNH
-- Health Care: ABVX, ALKS, GRAL, PFE, XENE, ZTS
+- Financials: AXP, MOH, PGR, SAN, UNH
+- Health Care: ALKS, GRAL, GSK, PFE, XENE, ZTS
 - Industrials: HEI, NDSN, TTC
-- Information Technology: ADBE, ASX, JBL, MRVL, ORCL, STM
+- Information Technology: ADBE, ASX, JBL, META, MRVL, SSNC, STM, ZS
 - Materials: AG
 - Real Estate: O
-- unmapped (SIC 3826): BRKR
+- Utilities: WTRG
+- unmapped (SIC 1520): LEN
+- unmapped (SIC 1600): KBR
+- unmapped (SIC 3312): STLD
 - unmapped (SIC 3829): TRMB
 - unmapped (SIC 7311): CRTO
 - unmapped (SIC 7340): APG
-- unmapped (SIC 8731): ABSI
 
 ## Trading implications
 
-- [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261215-MO-deal-break-22420e|Imperial Brands Rejects Takeover Bid from Altria and Japan Tobacco]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
 - [[EV-20261216-AG-merger-or-acquisition-1d18f5|First Majestic Silver Announces Acquisition of Endeavour Silver]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
@@ -100,7 +100,9 @@ Last run: 1202 items processed, 678 new events, 4 duplicate copies linked instea
 - [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Ali]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261215-SAN-results-aa197b|Santander Announces 2026 Profit Outlook and Exchange Offer for Santander Brasil ]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261215-XOM-contract-award-33756b|SLB OneSubsea Awarded Sixth Consecutive Umbilical Contract by ExxonMobil Guyana ]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -119,7 +121,6 @@ Last run: 1202 items processed, 678 new events, 4 duplicate copies linked instea
 - 2026-12-11 14:31 UTC: [[EV-20261210-PL-results-c17d87|Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance]] (earnings)
 - 2026-12-10 14:42 UTC: [[EV-20261210-BIRK-results-52d99f|Birkenstock Reports Fiscal 2026 Financial Results and Sets Fiscal 2027 Guidance]] (earnings)
 - 2026-12-10 14:42 UTC: [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Proc]] (credit)
-- 2026-12-09 22:30 UTC: [[EV-20261209-CHWY-results-5082c1|Chewy, Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (earnings)
 
 ## Upcoming catalysts
 

@@ -39,7 +39,7 @@ First Majestic Silver Announces Acquisition of Endeavour Silver. Classified **AL
 
 ## AFFECTED MARKETS
 
-- FIRST MAJESTIC SILVER CORP (AG): CIK 1308648, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
+- [[FIRST MAJESTIC SILVER CORP (AG)|FIRST MAJESTIC SILVER CORP (AG)]]: CIK 1308648, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
 - Instruments: AG, XLB
 - Countries: —
 
@@ -126,4 +126,4 @@ First Majestic Silver Announces Acquisition of Endeavour Silver. Classified **AL
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · FIRST MAJESTIC SILVER CORP (AG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[FIRST MAJESTIC SILVER CORP (AG)]] · [[00 - Trading Opportunity Agent]]

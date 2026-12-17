@@ -39,7 +39,7 @@ European Commission Approves Expanded Indication for Pfizer's TALZENNA. Classifi
 
 ## AFFECTED MARKETS
 
-- PFIZER INC (PFE): CIK 78003, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[PFIZER INC (PFE)|PFIZER INC (PFE)]]: CIK 78003, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: PFE, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ European Commission Approves Expanded Indication for Pfizer's TALZENNA. Classifi
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · PFIZER INC (PFE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[PFIZER INC (PFE)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share. Classifie
 
 ## AFFECTED MARKETS
 
-- Criteo S.A. (CRTO): CIK 1576427, Nasdaq, sector unmapped (SIC 7311) (SIC 7311 Services-Advertising Agencies, approximate mapping)
+- [[Criteo S.A. (CRTO)|Criteo S.A. (CRTO)]]: CIK 1576427, Nasdaq, sector unmapped (SIC 7311) (SIC 7311 Services-Advertising Agencies, approximate mapping)
 - Instruments: CRTO
 - Countries: —
 
@@ -116,4 +116,4 @@ AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share. Classifie
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> MEDIUM (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Criteo S.A. (CRTO) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Criteo S.A. (CRTO)]] · [[00 - Trading Opportunity Agent]]

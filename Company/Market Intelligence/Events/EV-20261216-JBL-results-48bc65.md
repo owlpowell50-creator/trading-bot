@@ -39,7 +39,7 @@ Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook. Cla
 
 ## AFFECTED MARKETS
 
-- JABIL INC (JBL): CIK 898293, NYSE, sector Information Technology (SIC 3672 Printed Circuit Boards, approximate mapping)
+- [[JABIL INC (JBL)|JABIL INC (JBL)]]: CIK 898293, NYSE, sector Information Technology (SIC 3672 Printed Circuit Boards, approximate mapping)
 - Instruments: JBL, XLK
 - Countries: —
 
@@ -130,4 +130,4 @@ Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook. Cla
 
 - 2026-12-16T21:25:28+00:00: materiality pending -> HIGH (analysis 2026-12-16T21:25:28+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · JABIL INC (JBL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[JABIL INC (JBL)]] · [[00 - Trading Opportunity Agent]]
