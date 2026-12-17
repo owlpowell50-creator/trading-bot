@@ -3,14 +3,12 @@
 <text x="56" y="20" font-size="14" font-weight="600" fill="#191919">Term structure 2026-12-16: at-the-money implied vol by expiry</text>
 <line x1="56" x2="650" y1="300.0" y2="300.0" stroke="#e5e5e5"/>
 <text x="50" y="304.0" text-anchor="end" fill="#666666">0%</text>
-<line x1="56" x2="650" y1="246.0" y2="246.0" stroke="#e5e5e5"/>
-<text x="50" y="250.0" text-anchor="end" fill="#666666">10%</text>
-<line x1="56" x2="650" y1="192.0" y2="192.0" stroke="#e5e5e5"/>
-<text x="50" y="196.0" text-anchor="end" fill="#666666">20%</text>
-<line x1="56" x2="650" y1="138.1" y2="138.1" stroke="#e5e5e5"/>
-<text x="50" y="142.1" text-anchor="end" fill="#666666">30%</text>
-<line x1="56" x2="650" y1="84.1" y2="84.1" stroke="#e5e5e5"/>
-<text x="50" y="88.1" text-anchor="end" fill="#666666">40%</text>
+<line x1="56" x2="650" y1="232.9" y2="232.9" stroke="#e5e5e5"/>
+<text x="50" y="236.9" text-anchor="end" fill="#666666">10%</text>
+<line x1="56" x2="650" y1="165.7" y2="165.7" stroke="#e5e5e5"/>
+<text x="50" y="169.7" text-anchor="end" fill="#666666">20%</text>
+<line x1="56" x2="650" y1="98.6" y2="98.6" stroke="#e5e5e5"/>
+<text x="50" y="102.6" text-anchor="end" fill="#666666">30%</text>
 <text x="198.8" y="316" text-anchor="middle" fill="#666666">7</text>
 <text x="277.9" y="316" text-anchor="middle" fill="#666666">14</text>
 <text x="364.8" y="316" text-anchor="middle" fill="#666666">30</text>
@@ -20,56 +18,58 @@
 <text x="649.7" y="316" text-anchor="middle" fill="#666666">365</text>
 <text x="353.0" y="334" text-anchor="middle" fill="#666666">days to expiry (log scale)</text>
 <text x="12" y="167.0" transform="rotate(-90 12 167.0)" text-anchor="middle" fill="#666666">ATM implied vol</text>
-<path d="M56.0,109.8 L160.5,161.6 L181.3,159.7 L198.8,164.7 L214.1,163.4 L260.3,179.9 L269.4,179.9 L285.7,176.9 L334.5,178.1 L364.8,179.7 L388.7,185.1 L408.4,183.3 L452.9,185.5 L464.6,186.1 L493.8,187.9 L507.6,187.0 L523.8,187.0 L536.3,187.0 L552.8,186.2 L557.8,186.8 L571.0,188.2 L578.8,188.6 L617.4,188.2 L622.7,188.7 L650.0,187.4" fill="none" stroke="#257de0" stroke-width="2"/>
-<circle cx="56.0" cy="109.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 2 days: 35.2%</title></circle>
-<circle cx="160.5" cy="161.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 5 days: 25.6%</title></circle>
-<circle cx="181.3" cy="159.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 6 days: 26.0%</title></circle>
-<circle cx="198.8" cy="164.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 7 days: 25.1%</title></circle>
-<circle cx="214.1" cy="163.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 8 days: 25.3%</title></circle>
-<circle cx="260.3" cy="179.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 12 days: 22.2%</title></circle>
-<circle cx="269.4" cy="179.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 13 days: 22.2%</title></circle>
-<circle cx="285.7" cy="176.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 15 days: 22.8%</title></circle>
-<circle cx="334.5" cy="178.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 23 days: 22.6%</title></circle>
-<circle cx="364.8" cy="179.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 30 days: 22.3%</title></circle>
-<circle cx="388.7" cy="185.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 37 days: 21.3%</title></circle>
-<circle cx="408.4" cy="183.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 44 days: 21.6%</title></circle>
-<circle cx="452.9" cy="185.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 65 days: 21.2%</title></circle>
-<circle cx="464.6" cy="186.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 72 days: 21.1%</title></circle>
-<circle cx="493.8" cy="187.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 93 days: 20.8%</title></circle>
-<circle cx="507.6" cy="187.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 105 days: 20.9%</title></circle>
-<circle cx="523.8" cy="187.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 121 days: 20.9%</title></circle>
-<circle cx="536.3" cy="187.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 135 days: 20.9%</title></circle>
-<circle cx="552.8" cy="186.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 156 days: 21.1%</title></circle>
-<circle cx="557.8" cy="186.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 163 days: 21.0%</title></circle>
-<circle cx="571.0" cy="188.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 183 days: 20.7%</title></circle>
-<circle cx="578.8" cy="188.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 196 days: 20.6%</title></circle>
-<circle cx="617.4" cy="188.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 275 days: 20.7%</title></circle>
-<circle cx="622.7" cy="188.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 288 days: 20.6%</title></circle>
-<circle cx="650.0" cy="187.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 366 days: 20.9%</title></circle>
-<text x="658.0" y="191.4" fill="#191919">SPY</text>
-<path d="M56.0,58.2 L160.5,116.7 L181.3,114.0 L198.8,116.6 L214.1,117.2 L260.3,138.8 L269.4,140.5 L285.7,133.5 L334.5,138.2 L364.8,143.3 L388.7,143.9 L408.4,145.1 L452.9,147.6 L464.6,147.4 L493.8,149.3 L507.6,154.5 L523.8,149.8 L552.8,150.8 L571.0,155.2 L578.8,155.2 L617.4,158.1 L622.7,157.9 L650.0,158.7" fill="none" stroke="#f47230" stroke-width="2"/>
-<circle cx="56.0" cy="58.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 2 days: 44.8%</title></circle>
-<circle cx="160.5" cy="116.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 5 days: 34.0%</title></circle>
-<circle cx="181.3" cy="114.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 6 days: 34.5%</title></circle>
-<circle cx="198.8" cy="116.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 7 days: 34.0%</title></circle>
-<circle cx="214.1" cy="117.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 8 days: 33.9%</title></circle>
-<circle cx="260.3" cy="138.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 12 days: 29.9%</title></circle>
-<circle cx="269.4" cy="140.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 13 days: 29.5%</title></circle>
-<circle cx="285.7" cy="133.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 15 days: 30.8%</title></circle>
-<circle cx="334.5" cy="138.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 23 days: 30.0%</title></circle>
-<circle cx="364.8" cy="143.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 30 days: 29.0%</title></circle>
-<circle cx="388.7" cy="143.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 37 days: 28.9%</title></circle>
-<circle cx="408.4" cy="145.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 44 days: 28.7%</title></circle>
-<circle cx="452.9" cy="147.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 65 days: 28.2%</title></circle>
-<circle cx="464.6" cy="147.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 72 days: 28.3%</title></circle>
-<circle cx="493.8" cy="149.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 93 days: 27.9%</title></circle>
-<circle cx="507.6" cy="154.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 105 days: 27.0%</title></circle>
-<circle cx="523.8" cy="149.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 121 days: 27.8%</title></circle>
-<circle cx="552.8" cy="150.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 156 days: 27.6%</title></circle>
-<circle cx="571.0" cy="155.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 183 days: 26.8%</title></circle>
-<circle cx="578.8" cy="155.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 196 days: 26.8%</title></circle>
-<circle cx="617.4" cy="158.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 275 days: 26.3%</title></circle>
-<circle cx="622.7" cy="157.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 288 days: 26.3%</title></circle>
-<circle cx="650.0" cy="158.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 366 days: 26.2%</title></circle>
-<text x="658.0" y="162.7" fill="#191919">QQQ</text>
+<path d="M56.0,115.5 L160.5,160.9 L181.3,158.0 L198.8,152.0 L214.1,157.7 L260.3,172.8 L269.4,167.7 L277.9,167.7 L285.7,164.3 L334.5,166.0 L364.8,163.8 L388.7,167.0 L408.4,166.8 L452.9,169.0 L464.6,166.1 L493.8,165.4 L507.6,168.1 L523.8,164.7 L536.3,163.9 L552.8,164.9 L557.8,165.7 L571.0,166.0 L578.8,163.7 L617.4,163.4 L622.7,162.9 L650.0,164.1" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="56.0" cy="115.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 2 days: 27.5%</title></circle>
+<circle cx="160.5" cy="160.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 5 days: 20.7%</title></circle>
+<circle cx="181.3" cy="158.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 6 days: 21.2%</title></circle>
+<circle cx="198.8" cy="152.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 7 days: 22.0%</title></circle>
+<circle cx="214.1" cy="157.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 8 days: 21.2%</title></circle>
+<circle cx="260.3" cy="172.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 12 days: 18.9%</title></circle>
+<circle cx="269.4" cy="167.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 13 days: 19.7%</title></circle>
+<circle cx="277.9" cy="167.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 14 days: 19.7%</title></circle>
+<circle cx="285.7" cy="164.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 15 days: 20.2%</title></circle>
+<circle cx="334.5" cy="166.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 23 days: 20.0%</title></circle>
+<circle cx="364.8" cy="163.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 30 days: 20.3%</title></circle>
+<circle cx="388.7" cy="167.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 37 days: 19.8%</title></circle>
+<circle cx="408.4" cy="166.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 44 days: 19.8%</title></circle>
+<circle cx="452.9" cy="169.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 65 days: 19.5%</title></circle>
+<circle cx="464.6" cy="166.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 72 days: 19.9%</title></circle>
+<circle cx="493.8" cy="165.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 93 days: 20.0%</title></circle>
+<circle cx="507.6" cy="168.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 105 days: 19.7%</title></circle>
+<circle cx="523.8" cy="164.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 121 days: 20.2%</title></circle>
+<circle cx="536.3" cy="163.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 135 days: 20.3%</title></circle>
+<circle cx="552.8" cy="164.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 156 days: 20.1%</title></circle>
+<circle cx="557.8" cy="165.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 163 days: 20.0%</title></circle>
+<circle cx="571.0" cy="166.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 183 days: 20.0%</title></circle>
+<circle cx="578.8" cy="163.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 196 days: 20.3%</title></circle>
+<circle cx="617.4" cy="163.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 275 days: 20.3%</title></circle>
+<circle cx="622.7" cy="162.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 288 days: 20.4%</title></circle>
+<circle cx="650.0" cy="164.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>SPY 366 days: 20.2%</title></circle>
+<text x="658.0" y="168.1" fill="#191919">SPY</text>
+<path d="M56.0,58.2 L160.5,107.7 L181.3,99.6 L198.8,96.3 L214.1,101.7 L260.3,118.5 L269.4,115.5 L277.9,114.5 L285.7,112.3 L334.5,116.4 L364.8,116.8 L388.7,118.0 L408.4,113.5 L452.9,118.9 L464.6,118.1 L493.8,119.2 L507.6,119.7 L523.8,120.5 L552.8,119.2 L571.0,119.5 L578.8,122.1 L617.4,126.9 L622.7,124.7 L650.0,126.6" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="56.0" cy="58.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 2 days: 36.0%</title></circle>
+<circle cx="160.5" cy="107.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 5 days: 28.6%</title></circle>
+<circle cx="181.3" cy="99.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 6 days: 29.8%</title></circle>
+<circle cx="198.8" cy="96.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 7 days: 30.3%</title></circle>
+<circle cx="214.1" cy="101.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 8 days: 29.5%</title></circle>
+<circle cx="260.3" cy="118.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 12 days: 27.0%</title></circle>
+<circle cx="269.4" cy="115.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 13 days: 27.5%</title></circle>
+<circle cx="277.9" cy="114.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 14 days: 27.6%</title></circle>
+<circle cx="285.7" cy="112.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 15 days: 28.0%</title></circle>
+<circle cx="334.5" cy="116.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 23 days: 27.4%</title></circle>
+<circle cx="364.8" cy="116.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 30 days: 27.3%</title></circle>
+<circle cx="388.7" cy="118.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 37 days: 27.1%</title></circle>
+<circle cx="408.4" cy="113.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 44 days: 27.8%</title></circle>
+<circle cx="452.9" cy="118.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 65 days: 27.0%</title></circle>
+<circle cx="464.6" cy="118.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 72 days: 27.1%</title></circle>
+<circle cx="493.8" cy="119.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 93 days: 26.9%</title></circle>
+<circle cx="507.6" cy="119.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 105 days: 26.9%</title></circle>
+<circle cx="523.8" cy="120.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 121 days: 26.7%</title></circle>
+<circle cx="552.8" cy="119.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 156 days: 26.9%</title></circle>
+<circle cx="571.0" cy="119.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 183 days: 26.9%</title></circle>
+<circle cx="578.8" cy="122.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 196 days: 26.5%</title></circle>
+<circle cx="617.4" cy="126.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 275 days: 25.8%</title></circle>
+<circle cx="622.7" cy="124.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 288 days: 26.1%</title></circle>
+<circle cx="650.0" cy="126.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>QQQ 366 days: 25.8%</title></circle>
+<text x="658.0" y="130.6" fill="#191919">QQQ</text>
 </svg>
