@@ -2,7 +2,7 @@
 categories:
   - "[[Bot docs]]"
 type: desk
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [trading-desk, agents]
 ---
 
@@ -19,12 +19,12 @@ Queue: **intact** · 1 open of 1 tickets
 
 | role | held by | now | last output |
 |---|---|---|---|
-| Researcher | claude-1 | idle: nothing assigned | Catalogue 60 strategies, 24 tested; 0 shortlisted ideas untested; opened 0 ticket(s) (2026-12-16T15:42) |
-| Quant | claude-3 | working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16) | 36 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:vix_ts@v1:8d16be2a3437c6ec rejected (2026-12-16T15:42) |
-| Risk manager | workflow | idle: nothing assigned | Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0 (2026-12-16T15:42) |
-| Trader | workflow | idle: nothing assigned | Only approved paper strategies run: day-trader no-trade; long-term paper (core@v1); last long-term run 2026-12-08 with 0 fill(s) (2026-12-16T15:42) |
-| Analyst | claude-2 | idle: nothing assigned | 3 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s) (2026-12-16T15:42) |
-| Auditor | workflow | idle: nothing assigned | Desk queue intact; chains intact; safety checks pass; audited 0 (2026-12-16T15:42) |
+| Researcher | claude-1 | idle: nothing assigned | Catalogue 60 strategies, 25 tested; 0 shortlisted ideas untested; opened 0 ticket(s) (2026-12-17T11:20) |
+| Quant | claude-3 | working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16) | 37 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:credit_lead@v1:0c9a71322b4d10f3 rejected (2026-12-17T11:20) |
+| Risk manager | workflow | idle: nothing assigned | Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0 (2026-12-17T11:20) |
+| Trader | workflow | idle: nothing assigned | Only approved paper strategies run: day-trader no-trade; long-term paper (core@v1); last long-term run 2026-12-08 with 0 fill(s) (2026-12-17T11:20) |
+| Analyst | claude-2 | idle: nothing assigned | 3 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s) (2026-12-17T11:20) |
+| Auditor | workflow | idle: nothing assigned | Desk queue intact; chains intact; safety checks pass; audited 0 (2026-12-17T11:21) |
 
 ## Open tickets
 
