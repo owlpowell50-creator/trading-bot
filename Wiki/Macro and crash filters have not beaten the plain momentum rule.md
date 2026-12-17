@@ -2,8 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: "state/hypotheses.json H-009 to H-019, H-038 (research desk 2026-12-04), H-092 (research desk 2026-12-16)"
-updated: 2026-12-16
+source: "state/hypotheses.json H-009 to H-019, H-038 (research desk 2026-12-04), H-092 (research desk 2026-12-16), H-093 (research desk 2026-12-17)"
+updated: 2026-12-17
 tags:
   - evergreen
 ---
@@ -25,6 +25,17 @@ A thirteenth, a one-month confirmation filter ([[H-092]], tested 16 Dec 2026), w
 | Double costs | 0.905 | 0.893 |
 
 This is consistent with research showing that asset-class returns persist from 1 to 12 months rather than reversing.
+
+A fourteenth, turning-point sizing ([[H-093]], tested 17 Dec 2026), is not a duplicate: it changed the weights at 163 of 355 month-ends (46%). It follows Garg, Goulding, Harvey and Mazzoleni (FAJ 2021), who find trend signals lose money where the 12-month and 2-month trends disagree. Each CORE pick whose 12-month and 2-month returns had opposite signs was held at half weight, with the rest in T-bills. It lost anyway, because cutting at a "turn" also cut picks whose trend went on. This table measures Sharpe over T-bills; the H-092 table above uses total returns, so its numbers are higher.
+
+| Sharpe over T-bills (May 1997 to 14 Dec 2026) | CORE | Half weight at turns (2-month) | (1-month) |
+|---|---|---|---|
+| Full period | 0.747 | 0.678 | 0.664 |
+| Second half (from March 2012) | 0.672 | 0.585 | 0.613 |
+| Last 30% (from January 2018) | 0.622 | 0.514 | 0.528 |
+| 2008 return | +20.3% | +15.1% | +11.7% |
+
+The worst fall barely changed (-17.6% against -17.2%), so the cost bought almost no protection. An add-on that binds often is not automatically better than one that binds rarely: both have lost to the plain rule.
 
 **How to spot a duplicate before testing:** count the month-ends where the add-on would change the rule's weights. If it is under about 15%, the add-on repeats a signal the rule already has. A full test then mostly adds another trial to the luck haircut.
 

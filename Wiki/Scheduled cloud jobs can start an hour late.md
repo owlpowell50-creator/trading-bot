@@ -2,7 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-16 Dec 2026"
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-17 Dec 2026"
+updated: 2026-12-17
 tags:
   - evergreen
 ---
@@ -53,6 +54,14 @@ So 15 and 16 Dec were both missed days, and the Actions list shows only green da
 **A late check reads the wrong day.** The 15 Dec Heartbeat (cron 23:20 UTC) ran at 10:12 UTC on 16 Dec. It took *16 Dec* in New York as its date, and at 05:12 New York nothing for that day could have run yet. It reported the desk note as missing, even though the 15 Dec note had been committed at 22:08 UTC, while it never checked 15 Dec at all (Issue #98). A watchdog must check the day it was scheduled for, not the day it happens to start.
 
 Source: `gh api repos/.../actions/runs` and job steps for runs 49723006685, 49758408248, 49895070940 and 49772288271, read 16 Dec 2026 21:40-22:00 UTC.
+
+**A third day, 17 Dec 2026.** The delay shrank to about 5-6 hours, still far past every window:
+- The five day-trader morning runs started at 17:13-18:40 UTC (12:13-13:40 New York), after the 10:45 cut-off. Each printed "not this trigger's hour" and ended green.
+- The only close run by 21:45 UTC started at 21:15 UTC (16:16 New York), after the 15:55 flatten time.
+- The daily run's crons for 16 Dec ran at 00:57 and 01:02 UTC on 17 Dec; none for 17 Dec had started by 21:45 UTC.
+- The 16 Dec Heartbeat ran at 03:15 UTC (22:15 New York, still 16 Dec), so this time it checked the right day and correctly flagged the missing runs (Issue #102).
+
+Three missed days in a row, every one green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50110907054 and 50159484005, read 17 Dec 2026 21:45 UTC.
 
 ## Why it matters
 

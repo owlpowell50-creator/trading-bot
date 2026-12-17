@@ -91,6 +91,13 @@
    "why": "Avoid buying an asset whose trend is already rolling over (the Dec preview buys DBC with a -13.7% 3-month return); added by the research desk 2026-12-16",
    "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE in either half, the last 30% or at double costs; >2 pt worse in 2 of 2008/2020/2022; worst fall >2 pt deeper; T-bill-hurdle version below CORE",
    "status": "H-092"
+  },
+  {
+   "idea": "Turning-point sizing for CORE: hold a pick at half weight (rest in T-bills) when its 12-month and 2-month returns disagree in sign",
+   "data": "daily",
+   "why": "Garg, Goulding, Harvey & Mazzoleni (FAJ 2021) find trend signals lose at turning points; the skeptic's brief of 17 Dec cites it (added by the research desk 2026-12-17)",
+   "kill_if": "duplicate (<15% of month-ends changed); Sharpe below CORE in either half, the last 30% or at double costs; >2 pt worse in 2 of 2008/2020/2022; worst fall >2 pt deeper; 1-month version below CORE",
+   "status": "H-093"
   }
  ]
 }
