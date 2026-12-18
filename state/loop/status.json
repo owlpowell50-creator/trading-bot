@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-17T11:45:44Z",
+ "generated": "2026-12-18T11:26:35Z",
  "cycle": {
-  "started": "2026-12-17T11:45:41Z",
-  "finished": "2026-12-17T11:45:44Z",
+  "started": "2026-12-18T11:26:30Z",
+  "finished": "2026-12-18T11:26:35Z",
   "tested": 0,
   "killed": 0,
   "patched": 0,
@@ -963,9 +963,9 @@
   ]
  },
  "memory": {
-  "rows": 352,
+  "rows": 353,
   "by_status": {
-   "dead": 201,
+   "dead": 202,
    "idea": 62,
    "inconclusive": 59,
    "lesson": 10,
@@ -982,11 +982,11 @@
  },
  "trials": {
   "global": {
-   "total": 247570,
-   "research_index": 246073,
+   "total": 247572,
+   "research_index": 246075,
    "evidence_registry": 1497,
    "by_unit": {
-    "variant": 2475,
+    "variant": 2477,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1535,8 +1535,8 @@
  "rule": "research only: the loop proposes; nothing here trades or changes a bot",
  "hunt": {
   "counts": {
-   "sources_checked": 20,
-   "ideas_found": 126,
+   "sources_checked": 21,
+   "ideas_found": 128,
    "catalogued": 60,
    "shortlisted": 20,
    "tested": 23,
@@ -1604,7 +1604,7 @@
      "D": 0
     }
    },
-   "arxiv_seen": 202
+   "arxiv_seen": 208
   },
   "table": [
    {
@@ -2391,8 +2391,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-17T11:48:52Z",
-  "tries": 247591,
+  "generated": "2026-12-18T11:31:04Z",
+  "tries": 247593,
   "verdicts": {
    "loop:bll_ma": {
     "version": 1,
@@ -2431,7 +2431,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247591 tries",
+    "verdict": "not significant after 247593 tries",
     "passed": false
    },
    "loop:industry_lead": {

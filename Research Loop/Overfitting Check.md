@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Research]]"
-generated: 2026-12-17T11:48:52Z
+generated: 2026-12-18T11:31:04Z
 source: python -m tools.loop overfit (tools/loop/overfit.py); do not edit by hand
 ---
 # Overfitting check
@@ -13,11 +13,11 @@ Three rules ([[PLAYBOOK]] section 29): don't fit to noise, test once, count the 
 ## The whole loop
 
 - Rules tried by the loop (every grid point of every version): **399** in 23 families.
-- Tries counted repository-wide: **247591** (247570 on the registries + 21 extra holdout looks).
+- Tries counted repository-wide: **247593** (247572 on the registries + 21 extra holdout looks).
 - Best in-sample Sharpe of all of them (2007-2020, over cash): 1.21 (loop:min_var).
 - The same search on noise: p = 0.19 (shuffled days), 0.57 (random walk). A p above 0.05 means the loop's best rule is no better than the best rule on random data.
 - Probability of backtest overfitting over all loop rules (build period, CSCV): 0.33.
-- The bar at 247591 tries: an in-sample Sharpe of 1.70 before the deflated Sharpe reaches 0.95.
+- The bar at 247593 tries: an in-sample Sharpe of 1.70 before the deflated Sharpe reaches 0.95.
 
 How the bar rises with the tries (14 years of daily data, normal returns):
 
@@ -33,29 +33,29 @@ How the bar rises with the tries (14 years of daily data, normal returns):
 
 | strategy | ver | verdict | tries (family / global) | Sharpe in / out | DSR global | PBO | noise p (shuffle / walk) | holdout looks |
 |---|---|---|---|---|---|---|---|---|
-| bll_ma | 1 | looks like noise | 12 / 247591 | 0.60 / 0.98 | 0.03 | 0.48 | 0.10 / 0.10 | 1 |
-| country_mom | 3 | looks like noise | 51 / 247591 | 0.30 / -0.05 | 0.00 | 0.55 | 0.38 / 0.62 | 4 |
-| country_reversal | 1 | looks like noise | 17 / 247591 | 0.19 / 0.91 | 0.00 | 0.42 | 0.29 / 0.38 | 2 |
-| credit_lead | 1 | looks like noise | 9 / 247591 | 0.65 / 0.56 | 0.00 | 0.30 | 0.10 / 0.14 | 2 |
-| donchian | 1 | looks like noise | 12 / 247591 | 0.64 / 0.59 | 0.01 | 0.09 | 0.33 / 0.57 | 1 |
-| halloween | 1 | looks like noise | 1 / 247591 | 0.46 / 0.54 | 0.00 | – | 0.29 / 0.38 | 1 |
-| high52 | 1 | looks like noise | 17 / 247591 | 0.56 / 0.34 | 0.01 | 0.14 | 0.05 / 0.14 | 2 |
-| ibs | 1 | not significant after 247591 tries | 13 / 247591 | 0.67 / 0.81 | 0.10 | 0.20 | 0.05 / 0.05 | 2 |
-| industry_lead | 2 | looks like noise | 20 / 247591 | 0.68 / 0.91 | 0.06 | 0.60 | 0.14 / 0.29 | 3 |
-| intermediate_mom | 1 | looks like noise | 10 / 247591 | 0.21 / 0.59 | 0.00 | 0.65 | 0.29 / 0.33 | 2 |
-| low_beta_sectors | 1 | looks like noise | 13 / 247591 | 0.58 / 0.32 | 0.01 | 0.54 | 0.10 / 0.43 | 2 |
-| min_var | 3 | looks like noise | 39 / 247591 | 0.66 / -0.06 | 0.01 | 0.10 | 0.19 / 0.52 | 4 |
-| oil_signal | 1 | looks like noise | 13 / 247591 | 0.51 / 1.12 | 0.01 | 0.07 | 0.62 / 0.71 | 2 |
-| risk_parity | 1 | looks like noise | 8 / 247591 | 0.61 / 0.77 | 0.01 | 0.77 | 0.43 / 0.76 | 1 |
-| seasonality | 2 | looks like noise | 26 / 247591 | 0.48 / 0.58 | 0.01 | 0.56 | 0.10 / 0.38 | 3 |
-| sector_mom_ma | 1 | looks like noise | 13 / 247591 | 0.70 / 0.46 | 0.03 | 0.71 | 0.10 / 0.14 | 2 |
-| term_spread | 1 | looks like noise | 9 / 247591 | 0.54 / -0.07 | 0.00 | 0.02 | 0.14 / 0.67 | 2 |
-| three_ma | 1 | looks like noise | 13 / 247591 | 0.40 / 1.26 | 0.02 | 0.36 | 0.10 / 0.38 | 2 |
-| trend_broad | 2 | looks like noise | 26 / 247591 | 0.71 / 0.50 | 0.03 | 0.23 | 0.10 / 0.43 | 3 |
-| tsmom | 1 | looks like noise | 15 / 247591 | 0.55 / 0.30 | 0.01 | 0.50 | 0.19 / 0.48 | 1 |
-| vix_reversal | 1 | looks like noise | 13 / 247591 | 0.20 / 0.57 | 0.00 | 0.70 | 0.71 / 0.52 | 2 |
-| vix_ts | 1 | looks like noise | 13 / 247591 | 0.41 / 0.96 | 0.00 | 0.82 | 0.05 / 0.24 | 2 |
-| volmanaged | 3 | looks like noise | 62 / 247591 | 0.60 / 0.71 | 0.03 | 0.90 | 0.14 / 0.19 | 3 |
+| bll_ma | 1 | looks like noise | 12 / 247593 | 0.60 / 0.98 | 0.03 | 0.48 | 0.10 / 0.10 | 1 |
+| country_mom | 3 | looks like noise | 51 / 247593 | 0.30 / -0.05 | 0.00 | 0.55 | 0.38 / 0.62 | 4 |
+| country_reversal | 1 | looks like noise | 17 / 247593 | 0.19 / 0.91 | 0.00 | 0.42 | 0.29 / 0.38 | 2 |
+| credit_lead | 1 | looks like noise | 9 / 247593 | 0.65 / 0.56 | 0.00 | 0.30 | 0.10 / 0.14 | 2 |
+| donchian | 1 | looks like noise | 12 / 247593 | 0.64 / 0.59 | 0.01 | 0.09 | 0.33 / 0.57 | 1 |
+| halloween | 1 | looks like noise | 1 / 247593 | 0.46 / 0.54 | 0.00 | – | 0.29 / 0.38 | 1 |
+| high52 | 1 | looks like noise | 17 / 247593 | 0.56 / 0.34 | 0.01 | 0.14 | 0.05 / 0.14 | 2 |
+| ibs | 1 | not significant after 247593 tries | 13 / 247593 | 0.67 / 0.81 | 0.10 | 0.20 | 0.05 / 0.05 | 2 |
+| industry_lead | 2 | looks like noise | 20 / 247593 | 0.68 / 0.91 | 0.06 | 0.60 | 0.14 / 0.29 | 3 |
+| intermediate_mom | 1 | looks like noise | 10 / 247593 | 0.21 / 0.59 | 0.00 | 0.65 | 0.29 / 0.33 | 2 |
+| low_beta_sectors | 1 | looks like noise | 13 / 247593 | 0.58 / 0.32 | 0.01 | 0.54 | 0.10 / 0.43 | 2 |
+| min_var | 3 | looks like noise | 39 / 247593 | 0.66 / -0.06 | 0.01 | 0.10 | 0.19 / 0.52 | 4 |
+| oil_signal | 1 | looks like noise | 13 / 247593 | 0.51 / 1.12 | 0.01 | 0.07 | 0.62 / 0.71 | 2 |
+| risk_parity | 1 | looks like noise | 8 / 247593 | 0.61 / 0.77 | 0.01 | 0.77 | 0.43 / 0.76 | 1 |
+| seasonality | 2 | looks like noise | 26 / 247593 | 0.48 / 0.58 | 0.01 | 0.56 | 0.10 / 0.38 | 3 |
+| sector_mom_ma | 1 | looks like noise | 13 / 247593 | 0.70 / 0.46 | 0.03 | 0.71 | 0.10 / 0.14 | 2 |
+| term_spread | 1 | looks like noise | 9 / 247593 | 0.54 / -0.07 | 0.00 | 0.02 | 0.14 / 0.67 | 2 |
+| three_ma | 1 | looks like noise | 13 / 247593 | 0.40 / 1.26 | 0.02 | 0.36 | 0.10 / 0.38 | 2 |
+| trend_broad | 2 | looks like noise | 26 / 247593 | 0.71 / 0.50 | 0.03 | 0.23 | 0.10 / 0.43 | 3 |
+| tsmom | 1 | looks like noise | 15 / 247593 | 0.55 / 0.30 | 0.01 | 0.50 | 0.19 / 0.48 | 1 |
+| vix_reversal | 1 | looks like noise | 13 / 247593 | 0.20 / 0.57 | 0.00 | 0.70 | 0.71 / 0.52 | 2 |
+| vix_ts | 1 | looks like noise | 13 / 247593 | 0.41 / 0.96 | 0.00 | 0.82 | 0.05 / 0.24 | 2 |
+| volmanaged | 3 | looks like noise | 62 / 247593 | 0.60 / 0.71 | 0.03 | 0.90 | 0.14 / 0.19 | 3 |
 
 ## After the market changed
 
