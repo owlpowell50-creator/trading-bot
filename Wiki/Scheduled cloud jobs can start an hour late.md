@@ -2,8 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-17 Dec 2026"
-updated: 2026-12-17
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-18 Dec 2026"
+updated: 2026-12-18
 tags:
   - evergreen
 ---
@@ -62,6 +62,13 @@ Source: `gh api repos/.../actions/runs` and job steps for runs 49723006685, 4975
 - The 16 Dec Heartbeat ran at 03:15 UTC (22:15 New York, still 16 Dec), so this time it checked the right day and correctly flagged the missing runs (Issue #102).
 
 Three missed days in a row, every one green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50110907054 and 50159484005, read 17 Dec 2026 21:45 UTC.
+
+**A fourth day, 18 Dec 2026.** The delay stayed at about 5 hours:
+- The day trader's five morning runs started at 16:46-18:26 UTC (11:47-13:26 New York), after the 10:45 cut-off; each printed "not this trigger's hour (daylight-saving twin)" and ended green. The only close run by 21:44 UTC started at 21:09 UTC (16:10 New York).
+- The daily run's crons for 17 Dec ran at 22:52 and 23:03 UTC on 17 Dec (17:52 and 18:03 New York) and skipped "outside the 13:00-15:50 window"; none for 18 Dec had started by 21:44 UTC.
+- The 17 Dec Heartbeat ran at 02:20 UTC (21:20 New York, still 17 Dec) and flagged both missing reports (Issue #106).
+
+Four missed weekdays in a row (15-18 Dec), all green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50341828710, 50388977645, 50177323117 and 50208585177, read 18 Dec 2026 21:44 UTC.
 
 ## Why it matters
 

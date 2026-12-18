@@ -2,8 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: "state/hypotheses.json H-009 to H-019, H-038 (research desk 2026-12-04), H-092 (research desk 2026-12-16), H-093 (research desk 2026-12-17)"
-updated: 2026-12-17
+source: "state/hypotheses.json H-009 to H-019, H-038 (research desk 2026-12-04), H-092 (research desk 2026-12-16), H-093 (research desk 2026-12-17), H-094 (research desk 2026-12-18)"
+updated: 2026-12-18
 tags:
   - evergreen
 ---
@@ -36,6 +36,8 @@ A fourteenth, turning-point sizing ([[H-093]], tested 17 Dec 2026), is not a dup
 | 2008 return | +20.3% | +15.1% | +11.7% |
 
 The worst fall barely changed (-17.6% against -17.2%), so the cost bought almost no protection. An add-on that binds often is not automatically better than one that binds rarely: both have lost to the plain rule.
+
+A fifteenth, a stock-bond correlation filter ([[H-094]], tested 18 Dec 2026), moved a Treasury pick to T-bills whenever the 63-day correlation of daily SPY and IEF returns was positive at the month-end, the idea being that bonds stop hedging in inflation regimes like 2022. It is another duplicate: it changed only 16 of 356 month-ends (4.5%) and last acted in October 2016. CORE already left bonds out in 2022, because a bond fund that falls with stocks fails the must-beat-T-bills test, so 2008, 2020 and 2022 came out identical. Sharpe over T-bills was 0.749 against CORE's 0.747 over the full period, but 0.791 against 0.818 in the first half, and the 126-day version was 0.721. On 14 Dec 2026 the 63-day correlation was -0.25: even in a hiking cycle, stocks and Treasuries were not moving together on a 3-month view.
 
 **How to spot a duplicate before testing:** count the month-ends where the add-on would change the rule's weights. If it is under about 15%, the add-on repeats a signal the rule already has. A full test then mostly adds another trial to the luck haircut.
 

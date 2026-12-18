@@ -1184,6 +1184,19 @@
    "evidence": "1997-05-30 to 2026-12-14, live config (vol cap 22.3%, max 80%, 10% band, 10 bp). Sharpe over T-bills CORE/V1(2m)/V2(1m): full 0.747/0.678/0.664; 1st half 0.818/0.772/0.715; 2nd half 0.672/0.585/0.613; last 30% (from 2018-01-31) 0.622/0.514/0.528; 2x costs 0.702/0.615. CAGR 9.9%/8.4%/8.1%; worst fall -17.6%/-17.2%/-17.7%. 2008 +20.3/+15.1/+11.7; 2020 +10.1/+7.8/+10.1; 2022 -6.9/-6.7/-5.2. Changed 163 of 355 month-ends (V1). Research desk 2026-12-17.",
    "updated": "2026-12-17",
    "variants": 2
+  },
+  {
+   "id": "H-094",
+   "idea": "Stock-bond correlation filter for CORE: drop a Treasury pick (IEF or TLT) to T-bills when the trailing 63-day correlation of daily SPY and IEF returns is positive at the month-end",
+   "key": "63 at bills bond core correlation daily day drop end filter for ief is month or pick positive returns spy stock t tlt to trailing treasury when",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-18",
+   "status": "dead",
+   "why": "Research desk 2026-12-18. A near-duplicate that also loses: it changed only 16 of 356 month-ends (4.5%, K0 needs 15%), because CORE's momentum and T-bill tests already keep bonds out when they fall with stocks (2022). Sharpe below CORE in the first half (0.791 vs 0.818) and the 126-day variant below CORE overall (0.721 vs 0.747). Kill tests failed: K0, K1, K6.",
+   "evidence": "1997-05-30..2026-12-14, live config (vol cap 22.3%, max 80%, 10% band, 10 bp). Sharpe over T-bills full CORE 0.747 / V1(63d) 0.749 / V2(126d) 0.721; first half 0.818 / 0.791 / 0.767; second half 0.672 / 0.705 / 0.672; last 30% (from 2018-01-31) 0.622 / 0.628 / 0.622; double costs CORE 0.702 / V1 0.702; CAGR 9.9% / 9.9% / 9.6%; worst fall -17.6% / -16.6% / -17.6%; 2008 / 2020 / 2022 identical (+20.3% / +10.1% / -6.9%); turnover 2.30 / 2.44 / 2.45 a year; V1 last fired 2016-10-31; 63-day SPY/IEF correlation on 2026-12-14 = -0.25.",
+   "updated": "2026-12-18",
+   "variants": 2
   }
  ]
 }
