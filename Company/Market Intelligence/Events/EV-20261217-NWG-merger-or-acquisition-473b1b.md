@@ -39,7 +39,7 @@ NatWest Group Enters Agreement to Acquire Investec Group's UK Corporate Broking 
 
 ## AFFECTED MARKETS
 
-- NatWest Group plc (NWG): CIK 844150, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
+- [[NatWest Group plc (NWG)|NatWest Group plc (NWG)]]: CIK 844150, NYSE, sector Financials (SIC 6029 Commercial Banks, NEC, approximate mapping)
 - Instruments: NWG, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ NatWest Group Enters Agreement to Acquire Investec Group's UK Corporate Broking 
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NatWest Group plc (NWG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NatWest Group plc (NWG)]] · [[00 - Trading Opportunity Agent]]

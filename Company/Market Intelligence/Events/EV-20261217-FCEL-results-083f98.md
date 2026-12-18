@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-17  AccNo:  0001104659-26-138076  Size:
 
 ## AFFECTED MARKETS
 
-- FUELCELL ENERGY INC (FCEL): CIK 886128, Nasdaq, sector unmapped (SIC 3620) (SIC 3620 Electrical Industrial Apparatus, approximate mapping)
+- [[FUELCELL ENERGY INC (FCEL)|FUELCELL ENERGY INC (FCEL)]]: CIK 886128, Nasdaq, sector unmapped (SIC 3620) (SIC 3620 Electrical Industrial Apparatus, approximate mapping)
 - Instruments: FCEL
 - Countries: United States
 
@@ -126,4 +126,4 @@ Official text (excerpt): Filed:  2026-12-17  AccNo:  0001104659-26-138076  Size:
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · FUELCELL ENERGY INC (FCEL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[FUELCELL ENERGY INC (FCEL)]] · [[00 - Trading Opportunity Agent]]

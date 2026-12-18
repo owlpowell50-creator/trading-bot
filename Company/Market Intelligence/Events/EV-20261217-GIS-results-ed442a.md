@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-17  AccNo:  0001628280-26-079908  Size:
 
 ## AFFECTED MARKETS
 
-- GENERAL MILLS INC (GIS): CIK 40704, NYSE, sector Consumer Staples (SIC 2040 Grain Mill Products, approximate mapping)
+- [[GENERAL MILLS INC (GIS)|GENERAL MILLS INC (GIS)]]: CIK 40704, NYSE, sector Consumer Staples (SIC 2040 Grain Mill Products, approximate mapping)
 - Instruments: GIS, XLP
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-17  AccNo:  0001628280-26-079908  Size:
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GENERAL MILLS INC (GIS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GENERAL MILLS INC (GIS)]] · [[00 - Trading Opportunity Agent]]

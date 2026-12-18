@@ -40,7 +40,7 @@ Lawmakers Question TJX Companies Over Use of Tariff Refunds. Classified **INSUFF
 
 ## AFFECTED MARKETS
 
-- TJX COMPANIES INC /DE/ (TJX): CIK 109198, NYSE, sector Consumer Discretionary (SIC 5651 Retail-Family Clothing Stores, approximate mapping)
+- [[TJX COMPANIES INC DE (TJX)|TJX COMPANIES INC /DE/ (TJX)]]: CIK 109198, NYSE, sector Consumer Discretionary (SIC 5651 Retail-Family Clothing Stores, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: —
 
@@ -157,4 +157,4 @@ Lawmakers Question TJX Companies Over Use of Tariff Refunds. Classified **INSUFF
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · TJX COMPANIES INC DE (TJX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TJX COMPANIES INC DE (TJX)]] · [[00 - Trading Opportunity Agent]]

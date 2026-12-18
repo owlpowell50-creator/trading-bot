@@ -39,7 +39,7 @@ Klarna Investor Heartland A/S Acquires 9.2 Million Shares for $128 Million. Clas
 
 ## AFFECTED MARKETS
 
-- Klarna Group plc (KLAR): CIK 2003292, NYSE, sector Financials (SIC 6199 Finance Services, approximate mapping)
+- [[Klarna Group plc (KLAR)|Klarna Group plc (KLAR)]]: CIK 2003292, NYSE, sector Financials (SIC 6199 Finance Services, approximate mapping)
 - Instruments: KLAR, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Klarna Investor Heartland A/S Acquires 9.2 Million Shares for $128 Million. Clas
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Klarna Group plc (KLAR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Klarna Group plc (KLAR)]] · [[00 - Trading Opportunity Agent]]

@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-17  AccNo:  0000950103-26-019386  Size:
 
 ## AFFECTED MARKETS
 
-- Iridium Communications Inc. (IRDM): CIK 1418819, Nasdaq, sector Communication Services (SIC 4899 Communications Services, NEC, approximate mapping)
+- [[Iridium Communications Inc. (IRDM)|Iridium Communications Inc. (IRDM)]]: CIK 1418819, Nasdaq, sector Communication Services (SIC 4899 Communications Services, NEC, approximate mapping)
 - Instruments: IRDM, XLC
 - Countries: United States
 
@@ -131,4 +131,4 @@ Official text (excerpt): Filed:  2026-12-17  AccNo:  0000950103-26-019386  Size:
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> HIGH (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Iridium Communications Inc. (IRDM) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Iridium Communications Inc. (IRDM)]] · [[00 - Trading Opportunity Agent]]

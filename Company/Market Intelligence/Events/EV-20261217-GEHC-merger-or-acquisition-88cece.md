@@ -39,7 +39,7 @@ Eckert & Ziegler Acquires GE HealthCare Manufacturing Site in Braunschweig. Clas
 
 ## AFFECTED MARKETS
 
-- GE HealthCare Technologies Inc. (GEHC): CIK 1932393, Nasdaq, sector Health Care (SIC 3844 X-Ray Apparatus & Tubes & Related Irradiation Apparatus, approximate mapping)
+- [[GE HealthCare Technologies Inc. (GEHC)|GE HealthCare Technologies Inc. (GEHC)]]: CIK 1932393, Nasdaq, sector Health Care (SIC 3844 X-Ray Apparatus & Tubes & Related Irradiation Apparatus, approximate mapping)
 - Instruments: GEHC, XLV
 - Countries: Germany
 
@@ -126,4 +126,4 @@ Eckert & Ziegler Acquires GE HealthCare Manufacturing Site in Braunschweig. Clas
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GE HealthCare Technologies Inc. (GEHC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GE HealthCare Technologies Inc. (GEHC)]] · [[00 - Trading Opportunity Agent]]

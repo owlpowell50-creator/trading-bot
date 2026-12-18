@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-17 [[EV-20261217-ORCL-restructuring-bb3fb0|Oracle Reports $555 Million Restructuring Charge]] (MEDIUM, BEARISH SCENARIO)
 - 2026-12-15 [[EV-20261215-ORCL-technology-or-product-7ebce3|Oracle Launches New Purchasing Model for AI and Cloud Portfolio]] (HIGH, ALREADY REFLECTED IN PRICE)
 - 2026-12-14 [[EV-20261214-ORCL-results-7f25ca|ORACLE CORP: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (MEDIUM, INSUFFICIENT EVIDENCE)
 

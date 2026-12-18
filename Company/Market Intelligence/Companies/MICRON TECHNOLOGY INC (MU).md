@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-17 [[EV-20261217-MU-results-c25f61|Micron Reports Record Fiscal Q1 2027 Financial Results]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-09 [[EV-20261209-MU-capital-return-634a1b|Micron Technology Share Repurchase Restrictions Expire]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 - 2026-12-04 [[EV-20261204-MU-analyst-action-a4a791|New Street Research Adjusts Micron Technology Price Target]] (LOW, NO ACTION)
 

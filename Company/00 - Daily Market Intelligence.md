@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-17 · **Last successful refresh:** 2026-12-17 18:05 UTC (13:05 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-17 · **Last successful refresh:** 2026-12-18 00:47 UTC (19:47 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,16 +20,14 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1417 | 2026-12-17 18:02 UTC (13:02 New York) |
-| fed_press | working | 2 | 2026-12-17 16:00 UTC (11:00 New York) |
-| sec_8k | working | 100 | 2026-12-17 18:03 UTC (13:03 New York) |
+| alpaca_news | working | 461 | 2026-12-18 00:02 UTC (19:02 New York) |
+| fed_press | working | 3 | 2026-12-17 20:30 UTC (15:30 New York) |
+| sec_8k | working | 100 | 2026-12-17 22:27 UTC (17:27 New York) |
 
-Last run: 1519 items processed, 812 new events, 6 duplicate copies linked instead of re-reported, 23 follow-ups linked.
+Last run: 564 items processed, 317 new events, 2 duplicate copies linked instead of re-reported, 20 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261216-AG-merger-or-acquisition-1d18f5|First Majestic Silver Announces Acquisition of Endeavour Silver]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
-- **HIGH** [[EV-20261216-XENE-clinical-trial-result-e0ec71|Xenon Pharmaceuticals Announces Positive Topline Results from Phase 3 X-NOVA2 Trial of Azetukalner in Major De]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
 - **HIGH** [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-16 13:01 UTC)
 - **HIGH** [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idio]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 14:02 UTC)
 - **HIGH** [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 14:31 UTC)
@@ -37,20 +35,22 @@ Last run: 1519 items processed, 812 new events, 6 duplicate copies linked instea
 - **HIGH** [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 12:00 UTC)
 - **HIGH** [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 13:32 UTC)
 - **HIGH** [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01 delisting notice; I]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:17 UTC)
-- **MEDIUM** [[EV-20261216-STM-merger-or-acquisition-589010|STMicroelectronics Expands AWS Partnership and Acquires Almae Technologies]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-16 08:31 UTC)
-- **MEDIUM** [[EV-20261216-ASX-merger-or-acquisition-8aed03|ASE Technology Subsidiary Acquires Assets from Advantest for NT$9.57 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-16 09:31 UTC)
-- **MEDIUM** [[EV-20261216-UNH-results-50eaa1|UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 11:31 UTC)
+- **MEDIUM** [[EV-20261216-APG-results-84e385|APi Group Updates 2026 Outlook and Sets $10 Billion Revenue Target for 2027]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 14:31 UTC)
+- **MEDIUM** [[EV-20261216-PGR-results-905198|The Progressive Corporation Reports November 2026 Financial Results]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 14:31 UTC)
+- **MEDIUM** [[EV-20261216-CRTO-merger-or-acquisition-b2c787|AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-16 16:32 UTC)
+- **MEDIUM** [[EV-20261216-MO-merger-or-acquisition-33a82a|Altria and Japan Tobacco Submit Third Takeover Offer for Imperial Brands]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-16 19:02 UTC)
+- **MEDIUM** [[EV-20261216-TTC-results-03755b|The Toro Company Reports Record Fourth-Quarter and Full-Year Fiscal 2026 Financial Results]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 19:02 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261216-AG-merger-or-acquisition-1d18f5|First Majestic Silver Announces Acquisition of Endeavour Silver]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
-- **HIGH** [[EV-20261216-XENE-clinical-trial-result-e0ec71|Xenon Pharmaceuticals Announces Positive Topline Results from Phase 3 X-NOVA2 Trial of Azetukalner in Major De]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 12:32 UTC)
 - **HIGH** [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-16 13:01 UTC)
 - **HIGH** [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idio]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 14:02 UTC)
 - **HIGH** [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 14:31 UTC)
 - **HIGH** [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 23:02 UTC)
 - **HIGH** [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 12:00 UTC)
 - **HIGH** [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 13:32 UTC)
+- **HIGH** [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01 delisting notice; I]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:17 UTC)
+- **MEDIUM** [[EV-20261216-APG-results-84e385|APi Group Updates 2026 Outlook and Sets $10 Billion Revenue Target for 2027]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 14:31 UTC)
 
 ## Fixed income
 
@@ -76,26 +76,27 @@ Last run: 1519 items processed, 812 new events, 6 duplicate copies linked instea
 
 ## Sector implications
 
-- Communication Services: IRDM
+- Communication Services: IRDM, T
 - Consumer Discretionary: CTAS, KMX, TJX
 - Consumer Staples: GIS, MO
-- Financials: IVZ, KLAR, MOH, NWG, PGR, TD, UNH
-- Health Care: ALKS, GEHC, GSK, PFE, XENE
+- Financials: AJG, BX, IVZ, KLAR, NWG, PGR, TD
+- Health Care: ALKS, GEHC, GSK, MRK, PFE
 - Industrials: TTC
-- Information Technology: ASX, JBL, META, NVDA, SSNC, STM, ZS
-- Materials: AG, GFI
+- Information Technology: BB, JBL, META, MU, NVDA, ORCL, SSNC, XYZ, ZS
+- Materials: GFI
+- Real Estate: ESS
 - Utilities: WTRG
 - unmapped (SIC 1520): LEN
 - unmapped (SIC 1600): KBR
+- unmapped (SIC 3021): NKE
 - unmapped (SIC 3312): NUE, STLD
+- unmapped (SIC 3600): GEV
 - unmapped (SIC 3620): FCEL
 - unmapped (SIC 7311): CRTO
 - unmapped (SIC 7340): APG
 
 ## Trading implications
 
-- [[EV-20261216-AG-merger-or-acquisition-1d18f5|First Majestic Silver Announces Acquisition of Endeavour Silver]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261216-XENE-clinical-trial-result-e0ec71|Xenon Pharmaceuticals Announces Positive Topline Results from Phase 3 X-NOVA2 Tr]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Ali]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
@@ -103,7 +104,9 @@ Last run: 1519 items processed, 812 new events, 6 duplicate copies linked instea
 - [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition;]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261216-STM-merger-or-acquisition-589010|STMicroelectronics Expands AWS Partnership and Acquires Almae Technologies]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261216-APG-results-84e385|APi Group Updates 2026 Outlook and Sets $10 Billion Revenue Target for 2027]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261216-PGR-results-905198|The Progressive Corporation Reports November 2026 Financial Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261216-CRTO-merger-or-acquisition-b2c787|AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 

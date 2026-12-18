@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-17
+updated: 2026-12-18
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-17 18:05 UTC (13:05 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-18 00:47 UTC (19:47 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -24,64 +24,39 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-17 18
 
 ## News today on symbols the bots trade
 
-- WMT: Walmart's Myntra Secures Court Relief in India Foreign Investment Case (LOW)
-- QCOM: Sabi Collaborates with Qualcomm Technologies on Brain-Computer Interface Wearable (LOW)
-- ADBE: [[EV-20261215-ADBE-merger-or-acquisition-9c8d0d|Narayen Family Trust Files to Sell Adobe Shares]] (MEDIUM)
-- UNH: [[EV-20261216-UNH-results-50eaa1|UnitedHealth Group Announces 2027 Financial Outlook and Updates 2026 Guidance]] (MEDIUM)
-- AMZN: Amazon signs contract with Relativity Space for 70+ satellite launches (LOW)
-- BAC: Bank of America Raises Estimates for Oracle (LOW)
-- ORCL: Oracle Releases VirtualBox Security Update Amid Reported Layoffs (LOW)
-- NVDA: EU Court Annuls Commission Review of NVIDIA's Run:ai Acquisition (LOW)
-- CAT: Barclays Upgrades Caterpillar to Overweight (LOW)
-- ADBE: KeyBanc Upgrades Adobe to Sector Weight (LOW)
-- CRM: KeyBanc Downgrades Salesforce to Underweight (LOW)
-- META: Meta Platforms Launches Muse AI in India (LOW)
-- MSFT: Oracle Leases AI Chips Previously Used by Microsoft at a Premium (LOW)
-- INTC: Cantor Fitzgerald Lowers Intel Price Target to $60.00 (LOW)
-- QCOM: Qualcomm Completes Acquisition of aiMotive (LOW)
-- DIS: Hong Kong Disneyland Resort Launches New Pass for Hong Kong Sevens (LOW)
-- PLTR: Mizuho Adjusts Palantir Price Target to $230 (LOW)
-- DIS: Disney+ Subject to New UK Content and Accessibility Regulations (LOW)
-- LLY: Eli Lilly Retracts Announcement Regarding EU Approval of Foundayo (LOW)
-- MU: Micron and Apple Expand Strategic Partnership with $8.5 Billion Commitment (LOW)
-- ORCL: Oracle Collaborates with ObvioHealth for Clinical Trial Solutions (LOW)
-- BAC: Bank of America Announces New Rewards Partnership with Shell (LOW)
-- NVDA: NVIDIA and HERE Technologies Collaborate on Automotive AI Stack (LOW)
-- BA: Morgan Stanley Adjusts Boeing Price Target to $185 (LOW)
-- ADBE: Adobe Launches New Tools for Personal AI Agent Engagement (LOW)
-- WMT: Wet Brush and Goody Launch Limited-Edition Hair Collection Exclusively at Walmart (LOW)
-- V: Bitget Wallet and Reap Partner to Launch USD-Denominated Visa Credit Card (LOW)
-- ORCL: Oracle to Refund $13.3 Billion in Customer Prepayments Following Regulatory Changes (LOW)
-- UBER: Rivian Achieves Second Milestone in Autonomous Vehicle Partnership with Uber (LOW)
-- TSLA: Tesla Applies for California Permit to Test Driverless Vehicles (LOW)
-- UNH: UnitedHealth Group Announces $5 Billion Share Repurchase Plan for 2027 (LOW)
-- NFLX: JPMorgan Maintains Overweight Rating on Netflix (LOW)
-- BAC: Bank of America Declares Preferred Stock Dividends (LOW)
-- META: [[EV-20261216-META-enforcement-or-litigation-6eb2fa|Four US States File Lawsuit Against Meta and Other AI Firms]] (MEDIUM)
-- PLTR: Reports of New York Attorney General Investigation into Palantir (pending)
-- TSLA: Tesla China Launches Limited-Time FSD Transfer Program (pending)
-- MA: Mox Bank and Mastercard Launch 'Mox Four-Dimensional Earning' Rewards Program (pending)
-- COST: Costco Principal Accounting Officer Sells Shares (pending)
-- COST: TRUBAR Launches Dessert-Inspired Protein Bars at Costco (pending)
-- V: Visa Direct Collaborates on PYMNTS Intelligence Report Regarding Insurance Payouts (pending)
-- AVGO: SpaceX Developing AI Chip With Broadcom (pending)
-- JPM: JPMorgan Chase Issues Sell Rating on M&T Bank Corporation (pending)
-- JPM: JPMorgan Chase Withdraws Sell Rating for Smartsheet Inc. (pending)
-- DIS: Disney and Marvel Collaborate with Phoenix Malls for Festive Activations in India (pending)
-- UBER: Uber Partners with Marvel Studios for 'Avengers: Doomsday' Movie Night Bundle (pending)
-- MU: Wells Fargo Downgrades Micron Technology to Equalweight (pending)
-- UNH: Deutsche Bank Lowers Price Target on UnitedHealth Group to $415 (pending)
-- BAC: Bank of America Cited in DOJ Debanking Investigation (pending)
-- INTC: Wells Fargo Adjusts Price Target on Intel (pending)
-- AMD: AMD Shares Rally Following Reports of Potential Easing of U.S. Chip Export Restrictions to (pending)
-- MSFT: Microsoft and Bosch Expand Collaboration on AI-Powered Vehicle Cockpit (pending)
-- NVDA: [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (pending)
-- LLY: Eli Lilly Expands PeptiDream Partnership With $65 Million Upfront Payment (pending)
-- MA: Autonomous Research Adjusts Mastercard Price Target (pending)
-- BAC: JPMorgan Adjusts Price Target on Bank of America to $56.50 From $59.50 (pending)
-- CRM: Morgan Stanley Adjusts Salesforce Price Target (pending)
+- PLTR: Reports of New York Attorney General Investigation into Palantir (LOW)
+- TSLA: Tesla China Launches Limited-Time FSD Transfer Program (LOW)
+- MA: Mox Bank and Mastercard Launch 'Mox Four-Dimensional Earning' Rewards Program (LOW)
+- COST: Costco Principal Accounting Officer Sells Shares (LOW)
+- COST: TRUBAR Launches Dessert-Inspired Protein Bars at Costco (LOW)
+- V: Visa Direct Collaborates on PYMNTS Intelligence Report Regarding Insurance Payouts (LOW)
+- AVGO: SpaceX Developing AI Chip With Broadcom (LOW)
+- JPM: JPMorgan Chase Issues Sell Rating on M&T Bank Corporation (LOW)
+- JPM: JPMorgan Chase Withdraws Sell Rating for Smartsheet Inc. (LOW)
+- DIS: Disney and Marvel Collaborate with Phoenix Malls for Festive Activations in India (LOW)
+- UBER: Uber Partners with Marvel Studios for 'Avengers: Doomsday' Movie Night Bundle (LOW)
+- MU: Wells Fargo Downgrades Micron Technology to Equalweight (LOW)
+- UNH: Deutsche Bank Lowers Price Target on UnitedHealth Group to $415 (LOW)
+- BAC: Bank of America Cited in DOJ Debanking Investigation (LOW)
+- INTC: Wells Fargo Adjusts Price Target on Intel (LOW)
+- AMD: AMD Shares Rally Following Reports of Potential Easing of U.S. Chip Export Restrictions to (LOW)
+- MSFT: Microsoft and Bosch Expand Collaboration on AI-Powered Vehicle Cockpit (LOW)
+- NVDA: [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (MEDIUM)
+- LLY: Eli Lilly Expands PeptiDream Partnership With $65 Million Upfront Payment (LOW)
+- MA: Autonomous Research Adjusts Mastercard Price Target (LOW)
+- BAC: JPMorgan Adjusts Price Target on Bank of America to $56.50 From $59.50 (LOW)
+- CRM: Morgan Stanley Adjusts Salesforce Price Target (LOW)
+- JPM: J.P. Morgan Asset Management Launches JPMorgan U.S. Analyst ETF (JUSE) (pending)
+- AMD: Wells Fargo Maintains Buy Rating on Advanced Micro Devices (pending)
+- AAPL: Apple Launches Self Service Repair Program in India (pending)
+- NFLX: Netflix and Other Streaming Services to Face Stricter UK Regulations (pending)
+- ORCL: [[EV-20261217-ORCL-restructuring-bb3fb0|Oracle Reports $555 Million Restructuring Charge]] (pending)
+- DIS: Disney Receives Court Approval to License Character.AI Technology (pending)
+- MU: [[EV-20261217-MU-results-c25f61|Micron Reports Record Fiscal Q1 2027 Financial Results]] (pending)
+- QCOM: Qualcomm Insider Executes Stock Sale (pending)
+- AMD: Advanced Micro Devices Insider Sold Shares Worth $4,165,304 (pending)
 
-## Results dates announced by companies (11)
+## Results dates announced by companies (12)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
@@ -96,5 +71,6 @@ Taken only from a company's own announcement on the news wire whose headline sta
 - 2027-01-26: ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE), [announcement](https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027) published 2026-12-09
 - 2027-02-02: BRISTOL MYERS SQUIBB CO (BMY), [announcement](https://www.businesswire.com/newsroom/industry/health/pharmaceutical) published 2026-12-17
 - 2027-02-02: INTERNATIONAL PAPER CO /NEW/ (IP), [announcement](https://www.morningstar.com/news/pr-newswire/20261215cl21147/international-paper-to-release-fourth-quarter-and-full-year-2026-earnings-on-february-2-2027) published 2026-12-15
+- 2027-02-02: Marathon Petroleum Corp (MPC), [announcement](https://www.prnewswire.com/news-releases/energy-latest-news/oil-energy-list/) published 2026-12-17
 
 Related: [[00 - Daily Market Intelligence]]

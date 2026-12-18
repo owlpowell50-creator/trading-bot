@@ -39,7 +39,7 @@ Invesco Global Equity Income to Merge With BlackRock Income and Growth Investmen
 
 ## AFFECTED MARKETS
 
-- Invesco Ltd. (IVZ): CIK 914208, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Invesco Ltd. (IVZ)|Invesco Ltd. (IVZ)]]: CIK 914208, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: IVZ, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Invesco Global Equity Income to Merge With BlackRock Income and Growth Investmen
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Invesco Ltd. (IVZ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Invesco Ltd. (IVZ)]] · [[00 - Trading Opportunity Agent]]

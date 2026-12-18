@@ -39,7 +39,7 @@ Nucor Issues Q4 Earnings Outlook. Classified **INSUFFICIENT EVIDENCE**: no direc
 
 ## AFFECTED MARKETS
 
-- NUCOR CORP (NUE): CIK 73309, NYSE, sector unmapped (SIC 3312) (SIC 3312 Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens), approximate mapping)
+- [[NUCOR CORP (NUE)|NUCOR CORP (NUE)]]: CIK 73309, NYSE, sector unmapped (SIC 3312) (SIC 3312 Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens), approximate mapping)
 - Instruments: NUE
 - Countries: —
 
@@ -120,4 +120,4 @@ Nucor Issues Q4 Earnings Outlook. Classified **INSUFFICIENT EVIDENCE**: no direc
 
 - 2026-12-17T18:05:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-17T18:05:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NUCOR CORP (NUE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NUCOR CORP (NUE)]] · [[00 - Trading Opportunity Agent]]
