@@ -39,7 +39,7 @@ Merck and Moderna Report Positive Interim Results for Phase 2 INTerpath-005 Stud
 
 ## AFFECTED MARKETS
 
-- Merck & Co., Inc. (MRK): CIK 310158, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Merck & Co., Inc. (MRK)|Merck & Co., Inc. (MRK)]]: CIK 310158, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: MRK, XLV
 - Countries: —
 
@@ -130,4 +130,4 @@ Merck and Moderna Report Positive Interim Results for Phase 2 INTerpath-005 Stud
 
 - 2026-12-18T00:47:36+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T00:47:36+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Merck & Co., Inc. (MRK) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Merck & Co., Inc. (MRK)]] · [[00 - Trading Opportunity Agent]]

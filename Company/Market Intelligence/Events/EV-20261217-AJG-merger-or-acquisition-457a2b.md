@@ -39,7 +39,7 @@ Arthur J. Gallagher & Co. Acquires Gorst & Compass Insurance. Classified **INSUF
 
 ## AFFECTED MARKETS
 
-- Arthur J. Gallagher & Co. (AJG): CIK 354190, NYSE, sector Financials (SIC 6411 Insurance Agents, Brokers & Service, approximate mapping)
+- [[Arthur J. Gallagher & Co. (AJG)|Arthur J. Gallagher & Co. (AJG)]]: CIK 354190, NYSE, sector Financials (SIC 6411 Insurance Agents, Brokers & Service, approximate mapping)
 - Instruments: AJG, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Arthur J. Gallagher & Co. Acquires Gorst & Compass Insurance. Classified **INSUF
 
 - 2026-12-18T00:47:36+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T00:47:36+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Arthur J. Gallagher & Co. (AJG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Arthur J. Gallagher & Co. (AJG)]] · [[00 - Trading Opportunity Agent]]

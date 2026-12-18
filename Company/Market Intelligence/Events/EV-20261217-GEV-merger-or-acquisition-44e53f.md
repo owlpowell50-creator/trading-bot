@@ -39,7 +39,7 @@ GE Vernova Independent Non-Executive Chair Acquires Additional Shares. Classifie
 
 ## AFFECTED MARKETS
 
-- GE Vernova Inc. (GEV): CIK 1996810, NYSE, sector unmapped (SIC 3600) (SIC 3600 Electronic & Other Electrical Equipment (No Computer Equip), approximate mapping)
+- [[GE Vernova Inc. (GEV)|GE Vernova Inc. (GEV)]]: CIK 1996810, NYSE, sector unmapped (SIC 3600) (SIC 3600 Electronic & Other Electrical Equipment (No Computer Equip), approximate mapping)
 - Instruments: GEV
 - Countries: —
 
@@ -116,4 +116,4 @@ GE Vernova Independent Non-Executive Chair Acquires Additional Shares. Classifie
 
 - 2026-12-18T00:47:36+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T00:47:36+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GE Vernova Inc. (GEV) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GE Vernova Inc. (GEV)]] · [[00 - Trading Opportunity Agent]]

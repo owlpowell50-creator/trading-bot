@@ -39,7 +39,7 @@ Block, Inc. Fined Nearly $1 Billion for Anti-Money Laundering Violations. Classi
 
 ## AFFECTED MARKETS
 
-- Block, Inc. (XYZ): CIK 1512673, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Block, Inc. (XYZ)|Block, Inc. (XYZ)]]: CIK 1512673, NYSE, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: XLK, XYZ
 - Countries: —
 
@@ -126,4 +126,4 @@ Block, Inc. Fined Nearly $1 Billion for Anti-Money Laundering Violations. Classi
 
 - 2026-12-18T00:47:36+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T00:47:36+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Block, Inc. (XYZ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Block, Inc. (XYZ)]] · [[00 - Trading Opportunity Agent]]

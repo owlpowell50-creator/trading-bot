@@ -39,7 +39,7 @@ Essex Property Trust Reaches $19.25 Million Class Action Settlement Over Securit
 
 ## AFFECTED MARKETS
 
-- ESSEX PROPERTY TRUST, INC. (ESS): CIK 920522, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
+- [[ESSEX PROPERTY TRUST, INC. (ESS)|ESSEX PROPERTY TRUST, INC. (ESS)]]: CIK 920522, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
 - Instruments: ESS, XLRE
 - Countries: —
 
@@ -126,4 +126,4 @@ Essex Property Trust Reaches $19.25 Million Class Action Settlement Over Securit
 
 - 2026-12-18T00:47:36+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T00:47:36+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ESSEX PROPERTY TRUST, INC. (ESS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ESSEX PROPERTY TRUST, INC. (ESS)]] · [[00 - Trading Opportunity Agent]]

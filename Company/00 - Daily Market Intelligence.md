@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-17
+updated: 2026-12-18
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-17 · **Last successful refresh:** 2026-12-18 00:47 UTC (19:47 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-18 · **Last successful refresh:** 2026-12-18 17:54 UTC (12:54 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,41 +20,40 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 461 | 2026-12-18 00:02 UTC (19:02 New York) |
+| alpaca_news | working | 1107 | 2026-12-18 17:32 UTC (12:32 New York) |
 | fed_press | working | 3 | 2026-12-17 20:30 UTC (15:30 New York) |
-| sec_8k | working | 100 | 2026-12-17 22:27 UTC (17:27 New York) |
+| sec_8k | working | 100 | 2026-12-18 16:55 UTC (11:55 New York) |
 
-Last run: 564 items processed, 317 new events, 2 duplicate copies linked instead of re-reported, 20 follow-ups linked.
+Last run: 1210 items processed, 689 new events, 1 duplicate copies linked instead of re-reported, 24 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-16 13:01 UTC)
-- **HIGH** [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idio]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 14:02 UTC)
-- **HIGH** [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 14:31 UTC)
-- **HIGH** [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 23:02 UTC)
 - **HIGH** [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 12:00 UTC)
 - **HIGH** [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 13:32 UTC)
 - **HIGH** [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01 delisting notice; I]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:17 UTC)
-- **MEDIUM** [[EV-20261216-APG-results-84e385|APi Group Updates 2026 Outlook and Sets $10 Billion Revenue Target for 2027]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 14:31 UTC)
-- **MEDIUM** [[EV-20261216-PGR-results-905198|The Progressive Corporation Reports November 2026 Financial Results]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 14:31 UTC)
-- **MEDIUM** [[EV-20261216-CRTO-merger-or-acquisition-b2c787|AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-16 16:32 UTC)
-- **MEDIUM** [[EV-20261216-MO-merger-or-acquisition-33a82a|Altria and Japan Tobacco Submit Third Takeover Offer for Imperial Brands]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-16 19:02 UTC)
-- **MEDIUM** [[EV-20261216-TTC-results-03755b|The Toro Company Reports Record Fourth-Quarter and Full-Year Fiscal 2026 Financial Results]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 19:02 UTC)
+- **HIGH** [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-18 12:04 UTC)
+- **HIGH** [[EV-20261218-RHP-restructuring-fad052|Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Group and Updates 2026 Outlook]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-18 12:32 UTC)
+- **HIGH** [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 completed acquisition o]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-18 13:52 UTC)
+- **MEDIUM** [[EV-20261217-TD-enforcement-or-litigation-dd8620|TD Bank Cited in DOJ Debanking Investigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-17 11:32 UTC)
+- **MEDIUM** [[EV-20261217-MO-merger-or-acquisition-dcf94c|Altria and Japan Tobacco's Takeover Bid for Imperial Brands Rejected]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 11:32 UTC)
+- **MEDIUM** [[EV-20261217-GIS-results-ed442a|GENERAL MILLS INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-17 12:02 UTC)
+- **MEDIUM** [[EV-20261217-FCEL-results-083f98|FUELCELL ENERGY INC: 8-K Item 2.02 results of operations (earnings); Item 7.01 Regulation FD disclosure]] (results; INSUFFICIENT EVIDENCE; 2026-12-17 12:35 UTC)
+- **MEDIUM** [[EV-20261217-KLAR-merger-or-acquisition-9565b1|Klarna Investor Heartland A/S Acquires 9.2 Million Shares for $128 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 13:02 UTC)
+- **MEDIUM** [[EV-20261217-NUE-results-3c1a7c|Nucor Issues Q4 Earnings Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-17 13:02 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-16 13:01 UTC)
-- **HIGH** [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Alixorexton in Patients With Idio]] (clinical trial result; ALREADY REFLECTED IN PRICE; 2026-12-16 14:02 UTC)
-- **HIGH** [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (results; ALREADY REFLECTED IN PRICE; 2026-12-16 14:31 UTC)
-- **HIGH** [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 23:02 UTC)
 - **HIGH** [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 12:00 UTC)
 - **HIGH** [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 13:32 UTC)
 - **HIGH** [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01 delisting notice; I]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:17 UTC)
-- **MEDIUM** [[EV-20261216-APG-results-84e385|APi Group Updates 2026 Outlook and Sets $10 Billion Revenue Target for 2027]] (results; INSUFFICIENT EVIDENCE; 2026-12-16 14:31 UTC)
+- **HIGH** [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-18 12:04 UTC)
+- **HIGH** [[EV-20261218-RHP-restructuring-fad052|Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Group and Updates 2026 Outlook]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-18 12:32 UTC)
+- **HIGH** [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 completed acquisition o]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-18 13:52 UTC)
+- **MEDIUM** [[EV-20261217-TD-enforcement-or-litigation-dd8620|TD Bank Cited in DOJ Debanking Investigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-17 11:32 UTC)
+- **MEDIUM** [[EV-20261217-MO-merger-or-acquisition-dcf94c|Altria and Japan Tobacco's Takeover Bid for Imperial Brands Rejected]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 11:32 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261216-TJX-geopolitics-or-trade-e14f67|Lawmakers Question TJX Companies Over Use of Tariff Refunds]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-17 03:01 UTC)
 - **MEDIUM** [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-17 14:31 UTC)
 
 ## Credit
@@ -71,42 +70,36 @@ Last run: 564 items processed, 317 new events, 2 duplicate copies linked instead
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261216-TJX-geopolitics-or-trade-e14f67|Lawmakers Question TJX Companies Over Use of Tariff Refunds]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-17 03:01 UTC)
 - **MEDIUM** [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-17 14:31 UTC)
 
 ## Sector implications
 
 - Communication Services: IRDM, T
-- Consumer Discretionary: CTAS, KMX, TJX
+- Consumer Discretionary: CTAS, DRI, KMX
 - Consumer Staples: GIS, MO
-- Financials: AJG, BX, IVZ, KLAR, NWG, PGR, TD
-- Health Care: ALKS, GEHC, GSK, MRK, PFE
-- Industrials: TTC
-- Information Technology: BB, JBL, META, MU, NVDA, ORCL, SSNC, XYZ, ZS
-- Materials: GFI
-- Real Estate: ESS
-- Utilities: WTRG
-- unmapped (SIC 1520): LEN
-- unmapped (SIC 1600): KBR
+- Financials: AJG, BX, IVZ, KLAR, MKTX, NWG, TD
+- Health Care: GEHC, MRK, TEVA
+- Industrials: CCL
+- Information Technology: BB, MU, NVDA, ORCL, XYZ
+- Materials: GFI, SBSW
+- Real Estate: ESS, RHP
 - unmapped (SIC 3021): NKE
-- unmapped (SIC 3312): NUE, STLD
+- unmapped (SIC 3312): NUE
 - unmapped (SIC 3600): GEV
 - unmapped (SIC 3620): FCEL
-- unmapped (SIC 7311): CRTO
-- unmapped (SIC 7340): APG
 
 ## Trading implications
 
-- [[EV-20261216-PFE-FDA-or-regulatory-decision-6c3905|European Commission Approves Expanded Indication for Pfizer's TALZENNA]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261216-ALKS-clinical-trial-result-c593b7|Alkermes Announces Positive Topline Results From Vibrance-3 Phase 2 Study of Ali]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261216-STLD-results-c78bf4|Steel Dynamics Provides Q4 2026 Earnings Guidance and Share Repurchase Update]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition;]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261216-APG-results-84e385|APi Group Updates 2026 Outlook and Sets $10 Billion Revenue Target for 2027]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261216-PGR-results-905198|The Progressive Corporation Reports November 2026 Financial Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261216-CRTO-merger-or-acquisition-b2c787|AppLovin Submits Binding Offer to Acquire Criteo for $27.50 Per Share]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261218-RHP-restructuring-fad052|Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Gr]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Ite]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261217-TD-enforcement-or-litigation-dd8620|TD Bank Cited in DOJ Debanking Investigation]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261217-MO-merger-or-acquisition-dcf94c|Altria and Japan Tobacco's Takeover Bid for Imperial Brands Rejected]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261217-GIS-results-ed442a|GENERAL MILLS INC: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261217-FCEL-results-083f98|FUELCELL ENERGY INC: 8-K Item 2.02 results of operations (earnings); Item 7.01 R]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -118,21 +111,17 @@ Last run: 564 items processed, 317 new events, 2 duplicate copies linked instead
 
 ## Alerts (last 7 days)
 
+- 2026-12-18 17:54 UTC: [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
+- 2026-12-18 17:54 UTC: [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 com]] (filing)
 - 2026-12-17 18:05 UTC: [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 - 2026-12-17 18:05 UTC: [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 - 2026-12-17 18:05 UTC: [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01]] (filing)
 - 2026-12-16 21:25 UTC: [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (earnings)
 - 2026-12-16 06:08 UTC: [[EV-20261215-ABSI-results-b097ab|Absci Reports Positive Interim Phase 2a Data for ABS-201 in Pattern Hair Loss]] (earnings)
 - 2026-12-16 06:08 UTC: [[EV-20261215-APO-bankruptcy-d3e187|Apollo-Backed Brightspeed Files for Chapter 11 Bankruptcy]] (credit)
-- 2026-12-11 22:30 UTC: [[EV-20261211-BNAI-delisting-notice-f2cac8|Brand Engagement Network Inc.: 8-K Item 3.01 delisting notice]] (filing)
-- 2026-12-11 14:31 UTC: [[EV-20261210-PL-results-c17d87|Planet Labs PBC Reports Q3 2026 Financial Results and Provides Guidance]] (earnings)
 
 ## Upcoming catalysts
 
-- 2026-12-18 08:30 New York: U.S. International Transactions and Investment Position, 3rd Quarter 2026
-- 2026-12-18 10:00 New York: Work Experience of the Population (Annual)
-- 2026-12-18 10:00 New York: State Employment and Unemployment (Monthly)
-- 2026-12-18 10:00 New York: Experimental Quarterly Consumer Spending by State
 - 2026-12-23 08:30 New York: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026
 - 2026-12-23 08:30 New York: Personal Income and Outlays, November 2026
 - 2026-12-30 10:00 New York: Metropolitan Area Employment and Unemployment (Monthly)
@@ -165,4 +154,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-17]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-18]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

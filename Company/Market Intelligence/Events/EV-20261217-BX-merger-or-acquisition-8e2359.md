@@ -39,7 +39,7 @@ Blackstone-backed Champions Group Acquires Hoffmann Brothers. Classified **INSUF
 
 ## AFFECTED MARKETS
 
-- Blackstone Inc. (BX): CIK 1393818, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Blackstone Inc. (BX)|Blackstone Inc. (BX)]]: CIK 1393818, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: BX, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Blackstone-backed Champions Group Acquires Hoffmann Brothers. Classified **INSUF
 
 - 2026-12-18T00:47:36+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T00:47:36+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Blackstone Inc. (BX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Blackstone Inc. (BX)]] · [[00 - Trading Opportunity Agent]]

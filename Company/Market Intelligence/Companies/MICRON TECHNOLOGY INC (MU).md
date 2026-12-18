@@ -26,8 +26,9 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-18 [[EV-20261218-MU-results-cef93e|Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billi]] (MEDIUM, ALREADY REFLECTED IN PRICE)
+- 2026-12-18 [[EV-20261217-MU-technology-or-product-e11a80|Micron and Wolfspeed Announce $600 Million Strategic Collaboration]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 - 2026-12-17 [[EV-20261217-MU-results-c25f61|Micron Reports Record Fiscal Q1 2027 Financial Results]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-09 [[EV-20261209-MU-capital-return-634a1b|Micron Technology Share Repurchase Restrictions Expire]] (MEDIUM, ALREADY REFLECTED IN PRICE)
-- 2026-12-04 [[EV-20261204-MU-analyst-action-a4a791|New Street Research Adjusts Micron Technology Price Target]] (LOW, NO ACTION)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
