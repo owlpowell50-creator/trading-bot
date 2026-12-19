@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0000940944-26-000079  Size:
 
 ## AFFECTED MARKETS
 
-- DARDEN RESTAURANTS INC (DRI): CIK 940944, NYSE, sector Consumer Discretionary (SIC 5812 Retail-Eating  Places, approximate mapping)
+- [[DARDEN RESTAURANTS INC (DRI)|DARDEN RESTAURANTS INC (DRI)]]: CIK 940944, NYSE, sector Consumer Discretionary (SIC 5812 Retail-Eating  Places, approximate mapping)
 - Instruments: DRI, XLY
 - Countries: United States
 
@@ -135,4 +135,4 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0000940944-26-000079  Size:
 
 - 2026-12-18T17:54:35+00:00: materiality pending -> HIGH (analysis 2026-12-18T17:54:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DARDEN RESTAURANTS INC (DRI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DARDEN RESTAURANTS INC (DRI)]] · [[00 - Trading Opportunity Agent]]

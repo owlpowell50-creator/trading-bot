@@ -7,7 +7,7 @@ materiality: MEDIUM
 classification: INSUFFICIENT EVIDENCE
 category: results
 published: 2026-12-18T14:16:14+00:00
-updated: 2026-12-18
+updated: 2026-12-19
 tickers:
   - CCL
 tags:
@@ -20,10 +20,10 @@ tags:
 **EVENT:** Carnival Corp Ltd.: 8-K Item 2.02 results of operations (earnings) (results)  
 **Publication timestamp:** 2026-12-18 14:16 UTC (09:16 New York)  
 **Event timestamp:** 2026-12-18 14:16 UTC (09:16 New York): EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)  
-**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/0000815097-26-000121-index.htm)  
-**Verification status:** primary source (official)  
+**Sources:** [U.S. Securities and Exchange Commission (EDGAR)](https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/0000815097-26-000121-index.htm) · [Fiscal.Ai](https://www.prnewswire.com/news-releases/carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income-302971393.html)  
+**Verification status:** primary source (official); licensed news wire (Benzinga via Alpaca); reported by Fiscal.Ai, U.S. Securities and Exchange Commission (EDGAR)  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: earnings ('Item 2.02', base MEDIUM); source: official primary source (regulatory filing); observed abnormal move +4.43% (+1.7 standard deviations, CCL vs SPY)
+**Materiality:** MEDIUM. event type: earnings ('Item 2.02', base MEDIUM); source: official primary source (regulatory filing); observed abnormal move +3.22% (+1.2 standard deviations, CCL vs SPY)
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
@@ -49,7 +49,7 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0000815097-26-000121  Size:
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** CCL +7.16% from the 2026-12-17 close to the 2026-12-18 close (1 session(s)); abnormal vs SPY +4.43% (+1.7 standard deviations)
+- **Observed so far:** CCL +6.51% from the 2026-12-17 close to the 2026-12-18 close (1 session(s)); abnormal vs SPY +3.22% (+1.2 standard deviations)
 - **Intraday / next session:** past 15 comparable events: median abnormal move -0.97%, typical size 4.61%, up 40% of the time
 - **Next week:** median abnormal move over 5 sessions -1.48% (20th-80th: -4.16% to +8.61%)
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -65,25 +65,25 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0000815097-26-000121  Size:
 
 ### CCL
 
-- **Current verified price:** 31.44 (close of 2026-12-18; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** +7.16% since the 2026-12-17 close; abnormal vs SPY +4.43%
+- **Current verified price:** 31.25 (close of 2026-12-18; Alpaca daily bar, SIP, split and dividend adjusted)
+- **Observed post-event move:** +6.51% since the 2026-12-17 close; abnormal vs SPY +3.22%
 - **next session:** bear 27.98 (-4.6%) · base 29.06 (-1.0%) · bull 30.99 (+5.6%)
 - **one week:** bear 28.12 (-4.2%) · base 28.90 (-1.5%) · bull 31.87 (+8.6%)
 - **one month:** bear 26.06 (-11.2%) · base 27.38 (-6.7%) · bull 33.02 (+12.5%)
 - **Model:** 15 past comparable events of CCL (abnormal moves vs SPY, market model); prices are the pre-event close (29.34 on 2026-12-17) x (1 + that percentile); market moves come on top
-- **Volatility band, next session:** 30.44 to 32.47 (+-3.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 29.25 to 33.80 (+-7.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 27.21 to 36.33 (+-14.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, next session:** 30.26 to 32.27 (+-3.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one week:** 29.09 to 33.58 (+-7.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one month:** 27.07 to 36.07 (+-14.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
 - **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
 
 ### XLI
 
-- **Current verified price:** 166.25 (close of 2026-12-18; Alpaca daily bar, SIP, split and dividend adjusted)
+- **Current verified price:** 165.98 (close of 2026-12-18; Alpaca daily bar, SIP, split and dividend adjusted)
 - **Observed post-event move:** not measured (no company-specific reaction for this instrument)
 - **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 163.77 to 168.77 (+-1.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 160.75 to 171.94 (+-3.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 155.43 to 177.83 (+-6.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, next session:** 163.51 to 168.49 (+-1.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one week:** 160.50 to 171.65 (+-3.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
+- **Volatility band, one month:** 155.19 to 177.51 (+-6.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
 - **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
 
 ## TRADING IMPLICATIONS
@@ -126,6 +126,7 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0000815097-26-000121  Size:
 ## SOURCES AND CALCULATIONS
 
 - U.S. Securities and Exchange Commission (EDGAR), 2026-12-18 14:16 UTC (09:16 New York): [Carnival Corp Ltd.: 8-K Item 2.02 results of operations (earnings)](https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/0000815097-26-000121-index.htm)
+- Fiscal.Ai, 2026-12-18 19:01 UTC (14:01 New York): [Carnival Corporation Reports Fourth Quarter and Full Year 2026 Financial Results](https://www.prnewswire.com/news-releases/carnival-corporation-outperforms-guidance-delivering-best-ever-full-year-revenues-net-yields-and-adjusted-net-income-302971393.html) (follow-up or related article)
 - Event study: 15 of 16 past events used (SEC EDGAR 8-K item 2.02 filing dates (earnings releases)); used: 2023-03-27, 2023-06-26, 2023-09-29, 2023-12-21, 2024-03-27, 2024-06-25, 2024-09-30, 2024-12-20, 2025-03-21, 2025-06-24, 2025-09-29, 2025-12-19, 2026-03-27, 2026-06-23, 2026-09-29; skipped: 1
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`

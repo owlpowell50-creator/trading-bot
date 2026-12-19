@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-18 [[EV-20261218-NSC-merger-or-acquisition-289551|Union Pacific and Norfolk Southern Withdraw Merger Support Letters Following Audit]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-07 [[EV-20261207-NSC-merger-or-acquisition-7c6f61|U.S. Department of Justice Delays Review of Union Pacific-Norfolk Southern Merger]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-07 [[EV-20261207-NSC-enforcement-or-litigation-996ccb|Indiana Court of Appeals Affirms $4.9 Million Judgment Against Norfolk Southern]] (MEDIUM, INSUFFICIENT EVIDENCE)
 

@@ -2,8 +2,8 @@
 type: company-identity
 categories:
   - "[[Companies]]"
-ticker: OXY
-cik: 797468
+ticker: EQT
+cik: 33213
 exchange: NYSE
 sic: 1311
 sector: Energy
@@ -12,20 +12,20 @@ tags:
   - financial-brain-43
 ---
 
-# OCCIDENTAL PETROLEUM CORP /DE/ (OXY)
+# EQT Corp (EQT)
 
 | | |
 |---|---|
-| Legal name (SEC) | OCCIDENTAL PETROLEUM CORP /DE/ |
-| Ticker | OXY |
-| SEC CIK | 797468 |
+| Legal name (SEC) | EQT Corp |
+| Ticker | EQT |
+| SEC CIK | 33213 |
 | Exchange | NYSE |
 | Industry (SIC) | 1311 Crude Petroleum & Natural Gas |
 | Sector (approximate, from SIC) | Energy |
-| Filings | [EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000797468) |
+| Filings | [EDGAR](https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000033213) |
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-OXY-merger-or-acquisition-8c40cb|OCCIDENTAL PETROLEUM CORP /DE/: 8-K Item 1.01 material agreement; Item 3.03; Item 8.01 oth]] (LOW, NO ACTION)
+- 2026-12-18 [[EV-20261218-EQT-merger-or-acquisition-ee106e|EQT Corporation Agrees to Acquire Range Resources Corporation for $13.6 Billion]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

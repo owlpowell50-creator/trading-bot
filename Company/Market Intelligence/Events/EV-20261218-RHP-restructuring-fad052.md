@@ -39,7 +39,7 @@ Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Gr
 
 ## AFFECTED MARKETS
 
-- Ryman Hospitality Properties, Inc. (RHP): CIK 1040829, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
+- [[Ryman Hospitality Properties, Inc. (RHP)|Ryman Hospitality Properties, Inc. (RHP)]]: CIK 1040829, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
 - Instruments: RHP, XLRE
 - Countries: —
 
@@ -126,4 +126,4 @@ Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Gr
 
 - 2026-12-18T17:54:35+00:00: materiality pending -> HIGH (analysis 2026-12-18T17:54:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Ryman Hospitality Properties, Inc. (RHP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Ryman Hospitality Properties, Inc. (RHP)]] · [[00 - Trading Opportunity Agent]]

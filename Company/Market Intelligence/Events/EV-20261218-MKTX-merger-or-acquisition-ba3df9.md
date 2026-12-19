@@ -45,7 +45,7 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0001193125-26-502190  Size:
 
 ## AFFECTED MARKETS
 
-- MARKETAXESS HOLDINGS INC (MKTX): CIK 1278021, Nasdaq, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
+- [[MARKETAXESS HOLDINGS INC (MKTX)|MARKETAXESS HOLDINGS INC (MKTX)]]: CIK 1278021, Nasdaq, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
 - Instruments: MKTX, XLF
 - Countries: United States
 
@@ -132,4 +132,4 @@ Official text (excerpt): Filed:  2026-12-18  AccNo:  0001193125-26-502190  Size:
 
 - 2026-12-18T17:54:35+00:00: materiality pending -> HIGH (analysis 2026-12-18T17:54:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MARKETAXESS HOLDINGS INC (MKTX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MARKETAXESS HOLDINGS INC (MKTX)]] · [[00 - Trading Opportunity Agent]]

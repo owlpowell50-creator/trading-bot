@@ -39,7 +39,7 @@ Sibanye-Stillwater to Sell 50% Stake in Mimosa Platinum Joint Venture to Impala 
 
 ## AFFECTED MARKETS
 
-- Sibanye Stillwater Ltd (SBSW): CIK 1786909, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
+- [[Sibanye Stillwater Ltd (SBSW)|Sibanye Stillwater Ltd (SBSW)]]: CIK 1786909, NYSE, sector Materials (SIC 1040 Gold and Silver Ores, approximate mapping)
 - Instruments: SBSW, XLB
 - Countries: —
 
@@ -126,4 +126,4 @@ Sibanye-Stillwater to Sell 50% Stake in Mimosa Platinum Joint Venture to Impala 
 
 - 2026-12-18T17:54:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-18T17:54:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Sibanye Stillwater Ltd (SBSW) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Sibanye Stillwater Ltd (SBSW)]] · [[00 - Trading Opportunity Agent]]
