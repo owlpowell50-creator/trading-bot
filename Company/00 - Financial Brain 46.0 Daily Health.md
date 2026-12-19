@@ -4,7 +4,7 @@ categories:
 tags:
   - financial-brain-46
   - health-check
-updated: 2026-12-18 01:29 UTC
+updated: 2026-12-19 01:16 UTC
 generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 ---
 # Financial Brain 46.0 Daily Health
@@ -15,11 +15,11 @@ generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 > [!success] Nothing needs attention
 > No component failed, every hash-chained log is intact and no automatic stop trigger is active.
 
-**Checked:** 2026-12-18 01:29 UTC. **Kill switches:** 🟢 clear (no stop active).
+**Checked:** 2026-12-19 01:16 UTC. **Kill switches:** 🟢 clear (no stop active).
 
 ## Risk officer decisions since the last check
 
-Since 2026-12-17 02:22 UTC. Every paper order either bot tried to send went through the gate first.
+Since 2026-12-18 01:29 UTC. Every paper order either bot tried to send went through the gate first.
 
 | Bot | Orders reviewed | Approved | Rejected | Last rejections |
 |---|---|---|---|---|
@@ -32,12 +32,12 @@ Since 2026-12-17 02:22 UTC. Every paper order either bot tried to send went thro
 |---|---|---|
 | 🟡 DEGRADED | Market data (price files) | 0 series OK, 56 to investigate, 1 failing; failing: PDBC (2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fun); stale: AUDUSD=X, BIL, CL=F, DBC, DX-Y.NYB, EFA, EURUSD=X, FDFAX, FSCPX, FSDPX,  |
 | 🟡 DEGRADED | SEC data | 8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-data branch holds restated values (F-004) and must not feed backtests |
-| 🟡 DEGRADED | Self-tests and playbook checks (Checks workflow) | 2026-12-17T21:55 push failure |
-| 🟡 DEGRADED | Scheduled jobs | Checks: DEGRADED (2026-12-17T21:55 push failure); Trading bot daily run: DEGRADED (2026-12-17T23:03 schedule success); Quant Firm daily: FAILED (2026-12-18T00:55 schedule failure); Heartbeat: FAILED (2026-12-17T03:15 sch |
+| 🟡 DEGRADED | Self-tests and playbook checks (Checks workflow) | 2026-12-18T21:57 push failure |
+| 🟡 DEGRADED | Scheduled jobs | Checks: DEGRADED (2026-12-18T21:57 push failure); Quant Firm daily: FAILED (2026-12-19T00:50 schedule failure); Heartbeat: FAILED (2026-12-18T02:20 schedule failure); Day trader research: FAILED (2026-12-14T00:09 schedul |
 | ⚫ UNKNOWN | Trading opportunity agent (FB41) | bot/opportunity present; no functional check defined yet |
 | ⚫ UNKNOWN | Technical analyst (FB45) | bot/technical present; no functional check defined yet |
-| 🟢 HEALTHY | Macro data (FRED) | generated 2026-12-17T02:46 (0.9 days ago), errors none |
-| 🟢 HEALTHY | News intelligence (FB43) | source probe 2026-12-18T00:47; failing sources: none |
+| 🟢 HEALTHY | Macro data (FRED) | generated 2026-12-18T01:44 (1.0 days ago), errors none |
+| 🟢 HEALTHY | News intelligence (FB43) | source probe 2026-12-19T00:41; failing sources: none |
 | 🟢 HEALTHY | Learning journal integrity (39.0) | 5 hash-chained files verified intact |
 | 🟢 HEALTHY | Paper accounting (ledger vs broker fills) | ledger -1,700.87 vs broker -1,700.87 USD (gap -0.00) for trades to 2026-12-04; account change not explained by fills -17.77 |
 | 🟢 HEALTHY | Kill switches (CRO, day-trader halt, owner off switch) | all clear: no stop is active |
@@ -46,7 +46,7 @@ Since 2026-12-17 02:22 UTC. Every paper order either bot tried to send went thro
 | 🟢 HEALTHY | Portfolio risk agent (FB42) | ran on the long-term paper snapshot: vol 0.3%, review 0 failed / 1 warnings |
 | 🟢 HEALTHY | Trade review agent (FB44) | read 21 round trips and linked 21 to decisions |
 | 🟢 HEALTHY | Strategy testing (FB40 protocol) | pre-registered competition record 2026-12-07T18:15:46Z |
-| 🟢 HEALTHY | Paper-trading infrastructure | Alpaca data reachable from GitHub (2026-12-17); both bots on no-trade / cash policy |
+| 🟢 HEALTHY | Paper-trading infrastructure | Alpaca data reachable from GitHub (2026-12-18); both bots on no-trade / cash policy |
 
 ## Market data
 
@@ -56,15 +56,14 @@ Reference market day 2026-12-18: 0 series clean, 56 with items to investigate, 1
 
 ## Scheduled jobs
 
-58 workflows; 7 whose last run did not succeed; Actions minutes in the last 7 days: 1254.9.
+58 workflows; 6 whose last run did not succeed; Actions minutes in the last 7 days: 723.0.
 
-- Checks (`checks.yml`): DEGRADED, 2026-12-17T21:55 push failure; owner claude-1
-- Trading bot daily run (`daily.yml`): DEGRADED, 2026-12-17T23:03 schedule success; owner claude-1
-- Quant Firm daily (`firm.yml`): FAILED, 2026-12-18T00:55 schedule failure; owner claude-1
-- Heartbeat (`heartbeat.yml`): FAILED, 2026-12-17T03:15 schedule failure; owner claude-1
+- Checks (`checks.yml`): DEGRADED, 2026-12-18T21:57 push failure; owner claude-1
+- Quant Firm daily (`firm.yml`): FAILED, 2026-12-19T00:50 schedule failure; owner claude-1
+- Heartbeat (`heartbeat.yml`): FAILED, 2026-12-18T02:20 schedule failure; owner claude-1
 - Day trader research (`orb_research.yml`): FAILED, 2026-12-14T00:09 schedule failure; owner claude-1
-- Reality checks (accounting, point-in-time, replay) (`reality.yml`): FAILED, 2026-12-18T01:28 schedule failure; owner claude-1
-- Research loop (`research_loop.yml`): DEGRADED, 2026-12-17T11:45 schedule success; owner claude-1
+- Reality checks (accounting, point-in-time, replay) (`reality.yml`): FAILED, 2026-12-19T01:14 schedule failure; owner claude-1
+- Research loop (`research_loop.yml`): DEGRADED, 2026-12-18T11:25 schedule success; owner claude-1
 
 ## Hash-chained logs
 
@@ -73,7 +72,7 @@ Reference market day 2026-12-18: 0 series clean, 56 with items to investigate, 1
 | `state/fb46/audit_log.jsonl` | 48 | intact |
 | `state/fb46/cio_decisions.jsonl` | 2 | intact |
 | `state/fb46/gate_long-term.jsonl` | 3 | intact |
-| `state/fb46/health_log.jsonl` | 13 | intact |
+| `state/fb46/health_log.jsonl` | 14 | intact |
 | `state/fb46/lab_registry.jsonl` | 8 | intact |
 
 ## If something is red
