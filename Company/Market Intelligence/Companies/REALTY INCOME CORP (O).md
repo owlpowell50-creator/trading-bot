@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-15 [[EV-20261215-O-restructuring-10764a|Realty Income Announces Holding Company Reorganization Into UPREIT Structure]] (MEDIUM, BEARISH SCENARIO)
 - 2026-12-08 [[EV-20261208-O-results-ba9187|Realty Income Updates 2026 Financial Guidance]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

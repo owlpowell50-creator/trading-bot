@@ -43,10 +43,7 @@ def latest_versions(log_path: Path = M.LOG) -> Dict[str, dict]:
         if r.get("status") == "skipped":
             continue
         out[r["family"]] = r
-    from .strategies import all_ids
-    mods = set(all_ids())
-    # other research tools (pairs, stat arb, merger arb) file records in the loop log too; only loop modules re-run here
-    return {f: r for f, r in out.items() if f.startswith("loop:") and f.split(":", 1)[1] in mods}
+    return out
 
 
 def loop_track(rec: dict) -> dict:
@@ -100,6 +97,9 @@ def build(only: Optional[List[str]] = None, draws: Optional[int] = None, sim_yea
     for fam, rec in sorted(latest_versions(log_path).items()):
         sid = fam.split(":", 1)[1]
         if only and sid not in only:
+            continue
+        from . import pipeline as P
+        if not P.loop_runnable(fam):        # pairs / stat arb / merger arb records: not a loop module
             continue
         t = loop_track(rec)
         x = row(f"{sid} v{rec['version']}", "loop", t, draws=draws, sim_years=sim_years)

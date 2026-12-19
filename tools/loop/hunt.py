@@ -221,9 +221,18 @@ def fetch_arxiv(max_results: int = 200) -> List[dict]:  # pragma: no cover - net
     q = "+OR+".join(f"cat:{c}" for c in ARXIV_CATS)
     url = (f"https://export.arxiv.org/api/query?search_query={q}&sortBy=submittedDate&sortOrder=descending"
            f"&max_results={int(max_results)}")
+    import time
+    import urllib.error
     req = urllib.request.Request(url, headers={"User-Agent": "trading-bot-research-loop"})
-    with urllib.request.urlopen(req, timeout=60, context=ssl.create_default_context()) as r:
-        return parse_arxiv_atom(r.read().decode("utf-8", "replace"))
+    for attempt in range(4):              # arXiv answers 429/503 when busy; wait as asked (Retry-After), then try again
+        try:
+            with urllib.request.urlopen(req, timeout=60, context=ssl.create_default_context()) as r:
+                return parse_arxiv_atom(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == 3:
+                raise
+            wait = e.headers.get("Retry-After") if e.headers else None
+            time.sleep(min(int(wait) if wait and str(wait).isdigit() else 15 * (attempt + 1), 120))
 
 
 def watch() -> dict:  # pragma: no cover - network

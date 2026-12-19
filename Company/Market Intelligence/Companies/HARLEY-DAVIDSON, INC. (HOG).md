@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-18 [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (HIGH, BEARISH SCENARIO)
 - 2026-12-10 [[EV-20261210-HOG-bankruptcy-57497e|LiveWire Group Files for Chapter 11 Bankruptcy; Harley-Davidson to Support Asset Sale Proc]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

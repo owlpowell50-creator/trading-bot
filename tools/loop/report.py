@@ -174,7 +174,7 @@ def write(rep: dict, lat: Dict[str, dict], tracks: Dict[str, Dict[str, float]]):
     from . import dashboard, hunt
     dashboard.write(status)
     try:
-        con = M.connect()
+        con = M.connect()              # M is the module-level import; a local re-import here made M local to write() and crashed line 130
         hunt.note(con)
         con.close()
     except Exception as e:  # noqa: BLE001 - the note is a view; a failure is printed, the cycle's records stand

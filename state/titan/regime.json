@@ -1,54 +1,50 @@
 {
- "timestamp": "2026-12-11T23:47:16Z",
- "as_of": "2026-12-09",
+ "timestamp": "2026-12-19T01:46:47Z",
+ "as_of": "2026-12-14",
  "measurements": {
-  "as_of": "2026-12-09",
-  "data_through": "2026-12-09",
+  "as_of": "2026-12-14",
+  "data_through": "2026-12-14",
   "trend": {
-   "spy_vs_200d": -0.016,
-   "200d_slope_20d": 0.0065,
-   "ret_63d": -0.0458,
-   "drawdown_252d": -0.0741
+   "spy_vs_200d": -0.0489,
+   "200d_slope_20d": 0.0055,
+   "ret_63d": -0.0769,
+   "drawdown_252d": -0.1048
   },
   "volatility": {
-   "realised_20d": 0.2572,
+   "realised_20d": 0.2708,
    "percentile_252d": 0.961,
    "vix": 18.78
   },
   "rates": {
    "ten_year": 5.066,
    "change_63d_pp": 0.27,
-   "curve_10y_3m_pp": 0.823
+   "curve_10y_3m_pp": 0.803
   },
   "credit": {
    "hy_band": "below 5",
-   "hy_widening": true,
-   "hy_date": "2026-11-27",
-   "baa_label": "calm",
-   "baa_month": "2026-11",
-   "hy_minus_treasuries_63d": -0.0199
+   "hy_widening": false,
+   "hy_date": "2026-12-04",
+   "hy_minus_treasuries_63d": -0.0356
   },
   "liquidity": {
-   "nfci": -0.423,
-   "nfci_date": "2026-11-27"
+   "nfci": -0.429,
+   "nfci_date": "2026-12-04"
   },
   "recession": {
    "sahm": -0.0333,
    "sahm_date": "2026-11-01"
   },
   "correlation": {
-   "avg_pairwise_63d": 0.293,
+   "avg_pairwise_63d": 0.275,
    "funds": 10
   },
   "breadth": {
    "share_above_200d": 0.5
   },
   "inflation": {
-   "commodities_126d": 0.0177
+   "commodities_126d": 0.0099
   },
-  "sector_stress": [
-   "FSELX"
-  ]
+  "sector_stress": []
  },
  "classification": {
   "labels": {
@@ -59,58 +55,56 @@
    "liquidity": "loose",
    "correlation": "low",
    "inflation": "no shock",
-   "recession": "not triggered",
-   "sector stress": "FSELX"
+   "recession": "not triggered"
   },
   "rules": {
    "trend": "SPY vs 200-day average beyond +-3% with the average's slope agreeing",
    "volatility": "R1: 20-day vol percentile in 252 days",
    "rates": "10-year yield change over 63 sessions beyond 0.4 pp",
-   "credit": "Moody's Baa minus 10-year Treasury (monthly, last complete month) above 3.5 pp, or up 0.5 pp in 3 months",
+   "credit": "HY spread above 6, or up 1 pp in 13 weeks",
    "liquidity": "NFCI above 0 = tighter than average",
    "correlation": "average pairwise 63-day correlation of ten sector funds",
    "inflation": "commodities +20% in 126 days with yields rising",
-   "recession": "Sahm rule >= 0.5",
-   "sector stress": "a sector fund 20% below its 252-day high while SPY is within 10% of its high"
+   "recession": "Sahm rule >= 0.5"
   }
  },
  "change_points": [
   {
-   "week_of": "2021-12-07",
+   "week_of": "2021-12-10",
+   "vol_before": 0.099,
+   "vol_after": 0.213
+  },
+  {
+   "week_of": "2023-04-20",
+   "vol_before": 0.196,
+   "vol_after": 0.109
+  },
+  {
+   "week_of": "2024-07-30",
    "vol_before": 0.098,
-   "vol_after": 0.208
+   "vol_after": 0.133
   },
   {
-   "week_of": "2023-04-17",
-   "vol_before": 0.199,
-   "vol_after": 0.11
-  },
-  {
-   "week_of": "2024-07-25",
-   "vol_before": 0.1,
-   "vol_after": 0.13
-  },
-  {
-   "week_of": "2025-06-11",
+   "week_of": "2025-06-16",
    "vol_before": 0.176,
-   "vol_after": 0.103
+   "vol_after": 0.102
   }
  ],
  "analogues": [
   {
-   "date": "2000-02-29",
-   "distance": 1.08,
-   "spy_next_63_sessions": 0.0395
-  },
-  {
-   "date": "2000-10-31",
-   "distance": 1.08,
-   "spy_next_63_sessions": -0.0322
+   "date": "2000-12-29",
+   "distance": 0.85,
+   "spy_next_63_sessions": -0.1271
   },
   {
    "date": "2025-03-31",
-   "distance": 1.12,
+   "distance": 1.28,
    "spy_next_63_sessions": 0.1074
+  },
+  {
+   "date": "2002-05-31",
+   "distance": 1.34,
+   "spy_next_63_sessions": -0.1376
   }
  ],
  "uncertainty": [
@@ -188,19 +182,19 @@
     },
     "credit": {
      "calm": {
-      "months": 317,
-      "mean_monthly": 0.0077,
-      "t": 5.45
+      "months": 303,
+      "mean_monthly": 0.0075,
+      "t": 5.24
      },
      "stressed": {
-      "months": 15,
-      "mean_monthly": 0.0067,
-      "t": 0.88
+      "months": 17,
+      "mean_monthly": 0.0108,
+      "t": 1.57
      },
      "widening": {
-      "months": 15,
-      "mean_monthly": 0.0098,
-      "t": 2.42
+      "months": 27,
+      "mean_monthly": 0.0091,
+      "t": 1.83
      }
     }
    },
@@ -258,19 +252,19 @@
     },
     "credit": {
      "calm": {
-      "months": 317,
-      "mean_monthly": 0.007,
-      "t": 2.91
+      "months": 303,
+      "mean_monthly": 0.0086,
+      "t": 3.74
      },
      "stressed": {
-      "months": 15,
-      "mean_monthly": 0.0082,
-      "t": 0.51
+      "months": 17,
+      "mean_monthly": 0.0139,
+      "t": 0.73
      },
      "widening": {
-      "months": 15,
-      "mean_monthly": 0.0338,
-      "t": 4.16
+      "months": 27,
+      "mean_monthly": 0.0012,
+      "t": 0.11
      }
     }
    },
@@ -328,19 +322,19 @@
     },
     "credit": {
      "calm": {
-      "months": 317,
-      "mean_monthly": 0.0057,
-      "t": 3.92
+      "months": 303,
+      "mean_monthly": 0.0062,
+      "t": 4.42
      },
      "stressed": {
-      "months": 15,
-      "mean_monthly": 0.0081,
-      "t": 0.83
+      "months": 17,
+      "mean_monthly": 0.0118,
+      "t": 1.07
      },
      "widening": {
-      "months": 15,
-      "mean_monthly": 0.0198,
-      "t": 4.28
+      "months": 27,
+      "mean_monthly": 0.006,
+      "t": 0.96
      }
     }
    },
@@ -398,19 +392,19 @@
     },
     "credit": {
      "calm": {
-      "months": 317,
-      "mean_monthly": 0.0076,
-      "t": 3.69
+      "months": 303,
+      "mean_monthly": 0.0071,
+      "t": 3.46
      },
      "stressed": {
-      "months": 15,
-      "mean_monthly": 0.0061,
-      "t": 0.77
+      "months": 17,
+      "mean_monthly": 0.0205,
+      "t": 1.95
      },
      "widening": {
-      "months": 15,
-      "mean_monthly": 0.0167,
-      "t": 1.7
+      "months": 27,
+      "mean_monthly": 0.0087,
+      "t": 1.22
      }
     }
    },
@@ -468,19 +462,19 @@
     },
     "credit": {
      "calm": {
-      "months": 317,
-      "mean_monthly": 0.0038,
-      "t": 2.11
+      "months": 303,
+      "mean_monthly": 0.0026,
+      "t": 1.43
      },
      "stressed": {
-      "months": 15,
-      "mean_monthly": 0.0109,
-      "t": 0.85
+      "months": 17,
+      "mean_monthly": 0.0038,
+      "t": 0.32
      },
      "widening": {
-      "months": 15,
-      "mean_monthly": -0.0009,
-      "t": -0.16
+      "months": 27,
+      "mean_monthly": 0.0184,
+      "t": 3.79
      }
     }
    },
@@ -538,19 +532,19 @@
     },
     "credit": {
      "calm": {
-      "months": 317,
-      "mean_monthly": 0.003,
-      "t": 2.74
+      "months": 303,
+      "mean_monthly": 0.004,
+      "t": 4.11
      },
      "stressed": {
-      "months": 15,
-      "mean_monthly": 0.0263,
-      "t": 2.73
+      "months": 17,
+      "mean_monthly": 0.0127,
+      "t": 0.98
      },
      "widening": {
-      "months": 15,
-      "mean_monthly": 0.0161,
-      "t": 3.18
+      "months": 27,
+      "mean_monthly": 0.0062,
+      "t": 1.17
      }
     }
    }

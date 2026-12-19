@@ -39,7 +39,7 @@ Brighthouse Financial Announces CFO Transition and Reinitiation of Sale Process.
 
 ## AFFECTED MARKETS
 
-- Brighthouse Financial, Inc. (BHF): CIK 1685040, Nasdaq, sector Financials (SIC 6311 Life Insurance, approximate mapping)
+- [[Brighthouse Financial, Inc. (BHF)|Brighthouse Financial, Inc. (BHF)]]: CIK 1685040, Nasdaq, sector Financials (SIC 6311 Life Insurance, approximate mapping)
 - Instruments: BHF, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Brighthouse Financial Announces CFO Transition and Reinitiation of Sale Process.
 
 - 2026-12-14T14:40:57+00:00: materiality pending -> HIGH (analysis 2026-12-14T14:40:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Brighthouse Financial, Inc. (BHF) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Brighthouse Financial, Inc. (BHF)]] · [[00 - Trading Opportunity Agent]]

@@ -116,12 +116,9 @@ def _finish(rep: dict, log: Path, write: bool):
         if r.get("status") == "survivor":
             rep["survivors"].append(f)
     tracks, weights, sharpe = {}, {}, {}
-    mods = set(all_ids())
     for f, r in lat.items():
-        sid = f.split(":", 1)[1] if ":" in f else f
-        if not f.startswith("loop:") or sid not in mods:
-            rep.setdefault("not_tracked", []).append(f)   # written to the log by another tool (pairs, stat arb,
-            continue                                       # merger arb...): no loop module to replay, not an error
+        if not P.loop_runnable(f):          # filed by pairs / stat arb / merger arb; their own tools own the track
+            continue
         try:
             t = P.track_for(f.split(":", 1)[1], r.get("patches", []), r["params"])
         except Exception as e:  # noqa: BLE001

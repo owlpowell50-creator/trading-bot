@@ -39,7 +39,7 @@ Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary
 
 ## AFFECTED MARKETS
 
-- BRISTOL MYERS SQUIBB CO (BMY): CIK 14272, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[BRISTOL MYERS SQUIBB CO (BMY)|BRISTOL MYERS SQUIBB CO (BMY)]]: CIK 14272, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: BMY, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary
 
 - 2026-12-14T14:40:57+00:00: materiality pending -> HIGH (analysis 2026-12-14T14:40:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · BRISTOL MYERS SQUIBB CO (BMY) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BRISTOL MYERS SQUIBB CO (BMY)]] · [[00 - Trading Opportunity Agent]]

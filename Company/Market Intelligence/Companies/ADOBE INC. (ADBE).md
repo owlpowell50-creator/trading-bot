@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-16 [[EV-20261215-ADBE-merger-or-acquisition-9c8d0d|Narayen Family Trust Files to Sell Adobe Shares]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-09 [[EV-20261209-ADBE-results-4e0ba8|ADOBE INC.: 8-K Item 2.02 results of operations (earnings)]] (HIGH, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

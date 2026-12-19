@@ -1,71 +1,7 @@
 {
- "generated": "2026-12-14T14:40:57+00:00",
- "for_session": "2026-12-14",
+ "generated": "2026-12-19T00:41:38+00:00",
+ "for_session": "2026-12-18",
  "upcoming": [
-  {
-   "at": "2026-12-15T13:30:00+00:00",
-   "at_ny": "2026-12-15T08:30:00-05:00",
-   "name": "Producer Price Index",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "08:30 New York, before the open: gaps at the open are common",
-   "major": true
-  },
-  {
-   "at": "2026-12-16T15:00:00+00:00",
-   "at_ny": "2026-12-16T10:00:00-05:00",
-   "name": "Census of Fatal Occupational Injuries",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-16T15:00:00+00:00",
-   "at_ny": "2026-12-16T10:00:00-05:00",
-   "name": "Employer Costs for Employee Compensation",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-17T13:30:00+00:00",
-   "at_ny": "2026-12-17T08:30:00-05:00",
-   "name": "U.S. Import and Export Price Indexes",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-18T13:30:00+00:00",
-   "at_ny": "2026-12-18T08:30:00-05:00",
-   "name": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
-   "publisher": "U.S. Bureau of Economic Analysis",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-18T15:00:00+00:00",
-   "at_ny": "2026-12-18T10:00:00-05:00",
-   "name": "Work Experience of the Population (Annual)",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-18T15:00:00+00:00",
-   "at_ny": "2026-12-18T10:00:00-05:00",
-   "name": "State Employment and Unemployment (Monthly)",
-   "publisher": "U.S. Bureau of Labor Statistics",
-   "note": "scheduled release",
-   "major": false
-  },
-  {
-   "at": "2026-12-18T15:00:00+00:00",
-   "at_ny": "2026-12-18T10:00:00-05:00",
-   "name": "Experimental Quarterly Consumer Spending by State",
-   "publisher": "U.S. Bureau of Economic Analysis",
-   "note": "scheduled release",
-   "major": false
-  },
   {
    "at": "2026-12-23T13:30:00+00:00",
    "at_ny": "2026-12-23T08:30:00-05:00",
@@ -81,134 +17,222 @@
    "publisher": "U.S. Bureau of Economic Analysis",
    "note": "08:30 New York, before the open: GDP and PCE inflation can move rates and stocks",
    "major": true
+  },
+  {
+   "at": "2026-12-30T15:00:00+00:00",
+   "at_ny": "2026-12-30T10:00:00-05:00",
+   "name": "Metropolitan Area Employment and Unemployment (Monthly)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "scheduled release",
+   "major": false
   }
  ],
  "watch_news": [
   {
-   "symbol": "COST",
-   "event_id": "EV-20261212-COST-analyst-action-4bbc99",
-   "headline": "Wall Street Analysts Update Ratings and Price Targets for Costco Wholesale Corporation",
-   "category": "analyst action",
-   "materiality": "pending",
-   "published_at": "2026-12-13T02:01:23+00:00"
-  },
-  {
-   "symbol": "DIS",
-   "event_id": "EV-20261212-DIS-technology-or-product-e7dfeb",
-   "headline": "James Cameron Departs Disney for Skydance Partnership",
-   "category": "technology or product",
-   "materiality": "pending",
-   "published_at": "2026-12-13T02:01:43+00:00"
-  },
-  {
-   "symbol": "AMD",
-   "event_id": "EV-20261213-AMD-technology-or-product-4d4372",
-   "headline": "AMD Joins Tech Industry Lobbying Effort Against AI Model Restrictions",
-   "category": "technology or product",
-   "materiality": "pending",
-   "published_at": "2026-12-13T14:01:30+00:00"
-  },
-  {
-   "symbol": "TSLA",
-   "event_id": "EV-20261213-TSLA-regulatory-or-legal-update-e81ac5",
-   "headline": "Tesla Faces Regulatory Impasse for FSD in South Korea",
-   "category": "regulatory or legal update",
-   "materiality": "pending",
-   "published_at": "2026-12-14T02:01:35+00:00"
-  },
-  {
-   "symbol": "PLTR",
-   "event_id": "EV-20261213-PLTR-technology-or-product-8d4734",
-   "headline": "Palantir Technologies Unveils Sovereign AI Tools at AIPCon 12",
-   "category": "technology or product",
-   "materiality": "pending",
-   "published_at": "2026-12-14T02:01:37+00:00"
-  },
-  {
-   "symbol": "COST",
-   "event_id": "EV-20261214-COST-analyst-action-d3ba62",
-   "headline": "Jefferies Downgrades Costco Wholesale to Hold From Buy",
-   "category": "analyst action",
-   "materiality": "pending",
-   "published_at": "2026-12-14T11:31:59+00:00"
-  },
-  {
-   "symbol": "BA",
-   "event_id": "EV-20261214-BA-contract-award-077dbd",
-   "headline": "Boeing Secures Orders and Lease Agreements in Vietnam",
-   "category": "contract award",
-   "materiality": "pending",
-   "published_at": "2026-12-14T11:32:11+00:00"
-  },
-  {
-   "symbol": "TSLA",
-   "event_id": "EV-20261214-TSLA-third-party-forecast-a0f24c",
-   "headline": "Investor Gary Black Urges Tesla to Shift Marketing Strategy for FSD",
-   "category": "third-party forecast",
-   "materiality": "pending",
-   "published_at": "2026-12-14T12:31:23+00:00"
-  },
-  {
-   "symbol": "AMD",
-   "event_id": "EV-20261214-AMD-analyst-action-c54283",
-   "headline": "BofA Global Research Adjusts AMD Price Target",
-   "category": "analyst action",
-   "materiality": "pending",
-   "published_at": "2026-12-14T12:31:30+00:00"
-  },
-  {
    "symbol": "MU",
-   "event_id": "EV-20261214-MU-analyst-action-699469",
-   "headline": "Wedbush Cuts Price Target on Micron Technology to $1,200 From $1,400",
-   "category": "analyst action",
-   "materiality": "pending",
-   "published_at": "2026-12-14T12:31:48+00:00"
-  },
-  {
-   "symbol": "AAPL",
-   "event_id": "EV-20261214-AAPL-analyst-action-95a84f",
-   "headline": "Citigroup Raises Apple Price Target to $400",
-   "category": "analyst action",
-   "materiality": "pending",
-   "published_at": "2026-12-14T12:31:50+00:00"
+   "event_id": "EV-20261217-MU-technology-or-product-e11a80",
+   "headline": "Micron and Wolfspeed Announce $600 Million Strategic Collaboration",
+   "category": "technology or product",
+   "materiality": "MEDIUM",
+   "published_at": "2026-12-18T01:01:43+00:00"
   },
   {
    "symbol": "AMZN",
-   "event_id": "EV-20261214-AMZN-technology-or-product-d00cfe",
-   "headline": "Merry Maids Partners with Amazon MGM Studios for Holiday Campaign",
+   "event_id": "EV-20261218-AMZN-management-change-0aed14",
+   "headline": "Amazon Pay India CEO Vikas Bansal Resigns",
+   "category": "management change",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:31:18+00:00"
+  },
+  {
+   "symbol": "V",
+   "event_id": "EV-20261218-V-technology-or-product-242cdf",
+   "headline": "Visa Expands Cardholder Benefits and Launches New Installment Credential Solution",
    "category": "technology or product",
-   "materiality": "pending",
-   "published_at": "2026-12-14T14:31:27+00:00"
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:31:47+00:00"
+  },
+  {
+   "symbol": "INTC",
+   "event_id": "EV-20261218-INTC-technology-or-product-042bad",
+   "headline": "DFI Presents Intel-Powered Edge-AI Platforms at Embedded World 2026",
+   "category": "technology or product",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:31:55+00:00"
+  },
+  {
+   "symbol": "COST",
+   "event_id": "EV-20261218-COST-technology-or-product-b3cb86",
+   "headline": "Sports Research Expands Costco Partnership with Five New Product Launches",
+   "category": "technology or product",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:32:05+00:00"
+  },
+  {
+   "symbol": "META",
+   "event_id": "EV-20261218-META-regulatory-or-legal-update-f9f90d",
+   "headline": "UK High Court Dismisses Meta's Legal Challenge Against Ofcom Penalty Calculations",
+   "category": "regulatory or legal update",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:32:16+00:00"
+  },
+  {
+   "symbol": "BA",
+   "event_id": "EV-20261218-BA-regulatory-or-legal-update-cb38e7",
+   "headline": "Boeing and Airbus Aircraft Deliveries to VietJet to Resume Following Settlement",
+   "category": "regulatory or legal update",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:32:17+00:00"
+  },
+  {
+   "symbol": "CRM",
+   "event_id": "EV-20261218-CRM-technology-or-product-cc78af",
+   "headline": "CloudFiles Launches MCP Server for Salesforce Integration",
+   "category": "technology or product",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T11:32:44+00:00"
+  },
+  {
+   "symbol": "MU",
+   "event_id": "EV-20261218-MU-results-cef93e",
+   "headline": "Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billion Stock Repurchase Program",
+   "category": "results",
+   "materiality": "MEDIUM",
+   "published_at": "2026-12-18T12:31:39+00:00"
+  },
+  {
+   "symbol": "CRM",
+   "event_id": "EV-20261218-CRM-financing-935c3d",
+   "headline": "Ellipsis Health Raises $70 Million Series B Funding Co-Led by Salesforce",
+   "category": "financing",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T12:31:40+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261218-h9de906-regulatory-or-legal-update-a26154",
+   "headline": "EU Reviews Regulations for Streaming Content Quotas",
+   "category": "regulatory or legal update",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T12:31:41+00:00"
+  },
+  {
+   "symbol": "LLY",
+   "event_id": "EV-20261218-LLY-technology-or-product-e21ed8",
+   "headline": "Edison Scientific Collaborates with Eli Lilly",
+   "category": "technology or product",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T13:01:27+00:00"
+  },
+  {
+   "symbol": "UBER",
+   "event_id": "EV-20261218-UBER-technology-or-product-65e0fe",
+   "headline": "Uber and Darden Restaurants Form Exclusive Long-Term Partnership",
+   "category": "technology or product",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T13:02:36+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261218-NVDA-geopolitics-or-trade-0b084b",
+   "headline": "NVIDIA Implements New Export Control Reporting Requirements for Cloud Providers",
+   "category": "geopolitics or trade",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T14:31:48+00:00"
+  },
+  {
+   "symbol": "TSLA",
+   "event_id": "EV-20261218-TSLA-analyst-action-41d744",
+   "headline": "Seaport Global Securities Adjusts Tesla Price Target",
+   "category": "analyst action",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T14:32:03+00:00"
+  },
+  {
+   "symbol": "XOM",
+   "event_id": "EV-20261218-XOM-analyst-action-e1d810",
+   "headline": "Mizuho Securities Upgrades Exxon Mobil to Outperform",
+   "category": "analyst action",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T14:32:09+00:00"
+  },
+  {
+   "symbol": "ADBE",
+   "event_id": "EV-20261218-ADBE-analyst-action-141f21",
+   "headline": "Wells Fargo Adjusts Adobe Price Target",
+   "category": "analyst action",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T14:32:11+00:00"
   },
   {
    "symbol": "CAT",
-   "event_id": "EV-20261214-CAT-analyst-action-e60101",
-   "headline": "Truist Securities Adjusts Caterpillar Price Target",
+   "event_id": "EV-20261218-CAT-analyst-action-de0fed",
+   "headline": "Bernstein Adjusts Caterpillar Price Target to $575 From $664",
+   "category": "analyst action",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T14:32:34+00:00"
+  },
+  {
+   "symbol": "MA",
+   "event_id": "EV-20261218-MA-analyst-action-8fe2ac",
+   "headline": "BMO Capital Adjusts Mastercard Price Target to $740 From $702",
+   "category": "analyst action",
+   "materiality": "LOW",
+   "published_at": "2026-12-18T14:32:44+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261218-DIS-technology-or-product-08c4e6",
+   "headline": "Disney China and Shanghai Disney Resort Partner with Ant Group for Digital Payments",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-18T19:01:49+00:00"
+  },
+  {
+   "symbol": "AMZN",
+   "event_id": "EV-20261218-AMZN-technology-or-product-3e6c5f",
+   "headline": "Amazon Partners with Zipline for Drone Delivery",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-18T20:01:19+00:00"
+  },
+  {
+   "symbol": "BAC",
+   "event_id": "EV-20261218-h1dafa4-analyst-action-9b18fd",
+   "headline": "BofA Global Research Initiates Coverage on Cloudflare",
    "category": "analyst action",
    "materiality": "pending",
-   "published_at": "2026-12-14T14:32:14+00:00"
+   "published_at": "2026-12-18T22:31:49+00:00"
+  },
+  {
+   "symbol": "AAPL",
+   "event_id": "EV-20261218-AAPL-regulatory-or-legal-update-966f04",
+   "headline": "Federal Judge Reduces Apple's Patent Damages Award to $2",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-19T00:01:37+00:00"
   }
  ],
  "company_dates": [
   {
-   "date": "2026-12-14",
-   "symbol": "CSBR",
-   "name": "CHAMPIONS ONCOLOGY, INC.",
-   "event_id": "EV-20261208-CSBR-earnings-date-2eabd9",
-   "headline": "Champions Oncology to Announce Second Quarter Financial Results on December 14, 2026",
-   "url": "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/champions-oncology-to-announce-second-quarter-financial-results-on-monday-d-1550244",
-   "published_at": "2026-12-08T14:03:40+00:00",
+   "date": "2027-01-05",
+   "symbol": "ANGO",
+   "name": "ANGIODYNAMICS INC",
+   "event_id": "EV-20261214-ANGO-earnings-date-8356bd",
+   "headline": "AngioDynamics to Report Fiscal 2027 Second Quarter Results on January 5, 2027",
+   "url": "https://www.businesswire.com/newsroom",
+   "published_at": "2026-12-14T22:31:53+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   },
   {
-   "date": "2026-12-17",
-   "symbol": "YB",
-   "name": "Yuanbao Inc.",
-   "event_id": "EV-20261210-YB-earnings-date-27fe0b",
-   "headline": "Yuanbao Inc. to Announce Third Quarter 2026 Financial Results on December 17, 2026",
-   "url": "https://quantisnow.com/insight/yuanbao-inc-to-announce-third-quarter-2026-financial-results-on-6823287",
-   "published_at": "2026-12-11T01:01:45+00:00",
+   "date": "2027-01-06",
+   "symbol": "AIR",
+   "name": "AAR CORP",
+   "event_id": "EV-20261216-AIR-earnings-date-06d82c",
+   "headline": "AAR Corp. to Announce Second Quarter Fiscal Year 2027 Financial Results on January 6, 2027",
+   "url": "https://news.futunn.com/en/post/1007584714/aar-to-announce-second-quarter-fiscal-year-2027-results-on",
+   "published_at": "2026-12-16T23:02:15+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   },
@@ -224,6 +248,17 @@
    "bots_symbol": false
   },
   {
+   "date": "2027-01-06",
+   "symbol": "UNF",
+   "name": "UNIFIRST CORP",
+   "event_id": "EV-20261216-UNF-earnings-date-afbb3e",
+   "headline": "UniFirst Corporation to Report First Quarter Fiscal 2027 Results on January 6, 2027",
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html",
+   "published_at": "2026-12-16T14:32:22+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
    "date": "2027-01-07",
    "symbol": "LW",
    "name": "Lamb Weston Holdings, Inc.",
@@ -235,6 +270,39 @@
    "bots_symbol": false
   },
   {
+   "date": "2027-01-19",
+   "symbol": "DHI",
+   "name": "HORTON D R INC /DE/",
+   "event_id": "EV-20261214-DHI-earnings-date-78edb5",
+   "headline": "D.R. Horton, Inc. to Release 2027 First Quarter Earnings on January 19, 2027",
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate",
+   "published_at": "2026-12-14T19:01:48+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-19",
+   "symbol": "FOR",
+   "name": "Forestar Group Inc.",
+   "event_id": "EV-20261214-FOR-earnings-date-f7f745",
+   "headline": "Forestar Group Inc. to Release 2027 First Quarter Earnings on January 19, 2027",
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate",
+   "published_at": "2026-12-14T22:31:41+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-22",
+   "symbol": "RF",
+   "name": "REGIONS FINANCIAL CORP",
+   "event_id": "EV-20261218-RF-earnings-date-622d61",
+   "headline": "Regions Financial Corp. to Announce Fourth Quarter and Full-Year 2026 Financial Results on Jan. 22, 2027",
+   "url": "https://www.businesswire.com/newsroom",
+   "published_at": "2026-12-18T14:32:08+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
    "date": "2027-01-26",
    "symbol": "ARE",
    "name": "ALEXANDRIA REAL ESTATE EQUITIES, INC.",
@@ -242,6 +310,39 @@
    "headline": "Alexandria Real Estate Equities, Inc. to Hold Its Fourth Quarter and Year End 2026 Operating and Financial Results Conference Call and Webcast on January 26, 20",
    "url": "https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027",
    "published_at": "2026-12-09T14:32:34+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-02-02",
+   "symbol": "BMY",
+   "name": "BRISTOL MYERS SQUIBB CO",
+   "event_id": "EV-20261217-BMY-earnings-date-c97566",
+   "headline": "Bristol Myers Squibb to Report Fourth Quarter 2026 Financial Results on February 2, 2027",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+   "published_at": "2026-12-17T12:31:40+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-02-02",
+   "symbol": "IP",
+   "name": "INTERNATIONAL PAPER CO /NEW/",
+   "event_id": "EV-20261215-IP-earnings-date-1b3b72",
+   "headline": "International Paper to Release Fourth-Quarter and Full-Year 2026 Earnings on February 2, 2027",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261215cl21147/international-paper-to-release-fourth-quarter-and-full-year-2026-earnings-on-february-2-2027",
+   "published_at": "2026-12-15T23:01:50+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-02-02",
+   "symbol": "MPC",
+   "name": "Marathon Petroleum Corp",
+   "event_id": "EV-20261217-MPC-earnings-date-8f2550",
+   "headline": "Marathon Petroleum Corp. to Report Fourth-Quarter and Full-Year Financial Results on February 2, 2027",
+   "url": "https://www.prnewswire.com/news-releases/energy-latest-news/oil-energy-list/",
+   "published_at": "2026-12-17T22:32:04+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   }

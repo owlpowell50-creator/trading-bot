@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-TD-results-4bb1d8|Toronto-Dominion Bank's Higher Cost-Savings Target Boosts Earnings Outlook, RBC Says]] (LOW, NO ACTION)
+- 2026-12-17 [[EV-20261217-TD-enforcement-or-litigation-dd8620|TD Bank Cited in DOJ Debanking Investigation]] (MEDIUM, BEARISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

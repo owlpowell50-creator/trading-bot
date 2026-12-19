@@ -283,5 +283,39 @@ class Pipeline(unittest.TestCase):
                            write_notes=False, skip_check=True, bootstrap_n=200)
 
 
+class ReportNoShadowedImports(unittest.TestCase):
+    """Regression (Research loop run of 14 Dec 2026): a `from . import memory as M` inside report.write()
+    made M local to the whole function, so `M.records(...)` near its top raised UnboundLocalError and the cycle crashed."""
+
+    def test_write_does_not_rebind_module_imports(self):
+        import ast
+        from pathlib import Path
+        src = (Path(__file__).resolve().parents[1] / "tools" / "loop" / "report.py").read_text()
+        tree = ast.parse(src)
+        module_names = {a.asname or a.name for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+        for fn in (n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "write"):
+            local = {a.asname or a.name for n in ast.walk(fn) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+            self.assertFalse(local & module_names & {"M", "D", "RL", "library"},
+                             f"{fn.name}() re-imports a module-level name locally: {sorted(local & module_names)}")
+
+
+class OtherToolsRecordsAreNotLoopTracks(unittest.TestCase):
+    """Regression (Research loop runs of 15 Dec 2026): pairs, stat arb and merger arb file their results in the loop's
+    experiment log, but they have no module in tools/loop/strategies. The cycle tried to rebuild a track for each and
+    reported 4 errors (exit 1), which skipped the overfitting audit; the foundations table would crash the same way."""
+
+    def test_runnable_filter(self):
+        from tools.loop import pipeline as P
+        self.assertTrue(P.loop_runnable("loop:three_ma"))
+        for fam in ("pairs:cointegration", "loop:statarb:residual-ou", "loop:merger_arb_cash", "loop:not_a_module"):
+            self.assertFalse(P.loop_runnable(fam), fam)
+
+    def test_cycle_and_foundations_use_the_filter(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1] / "tools" / "loop"
+        self.assertIn("loop_runnable", (root / "cycle.py").read_text())
+        self.assertIn("loop_runnable", (root / "foundations.py").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

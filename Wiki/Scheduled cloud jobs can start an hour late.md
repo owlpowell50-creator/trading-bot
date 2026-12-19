@@ -2,7 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026)"
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-18 Dec 2026"
+updated: 2026-12-18
 tags:
   - evergreen
 ---
@@ -37,6 +38,37 @@ Delays of 1-2 hours are now normal around the US open. Source: GitHub Actions ru
 - The first run reached its self-tests and stopped there (see [[A check on live data must not block the trading run]]).
 - The backup run arrived 4 minutes after the window closed. It printed "outside the 13:00-15:50 window: skipping this slot" and ended **green**.
 - The result was a missed day that looks like a success in the Actions list (run 48645240922). A late backup run can hide a failure instead of covering for it.
+
+**A whole weekday can be lost, 15 Dec 2026.** Up to 21:50 UTC, GitHub had started none of the weekday crons that fall on 15 Dec, for any workflow. That includes the day trader's eight triggers (11:20-19:20 UTC), the daily run's two (19:20 and 19:40), the pre-market briefing, the opportunity scan, the news agent, the trading desk and the version gate. The research loop ran only because it was started by hand. The crons that do run arrived from the *previous* evening, and the delays grew over the week:
+- FB46 health (cron 22:13 UTC): about 1 hour late on 9-12 Dec, about 12 hours late for 13 Dec (it ran 14 Dec at 09:58), and about 18 hours late for 14 Dec (it ran 15 Dec at 16:00).
+- Vol surface (21:30), risk scorecard (21:50), market regime (22:30) and go-live check (22:40) for 14 Dec all ran between 15:32 and 16:13 UTC on 15 Dec, 17-18 hours late.
+
+Extra cron lines do not help when the scheduler itself is that far behind: all of them were for the same day. The cause is not confirmed. The workflow files parse and all 58 workflows are `active`, so the repository did not switch them off. Source: `gh api repos/.../actions/runs` and `.../workflows/<file>/runs`, read 15 Dec 2026 21:45-22:00 UTC.
+
+**Late runs land outside their windows, 16 Dec 2026.** The weekday crons for 15 Dec did run eventually, but between 05:01 and 10:12 UTC on 16 Dec, 11 to 18 hours late:
+- The day trader's morning jobs ran at 00:01-01:48 New York, its close jobs at 03:04-03:57, and the daily run at 03:56 and 03:59. Each one found itself outside its trading window and ended **green** without trading.
+- The crons for 16 Dec were about 9 hours late. The four morning triggers that had arrived by 21:40 UTC started between 20:17 and 21:38 UTC, after the US close. Each exited with "not this trigger's hour".
+
+So 15 and 16 Dec were both missed days, and the Actions list shows only green day-trader runs for them.
+
+**A late check reads the wrong day.** The 15 Dec Heartbeat (cron 23:20 UTC) ran at 10:12 UTC on 16 Dec. It took *16 Dec* in New York as its date, and at 05:12 New York nothing for that day could have run yet. It reported the desk note as missing, even though the 15 Dec note had been committed at 22:08 UTC, while it never checked 15 Dec at all (Issue #98). A watchdog must check the day it was scheduled for, not the day it happens to start.
+
+Source: `gh api repos/.../actions/runs` and job steps for runs 49723006685, 49758408248, 49895070940 and 49772288271, read 16 Dec 2026 21:40-22:00 UTC.
+
+**A third day, 17 Dec 2026.** The delay shrank to about 5-6 hours, still far past every window:
+- The five day-trader morning runs started at 17:13-18:40 UTC (12:13-13:40 New York), after the 10:45 cut-off. Each printed "not this trigger's hour" and ended green.
+- The only close run by 21:45 UTC started at 21:15 UTC (16:16 New York), after the 15:55 flatten time.
+- The daily run's crons for 16 Dec ran at 00:57 and 01:02 UTC on 17 Dec; none for 17 Dec had started by 21:45 UTC.
+- The 16 Dec Heartbeat ran at 03:15 UTC (22:15 New York, still 16 Dec), so this time it checked the right day and correctly flagged the missing runs (Issue #102).
+
+Three missed days in a row, every one green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50110907054 and 50159484005, read 17 Dec 2026 21:45 UTC.
+
+**A fourth day, 18 Dec 2026.** The delay stayed at about 5 hours:
+- The day trader's five morning runs started at 16:46-18:26 UTC (11:47-13:26 New York), after the 10:45 cut-off; each printed "not this trigger's hour (daylight-saving twin)" and ended green. The only close run by 21:44 UTC started at 21:09 UTC (16:10 New York).
+- The daily run's crons for 17 Dec ran at 22:52 and 23:03 UTC on 17 Dec (17:52 and 18:03 New York) and skipped "outside the 13:00-15:50 window"; none for 18 Dec had started by 21:44 UTC.
+- The 17 Dec Heartbeat ran at 02:20 UTC (21:20 New York, still 17 Dec) and flagged both missing reports (Issue #106).
+
+Four missed weekdays in a row (15-18 Dec), all green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50341828710, 50388977645, 50177323117 and 50208585177, read 18 Dec 2026 21:44 UTC.
 
 ## Why it matters
 

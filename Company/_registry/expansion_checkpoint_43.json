@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-14T14:40:57+00:00",
+ "updated": "2026-12-19T00:41:38+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 1541,
-   "newest": "2026-12-14T14:34:02+00:00",
-   "checked": "2026-12-14T14:40:57+00:00"
+   "items": 345,
+   "newest": "2026-12-19T00:02:13+00:00",
+   "checked": "2026-12-19T00:41:38+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 2,
-   "newest": "2026-12-11T16:00:00+00:00",
-   "checked": "2026-12-14T14:40:57+00:00"
+   "items": 3,
+   "newest": "2026-12-17T20:30:00+00:00",
+   "checked": "2026-12-19T00:41:38+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-14T14:37:00+00:00",
-   "checked": "2026-12-14T14:40:57+00:00"
+   "newest": "2026-12-18T22:29:59+00:00",
+   "checked": "2026-12-19T00:41:38+00:00"
   }
  },
- "last_refresh": "2026-12-14T14:40:57+00:00",
+ "last_refresh": "2026-12-19T00:41:38+00:00",
  "totals": {
-  "processed": 11888,
-  "no_event_type": 5471,
-  "new_events": 5680,
-  "linked_follow_ups": 328,
-  "duplicates_removed": 52,
-  "already_known": 357,
-  "pruned": 0
+  "processed": 20426,
+  "no_event_type": 9023,
+  "new_events": 10281,
+  "linked_follow_ups": 509,
+  "duplicates_removed": 80,
+  "already_known": 533,
+  "pruned": 319
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 5800,
- "material_events": 112,
+ "events_stored": 10082,
+ "material_events": 197,
  "materiality_counts": {
-  "HIGH": 23,
-  "MEDIUM": 89,
-  "LOW": 5688,
+  "HIGH": 41,
+  "MEDIUM": 156,
+  "LOW": 9885,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261214-BHF-merger-or-acquisition-a494a9",
- "assessments": 367,
- "outcomes": 610,
+ "latest_material_event": "EV-20261218-LAZ-merger-or-acquisition-0f581d",
+ "assessments": 534,
+ "outcomes": 861,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

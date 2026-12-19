@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-17 [[EV-20261217-T-enforcement-or-litigation-0dfae0|AT&T Agrees to $59 Million Settlement Over Data Breaches]] (MEDIUM, BEARISH SCENARIO)
 - 2026-12-08 [[EV-20261207-T-results-d11ffa|AT&T Updates Financial Outlook and Capital Allocation Plan]] (HIGH, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

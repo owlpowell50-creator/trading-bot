@@ -1,0 +1,3875 @@
+{
+ "date": "2026-12-18",
+ "generated": "2026-12-18T17:46:22+00:00",
+ "trading_day": true,
+ "closed_reason": null,
+ "session": {
+  "date": "2026-12-18",
+  "open": "09:30",
+  "close": "16:00"
+ },
+ "data_source": "Alpaca daily bars (SIP, adjusted)",
+ "data_through": "2026-12-17",
+ "trend": {
+  "VOO": {
+   "traded": "long-term (US)",
+   "close": 660.95,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0154,
+     "band": 0.0306,
+     "sma": 659.5925,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0747,
+     "band": 0.0484,
+     "sma": 682.9388,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0579,
+     "band": 0.0968,
+     "sma": 674.2933,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 669.55,
+    "at": "2026-12-18T17:43:39.534054797Z",
+    "gap": 0.013
+   }
+  },
+  "IEFA": {
+   "traded": "long-term (INTL)",
+   "close": 90.75,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0199,
+     "band": 0.0252,
+     "sma": 91.8655,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0486,
+     "band": 0.0399,
+     "sma": 94.045,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0169,
+     "band": 0.0798,
+     "sma": 94.7362,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 91.155,
+    "at": "2026-12-18T17:46:11.399611456Z",
+    "gap": 0.0045
+   }
+  },
+  "IEF": {
+   "traded": "long-term (BONDS)",
+   "close": 90.84,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0089,
+     "band": 0.0087,
+     "sma": 90.9,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.03,
+     "band": 0.0138,
+     "sma": 90.2894,
+     "above_sma": true
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.0291,
+     "band": 0.0276,
+     "sma": 91.1923,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 90.95,
+    "at": "2026-12-18T17:46:01.869838888Z",
+    "gap": 0.0012
+   }
+  },
+  "TLT": {
+   "traded": "long-term (LONGBONDS)",
+   "close": 80.25,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0084,
+     "band": 0.0161,
+     "sma": 80.678,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.053,
+     "band": 0.0255,
+     "sma": 80.0142,
+     "above_sma": true
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.0637,
+     "band": 0.051,
+     "sma": 81.5181,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 80.335,
+    "at": "2026-12-18T17:46:10.496497144Z",
+    "gap": 0.0011
+   }
+  },
+  "VNQ": {
+   "traded": "long-term (REIT)",
+   "close": 95.91,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0077,
+     "band": 0.0223,
+     "sma": 95.1115,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.0814,
+     "band": 0.0352,
+     "sma": 94.2786,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0324,
+     "band": 0.0704,
+     "sma": 94.1141,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 96.59,
+    "at": "2026-12-18T17:45:23.8395173Z",
+    "gap": 0.0071
+   }
+  },
+  "GLDM": {
+   "traded": "long-term (GOLD)",
+   "close": 73.23,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0058,
+     "band": 0.0381,
+     "sma": 72.7285,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0972,
+     "band": 0.0603,
+     "sma": 76.9616,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.2794,
+     "band": 0.1206,
+     "sma": 84.9913,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 72.31,
+    "at": "2026-12-18T17:45:58.163514894Z",
+    "gap": -0.0126
+   }
+  },
+  "PDBC": {
+   "traded": "long-term (COMMOD)",
+   "close": 13.05,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0106,
+     "band": 0.0257,
+     "sma": 13.1073,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1037,
+     "band": 0.0406,
+     "sma": 13.9467,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.1183,
+     "band": 0.0812,
+     "sma": 13.4951,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 13.055,
+    "at": "2026-12-18T17:44:08.176782994Z",
+    "gap": 0.0004
+   }
+  },
+  "SGOV": {
+   "traded": "long-term (CASH)",
+   "close": 100.25,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.0031,
+     "band": 0.0003,
+     "sma": 100.113,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.0076,
+     "band": 0.0005,
+     "sma": 99.8804,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.0297,
+     "band": 0.0009,
+     "sma": 98.7939,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 100.29,
+    "at": "2026-12-18T17:44:17.560857354Z",
+    "gap": 0.0004
+   }
+  },
+  "SPY": {
+   "traded": "day trader (ORB pair, shadow)",
+   "close": 716.8,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0152,
+     "band": 0.0312,
+     "sma": 715.1775,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0747,
+     "band": 0.0493,
+     "sma": 740.515,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0579,
+     "band": 0.0987,
+     "sma": 731.279,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 726.36,
+    "at": "2026-12-18T17:46:14.55703914Z",
+    "gap": 0.0133
+   }
+  },
+  "QQQ": {
+   "traded": "day trader (ORB pair, shadow)",
+   "close": 667.39,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0119,
+     "band": 0.0475,
+     "sma": 646.697,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1192,
+     "band": 0.0752,
+     "sma": 679.5266,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0965,
+     "band": 0.1504,
+     "sma": 685.9951,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 675.3,
+    "at": "2026-12-18T17:46:06.26487507Z",
+    "gap": 0.0119
+   }
+  },
+  "AAPL": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 328.73,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0673,
+     "band": 0.0305,
+     "sma": 345.4705,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0228,
+     "band": 0.0482,
+     "sma": 345.415,
+     "above_sma": false
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.2554,
+     "band": 0.0965,
+     "sma": 309.8689,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 336.955,
+    "at": "2026-12-18T17:46:12.320933722Z",
+    "gap": 0.025
+   }
+  },
+  "MSFT": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 439.2,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.1343,
+     "band": 0.0462,
+     "sma": 464.8675,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1693,
+     "band": 0.073,
+     "sma": 502.6292,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0904,
+     "band": 0.1459,
+     "sma": 447.7302,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 448.48,
+    "at": "2026-12-18T17:46:08.743498368Z",
+    "gap": 0.0211
+   }
+  },
+  "NVDA": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 137.77,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0859,
+     "band": 0.1169,
+     "sma": 139.534,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.4189,
+     "band": 0.1849,
+     "sma": 175.6934,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.2444,
+     "band": 0.3698,
+     "sma": 198.615,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 139.165,
+    "at": "2026-12-18T17:46:14.495699419Z",
+    "gap": 0.0101
+   }
+  },
+  "AMZN": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 259.43,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.031,
+     "band": 0.0502,
+     "sma": 254.79,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0019,
+     "band": 0.0793,
+     "sma": 256.3862,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.1965,
+     "band": 0.1586,
+     "sma": 249.4801,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 265.19,
+    "at": "2026-12-18T17:46:11.501448188Z",
+    "gap": 0.0222
+   }
+  },
+  "META": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 703.8,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.1427,
+     "band": 0.0633,
+     "sma": 637.7115,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0235,
+     "band": 0.1001,
+     "sma": 649.4136,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0575,
+     "band": 0.2002,
+     "sma": 626.7871,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 713.92,
+    "at": "2026-12-18T17:46:08.755632329Z",
+    "gap": 0.0144
+   }
+  },
+  "GOOGL": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 279.92,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0081,
+     "band": 0.0609,
+     "sma": 278.969,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.2008,
+     "band": 0.0963,
+     "sma": 298.6144,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0741,
+     "band": 0.1925,
+     "sma": 333.823,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 282.34,
+    "at": "2026-12-18T17:46:10.416309009Z",
+    "gap": 0.0086
+   }
+  },
+  "TSLA": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 376.03,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.02,
+     "band": 0.0801,
+     "sma": 380.796,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0047,
+     "band": 0.1266,
+     "sma": 381.2396,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0737,
+     "band": 0.2532,
+     "sma": 379.1348,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 390.63,
+    "at": "2026-12-18T17:46:10.061932646Z",
+    "gap": 0.0388
+   }
+  },
+  "AMD": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 507.18,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0433,
+     "band": 0.1372,
+     "sma": 440.0415,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.2147,
+     "band": 0.217,
+     "sma": 496.189,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 1.5099,
+     "band": 0.4339,
+     "sma": 450.7802,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 512.21,
+    "at": "2026-12-18T17:46:13.148764537Z",
+    "gap": 0.0099
+   }
+  },
+  "AVGO": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 389.05,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.0989,
+     "band": 0.0902,
+     "sma": 330.328,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0333,
+     "band": 0.1427,
+     "sma": 334.1568,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.232,
+     "band": 0.2853,
+     "sma": 367.2125,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 391.38,
+    "at": "2026-12-18T17:46:00.494807589Z",
+    "gap": 0.006
+   }
+  },
+  "NFLX": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 60.48,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.011,
+     "band": 0.0455,
+     "sma": 59.569,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1323,
+     "band": 0.072,
+     "sma": 63.1002,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.387,
+     "band": 0.144,
+     "sma": 77.8202,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 61.66,
+    "at": "2026-12-18T17:46:14.414569354Z",
+    "gap": 0.0195
+   }
+  },
+  "JPM": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 300.9,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0716,
+     "band": 0.0335,
+     "sma": 311.849,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.087,
+     "band": 0.053,
+     "sma": 327.0166,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0198,
+     "band": 0.106,
+     "sma": 323.7348,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 305.86,
+    "at": "2026-12-18T17:45:09.014800996Z",
+    "gap": 0.0165
+   }
+  },
+  "BAC": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 46.11,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0508,
+     "band": 0.0332,
+     "sma": 46.8155,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1326,
+     "band": 0.0525,
+     "sma": 49.1072,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0622,
+     "band": 0.1051,
+     "sma": 53.6018,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 46.74,
+    "at": "2026-12-18T17:45:54.263803121Z",
+    "gap": 0.0137
+   }
+  },
+  "XOM": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 150.13,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0651,
+     "band": 0.0383,
+     "sma": 157.9645,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0791,
+     "band": 0.0605,
+     "sma": 166.904,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0218,
+     "band": 0.1211,
+     "sma": 155.8322,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 153.53,
+    "at": "2026-12-18T17:45:10.17871534Z",
+    "gap": 0.0226
+   }
+  },
+  "COST": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 1019.7,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.044,
+     "band": 0.0282,
+     "sma": 1069.4105,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.1142,
+     "band": 0.0446,
+     "sma": 1024.9362,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.046,
+     "band": 0.0893,
+     "sma": 959.0833,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 1038.93,
+    "at": "2026-12-18T17:43:28.063727234Z",
+    "gap": 0.0189
+   }
+  },
+  "WMT": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 120.12,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.055,
+     "band": 0.0326,
+     "sma": 126.176,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.1127,
+     "band": 0.0516,
+     "sma": 123.286,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0523,
+     "band": 0.1032,
+     "sma": 118.3928,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 122.03,
+    "at": "2026-12-18T17:46:07.35262865Z",
+    "gap": 0.0159
+   }
+  },
+  "LLY": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 1325.0,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0418,
+     "band": 0.0428,
+     "sma": 1381.198,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.116,
+     "band": 0.0677,
+     "sma": 1347.0576,
+     "above_sma": false
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.3261,
+     "band": 0.1355,
+     "sma": 1147.3749,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 1308.1,
+    "at": "2026-12-18T17:46:11.872967022Z",
+    "gap": -0.0128
+   }
+  },
+  "UNH": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 349.16,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0043,
+     "band": 0.0524,
+     "sma": 347.2305,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0653,
+     "band": 0.0828,
+     "sma": 377.6832,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.2274,
+     "band": 0.1656,
+     "sma": 369.8775,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 349.39,
+    "at": "2026-12-18T17:45:49.83860081Z",
+    "gap": 0.0007
+   }
+  },
+  "V": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 423.64,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0203,
+     "band": 0.0324,
+     "sma": 424.5695,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.1406,
+     "band": 0.0512,
+     "sma": 415.742,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.3296,
+     "band": 0.1023,
+     "sma": 357.7679,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 430.61,
+    "at": "2026-12-18T17:46:00.12190709Z",
+    "gap": 0.0165
+   }
+  },
+  "MA": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 645.77,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0037,
+     "band": 0.0327,
+     "sma": 656.625,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.1345,
+     "band": 0.0517,
+     "sma": 641.6516,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.241,
+     "band": 0.1034,
+     "sma": 555.6082,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 658.52,
+    "at": "2026-12-18T17:44:40.884593141Z",
+    "gap": 0.0197
+   }
+  },
+  "ORCL": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 120.01,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0537,
+     "band": 0.1035,
+     "sma": 105.132,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.1609,
+     "band": 0.1637,
+     "sma": 118.6596,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.2038,
+     "band": 0.3274,
+     "sma": 148.1419,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 120.135,
+    "at": "2026-12-18T17:45:44.834532495Z",
+    "gap": 0.001
+   }
+  },
+  "CRM": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 159.24,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.1613,
+     "band": 0.0555,
+     "sma": 179.295,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.2889,
+     "band": 0.0877,
+     "sma": 208.565,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.1673,
+     "band": 0.1754,
+     "sma": 195.8622,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 157.59,
+    "at": "2026-12-18T17:45:23.814589864Z",
+    "gap": -0.0104
+   }
+  },
+  "ADBE": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 202.45,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.105,
+     "band": 0.0513,
+     "sma": 216.7067,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1303,
+     "band": 0.0812,
+     "sma": 234.2117,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.2588,
+     "band": 0.1624,
+     "sma": 242.2817,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 202.65,
+    "at": "2026-12-18T17:46:08.722088229Z",
+    "gap": 0.001
+   }
+  },
+  "INTC": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 58.59,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0717,
+     "band": 0.146,
+     "sma": 56.4515,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.4821,
+     "band": 0.2308,
+     "sma": 69.37,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.2854,
+     "band": 0.4616,
+     "sma": 88.5052,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 58.15,
+    "at": "2026-12-18T17:46:10.480395745Z",
+    "gap": -0.0075
+   }
+  },
+  "MU": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 859.81,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.2191,
+     "band": 0.1366,
+     "sma": 709.6875,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.2096,
+     "band": 0.216,
+     "sma": 796.4222,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 1.1469,
+     "band": 0.432,
+     "sma": 800.2177,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 795.085,
+    "at": "2026-12-18T17:46:09.690949511Z",
+    "gap": -0.0753
+   }
+  },
+  "QCOM": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 168.01,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0571,
+     "band": 0.0881,
+     "sma": 161.086,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0462,
+     "band": 0.1393,
+     "sma": 167.5984,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.2299,
+     "band": 0.2787,
+     "sma": 170.7455,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 169.555,
+    "at": "2026-12-18T17:46:01.828887217Z",
+    "gap": 0.0092
+   }
+  },
+  "PLTR": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 194.8,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.2434,
+     "band": 0.0788,
+     "sma": 174.432,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0035,
+     "band": 0.1246,
+     "sma": 180.4476,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.2716,
+     "band": 0.2492,
+     "sma": 157.5982,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 204.42,
+    "at": "2026-12-18T17:46:06.585207831Z",
+    "gap": 0.0494
+   }
+  },
+  "UBER": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 58.93,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.143,
+     "band": 0.0408,
+     "sma": 63.1225,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1391,
+     "band": 0.0646,
+     "sma": 66.5442,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.2312,
+     "band": 0.1292,
+     "sma": 71.4771,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 59.785,
+    "at": "2026-12-18T17:45:43.901915484Z",
+    "gap": 0.0145
+   }
+  },
+  "DIS": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 126.37,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0408,
+     "band": 0.0326,
+     "sma": 127.2385,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.2158,
+     "band": 0.0516,
+     "sma": 118.4914,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.2454,
+     "band": 0.1032,
+     "sma": 105.0589,
+     "above_sma": true
+    }
+   },
+   "premarket": {
+    "price": 129.21,
+    "at": "2026-12-18T17:46:10.828230696Z",
+    "gap": 0.0225
+   }
+  },
+  "BA": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 152.2,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0657,
+     "band": 0.054,
+     "sma": 162.399,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1918,
+     "band": 0.0853,
+     "sma": 172.2118,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.3304,
+     "band": 0.1706,
+     "sma": 205.0164,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 155.82,
+    "at": "2026-12-18T17:44:53.804177175Z",
+    "gap": 0.0238
+   }
+  },
+  "CAT": {
+   "traded": "day trader (skill pack watchlist, shadow)",
+   "close": 569.64,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0195,
+     "band": 0.0724,
+     "sma": 555.4525,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.2984,
+     "band": 0.1144,
+     "sma": 621.4984,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.217,
+     "band": 0.2288,
+     "sma": 784.0818,
+     "above_sma": false
+    }
+   },
+   "premarket": {
+    "price": 575.5,
+    "at": "2026-12-18T17:44:37.538951022Z",
+    "gap": 0.0103
+   }
+  },
+  "XLB": {
+   "traded": null,
+   "close": 48.47,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0394,
+     "band": 0.03,
+     "sma": 50.4415,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0104,
+     "band": 0.0475,
+     "sma": 51.1044,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0544,
+     "band": 0.095,
+     "sma": 50.7934,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "XLC": {
+   "traded": null,
+   "close": 111.12,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.0525,
+     "band": 0.0319,
+     "sma": 108.0695,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0013,
+     "band": 0.0504,
+     "sma": 107.3686,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0561,
+     "band": 0.1008,
+     "sma": 110.951,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "XLE": {
+   "traded": null,
+   "close": 58.69,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0424,
+     "band": 0.0375,
+     "sma": 60.934,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0737,
+     "band": 0.0592,
+     "sma": 63.927,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0652,
+     "band": 0.1185,
+     "sma": 59.8665,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "XLF": {
+   "traded": null,
+   "close": 54.25,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0385,
+     "band": 0.0261,
+     "sma": 55.562,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0093,
+     "band": 0.0412,
+     "sma": 56.1662,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0662,
+     "band": 0.0825,
+     "sma": 54.117,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "XLI": {
+   "traded": null,
+   "close": 163.64,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0062,
+     "band": 0.0332,
+     "sma": 164.7235,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.025,
+     "band": 0.0525,
+     "sma": 166.4836,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0627,
+     "band": 0.1049,
+     "sma": 171.9142,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "XLK": {
+   "traded": null,
+   "close": 165.48,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0102,
+     "band": 0.061,
+     "sma": 158.98,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1783,
+     "band": 0.0964,
+     "sma": 171.9368,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.1876,
+     "band": 0.1927,
+     "sma": 172.787,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "XLP": {
+   "traded": null,
+   "close": 88.02,
+   "trends": {
+    "short": {
+     "label": "down",
+     "ret": -0.0347,
+     "band": 0.0258,
+     "sma": 90.649,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0774,
+     "band": 0.0407,
+     "sma": 89.4746,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0294,
+     "band": 0.0815,
+     "sma": 84.6159,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "XLRE": {
+   "traded": null,
+   "close": 44.21,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0135,
+     "band": 0.0223,
+     "sma": 43.6705,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.0897,
+     "band": 0.0353,
+     "sma": 43.2958,
+     "above_sma": true
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0346,
+     "band": 0.0706,
+     "sma": 43.1766,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "XLU": {
+   "traded": null,
+   "close": 42.72,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0191,
+     "band": 0.0223,
+     "sma": 43.289,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0382,
+     "band": 0.0353,
+     "sma": 42.9976,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.0773,
+     "band": 0.0705,
+     "sma": 43.7392,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "XLV": {
+   "traded": null,
+   "close": 177.8,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0186,
+     "band": 0.028,
+     "sma": 181.2165,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0533,
+     "band": 0.0442,
+     "sma": 181.2002,
+     "above_sma": false
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.1461,
+     "band": 0.0884,
+     "sma": 162.3742,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "XLY": {
+   "traded": null,
+   "close": 115.36,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0322,
+     "band": 0.0327,
+     "sma": 117.1435,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0359,
+     "band": 0.0517,
+     "sma": 116.6126,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0027,
+     "band": 0.1035,
+     "sma": 115.1476,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "DIA": {
+   "traded": null,
+   "close": 489.09,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0218,
+     "band": 0.0265,
+     "sma": 496.748,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0394,
+     "band": 0.0419,
+     "sma": 509.3092,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0158,
+     "band": 0.0839,
+     "sma": 504.5584,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "IWM": {
+   "traded": null,
+   "close": 264.92,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0153,
+     "band": 0.0314,
+     "sma": 266.9585,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0422,
+     "band": 0.0496,
+     "sma": 272.2648,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0231,
+     "band": 0.0993,
+     "sma": 278.2,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "MDY": {
+   "traded": null,
+   "close": 644.8,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0137,
+     "band": 0.0283,
+     "sma": 650.683,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0252,
+     "band": 0.0448,
+     "sma": 659.2806,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0078,
+     "band": 0.0896,
+     "sma": 664.3314,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "RSP": {
+   "traded": null,
+   "close": 212.57,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0133,
+     "band": 0.0232,
+     "sma": 214.639,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": 0.0094,
+     "band": 0.0367,
+     "sma": 216.1716,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": 0.0603,
+     "band": 0.0735,
+     "sma": 209.4471,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "EFA": {
+   "traded": null,
+   "close": 97.34,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0231,
+     "band": 0.0254,
+     "sma": 98.84,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0501,
+     "band": 0.0401,
+     "sma": 101.1622,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0187,
+     "band": 0.0803,
+     "sma": 101.8291,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "EEM": {
+   "traded": null,
+   "close": 57.53,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0079,
+     "band": 0.0466,
+     "sma": 57.008,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.1341,
+     "band": 0.0736,
+     "sma": 59.5564,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.0069,
+     "band": 0.1473,
+     "sma": 62.6414,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "SHY": {
+   "traded": null,
+   "close": 81.09,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.0033,
+     "band": 0.0024,
+     "sma": 81.034,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.0087,
+     "band": 0.0038,
+     "sma": 80.8418,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.0101,
+     "band": 0.0076,
+     "sma": 80.4561,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "HYG": {
+   "traded": null,
+   "close": 75.84,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0001,
+     "band": 0.0053,
+     "sma": 75.746,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0016,
+     "band": 0.0084,
+     "sma": 75.9432,
+     "above_sma": false
+    },
+    "long": {
+     "label": "sideways",
+     "ret": -0.008,
+     "band": 0.0168,
+     "sma": 76.5858,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "LQD": {
+   "traded": null,
+   "close": 102.99,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": 0.0071,
+     "band": 0.0081,
+     "sma": 102.963,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.0214,
+     "band": 0.0127,
+     "sma": 102.6342,
+     "above_sma": true
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.0334,
+     "band": 0.0255,
+     "sma": 104.0063,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "GLD": {
+   "traded": null,
+   "close": 339.19,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0059,
+     "band": 0.0385,
+     "sma": 336.884,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.0976,
+     "band": 0.0608,
+     "sma": 356.5536,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.2811,
+     "band": 0.1216,
+     "sma": 394.1187,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "SLV": {
+   "traded": null,
+   "close": 39.29,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0346,
+     "band": 0.0684,
+     "sma": 39.338,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "down",
+     "ret": -0.27,
+     "band": 0.1081,
+     "sma": 44.7368,
+     "above_sma": false
+    },
+    "long": {
+     "label": "down",
+     "ret": -0.4785,
+     "band": 0.2162,
+     "sma": 57.8538,
+     "above_sma": false
+    }
+   },
+   "premarket": null
+  },
+  "USO": {
+   "traded": null,
+   "close": 136.02,
+   "trends": {
+    "short": {
+     "label": "sideways",
+     "ret": -0.0007,
+     "band": 0.0602,
+     "sma": 136.4895,
+     "above_sma": false
+    },
+    "medium": {
+     "label": "sideways",
+     "ret": -0.0548,
+     "band": 0.0952,
+     "sma": 146.7992,
+     "above_sma": false
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.4856,
+     "band": 0.1903,
+     "sma": 134.1844,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  },
+  "UUP": {
+   "traded": null,
+   "close": 30.34,
+   "trends": {
+    "short": {
+     "label": "up",
+     "ret": 0.0243,
+     "band": 0.008,
+     "sma": 29.9685,
+     "above_sma": true
+    },
+    "medium": {
+     "label": "up",
+     "ret": 0.0448,
+     "band": 0.0126,
+     "sma": 29.45,
+     "above_sma": true
+    },
+    "long": {
+     "label": "up",
+     "ret": 0.1069,
+     "band": 0.0252,
+     "sma": 28.364,
+     "above_sma": true
+    }
+   },
+   "premarket": null
+  }
+ },
+ "sectors": [
+  {
+   "symbol": "XLC",
+   "name": "Communication services",
+   "d1": 0.0213,
+   "d5": 0.0145,
+   "d20": 0.0525,
+   "rel20": 0.0677,
+   "flow": 2.12,
+   "vol_ratio": 1.01,
+   "trend": "up"
+  },
+  {
+   "symbol": "XLRE",
+   "name": "Real estate",
+   "d1": 0.0103,
+   "d5": 0.0194,
+   "d20": 0.0135,
+   "rel20": 0.0287,
+   "flow": 1.25,
+   "vol_ratio": 0.94,
+   "trend": "sideways"
+  },
+  {
+   "symbol": "XLK",
+   "name": "Technology",
+   "d1": 0.0571,
+   "d5": 0.0732,
+   "d20": 0.0102,
+   "rel20": 0.0254,
+   "flow": 1.48,
+   "vol_ratio": 0.99,
+   "trend": "sideways"
+  },
+  {
+   "symbol": "XLI",
+   "name": "Industrials",
+   "d1": 0.022,
+   "d5": 0.0073,
+   "d20": -0.0062,
+   "rel20": 0.009,
+   "flow": 1.13,
+   "vol_ratio": 1.04,
+   "trend": "sideways"
+  },
+  {
+   "symbol": "XLV",
+   "name": "Health care",
+   "d1": 0.0083,
+   "d5": -0.0102,
+   "d20": -0.0186,
+   "rel20": -0.0034,
+   "flow": -1.05,
+   "vol_ratio": 1.09,
+   "trend": "sideways"
+  },
+  {
+   "symbol": "XLU",
+   "name": "Utilities",
+   "d1": 0.0181,
+   "d5": -0.0037,
+   "d20": -0.0191,
+   "rel20": -0.0039,
+   "flow": 0.92,
+   "vol_ratio": 1.08,
+   "trend": "sideways"
+  },
+  {
+   "symbol": "XLY",
+   "name": "Consumer discretionary",
+   "d1": 0.0179,
+   "d5": 0.0087,
+   "d20": -0.0322,
+   "rel20": -0.017,
+   "flow": 0.84,
+   "vol_ratio": 0.82,
+   "trend": "sideways"
+  },
+  {
+   "symbol": "XLP",
+   "name": "Consumer staples",
+   "d1": 0.0034,
+   "d5": -0.021,
+   "d20": -0.0347,
+   "rel20": -0.0195,
+   "flow": -2.74,
+   "vol_ratio": 0.85,
+   "trend": "down"
+  },
+  {
+   "symbol": "XLF",
+   "name": "Financials",
+   "d1": 0.0203,
+   "d5": -0.0077,
+   "d20": -0.0385,
+   "rel20": -0.0233,
+   "flow": -1.64,
+   "vol_ratio": 1.38,
+   "trend": "down"
+  },
+  {
+   "symbol": "XLB",
+   "name": "Materials",
+   "d1": 0.0111,
+   "d5": -0.0257,
+   "d20": -0.0394,
+   "rel20": -0.0242,
+   "flow": -1.13,
+   "vol_ratio": 1.02,
+   "trend": "down"
+  },
+  {
+   "symbol": "XLE",
+   "name": "Energy",
+   "d1": 0.0262,
+   "d5": -0.0502,
+   "d20": -0.0424,
+   "rel20": -0.0272,
+   "flow": -2.42,
+   "vol_ratio": 1.22,
+   "trend": "down"
+  }
+ ],
+ "breadth": {
+  "basket": 64,
+  "advancers": 57,
+  "decliners": 6,
+  "new_52w_highs": 1,
+  "new_52w_lows": 0,
+  "rsp_minus_spy_20d": 0.0019,
+  "above_20d": 0.438,
+  "above_50d": 0.312,
+  "above_200d": 0.391,
+  "read": "weak: most of the basket is below its 50-day average; equal-weight S&P level with cap-weight over 20 days"
+ },
+ "levels": {
+  "VOO": {
+   "close": 660.95,
+   "date": "2026-12-17",
+   "atr14": 10.78,
+   "resistance": [
+    {
+     "price": 671.0,
+     "touches": 2,
+     "last": "2026-11-05"
+    },
+    {
+     "price": 677.06,
+     "touches": 3,
+     "last": "2026-07-23"
+    }
+   ],
+   "support": [
+    {
+     "price": 631.24,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "prior_high": 661.13,
+   "prior_low": 647.77,
+   "high_20d": 681.44,
+   "low_20d": 631.24,
+   "high_52w": 718.47,
+   "low_52w": 575.3,
+   "sma50": 682.94,
+   "sma200": 674.29
+  },
+  "IEFA": {
+   "close": 90.75,
+   "date": "2026-12-17",
+   "atr14": 1.02,
+   "resistance": [
+    {
+     "price": 93.51,
+     "touches": 1,
+     "last": "2026-11-06"
+    },
+    {
+     "price": 94.55,
+     "touches": 8,
+     "last": "2026-12-04"
+    }
+   ],
+   "support": [
+    {
+     "price": 88.65,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "prior_high": 90.81,
+   "prior_low": 89.62,
+   "high_20d": 94.31,
+   "low_20d": 88.39,
+   "high_52w": 100.59,
+   "low_52w": 84.67,
+   "sma50": 94.05,
+   "sma200": 94.74
+  },
+  "IEF": {
+   "close": 90.84,
+   "date": "2026-12-17",
+   "atr14": 0.45,
+   "resistance": [
+    {
+     "price": 91.16,
+     "touches": 3,
+     "last": "2026-09-03"
+    },
+    {
+     "price": 91.43,
+     "touches": 2,
+     "last": "2026-11-06"
+    }
+   ],
+   "support": [
+    {
+     "price": 90.81,
+     "touches": 3,
+     "last": "2026-09-02"
+    },
+    {
+     "price": 90.45,
+     "touches": 1,
+     "last": "2026-10-22"
+    }
+   ],
+   "prior_high": 91.08,
+   "prior_low": 90.81,
+   "high_20d": 91.88,
+   "low_20d": 89.78,
+   "high_52w": 94.48,
+   "low_52w": 87.72,
+   "sma50": 90.29,
+   "sma200": 91.19
+  },
+  "TLT": {
+   "close": 80.25,
+   "date": "2026-12-17",
+   "atr14": 0.75,
+   "resistance": [
+    {
+     "price": 80.48,
+     "touches": 3,
+     "last": "2026-09-22"
+    },
+    {
+     "price": 81.02,
+     "touches": 3,
+     "last": "2026-10-22"
+    }
+   ],
+   "support": [
+    {
+     "price": 80.09,
+     "touches": 2,
+     "last": "2026-11-04"
+    },
+    {
+     "price": 79.63,
+     "touches": 3,
+     "last": "2026-10-28"
+    }
+   ],
+   "prior_high": 80.65,
+   "prior_low": 80.23,
+   "high_20d": 82.15,
+   "low_20d": 79.17,
+   "high_52w": 87.06,
+   "low_52w": 75.5,
+   "sma50": 80.01,
+   "sma200": 81.52
+  },
+  "VNQ": {
+   "close": 95.91,
+   "date": "2026-12-17",
+   "atr14": 1.27,
+   "resistance": [
+    {
+     "price": 96.58,
+     "touches": 3,
+     "last": "2026-11-30"
+    },
+    {
+     "price": 97.53,
+     "touches": 2,
+     "last": "2026-12-07"
+    }
+   ],
+   "support": [
+    {
+     "price": 95.6,
+     "touches": 2,
+     "last": "2026-08-11"
+    },
+    {
+     "price": 94.58,
+     "touches": 1,
+     "last": "2026-09-02"
+    }
+   ],
+   "prior_high": 95.91,
+   "prior_low": 94.35,
+   "high_20d": 97.49,
+   "low_20d": 92.45,
+   "high_52w": 100.93,
+   "low_52w": 85.06,
+   "sma50": 94.28,
+   "sma200": 94.11
+  },
+  "GLDM": {
+   "close": 73.23,
+   "date": "2026-12-17",
+   "atr14": 1.49,
+   "resistance": [
+    {
+     "price": 76.36,
+     "touches": 2,
+     "last": "2026-12-09"
+    },
+    {
+     "price": 78.7,
+     "touches": 3,
+     "last": "2026-10-23"
+    }
+   ],
+   "support": [
+    {
+     "price": 67.78,
+     "touches": 1,
+     "last": "2026-11-25"
+    }
+   ],
+   "prior_high": 73.52,
+   "prior_low": 72.38,
+   "high_20d": 76.17,
+   "low_20d": 67.78,
+   "high_52w": 109.74,
+   "low_52w": 67.78,
+   "sma50": 76.96,
+   "sma200": 84.99
+  },
+  "PDBC": {
+   "close": 13.05,
+   "date": "2026-12-17",
+   "atr14": 0.18,
+   "resistance": [
+    {
+     "price": 13.22,
+     "touches": 1,
+     "last": "2026-07-31"
+    },
+    {
+     "price": 13.57,
+     "touches": 3,
+     "last": "2026-12-02"
+    }
+   ],
+   "support": [
+    {
+     "price": 12.88,
+     "touches": 1,
+     "last": "2026-11-24"
+    },
+    {
+     "price": 12.73,
+     "touches": 1,
+     "last": "2026-07-28"
+    }
+   ],
+   "prior_high": 13.06,
+   "prior_low": 12.93,
+   "high_20d": 13.56,
+   "low_20d": 12.67,
+   "high_52w": 15.27,
+   "low_52w": 9.75,
+   "sma50": 13.95,
+   "sma200": 13.5
+  },
+  "SGOV": {
+   "close": 100.25,
+   "date": "2026-12-17",
+   "atr14": 0.02,
+   "resistance": [],
+   "support": [],
+   "prior_high": 100.26,
+   "prior_low": 100.25,
+   "high_20d": 100.26,
+   "low_20d": 99.94,
+   "high_52w": 100.26,
+   "low_52w": 96.64,
+   "sma50": 99.88,
+   "sma200": 98.79
+  },
+  "SPY": {
+   "close": 716.8,
+   "date": "2026-12-17",
+   "atr14": 11.64,
+   "resistance": [
+    {
+     "price": 727.63,
+     "touches": 2,
+     "last": "2026-11-05"
+    },
+    {
+     "price": 734.28,
+     "touches": 3,
+     "last": "2026-07-23"
+    }
+   ],
+   "support": [
+    {
+     "price": 684.52,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "prior_high": 716.9,
+   "prior_low": 702.57,
+   "high_20d": 738.91,
+   "low_20d": 684.52,
+   "high_52w": 779.08,
+   "low_52w": 624.07,
+   "sma50": 740.51,
+   "sma200": 731.28
+  },
+  "QQQ": {
+   "close": 667.39,
+   "date": "2026-12-17",
+   "atr14": 15.28,
+   "resistance": [
+    {
+     "price": 675.98,
+     "touches": 2,
+     "last": "2026-12-03"
+    },
+    {
+     "price": 686.04,
+     "touches": 1,
+     "last": "2026-07-17"
+    }
+   ],
+   "support": [
+    {
+     "price": 658.94,
+     "touches": 2,
+     "last": "2026-12-10"
+    },
+    {
+     "price": 647.05,
+     "touches": 1,
+     "last": "2026-11-05"
+    }
+   ],
+   "prior_high": 667.68,
+   "prior_low": 650.19,
+   "high_20d": 676.49,
+   "low_20d": 606.23,
+   "high_52w": 762.86,
+   "low_52w": 554.41,
+   "sma50": 679.53,
+   "sma200": 686.0
+  },
+  "AAPL": {
+   "close": 328.73,
+   "date": "2026-12-17",
+   "atr14": 6.4,
+   "resistance": [
+    {
+     "price": 330.56,
+     "touches": 1,
+     "last": "2026-09-03"
+    },
+    {
+     "price": 335.2,
+     "touches": 2,
+     "last": "2026-09-11"
+    }
+   ],
+   "support": [
+    {
+     "price": 325.32,
+     "touches": 2,
+     "last": "2026-11-03"
+    },
+    {
+     "price": 320.04,
+     "touches": 1,
+     "last": "2026-08-20"
+    }
+   ],
+   "prior_high": 329.9,
+   "prior_low": 324.96,
+   "high_20d": 359.5,
+   "low_20d": 323.2,
+   "high_52w": 360.83,
+   "low_52w": 242.57,
+   "sma50": 345.42,
+   "sma200": 309.87
+  },
+  "MSFT": {
+   "close": 439.2,
+   "date": "2026-12-17",
+   "atr14": 14.84,
+   "resistance": [
+    {
+     "price": 446.13,
+     "touches": 1,
+     "last": "2026-12-04"
+    },
+    {
+     "price": 476.58,
+     "touches": 2,
+     "last": "2026-12-08"
+    }
+   ],
+   "support": [
+    {
+     "price": 404.45,
+     "touches": 1,
+     "last": "2026-07-16"
+    },
+    {
+     "price": 394.07,
+     "touches": 1,
+     "last": "2026-07-07"
+    }
+   ],
+   "prior_high": 441.96,
+   "prior_low": 430.91,
+   "high_20d": 526.49,
+   "low_20d": 418.67,
+   "high_52w": 558.07,
+   "low_52w": 347.87,
+   "sma50": 502.63,
+   "sma200": 447.73
+  },
+  "NVDA": {
+   "close": 137.77,
+   "date": "2026-12-17",
+   "atr14": 7.74,
+   "resistance": [
+    {
+     "price": 148.56,
+     "touches": 1,
+     "last": "2026-11-12"
+    },
+    {
+     "price": 159.72,
+     "touches": 1,
+     "last": "2026-12-01"
+    }
+   ],
+   "support": [
+    {
+     "price": 124.3,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "prior_high": 138.46,
+   "prior_low": 130.35,
+   "high_20d": 171.23,
+   "low_20d": 118.25,
+   "high_52w": 242.98,
+   "low_52w": 118.25,
+   "sma50": 175.69,
+   "sma200": 198.62
+  },
+  "AMZN": {
+   "close": 259.43,
+   "date": "2026-12-17",
+   "atr14": 7.3,
+   "resistance": [
+    {
+     "price": 260.72,
+     "touches": 3,
+     "last": "2026-12-08"
+    },
+    {
+     "price": 265.61,
+     "touches": 4,
+     "last": "2026-12-02"
+    }
+   ],
+   "support": [
+    {
+     "price": 256.83,
+     "touches": 3,
+     "last": "2026-10-28"
+    },
+    {
+     "price": 249.91,
+     "touches": 3,
+     "last": "2026-12-10"
+    }
+   ],
+   "prior_high": 260.3,
+   "prior_low": 253.87,
+   "high_20d": 274.0,
+   "low_20d": 235.96,
+   "high_52w": 287.2,
+   "low_52w": 196.0,
+   "sma50": 256.39,
+   "sma200": 249.48
+  },
+  "META": {
+   "close": 703.8,
+   "date": "2026-12-17",
+   "atr14": 26.24,
+   "resistance": [
+    {
+     "price": 711.89,
+     "touches": 2,
+     "last": "2026-10-08"
+    },
+    {
+     "price": 747.03,
+     "touches": 1,
+     "last": "2026-10-06"
+    }
+   ],
+   "support": [
+    {
+     "price": 685.02,
+     "touches": 1,
+     "last": "2026-07-15"
+    },
+    {
+     "price": 647.95,
+     "touches": 1,
+     "last": "2026-11-11"
+    }
+   ],
+   "prior_high": 712.45,
+   "prior_low": 687.5,
+   "high_20d": 712.45,
+   "low_20d": 558.25,
+   "high_52w": 779.22,
+   "low_52w": 518.97,
+   "sma50": 649.41,
+   "sma200": 626.79
+  },
+  "GOOGL": {
+   "close": 279.92,
+   "date": "2026-12-17",
+   "atr14": 9.49,
+   "resistance": [
+    {
+     "price": 295.73,
+     "touches": 2,
+     "last": "2026-11-19"
+    },
+    {
+     "price": 303.09,
+     "touches": 2,
+     "last": "2026-12-01"
+    }
+   ],
+   "support": [
+    {
+     "price": 276.78,
+     "touches": 2,
+     "last": "2026-11-05"
+    },
+    {
+     "price": 262.53,
+     "touches": 1,
+     "last": "2026-11-25"
+    }
+   ],
+   "prior_high": 280.85,
+   "prior_low": 270.91,
+   "high_20d": 301.45,
+   "low_20d": 259.0,
+   "high_52w": 407.79,
+   "low_52w": 259.0,
+   "sma50": 298.61,
+   "sma200": 333.82
+  },
+  "TSLA": {
+   "close": 376.03,
+   "date": "2026-12-17",
+   "atr14": 17.91,
+   "resistance": [
+    {
+     "price": 386.48,
+     "touches": 3,
+     "last": "2026-10-09"
+    },
+    {
+     "price": 404.4,
+     "touches": 1,
+     "last": "2026-11-13"
+    }
+   ],
+   "support": [
+    {
+     "price": 366.5,
+     "touches": 1,
+     "last": "2026-08-21"
+    },
+    {
+     "price": 351.69,
+     "touches": 2,
+     "last": "2026-10-16"
+    }
+   ],
+   "prior_high": 381.13,
+   "prior_low": 371.08,
+   "high_20d": 430.5,
+   "low_20d": 343.6,
+   "high_52w": 498.83,
+   "low_52w": 297.38,
+   "sma50": 381.24,
+   "sma200": 379.13
+  },
+  "AMD": {
+   "close": 507.18,
+   "date": "2026-12-17",
+   "atr14": 31.98,
+   "resistance": [
+    {
+     "price": 524.76,
+     "touches": 3,
+     "last": "2026-09-09"
+    },
+    {
+     "price": 557.76,
+     "touches": 3,
+     "last": "2026-11-19"
+    }
+   ],
+   "support": [
+    {
+     "price": 500.38,
+     "touches": 2,
+     "last": "2026-10-22"
+    },
+    {
+     "price": 488.07,
+     "touches": 3,
+     "last": "2026-12-03"
+    }
+   ],
+   "prior_high": 509.38,
+   "prior_low": 471.92,
+   "high_20d": 555.01,
+   "low_20d": 370.4,
+   "high_52w": 658.52,
+   "low_52w": 188.22,
+   "sma50": 496.19,
+   "sma200": 450.78
+  },
+  "AVGO": {
+   "close": 389.05,
+   "date": "2026-12-17",
+   "atr14": 18.66,
+   "resistance": [
+    {
+     "price": 402.32,
+     "touches": 2,
+     "last": "2026-07-22"
+    },
+    {
+     "price": 431.94,
+     "touches": 1,
+     "last": "2026-08-10"
+    }
+   ],
+   "support": [
+    {
+     "price": 378.38,
+     "touches": 2,
+     "last": "2026-10-06"
+    },
+    {
+     "price": 369.3,
+     "touches": 5,
+     "last": "2026-11-19"
+    }
+   ],
+   "prior_high": 389.64,
+   "prior_low": 368.0,
+   "high_20d": 389.64,
+   "low_20d": 278.0,
+   "high_52w": 493.32,
+   "low_52w": 278.0,
+   "sma50": 334.16,
+   "sma200": 367.21
+  },
+  "NFLX": {
+   "close": 60.48,
+   "date": "2026-12-17",
+   "atr14": 1.96,
+   "resistance": [
+    {
+     "price": 61.65,
+     "touches": 2,
+     "last": "2026-12-01"
+    },
+    {
+     "price": 62.71,
+     "touches": 1,
+     "last": "2026-12-11"
+    }
+   ],
+   "support": [
+    {
+     "price": 57.93,
+     "touches": 1,
+     "last": "2026-12-04"
+    },
+    {
+     "price": 56.56,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "prior_high": 60.69,
+   "prior_low": 59.23,
+   "high_20d": 62.71,
+   "low_20d": 56.56,
+   "high_52w": 108.94,
+   "low_52w": 56.56,
+   "sma50": 63.1,
+   "sma200": 77.82
+  },
+  "JPM": {
+   "close": 300.9,
+   "date": "2026-12-17",
+   "atr14": 7.04,
+   "resistance": [
+    {
+     "price": 309.18,
+     "touches": 1,
+     "last": "2026-11-20"
+    },
+    {
+     "price": 324.96,
+     "touches": 4,
+     "last": "2026-10-14"
+    }
+   ],
+   "support": [],
+   "prior_high": 301.56,
+   "prior_low": 293.83,
+   "high_20d": 329.91,
+   "low_20d": 288.09,
+   "high_52w": 364.68,
+   "low_52w": 275.07,
+   "sma50": 327.02,
+   "sma200": 323.73
+  },
+  "BAC": {
+   "close": 46.11,
+   "date": "2026-12-17",
+   "atr14": 1.06,
+   "resistance": [
+    {
+     "price": 46.56,
+     "touches": 1,
+     "last": "2026-11-20"
+    },
+    {
+     "price": 48.93,
+     "touches": 3,
+     "last": "2026-12-02"
+    }
+   ],
+   "support": [],
+   "prior_high": 46.19,
+   "prior_low": 45.06,
+   "high_20d": 49.04,
+   "low_20d": 43.55,
+   "high_52w": 64.46,
+   "low_52w": 43.55,
+   "sma50": 49.11,
+   "sma200": 53.6
+  },
+  "XOM": {
+   "close": 150.13,
+   "date": "2026-12-17",
+   "atr14": 3.43,
+   "resistance": [
+    {
+     "price": 154.61,
+     "touches": 2,
+     "last": "2026-09-22"
+    },
+    {
+     "price": 157.44,
+     "touches": 4,
+     "last": "2026-11-23"
+    }
+   ],
+   "support": [
+    {
+     "price": 149.95,
+     "touches": 1,
+     "last": "2026-07-28"
+    },
+    {
+     "price": 147.2,
+     "touches": 1,
+     "last": "2026-08-04"
+    }
+   ],
+   "prior_high": 150.39,
+   "prior_low": 148.03,
+   "high_20d": 166.03,
+   "low_20d": 145.68,
+   "high_52w": 187.32,
+   "low_52w": 112.2,
+   "sma50": 166.9,
+   "sma200": 155.83
+  },
+  "COST": {
+   "close": 1019.7,
+   "date": "2026-12-17",
+   "atr14": 19.17,
+   "resistance": [
+    {
+     "price": 1052.78,
+     "touches": 2,
+     "last": "2026-11-19"
+    },
+    {
+     "price": 1071.22,
+     "touches": 1,
+     "last": "2026-12-01"
+    }
+   ],
+   "support": [
+    {
+     "price": 992.07,
+     "touches": 1,
+     "last": "2026-10-23"
+    },
+    {
+     "price": 979.36,
+     "touches": 1,
+     "last": "2026-10-15"
+    }
+   ],
+   "prior_high": 1020.7,
+   "prior_low": 1008.34,
+   "high_20d": 1118.45,
+   "low_20d": 997.06,
+   "high_52w": 1118.45,
+   "low_52w": 818.83,
+   "sma50": 1024.94,
+   "sma200": 959.08
+  },
+  "WMT": {
+   "close": 120.12,
+   "date": "2026-12-17",
+   "atr14": 2.56,
+   "resistance": [
+    {
+     "price": 121.65,
+     "touches": 2,
+     "last": "2026-10-23"
+    },
+    {
+     "price": 122.91,
+     "touches": 2,
+     "last": "2026-11-19"
+    }
+   ],
+   "support": [
+    {
+     "price": 117.72,
+     "touches": 2,
+     "last": "2026-10-28"
+    },
+    {
+     "price": 116.09,
+     "touches": 3,
+     "last": "2026-10-21"
+    }
+   ],
+   "prior_high": 120.34,
+   "prior_low": 118.28,
+   "high_20d": 132.93,
+   "low_20d": 118.28,
+   "high_52w": 134.57,
+   "low_52w": 101.95,
+   "sma50": 123.29,
+   "sma200": 118.39
+  },
+  "LLY": {
+   "close": 1325.0,
+   "date": "2026-12-17",
+   "atr14": 33.79,
+   "resistance": [
+    {
+     "price": 1325.61,
+     "touches": 2,
+     "last": "2026-11-06"
+    },
+    {
+     "price": 1341.46,
+     "touches": 1,
+     "last": "2026-11-19"
+    }
+   ],
+   "support": [
+    {
+     "price": 1291.08,
+     "touches": 1,
+     "last": "2026-08-19"
+    },
+    {
+     "price": 1256.1,
+     "touches": 1,
+     "last": "2026-10-23"
+    }
+   ],
+   "prior_high": 1331.5,
+   "prior_low": 1315.25,
+   "high_20d": 1451.26,
+   "low_20d": 1315.25,
+   "high_52w": 1475.25,
+   "low_52w": 846.81,
+   "sma50": 1347.06,
+   "sma200": 1147.37
+  },
+  "UNH": {
+   "close": 349.16,
+   "date": "2026-12-17",
+   "atr14": 9.51,
+   "resistance": [
+    {
+     "price": 361.97,
+     "touches": 2,
+     "last": "2026-10-01"
+    },
+    {
+     "price": 370.67,
+     "touches": 2,
+     "last": "2026-12-08"
+    }
+   ],
+   "support": [
+    {
+     "price": 317.09,
+     "touches": 1,
+     "last": "2026-11-23"
+    }
+   ],
+   "prior_high": 349.33,
+   "prior_low": 337.17,
+   "high_20d": 370.14,
+   "low_20d": 317.09,
+   "high_52w": 455.86,
+   "low_52w": 251.33,
+   "sma50": 377.68,
+   "sma200": 369.88
+  },
+  "V": {
+   "close": 423.64,
+   "date": "2026-12-17",
+   "atr14": 7.65,
+   "resistance": [
+    {
+     "price": 430.99,
+     "touches": 1,
+     "last": "2026-11-16"
+    },
+    {
+     "price": 441.45,
+     "touches": 2,
+     "last": "2026-12-09"
+    }
+   ],
+   "support": [
+    {
+     "price": 423.37,
+     "touches": 1,
+     "last": "2026-12-03"
+    },
+    {
+     "price": 412.91,
+     "touches": 2,
+     "last": "2026-11-06"
+    }
+   ],
+   "prior_high": 424.26,
+   "prior_low": 416.39,
+   "high_20d": 441.49,
+   "low_20d": 400.74,
+   "high_52w": 441.49,
+   "low_52w": 292.2,
+   "sma50": 415.74,
+   "sma200": 357.77
+  },
+  "MA": {
+   "close": 645.77,
+   "date": "2026-12-17",
+   "atr14": 11.97,
+   "resistance": [
+    {
+     "price": 657.15,
+     "touches": 1,
+     "last": "2026-12-03"
+    },
+    {
+     "price": 668.31,
+     "touches": 1,
+     "last": "2026-11-16"
+    }
+   ],
+   "support": [
+    {
+     "price": 635.65,
+     "touches": 2,
+     "last": "2026-11-06"
+    },
+    {
+     "price": 624.11,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "prior_high": 647.57,
+   "prior_low": 637.92,
+   "high_20d": 682.16,
+   "low_20d": 624.11,
+   "high_52w": 682.16,
+   "low_52w": 463.04,
+   "sma50": 641.65,
+   "sma200": 555.61
+  },
+  "ORCL": {
+   "close": 120.01,
+   "date": "2026-12-17",
+   "atr14": 6.48,
+   "resistance": [
+    {
+     "price": 122.76,
+     "touches": 1,
+     "last": "2026-10-22"
+    },
+    {
+     "price": 127.87,
+     "touches": 2,
+     "last": "2026-10-16"
+    }
+   ],
+   "support": [
+    {
+     "price": 118.7,
+     "touches": 1,
+     "last": "2026-11-23"
+    },
+    {
+     "price": 114.08,
+     "touches": 1,
+     "last": "2026-07-28"
+    }
+   ],
+   "prior_high": 121.06,
+   "prior_low": 116.49,
+   "high_20d": 121.06,
+   "low_20d": 92.27,
+   "high_52w": 248.46,
+   "low_52w": 92.27,
+   "sma50": 118.66,
+   "sma200": 148.14
+  },
+  "CRM": {
+   "close": 159.24,
+   "date": "2026-12-17",
+   "atr14": 7.83,
+   "resistance": [
+    {
+     "price": 167.41,
+     "touches": 1,
+     "last": "2026-12-03"
+    },
+    {
+     "price": 173.11,
+     "touches": 2,
+     "last": "2026-07-17"
+    }
+   ],
+   "support": [
+    {
+     "price": 155.11,
+     "touches": 2,
+     "last": "2026-07-23"
+    }
+   ],
+   "prior_high": 159.57,
+   "prior_low": 155.82,
+   "high_20d": 199.83,
+   "low_20d": 153.09,
+   "high_52w": 267.05,
+   "low_52w": 145.65,
+   "sma50": 208.56,
+   "sma200": 195.86
+  },
+  "ADBE": {
+   "close": 202.45,
+   "date": "2026-12-17",
+   "atr14": 8.54,
+   "resistance": [
+    {
+     "price": 212.12,
+     "touches": 2,
+     "last": "2026-12-03"
+    },
+    {
+     "price": 216.95,
+     "touches": 1,
+     "last": "2026-11-20"
+    }
+   ],
+   "support": [],
+   "prior_high": 203.29,
+   "prior_low": 198.61,
+   "high_20d": 237.0,
+   "low_20d": 194.89,
+   "high_52w": 359.67,
+   "low_52w": 190.12,
+   "sma50": 234.21,
+   "sma200": 242.28
+  },
+  "INTC": {
+   "close": 58.59,
+   "date": "2026-12-17",
+   "atr14": 3.49,
+   "resistance": [
+    {
+     "price": 59.77,
+     "touches": 1,
+     "last": "2026-11-23"
+    },
+    {
+     "price": 63.99,
+     "touches": 2,
+     "last": "2026-12-03"
+    }
+   ],
+   "support": [
+    {
+     "price": 51.51,
+     "touches": 1,
+     "last": "2026-11-05"
+    },
+    {
+     "price": 49.16,
+     "touches": 1,
+     "last": "2026-11-25"
+    }
+   ],
+   "prior_high": 58.83,
+   "prior_low": 54.87,
+   "high_20d": 63.92,
+   "low_20d": 49.16,
+   "high_52w": 142.35,
+   "low_52w": 34.95,
+   "sma50": 69.37,
+   "sma200": 88.51
+  },
+  "MU": {
+   "close": 859.81,
+   "date": "2026-12-17",
+   "atr14": 58.53,
+   "resistance": [
+    {
+     "price": 893.82,
+     "touches": 3,
+     "last": "2026-09-14"
+    },
+    {
+     "price": 925.97,
+     "touches": 3,
+     "last": "2026-10-21"
+    }
+   ],
+   "support": [
+    {
+     "price": 858.0,
+     "touches": 1,
+     "last": "2026-10-15"
+    },
+    {
+     "price": 838.41,
+     "touches": 2,
+     "last": "2026-11-11"
+    }
+   ],
+   "prior_high": 877.0,
+   "prior_low": 811.67,
+   "high_20d": 877.0,
+   "low_20d": 548.13,
+   "high_52w": 1254.61,
+   "low_52w": 221.44,
+   "sma50": 796.42,
+   "sma200": 800.22
+  },
+  "QCOM": {
+   "close": 168.01,
+   "date": "2026-12-17",
+   "atr14": 7.41,
+   "resistance": [
+    {
+     "price": 169.72,
+     "touches": 3,
+     "last": "2026-10-08"
+    },
+    {
+     "price": 175.85,
+     "touches": 2,
+     "last": "2026-09-18"
+    }
+   ],
+   "support": [
+    {
+     "price": 166.69,
+     "touches": 3,
+     "last": "2026-10-15"
+    },
+    {
+     "price": 161.14,
+     "touches": 2,
+     "last": "2026-08-12"
+    }
+   ],
+   "prior_high": 168.48,
+   "prior_low": 161.25,
+   "high_20d": 180.46,
+   "low_20d": 145.82,
+   "high_52w": 256.14,
+   "low_52w": 120.22,
+   "sma50": 167.6,
+   "sma200": 170.75
+  },
+  "PLTR": {
+   "close": 194.8,
+   "date": "2026-12-17",
+   "atr14": 8.08,
+   "resistance": [
+    {
+     "price": 202.63,
+     "touches": 1,
+     "last": "2026-10-22"
+    },
+    {
+     "price": 212.94,
+     "touches": 1,
+     "last": "2026-10-12"
+    }
+   ],
+   "support": [
+    {
+     "price": 193.89,
+     "touches": 3,
+     "last": "2026-12-10"
+    },
+    {
+     "price": 185.88,
+     "touches": 3,
+     "last": "2026-10-16"
+    }
+   ],
+   "prior_high": 195.95,
+   "prior_low": 186.74,
+   "high_20d": 195.95,
+   "low_20d": 142.28,
+   "high_52w": 212.94,
+   "low_52w": 106.37,
+   "sma50": 180.45,
+   "sma200": 157.6
+  },
+  "UBER": {
+   "close": 58.93,
+   "date": "2026-12-17",
+   "atr14": 1.93,
+   "resistance": [
+    {
+     "price": 63.67,
+     "touches": 2,
+     "last": "2026-11-20"
+    },
+    {
+     "price": 65.41,
+     "touches": 1,
+     "last": "2026-07-27"
+    }
+   ],
+   "support": [],
+   "prior_high": 59.81,
+   "prior_low": 58.42,
+   "high_20d": 69.26,
+   "low_20d": 56.13,
+   "high_52w": 88.24,
+   "low_52w": 56.13,
+   "sma50": 66.54,
+   "sma200": 71.48
+  },
+  "DIS": {
+   "close": 126.37,
+   "date": "2026-12-17",
+   "atr14": 2.49,
+   "resistance": [
+    {
+     "price": 132.86,
+     "touches": 1,
+     "last": "2026-12-09"
+    }
+   ],
+   "support": [
+    {
+     "price": 122.42,
+     "touches": 1,
+     "last": "2026-11-18"
+    },
+    {
+     "price": 119.87,
+     "touches": 1,
+     "last": "2026-11-05"
+    }
+   ],
+   "prior_high": 126.83,
+   "prior_low": 124.95,
+   "high_20d": 133.35,
+   "low_20d": 116.56,
+   "high_52w": 133.35,
+   "low_52w": 90.78,
+   "sma50": 118.49,
+   "sma200": 105.06
+  },
+  "BA": {
+   "close": 152.2,
+   "date": "2026-12-17",
+   "atr14": 4.88,
+   "resistance": [
+    {
+     "price": 155.56,
+     "touches": 1,
+     "last": "2026-11-20"
+    },
+    {
+     "price": 165.01,
+     "touches": 1,
+     "last": "2026-10-28"
+    }
+   ],
+   "support": [],
+   "prior_high": 153.33,
+   "prior_low": 150.0,
+   "high_20d": 177.8,
+   "low_20d": 147.97,
+   "high_52w": 254.35,
+   "low_52w": 147.97,
+   "sma50": 172.21,
+   "sma200": 205.02
+  },
+  "CAT": {
+   "close": 569.64,
+   "date": "2026-12-17",
+   "atr14": 20.61,
+   "resistance": [
+    {
+     "price": 609.12,
+     "touches": 2,
+     "last": "2026-12-03"
+    },
+    {
+     "price": 702.34,
+     "touches": 1,
+     "last": "2026-10-15"
+    }
+   ],
+   "support": [
+    {
+     "price": 550.81,
+     "touches": 1,
+     "last": "2026-11-05"
+    },
+    {
+     "price": 528.0,
+     "touches": 1,
+     "last": "2026-12-11"
+    }
+   ],
+   "prior_high": 569.85,
+   "prior_low": 558.0,
+   "high_20d": 604.67,
+   "low_20d": 508.11,
+   "high_52w": 1068.93,
+   "low_52w": 508.11,
+   "sma50": 621.5,
+   "sma200": 784.08
+  }
+ },
+ "events": {
+  "economic": {
+   "ok": true,
+   "events": [
+    {
+     "date": "2026-12-18",
+     "time_ny": "08:30",
+     "name": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+     "source": "BEA",
+     "impact": "LOW",
+     "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+     "date": "2026-12-18",
+     "time_ny": "10:00",
+     "name": "Experimental Quarterly Consumer Spending by State",
+     "source": "BEA",
+     "impact": "LOW",
+     "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+     "date": "2026-12-18",
+     "time_ny": "10:00",
+     "name": "State Employment and Unemployment (Monthly)",
+     "source": "BLS",
+     "impact": "LOW",
+     "url": "https://www.bls.gov/schedule/"
+    },
+    {
+     "date": "2026-12-18",
+     "time_ny": "10:00",
+     "name": "Work Experience of the Population (Annual)",
+     "source": "BLS",
+     "impact": "LOW",
+     "url": "https://www.bls.gov/schedule/"
+    }
+   ],
+   "week": [
+    {
+     "date": "2026-12-23",
+     "time_ny": "08:30",
+     "name": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+     "source": "BEA",
+     "impact": "HIGH",
+     "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+     "date": "2026-12-23",
+     "time_ny": "08:30",
+     "name": "Personal Income and Outlays, November 2026",
+     "source": "BEA",
+     "impact": "HIGH",
+     "url": "https://www.bea.gov/news/schedule"
+    }
+   ],
+   "checked": "2026-12-18T00:47:36+00:00",
+   "stale": false
+  },
+  "earnings": {
+   "rows": [],
+   "traded_today": [],
+   "coverage": "only dates a company has announced and the news agent picked up; a traded stock with no row may still report this week"
+  },
+  "index": {
+   "today": [
+    {
+     "date": "2026-12-18",
+     "name": "Quarterly options and futures expiry (quad witching)",
+     "impact": "HIGH",
+     "time_ny": "close",
+     "basis": "third Friday of Mar/Jun/Sep/Dec",
+     "status": "estimated by rule"
+    },
+    {
+     "date": "2026-12-18",
+     "name": "S&P 500 and Nasdaq-100 quarterly rebalance, effective after the close (Nasdaq-100 annual reconstitution)",
+     "impact": "HIGH",
+     "time_ny": "after close",
+     "basis": "S&P DJI and Nasdaq methodology: third Friday of the quarter's last month",
+     "status": "estimated by rule"
+    }
+   ],
+   "week": []
+  }
+ },
+ "options": {
+  "vix_term": {
+   "date": "2026-12-14",
+   "vix": 24.61,
+   "vix3m": 25.06,
+   "ratio": 0.982,
+   "read": "flat"
+  },
+  "chains": [
+   {
+    "underlying": "SPY",
+    "ok": true,
+    "spot": 716.8,
+    "contracts": 3128,
+    "oi_as_of": "2026-12-16",
+    "put_call_oi": 0.992,
+    "max_pain": {
+     "expiry": "2026-12-18",
+     "strike": 725.0
+    },
+    "call_wall": {
+     "strike": 750.0,
+     "oi": 238925
+    },
+    "put_wall": {
+     "strike": 650.0,
+     "oi": 172931
+    },
+    "atm_iv": {
+     "expiry": "2026-12-28",
+     "strike": 717.0,
+     "iv": 0.1394
+    },
+    "naive_dealer_gamma_usd_per_1pct": 2353006734,
+    "gamma_read": "positive (naive): hedging would tend to damp moves"
+   },
+   {
+    "underlying": "QQQ",
+    "ok": true,
+    "spot": 667.39,
+    "contracts": 2718,
+    "oi_as_of": "2026-12-16",
+    "put_call_oi": 0.833,
+    "max_pain": {
+     "expiry": "2026-12-18",
+     "strike": 650.0
+    },
+    "call_wall": {
+     "strike": 700.0,
+     "oi": 206204
+    },
+    "put_wall": {
+     "strike": 600.0,
+     "oi": 165993
+    },
+    "atm_iv": {
+     "expiry": "2026-12-28",
+     "strike": 667.0,
+     "iv": 0.178
+    },
+    "naive_dealer_gamma_usd_per_1pct": 1934579214,
+    "gamma_read": "positive (naive): hedging would tend to damp moves"
+   }
+  ]
+ },
+ "game_plan": {
+  "bots": [
+   {
+    "bot": "long-term",
+    "mode": "paper",
+    "active": [
+     "core@v1"
+    ],
+    "shadow": [],
+    "approval": "Oliver, Claude project thread, 2026-12-09 03:35 UTC: 'paper-trade the top-3 momentum rotation on the long-term account'",
+    "validated": false,
+    "setup": false,
+    "text": "core@v1 is a month-end rotation; its last signal (2026-11-30) targets REIT 36%, CASH 33%, COMMOD 31%. No new signal today; the next is computed after the close on 2026-12-31. The bot's daily run only re-checks drift and the stops."
+   },
+   {
+    "bot": "day-trader",
+    "mode": "no-trade",
+    "active": [],
+    "shadow": [
+     "orb-pair@v1",
+     "skill-pack@v1"
+    ],
+    "approval": "owner's written instruction, Financial Brain 40.0 (chat, 4 Dec 2026 18:17 Rome): if no strategy demonstrates sufficient evidence, activate a safe CASH / NO-TRADE paper policy and label research candidates as experimental",
+    "validated": null,
+    "setup": false,
+    "text": "No approved day-trading strategy (cash / no-trade policy). Shadow trials orb-pair@v1, skill-pack@v1 log decisions without orders; the opening-range setup forms from 09:30 to 09:45 New York, so it cannot be known before the open."
+   }
+  ],
+  "grants": [
+   {
+    "id": "GRANT-0002",
+    "action": "PROMOTE_STRATEGY_TO_PAPER",
+    "scope": {
+     "bot": "long-term",
+     "active": [
+      "core@v1"
+     ]
+    },
+    "words": "paper-trade the top-3 momentum rotation on the long-term account",
+    "at": "2026-12-09T03:37:02Z"
+   }
+  ],
+  "allowed": "Orders allowed on paper only (mode alpaca-paper). Long-term: at most 80% in one ETF, no leverage, long only, halt at 25% drawdown. Day trader: at most 1% ($500) risked per order, stop for the day at 2% loss, halt at 8% drawdown.",
+  "stopped": false,
+  "reasons": [],
+  "notes": [
+   "The long-term bot's last recorded run (2026-12-08, state/last_run.json) is older than its current setting (core@v1 since 2026-12-09): check that its daily workflow is running.",
+   "Long-term account drawdown at its last run (2026-12-08): -8.2% (halt at 25%)."
+  ],
+  "limits": {
+   "MAX_DAILY_LOSS": 0.02,
+   "MAX_DRAWDOWN": 0.08,
+   "MAX_TRADE_RISK": 0.01,
+   "TRADE_RISK_USD": 500.0,
+   "MAX_SINGLE_ASSET": 0.8,
+   "MAX_DRAWDOWN_HALT_LONG_TERM": 0.25,
+   "MAX_GROSS_EXPOSURE": 1.0,
+   "LONG_ONLY": true,
+   "MODE": "alpaca-paper",
+   "LIVE_TRADING_CONFIRMED": "false",
+   "DAY_RISK_USD": 5000.0,
+   "COMBINED_MAX_DRAWDOWN": 0.1
+  }
+ },
+ "regime": {
+  "date": "2026-12-16",
+  "label": "volatile",
+  "model": "hmm",
+  "note": "A description of the market at the last close, from the HMM (filtered: no later data). It is not a trading signal; no bot reads it to trade. Regime switching is a strategy change: version gate and the owner's approval first."
+ },
+ "alerts": [
+  {
+   "symbol": "VOO",
+   "close": 660.95,
+   "above": 671.0,
+   "above_pct": 0.0152,
+   "below": 631.24,
+   "below_pct": -0.045,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "IEFA",
+   "close": 90.75,
+   "above": 93.51,
+   "above_pct": 0.0304,
+   "below": 88.65,
+   "below_pct": -0.0231,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "IEF",
+   "close": 90.84,
+   "above": 91.16,
+   "above_pct": 0.0035,
+   "below": 90.81,
+   "below_pct": -0.0003,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "TLT",
+   "close": 80.25,
+   "above": 80.48,
+   "above_pct": 0.0029,
+   "below": 80.09,
+   "below_pct": -0.002,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "VNQ",
+   "close": 95.91,
+   "above": 96.58,
+   "above_pct": 0.007,
+   "below": 95.6,
+   "below_pct": -0.0032,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "GLDM",
+   "close": 73.23,
+   "above": 76.36,
+   "above_pct": 0.0427,
+   "below": 67.78,
+   "below_pct": -0.0744,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "PDBC",
+   "close": 13.05,
+   "above": 13.22,
+   "above_pct": 0.013,
+   "below": 12.88,
+   "below_pct": -0.013,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "SGOV",
+   "close": 100.25,
+   "above": 100.26,
+   "above_pct": 0.0001,
+   "below": 99.94,
+   "below_pct": -0.0031,
+   "above_kind": "20-day high",
+   "below_kind": "20-day low"
+  },
+  {
+   "symbol": "SPY",
+   "close": 716.8,
+   "above": 727.63,
+   "above_pct": 0.0151,
+   "below": 684.52,
+   "below_pct": -0.045,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  },
+  {
+   "symbol": "QQQ",
+   "close": 667.39,
+   "above": 675.98,
+   "above_pct": 0.0129,
+   "below": 658.94,
+   "below_pct": -0.0127,
+   "above_kind": "swing resistance",
+   "below_kind": "swing support"
+  }
+ ],
+ "problems": [],
+ "context_only": "Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation.",
+ "headline": "SPY short sideways / medium down / long sideways; breadth 31% above 50-day; high-impact today: Quarterly options and futures expiry (quad witching), S&P 500 and Nasdaq-100 quarterly rebalance, effective after the close (Nasdaq-100 annual reconstitution)",
+ "home": {
+  "date": "2026-12-18",
+  "generated": "2026-12-18T17:46:22+00:00",
+  "trading_day": true,
+  "headline": "SPY short sideways / medium down / long sideways; breadth 31% above 50-day; high-impact today: Quarterly options and futures expiry (quad witching), S&P 500 and Nasdaq-100 quarterly rebalance, effective after the close (Nasdaq-100 annual reconstitution)",
+  "regime": {
+   "date": "2026-12-16",
+   "label": "volatile",
+   "model": "hmm",
+   "note": "A description of the market at the last close, from the HMM (filtered: no later data). It is not a trading signal; no bot reads it to trade. Regime switching is a strategy change: version gate and the owner's approval first."
+  },
+  "trend": [
+   {
+    "symbol": "SPY",
+    "close": 716.8,
+    "short": "sideways",
+    "medium": "down",
+    "long": "sideways"
+   },
+   {
+    "symbol": "QQQ",
+    "close": 667.39,
+    "short": "sideways",
+    "medium": "down",
+    "long": "sideways"
+   }
+  ],
+  "breadth": "weak: most of the basket is below its 50-day average; equal-weight S&P level with cap-weight over 20 days",
+  "events": [
+   {
+    "time_ny": "close",
+    "name": "Quarterly options and futures expiry (quad witching)",
+    "impact": "HIGH"
+   },
+   {
+    "time_ny": "after close",
+    "name": "S&P 500 and Nasdaq-100 quarterly rebalance, effective after the close (Nasdaq-100 annual reconstitution)",
+    "impact": "HIGH"
+   }
+  ],
+  "risk": "Orders allowed on paper only (mode alpaca-paper). Long-term: at most 80% in one ETF, no leverage, long only, halt at 25% drawdown. Day trader: at most 1% ($500) risked per order, stop for the day at 2% loss, halt at 8% drawdown.",
+  "stopped": false,
+  "watch": [
+   {
+    "symbol": "VOO",
+    "close": 660.95,
+    "above": 671.0,
+    "below": 631.24
+   },
+   {
+    "symbol": "IEFA",
+    "close": 90.75,
+    "above": 93.51,
+    "below": 88.65
+   },
+   {
+    "symbol": "IEF",
+    "close": 90.84,
+    "above": 91.16,
+    "below": 90.81
+   },
+   {
+    "symbol": "TLT",
+    "close": 80.25,
+    "above": 80.48,
+    "below": 80.09
+   },
+   {
+    "symbol": "VNQ",
+    "close": 95.91,
+    "above": 96.58,
+    "below": 95.6
+   },
+   {
+    "symbol": "GLDM",
+    "close": 73.23,
+    "above": 76.36,
+    "below": 67.78
+   }
+  ],
+  "note": "Pre-Market/Briefing 2026-12-18.md",
+  "context_only": "Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation."
+ }
+}

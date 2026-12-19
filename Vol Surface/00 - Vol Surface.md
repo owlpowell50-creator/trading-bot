@@ -2,20 +2,20 @@
 categories:
   - "[[Research]]"
 tags: [volatility, options, research-only]
-updated: 2026-12-11
+updated: 2026-12-18
 ---
 
 # Implied volatility surface (SPY, QQQ)
 
 > [!info] Context only, research only
-> Built every weekday after the close from the free Alpaca indicative options feed (delayed 15 minutes, quotes modified), by inverting Black-Scholes on out-of-the-money mid prices. It trades nothing and no bot reads it. Code: `tools/volsurface` (PLAYBOOK section 33). Part B findings: [[Volatility Premium Findings]].
+> Built every weekday after the close from the free Alpaca indicative options feed (delayed 15 minutes, quotes modified), by inverting Black-Scholes on out-of-the-money mid prices. It trades nothing and no bot reads it. Code: `tools/volsurface` (PLAYBOOK section 45). Part B findings: [[Volatility Premium Findings]].
 
-## Latest: 2026-12-11
+## Latest: 2026-12-18
 
 | | Spot | ATM vol 30d | ATM vol 1y | Put skew 30d (90% minus ATM) | Term slope (1y minus 30d) | Expiries | Contracts used | Matches Alpaca's own IV (median gap) |
 |---|---|---|---|---|---|---|---|---|
-| SPY | 705.85 | 19.8% | 19.9% | +8.5 pts | +0.1 pts | 26 | 2879 of 8450 | +1.38 pts |
-| QQQ | 641.28 | 28.1% | 25.3% | +6.7 pts | -2.8 pts | 25 | 2717 of 7062 | +1.16 pts |
+| SPY | 727.18 | 14.1% | 18.0% | +9.6 pts | +3.8 pts | 26 | 3139 of 8304 | +0.48 pts |
+| QQQ | 677.53 | 20.2% | 24.3% | +8.7 pts | +4.1 pts | 24 | 2654 of 6944 | +1.04 pts |
 
 Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%20Surface.html)
 
@@ -41,15 +41,23 @@ Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%2
 |---|---|---|---|---|---|
 | 2026-12-11 | QQQ | 28.1% | 25.3% | +6.7 pts | -2.8 pts |
 | 2026-12-11 | SPY | 19.8% | 19.9% | +8.5 pts | +0.1 pts |
+| 2026-12-15 | QQQ | 28.8% | 26.3% | +7.8 pts | -2.6 pts |
+| 2026-12-15 | SPY | 21.1% | 20.9% | +9.2 pts | -0.1 pts |
+| 2026-12-16 | QQQ | 27.3% | 25.8% | +7.0 pts | -1.5 pts |
+| 2026-12-16 | SPY | 20.3% | 20.2% | +8.1 pts | -0.0 pts |
+| 2026-12-17 | QQQ | 23.9% | 24.7% | +8.4 pts | +0.8 pts |
+| 2026-12-17 | SPY | 17.0% | 19.4% | +8.7 pts | +2.4 pts |
+| 2026-12-18 | QQQ | 20.2% | 24.3% | +8.7 pts | +4.1 pts |
+| 2026-12-18 | SPY | 14.1% | 18.0% | +9.6 pts | +3.8 pts |
 
 ## Options level of the paper accounts
 
-Checked 2026-12-14T02:44:28Z (read only, GET /v2/account; only the options fields are kept).
+Checked 2026-12-19T00:45:20Z (read only, GET /v2/account; only the options fields are kept).
 
 | Account | Approved level | Trading level | Meaning |
 |---|---|---|---|
 | day trader paper account | 3 | 3 | level 2 plus spreads (multi-leg, defined risk) |
-| long-term paper account | n/a | n/a | APCA_API_KEY_ID is blank in this environment |
+| long-term paper account | n/a | n/a | Alpaca GET /v2/account: HTTP 401 |
 
 Alpaca's levels: 0 disabled; 1 covered calls and cash-secured puts; 2 adds buying calls and puts; 3 adds call and put spreads (Alpaca's options trading overview, linked in [[Volatility Premium Findings]]). Changing a level is an account change only the owner makes.
 
