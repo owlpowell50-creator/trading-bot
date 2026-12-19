@@ -1,10 +1,13 @@
 {
- "ran": "2026-12-18T01:47:49Z",
+ "ran": "2026-12-19T01:42:40Z",
  "parts": {
   "credit_history": {
-   "ok": true,
+   "ok": false,
    "summary": {
-    "errors": []
+    "errors": [
+     "RuntimeError: FRED BAA10Y: HTTP Error 403: Forbidden",
+     "RuntimeError: FRED AAA10Y: HTTP Error 403: Forbidden"
+    ]
    }
   },
   "stock_stats": {
