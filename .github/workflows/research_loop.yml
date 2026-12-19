@@ -32,6 +32,10 @@ jobs:
         run: python -m tools.loop cycle "${{ github.event.inputs.ideas || '2' }}"
       - name: Overfitting audit (noise, holdout once, tries, PBO, regime change; about three minutes)
         run: python -m tools.loop overfit --draws 20
+      - name: Rebuild the foundations table so every tested loop family has a row (about two and a half minutes)
+        # Nothing rebuilt state/loop/foundations.json after new families were tested (ibs, vix_ts, credit_lead), so
+        # check_done's "foundations table covers every tested loop family" turned the Checks run red (Dec 2026).
+        run: python -m tools.loop foundations
       - name: arXiv q-fin watcher (ids and titles only; owner's grant GRANT-0003, 13 Dec 2026)
         id: arxiv
         continue-on-error: true
