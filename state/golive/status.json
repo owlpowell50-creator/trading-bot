@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "thresholds": [
   {
    "id": "GL-T-1",
@@ -222,17 +222,17 @@
      "name": "No unexplained errors; at most 2 missed runs, each explained",
      "status": "not yet measurable",
      "value": {
-      "missed": 7,
+      "missed": 8,
       "errors": 0,
-      "unexplained": 7
+      "unexplained": 8
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
-      "7 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17",
+      "8 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18",
       "runs reporting an error: none",
-      "unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17 (explain with python -m tools.golive explain)"
+      "unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18 (explain with python -m tools.golive explain)"
      ],
      "preview_status": "failing"
     },
@@ -243,14 +243,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 0,
-      "last_age_days": 0
+      "last_age_days": 1
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):",
       "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-18T01:44:06Z: passed, 0 days old (max 7)",
+      "latest drill 2026-12-18T01:44:06Z: passed, 1 days old (max 7)",
       "weeks without a passed drill: 2026-W50"
      ],
      "preview_status": "failing"
@@ -376,17 +376,17 @@
      "name": "No unexplained errors; at most 2 missed runs, each explained",
      "status": "not yet measurable",
      "value": {
-      "missed": 4,
+      "missed": 5,
       "errors": 0,
-      "unexplained": 4
+      "unexplained": 5
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
       "Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):",
-      "13 trading days due since 2026-12-01; missed: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17",
+      "14 trading days due since 2026-12-01; missed: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18",
       "runs reporting an error: none",
-      "unexplained: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17 (explain with python -m tools.golive explain)"
+      "unexplained: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18 (explain with python -m tools.golive explain)"
      ],
      "preview_status": "failing"
     },
@@ -397,14 +397,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 1,
-      "last_age_days": 0
+      "last_age_days": 1
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run",
       "Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):",
       "1 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-18T01:44:06Z: passed, 0 days old (max 7)",
+      "latest drill 2026-12-18T01:44:06Z: passed, 1 days old (max 7)",
       "weeks without a passed drill: 2026-W49, 2026-W50"
      ],
      "preview_status": "failing"
@@ -467,7 +467,8 @@
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
    ],
    "last_record": "2026-12-08"
   },
@@ -476,7 +477,8 @@
     "2026-12-01",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
    ],
    "last_record": "2026-12-14"
   },

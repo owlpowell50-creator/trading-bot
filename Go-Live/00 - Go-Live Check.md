@@ -2,7 +2,7 @@
 type: dashboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-18
+updated: 2026-12-19
 generated: tools/golive/dashboard.py
 tags:
   - trading-bot
@@ -43,14 +43,14 @@ Earliest possible decision: if an approved strategy made its first paper trade o
 - ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
     - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):
-    - 7 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17
+    - 8 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18
     - runs reporting an error: none
-    - unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17 (explain with python -m tools.golive explain)
+    - unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18 (explain with python -m tools.golive explain)
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: failing)
     - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):
     - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 0 days old (max 7)
+    - latest drill 2026-12-18T01:44:06Z: passed, 1 days old (max 7)
     - weeks without a passed drill: 2026-W50
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
@@ -89,14 +89,14 @@ Earliest possible decision: if an approved strategy made its first paper trade o
 - ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
     - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
     - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):
-    - 13 trading days due since 2026-12-01; missed: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17
+    - 14 trading days due since 2026-12-01; missed: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18
     - runs reporting an error: none
-    - unexplained: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17 (explain with python -m tools.golive explain)
+    - unexplained: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18 (explain with python -m tools.golive explain)
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: failing)
     - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
     - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):
     - 1 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 0 days old (max 7)
+    - latest drill 2026-12-18T01:44:06Z: passed, 1 days old (max 7)
     - weeks without a passed drill: 2026-W49, 2026-W50
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
