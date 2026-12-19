@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-19T00:55:59Z",
+ "generated": "2026-12-19T04:25:30Z",
  "rule": "measurement only: never changes a limit, never trades, chooses nothing",
  "counts": {
-  "entities": 27,
+  "entities": 31,
   "outside": 5,
-  "inside": 20,
+  "inside": 24,
   "not_judged": 2
  },
  "limits": {
@@ -358,6 +358,105 @@
     }
    ],
    "flag": "not judged"
+  },
+  {
+   "id": "loop:asset_growth",
+   "name": "Asset growth (investment) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.152835,
+   "var95": {
+    "historical": 0.014931,
+    "parametric": 0.015009,
+    "monte_carlo": 0.014533
+   },
+   "var99": {
+    "historical": 0.021872,
+    "parametric": 0.02145,
+    "monte_carlo": 0.023304
+   },
+   "cvar95": {
+    "historical": 0.020078,
+    "parametric": 0.018963,
+    "monte_carlo": 0.020099
+   },
+   "cvar99": {
+    "historical": 0.031645,
+    "parametric": 0.024638,
+    "monte_carlo": 0.028844
+   },
+   "max_dd": 0.08884,
+   "dd_peak": "2026-11-04",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.06507,
+   "beta": 0.823835,
+   "alpha_annual": 0.157365,
+   "alpha_t": 1.819659,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     0.7693
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.769264,
+     "band": [
+      -0.004031,
+      1.123867
+     ],
+     "extremes": [
+      -0.033799,
+      1.173461
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.020473,
+     "band": [
+      0.000764,
+      0.056499
+     ],
+     "extremes": [
+      0.000291,
+      0.05896
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.08884,
+     "band": [
+      0.001307,
+      0.394996
+     ],
+     "extremes": [
+      0.000654,
+      0.397171
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
   },
   {
    "id": "loop:bll_ma",
@@ -846,6 +945,105 @@
      "extremes": [
       0.023318,
       0.14293
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:gross_profit",
+   "name": "Gross profitability (quality) v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.172278,
+   "var95": {
+    "historical": 0.016764,
+    "parametric": 0.017418,
+    "monte_carlo": 0.016948
+   },
+   "var99": {
+    "historical": 0.028899,
+    "parametric": 0.024659,
+    "monte_carlo": 0.027358
+   },
+   "cvar95": {
+    "historical": 0.023574,
+    "parametric": 0.021864,
+    "monte_carlo": 0.023787
+   },
+   "cvar99": {
+    "historical": 0.036116,
+    "parametric": 0.028239,
+    "monte_carlo": 0.034945
+   },
+   "max_dd": 0.137222,
+   "dd_peak": "2026-06-30",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.105095,
+   "beta": 1.047005,
+   "alpha_annual": 0.041619,
+   "alpha_t": 0.630634,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     1.006
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 1.006017,
+     "band": [
+      -0.004031,
+      1.120789
+     ],
+     "extremes": [
+      -0.033799,
+      1.162644
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.024095,
+     "band": [
+      0.001578,
+      0.053729
+     ],
+     "extremes": [
+      0.000521,
+      0.056785
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.137222,
+     "band": [
+      0.004614,
+      0.332127
+     ],
+     "extremes": [
+      0.000872,
+      0.332127
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -1647,6 +1845,105 @@
    "flag": "inside range"
   },
   {
+   "id": "loop:pead",
+   "name": "Post-earnings-announcement drift v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.127536,
+   "var95": {
+    "historical": 0.010894,
+    "parametric": 0.012531,
+    "monte_carlo": 0.012293
+   },
+   "var99": {
+    "historical": 0.019932,
+    "parametric": 0.017923,
+    "monte_carlo": 0.019464
+   },
+   "cvar95": {
+    "historical": 0.017562,
+    "parametric": 0.015841,
+    "monte_carlo": 0.01704
+   },
+   "cvar99": {
+    "historical": 0.029063,
+    "parametric": 0.020593,
+    "monte_carlo": 0.025087
+   },
+   "max_dd": 0.079928,
+   "dd_peak": "2026-11-04",
+   "dd_low": "2026-11-20",
+   "dd_recovered": null,
+   "current_dd": 0.06008,
+   "beta": 0.647094,
+   "alpha_annual": 0.133582,
+   "alpha_t": 1.668908,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     0.6008
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.600829,
+     "band": [
+      -0.004031,
+      1.007209
+     ],
+     "extremes": [
+      -0.033799,
+      1.148114
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 0.018073,
+     "band": [
+      0.000467,
+      0.052839
+     ],
+     "extremes": [
+      0.000227,
+      0.053817
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.079928,
+     "band": [
+      0.000872,
+      0.348436
+     ],
+     "extremes": [
+      0.000436,
+      0.348436
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
    "id": "loop:risk_parity",
    "name": "Risk parity (unlevered) v1",
    "kind": "strategy",
@@ -2331,6 +2628,105 @@
      "extremes": [
       0.026416,
       0.185059
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    }
+   ],
+   "flag": "inside range"
+  },
+  {
+   "id": "loop:user_e_956e9d7d",
+   "name": "Owner's rule E-956e9d7d v1",
+   "kind": "strategy",
+   "period": "replay since Dec 2025 (learning only)",
+   "from": "2025-12-01",
+   "to": "2026-12-14",
+   "days": 261,
+   "vol_annual": 0.001963,
+   "var95": {
+    "historical": -0.0,
+    "parametric": 5.9e-05,
+    "monte_carlo": 6e-05
+   },
+   "var99": {
+    "historical": 0.000109,
+    "parametric": 0.000143,
+    "monte_carlo": 0.000154
+   },
+   "cvar95": {
+    "historical": 1.3e-05,
+    "parametric": 0.00011,
+    "monte_carlo": 0.000116
+   },
+   "cvar99": {
+    "historical": 0.000109,
+    "parametric": 0.000185,
+    "monte_carlo": 0.0002
+   },
+   "max_dd": 0.00011,
+   "dd_peak": "2026-06-01",
+   "dd_low": "2026-06-02",
+   "dd_recovered": "2026-06-03",
+   "current_dd": 0.0,
+   "beta": -0.000774,
+   "alpha_annual": 0.036491,
+   "alpha_t": 18.908865,
+   "rolling_beta_126": [
+    [
+     "2026-12-14",
+     0.0005
+    ]
+   ],
+   "low_confidence": false,
+   "flags": [
+    {
+     "measure": "beta",
+     "status": "inside",
+     "direction": null,
+     "current": 0.000477,
+     "band": [
+      -0.004714,
+      0.231885
+     ],
+     "extremes": [
+      -0.033799,
+      0.720748
+     ],
+     "window_days": 126,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "cvar95",
+     "status": "inside",
+     "direction": null,
+     "current": 1.3e-05,
+     "band": [
+      8e-06,
+      0.039096
+     ],
+     "extremes": [
+      2e-06,
+      0.0399
+     ],
+     "window_days": 252,
+     "low_confidence": false,
+     "why": null
+    },
+    {
+     "measure": "drawdown",
+     "status": "inside",
+     "direction": null,
+     "current": 0.00011,
+     "band": [
+      0.000109,
+      0.226377
+     ],
+     "extremes": [
+      0.000109,
+      0.226377
      ],
      "window_days": 252,
      "low_confidence": false,

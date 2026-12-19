@@ -33,6 +33,36 @@ TRADABLE = tuple(dict.fromkeys(RISKY + SECTORS + COUNTRIES + (
     "UUP", "FXE", "FXY", "MTUM", "USMV", "QUAL", "VLUE", "SPLV")))
 
 
+STOCK_PRICES = ROOT / "data" / "statarb" / "closes.csv.gz"     # S&P 500 stocks, daily adjusted closes since 2006
+MEMBERSHIP = ROOT / "data" / "statarb" / "membership.csv"      # S&P 500 membership spells (ticker, start, end)
+
+
+@lru_cache(maxsize=1)
+def stocks() -> tuple:
+    """Tickers in the stock price file (S&P 500 members past and present that still have a price history)."""
+    import gzip
+    if not STOCK_PRICES.exists():
+        return ()
+    with gzip.open(STOCK_PRICES, "rt") as f:
+        head = next(csv.reader(f))
+    return tuple(t for t in head[1:] if t not in TRADABLE and t != CASH)
+
+
+@lru_cache(maxsize=1)
+def membership() -> Dict[str, List[tuple]]:
+    """ticker -> [(start, end or '9999-12-31')]: who was in the S&P 500 on a date (point in time)."""
+    out: Dict[str, List[tuple]] = {}
+    if MEMBERSHIP.exists():
+        with open(MEMBERSHIP) as f:
+            for r in csv.DictReader(f):
+                out.setdefault(r["ticker"], []).append((r["start"], r["end"] or "9999-12-31"))
+    return out
+
+
+def member(ticker: str, day: str) -> bool:
+    return any(a <= day <= b for a, b in membership().get(ticker, ()))
+
+
 @lru_cache(maxsize=4)
 def _load(path: str) -> Dict[str, Dict[str, float]]:
     """{symbol: {date: adjusted close}}. For data/history.csv the hunt's OHLC file is merged in: symbols that
@@ -47,6 +77,23 @@ def _load(path: str) -> Dict[str, Dict[str, float]]:
         for s, ser in extra.items():
             if s not in out:
                 out[s] = ser
+    if Path(path) == HISTORY and STOCK_PRICES.exists():
+        import gzip
+        with gzip.open(STOCK_PRICES, "rt") as f:            # wide file: date, then one column per ticker
+            rd = csv.reader(f)
+            head = next(rd)
+            cols = [(k, t) for k, t in enumerate(head) if k and t not in out]
+            for row in rd:
+                d = row[0]
+                for k, t in cols:
+                    v = row[k] if k < len(row) else ""
+                    if v:
+                        try:
+                            x = float(v)
+                        except ValueError:
+                            continue
+                        if x > 0:
+                            out.setdefault(t, {})[d] = x
     if Path(path) == HISTORY and UNIVERSE.exists():
         uni: Dict[str, Dict[str, float]] = {}
         _read(str(UNIVERSE), uni, ohlc=False)                # signals such as ^TNX, CL=F (never held: not TRADABLE)
@@ -118,5 +165,10 @@ def file_hash_inputs() -> List[dict]:
     out = [{"path": "data/history.csv", "what": "daily adjusted closes of the ETFs and the cash ETF BIL"}]
     if LOOP_PRICES.exists():
         out.append({"path": "data/loop/prices.csv", "what": "daily adjusted OHLC of the hunt's ETFs and VIX indexes"})
+    if STOCK_PRICES.exists():
+        out.append({"path": "data/statarb/closes.csv.gz", "what": "daily adjusted closes of S&P 500 stocks (stock ideas)"})
+        out.append({"path": "data/statarb/membership.csv", "what": "S&P 500 membership spells (point in time)"})
+    if (ROOT / "data" / "loop" / "sec_facts.csv.gz").exists():
+        out.append({"path": "data/loop/sec_facts.csv.gz", "what": "first-filed SEC company facts (stock ideas)"})
     out.append({"path": "data/universe.csv", "what": "signal-only series (yields, oil, FX) for the hunt's rules"})
     return out

@@ -2391,9 +2391,14 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-18T11:31:04Z",
-  "tries": 247593,
+  "generated": "2026-12-19T04:25:12Z",
+  "tries": 247663,
   "verdicts": {
+   "loop:asset_growth": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
    "loop:bll_ma": {
     "version": 1,
     "verdict": "looks like noise",
@@ -2419,6 +2424,11 @@
     "verdict": "looks like noise",
     "passed": false
    },
+   "loop:gross_profit": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
    "loop:halloween": {
     "version": 1,
     "verdict": "looks like noise",
@@ -2431,7 +2441,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247593 tries",
+    "verdict": "not significant after 247663 tries",
     "passed": false
    },
    "loop:industry_lead": {
@@ -2455,6 +2465,11 @@
     "passed": false
    },
    "loop:oil_signal": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:pead": {
     "version": 1,
     "verdict": "looks like noise",
     "passed": false
@@ -2490,6 +2505,11 @@
     "passed": false
    },
    "loop:tsmom": {
+    "version": 1,
+    "verdict": "looks like noise",
+    "passed": false
+   },
+   "loop:user_e_956e9d7d": {
     "version": 1,
     "verdict": "looks like noise",
     "passed": false
