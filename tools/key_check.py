@@ -1,6 +1,7 @@
 """Read-only check of the three Alpaca PAPER key pairs. GET only, paper host only; prints verdicts, never values."""
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
 
@@ -20,6 +21,41 @@ def get(path, key, sec):
         return e.code, None
     except Exception as e:  # a bad header value or network fault: the type only, its text could hold a value
         return type(e).__name__, None
+
+
+IDS = ['ALPACA_API_KEY', 'APCA_THEMES_API_KEY', 'APCA_THEMES_API_KEY_ID', 'APCA_THEMES_KEY', 'APCA_THEMES_KEY_ID', 'APCA_THEMES_ID', 'APCA_THEMES_API_ID', 'APCA_THEMES_API', 'APCA_THEMES_KEYID', 'ALPACA_THEMES_API_KEY', 'ALPACA_THEMES_API_KEY_ID', 'ALPACA_THEMES_KEY', 'ALPACA_THEMES_KEY_ID', 'ALPACA_THEMES_ID', 'ALPACA_THEMES_API_ID', 'ALPACA_THEMES_API', 'ALPACA_THEMES_KEYID', 'APCA_THEME_API_KEY', 'APCA_THEME_API_KEY_ID', 'APCA_THEME_KEY', 'APCA_THEME_KEY_ID', 'APCA_THEME_ID', 'APCA_THEME_API_ID', 'APCA_THEME_API', 'APCA_THEME_KEYID', 'ALPACA_THEME_API_KEY', 'ALPACA_THEME_API_KEY_ID', 'ALPACA_THEME_KEY', 'ALPACA_THEME_KEY_ID', 'ALPACA_THEME_ID', 'ALPACA_THEME_API_ID', 'ALPACA_THEME_API', 'ALPACA_THEME_KEYID', 'THEMES_ALPACA_API_KEY', 'THEMES_ALPACA_API_KEY_ID', 'THEMES_ALPACA_KEY', 'THEMES_ALPACA_KEY_ID', 'THEMES_ALPACA_ID', 'THEMES_ALPACA_API_ID', 'THEMES_ALPACA_API', 'THEMES_ALPACA_KEYID']
+SECRETS = ['APCA_API_SECRET_KEY', 'APCA_THEMES_SECRET_KEY', 'ALPACA_SECRET_KEY', 'ALPACA_API_SECRET_KEY', 'ALPACA_API_SECRET', 'APCA_SECRET_KEY', 'APCA_THEMES_API_SECRET_KEY', 'APCA_THEMES_SECRET', 'ALPACA_THEMES_SECRET_KEY']
+
+
+def names_check():
+    from firm import themes
+    long_term = json.load(open("state/reality/broker_long-term.json"))["account"]["created_at"]
+    have = {n: os.environ.get(n, "").strip() for n in IDS + SECRETS}
+    print("== saved under these names:", ", ".join(n for n, v in have.items() if v))
+    for i in IDS:
+        k = have[i]
+        if not k:
+            continue
+        print(f"   {i} looks like a paper key ID: {k.startswith('PK')}")
+        if not k.startswith("PK"):
+            continue                       # anything else is not sent anywhere
+        for n in SECRETS:
+            if not have[n]:
+                continue
+            code, a = get("/v2/account", k, have[n])
+            if code != 200:
+                print(f"   {i} + {n}: REFUSED ({code})")
+                continue
+            pcode, pos = get("/v2/positions", k, have[n])
+            held = {x["symbol"] for x in pos or []}
+            print(f"   {i} + {n}: ACCEPTED (200), status {a.get('status')}, positions held {len(held)}, "
+                  f"is the long-term bot's account: {a.get('created_at') == long_term}, "
+                  f"holdings all theme names: {bool(held) and held <= set(themes.ALL)}")
+
+
+if sys.argv[1:] == ["names"]:
+    names_check()
+    raise SystemExit
 
 
 raw = {b: tuple(os.environ.get(n, "") for n in names) for b, names in PAIRS.items()}
