@@ -2,6 +2,7 @@
 # Paper only. Trades its own Alpaca paper account (secrets THEMES_APCA_KEY_ID / THEMES_APCA_SECRET_KEY); without them
 # it keeps a simulated paper book from closing prices. Orders only on the first run and on the last trading day of each
 # month, near the close (15:45 New York). The firm's paper guard runs first.
+# The secrets may also be saved as APCA_THEMES_KEY_ID / APCA_THEMES_SECRET_KEY (the owner's names, 21 Dec 2026).
 name: Quant Firm theme baskets (experimental, paper)
 on:
   schedule:
@@ -48,7 +49,7 @@ jobs:
       - name: Paper guard (stops on any live key or endpoint)
         if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
@@ -56,12 +57,12 @@ jobs:
       - name: Theme baskets (paper)
         if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
-          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID || secrets.APCA_THEMES_KEY_ID }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
         run: python -m bot.theme_trader
       - name: Save
         if: always() && steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'

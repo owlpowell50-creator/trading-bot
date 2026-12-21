@@ -61,7 +61,7 @@ jobs:
         if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
         id: bot
         env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}         # only used in alpaca modes
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}         # only used in alpaca modes
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
         run: |
           set +e
