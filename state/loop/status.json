@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-18T11:26:35Z",
+ "generated": "2026-12-21T13:11:33Z",
  "cycle": {
-  "started": "2026-12-18T11:26:30Z",
-  "finished": "2026-12-18T11:26:35Z",
+  "started": "2026-12-21T13:11:19Z",
+  "finished": "2026-12-21T13:11:33Z",
   "tested": 0,
   "killed": 0,
   "patched": 0,
@@ -17,14 +17,14 @@
    "name": "Library",
    "role": "strategies from published research",
    "online": true,
-   "detail": "60 entries, 17 coded"
+   "detail": "60 entries, 20 coded"
   },
   {
    "id": "coder",
    "name": "Coder",
    "role": "rules to strategy modules (library and plain English)",
    "online": true,
-   "detail": "23 modules import"
+   "detail": "27 modules import"
   },
   {
    "id": "backtester",
@@ -45,7 +45,7 @@
    "name": "Memory",
    "role": "every experiment ever run",
    "online": true,
-   "detail": "log chain intact, 83 records"
+   "detail": "log chain intact, 93 records"
   },
   {
    "id": "risk",
@@ -921,6 +921,42 @@
     "verdict": "rejected",
     "patches": [],
     "protocol_id": "0c9a71322b4d10f3"
+   },
+   {
+    "id": "loop:user_e_956e9d7d@v1",
+    "family": "loop:user_e_956e9d7d",
+    "version": 1,
+    "status": "inconclusive",
+    "verdict": "insufficient evidence",
+    "patches": [],
+    "protocol_id": "bceff8c925853658"
+   },
+   {
+    "id": "loop:gross_profit@v1",
+    "family": "loop:gross_profit",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "3834e520ebe315b8"
+   },
+   {
+    "id": "loop:asset_growth@v1",
+    "family": "loop:asset_growth",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "7effb8ee10789453"
+   },
+   {
+    "id": "loop:pead@v1",
+    "family": "loop:pead",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "30e6c1a8d4035f4a"
    }
   ],
   "edges": [
@@ -963,30 +999,30 @@
   ]
  },
  "memory": {
-  "rows": 353,
+  "rows": 366,
   "by_status": {
-   "dead": 202,
+   "dead": 212,
    "idea": 62,
-   "inconclusive": 59,
+   "inconclusive": 61,
    "lesson": 10,
    "promoted": 2,
-   "testing": 18
+   "testing": 19
   },
   "loop": {
-   "dead": 33,
-   "inconclusive": 4
+   "dead": 36,
+   "inconclusive": 5
   },
   "failures": 258,
-  "postmortems": 32,
+  "postmortems": 36,
   "problems": []
  },
  "trials": {
   "global": {
-   "total": 247572,
-   "research_index": 246075,
-   "evidence_registry": 1497,
+   "total": 247643,
+   "research_index": 246112,
+   "evidence_registry": 1531,
    "by_unit": {
-    "variant": 2477,
+    "variant": 2514,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -998,6 +1034,25 @@
    "problems": []
   },
   "checks": [
+   {
+    "family": "loop:asset_growth",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 12,
+    "dsr_family": 0.8953817047570727,
+    "trials_global": 247485,
+    "dsr_global": 0.048100204178393446,
+    "pbo": 0.6111111111111112,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.4483192204939909,
+    "holdout_bench_sharpe": 1.1268658824875486,
+    "sharpe": 0.6921828875055318,
+    "cagr": 0.11251335702070908,
+    "worst_fall": -0.3971713111567333,
+    "bench_sharpe": 0.5375328252845629,
+    "params": "top_n=100,rebalance_month=12",
+    "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.8953817047570727, threshold 0.95); dsr_global_min: deflated Sharpe at 247485 global trial(s) >= threshold (value 0.048100204178393446, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.2020172929709223, threshold 0.0)"
+   },
    {
     "family": "loop:bll_ma",
     "version": 1,
@@ -1092,6 +1147,25 @@
     "bench_sharpe": 0.537532651508173,
     "params": "entry_days=20,exit_days=50",
     "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.7155495462423718, threshold 0.95); dsr_global_min: deflated Sharpe at 403 global trial(s) >= threshold (value 0.22584268260725215, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.014552659685501124, threshold 0.1)"
+   },
+   {
+    "family": "loop:gross_profit",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 12,
+    "dsr_family": 0.9620329944406774,
+    "trials_global": 247461,
+    "dsr_global": 0.12622355619059333,
+    "pbo": 0.03571428571428571,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.6912460297369618,
+    "holdout_bench_sharpe": 1.1268658824875486,
+    "sharpe": 0.8133667086099361,
+    "cagr": 0.14222393698829028,
+    "worst_fall": -0.3321274849565522,
+    "bench_sharpe": 0.5375328252845629,
+    "params": "top_n=100,rebalance_month=6",
+    "reason": "dsr_global_min: deflated Sharpe at 247461 global trial(s) >= threshold (value 0.12622355619059333, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.01582653632655051, threshold 0.0); worst_fall_limit: worst fall > limit (value -0.3321274849565522, threshold -0.25)"
    },
    {
     "family": "loop:halloween",
@@ -1284,6 +1358,25 @@
     "reason": "dsr_family_min: deflated Sharpe at 12 family trial(s) >= threshold (value 0.7607203152862902, threshold 0.95); dsr_global_min: deflated Sharpe at 661 global trial(s) >= threshold (value 0.22301694859660237, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.018303857490528985, threshold 0.1)"
    },
    {
+    "family": "loop:pead",
+    "version": 1,
+    "verdict": "rejected",
+    "trials_family": 9,
+    "dsr_family": 0.761231989098522,
+    "trials_global": 247506,
+    "dsr_global": 0.009311139122396728,
+    "pbo": 0.5714285714285714,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.8110777506974606,
+    "holdout_bench_sharpe": 1.1268658824875486,
+    "sharpe": 0.5304902631459487,
+    "cagr": 0.07358034407392067,
+    "worst_fall": -0.34843625560088587,
+    "bench_sharpe": 0.5375328252845629,
+    "params": "sue_min=1.0,hold_days=60",
+    "reason": "dsr_family_min: deflated Sharpe at 9 family trial(s) >= threshold (value 0.761231989098522, threshold 0.95); dsr_global_min: deflated Sharpe at 247506 global trial(s) >= threshold (value 0.009311139122396728, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.007042562138614206, threshold 0.1)"
+   },
+   {
     "family": "loop:risk_parity",
     "version": 1,
     "verdict": "rejected",
@@ -1436,6 +1529,25 @@
     "reason": "dsr_family_min: deflated Sharpe at 15 family trial(s) >= threshold (value 0.7401560207763838, threshold 0.95); dsr_global_min: deflated Sharpe at 316 global trial(s) >= threshold (value 0.309491403079151, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value 0.031035093861592533, threshold 0.1)"
    },
    {
+    "family": "loop:user_e_956e9d7d",
+    "version": 1,
+    "verdict": "insufficient evidence",
+    "trials_family": 1,
+    "dsr_family": 0.5929968982734432,
+    "trials_global": 247448,
+    "dsr_global": 6.845894044649192e-06,
+    "pbo": null,
+    "surface": "single point",
+    "holdout_sharpe": 1.0326626144352367,
+    "holdout_bench_sharpe": 1.1268658824875486,
+    "sharpe": 0.05516554667982704,
+    "cagr": 0.014276707052557125,
+    "worst_fall": -0.2263764544885054,
+    "bench_sharpe": 0.5375328252845629,
+    "params": "as_written=1",
+    "reason": "min_track_record_confidence: the track has 4633 days; its Sharpe ratio needs 226425 to be told from zero at 95% confidence; dsr_family_min: deflated Sharpe at 1 family trial(s) >= threshold (value 0.5929968982734432, threshold 0.95); dsr_global_min: deflated Sharpe at 247448 global trial(s) >= threshold (value 6.845894044649192e-06, threshold 0.95)"
+   },
+   {
     "family": "loop:vix_reversal",
     "version": 1,
     "verdict": "rejected",
@@ -1535,11 +1647,11 @@
  "rule": "research only: the loop proposes; nothing here trades or changes a bot",
  "hunt": {
   "counts": {
-   "sources_checked": 21,
+   "sources_checked": 22,
    "ideas_found": 128,
    "catalogued": 60,
    "shortlisted": 20,
-   "tested": 23,
+   "tested": 26,
    "survivors": 0,
    "promoted": 0,
    "by_family_grade": {
@@ -1604,7 +1716,7 @@
      "D": 0
     }
    },
-   "arxiv_seen": 208
+   "arxiv_seen": 209
   },
   "table": [
    {
@@ -1621,13 +1733,39 @@
     "grade_why": "momentum replicated in country indexes, currencies, bonds and commodities (AMP 2013; JKP)"
    },
    {
+    "id": "CGS2008-ASSET-GROWTH",
+    "name": "Asset growth (investment)",
+    "family": "value",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 2,
+    "score": 16,
+    "module": "asset_growth",
+    "status": "implemented",
+    "grade_why": "replicated (JKP investment theme; HXZ q-factor)"
+   },
+   {
+    "id": "NM2013-GP",
+    "name": "Gross profitability (quality)",
+    "family": "value",
+    "grade": "A",
+    "account": "long-term",
+    "stage": "tested: dead (v1)",
+    "rank": 3,
+    "score": 16,
+    "module": "gross_profit",
+    "status": "implemented",
+    "grade_why": "replicated (JKP profitability/quality themes, AQR quality-minus-junk)"
+   },
+   {
     "id": "FP2014-BAB-SECTORS",
     "name": "Low beta, long only (sector ETFs)",
     "family": "volatility",
     "grade": "A",
     "account": "long-term",
     "stage": "tested: dead (v1)",
-    "rank": 2,
+    "rank": 4,
     "score": 15,
     "module": "low_beta_sectors",
     "status": "implemented",
@@ -1640,24 +1778,11 @@
     "grade": "B",
     "account": "long-term",
     "stage": "tested: dead (v1)",
-    "rank": 3,
+    "rank": 5,
     "score": 15,
     "module": "country_reversal",
     "status": "implemented",
     "grade_why": "one strong study plus long-run reversal evidence (De Bondt & Thaler 1985); JKP long-term reversal is weaker"
-   },
-   {
-    "id": "CGS2008-ASSET-GROWTH",
-    "name": "Asset growth (investment)",
-    "family": "value",
-    "grade": "A",
-    "account": "long-term",
-    "stage": "shortlisted, blocked",
-    "rank": 4,
-    "score": 14,
-    "module": null,
-    "status": "blocked: needs the FB69 point-in-time stock universe wired into the loop",
-    "grade_why": "replicated (JKP investment theme; HXZ q-factor)"
    },
    {
     "id": "HOP2017-TREND-BROAD",
@@ -1666,24 +1791,11 @@
     "grade": "A",
     "account": "long-term",
     "stage": "tested: dead (v2)",
-    "rank": 5,
+    "rank": 6,
     "score": 14,
     "module": "trend_broad",
     "status": "implemented",
     "grade_why": "trend following positive in each decade since 1880 in the source; replicated by many managers' public track records"
-   },
-   {
-    "id": "NM2013-GP",
-    "name": "Gross profitability (quality)",
-    "family": "value",
-    "grade": "A",
-    "account": "long-term",
-    "stage": "shortlisted, blocked",
-    "rank": 6,
-    "score": 14,
-    "module": null,
-    "status": "blocked: the ETF (QUAL) starts 2013, too short for the 10-year track; the stock version needs FB69 fundamentals",
-    "grade_why": "replicated (JKP profitability/quality themes, AQR quality-minus-junk)"
    },
    {
     "id": "DJM2008-OIL",
@@ -1756,11 +1868,11 @@
     "family": "event-driven",
     "grade": "A",
     "account": "long-term / day trading",
-    "stage": "shortlisted, blocked",
+    "stage": "tested: dead (v1)",
     "rank": 12,
     "score": 13,
-    "module": null,
-    "status": "blocked: needs a point-in-time earnings-surprise file from the SEC extracts; queued",
+    "module": "pead",
+    "status": "implemented",
     "grade_why": "replicated for decades, but recent work finds it gone in large caps (Martineau 2022)"
    },
    {
@@ -1790,13 +1902,26 @@
     "grade_why": "one strong study; later work disputes how much it differs from standard momentum"
    },
    {
+    "id": "BSC2015-RISK-MANAGED-MOM",
+    "name": "Risk-managed momentum (volatility-scaled)",
+    "family": "momentum",
+    "grade": "B",
+    "account": "long-term",
+    "stage": "shortlisted",
+    "rank": 15,
+    "score": 12,
+    "module": null,
+    "status": "catalogued: needs a long-short stock momentum portfolio we do not hold",
+    "grade_why": "one strong study, confirmed by Daniel & Moskowitz-style dynamic momentum; long-short stocks"
+   },
+   {
     "id": "CMP2012-INSIDERS",
     "name": "Opportunistic insider buying",
     "family": "event-driven",
     "grade": "B",
     "account": "long-term",
     "stage": "shortlisted, blocked",
-    "rank": 15,
+    "rank": 16,
     "score": 12,
     "module": null,
     "status": "blocked: Form 4 parser not built (BOT 3's data request); queued",
@@ -1809,7 +1934,7 @@
     "grade": "B",
     "account": "long-term",
     "stage": "shortlisted",
-    "rank": 16,
+    "rank": 17,
     "score": 12,
     "module": null,
     "status": "catalogued: not coded; the paper's exact payment-day windows were not checked, and it is a close relative of turn of the month (H-024 testing)",
@@ -1822,7 +1947,7 @@
     "grade": "B",
     "account": "long-term",
     "stage": "tested: dead (v1)",
-    "rank": 17,
+    "rank": 18,
     "score": 12,
     "module": "sector_mom_ma",
     "status": "implemented",
@@ -1835,7 +1960,7 @@
     "grade": "B",
     "account": "day trading / long-term",
     "stage": "shortlisted, blocked",
-    "rank": 18,
+    "rank": 19,
     "score": 12,
     "module": null,
     "status": "blocked: needs the FOMC calendar file (GitHub job from federalreserve.gov); queued",
@@ -1848,24 +1973,11 @@
     "grade": "B",
     "account": "long-term",
     "stage": "shortlisted, blocked",
-    "rank": 19,
+    "rank": 20,
     "score": 11,
     "module": null,
     "status": "blocked: needs the FOMC calendar file; queued",
     "grade_why": "one strong study; post-publication evidence thin"
-   },
-   {
-    "id": "HKS2010-INTRADAY-PERIODICITY",
-    "name": "Intraday return periodicity",
-    "family": "intraday",
-    "grade": "B",
-    "account": "day trading",
-    "stage": "shortlisted, blocked",
-    "rank": 20,
-    "score": 11,
-    "module": null,
-    "status": "blocked: needs minute bars stored; queued",
-    "grade_why": "one strong study"
    },
    {
     "id": "AHXZ2006-LOWVOL",
@@ -1914,7 +2026,7 @@
     "account": "long-term",
     "stage": "already tested",
     "rank": null,
-    "score": 12,
+    "score": 14,
     "module": null,
     "status": "already tested: stock-momentum relatives in the ledger are dead (H-040/H-041 family); the ETF versions below are what our accounts can hold",
     "grade_why": "replicated across decades, countries and asset classes; survives in HXZ and JKP (momentum theme)"
@@ -2037,19 +2149,6 @@
     "grade_why": "replicated on the Dow 1897-1986 but later studies find the edge gone after costs (Sullivan, Timmermann & White 1999)"
    },
    {
-    "id": "BSC2015-RISK-MANAGED-MOM",
-    "name": "Risk-managed momentum (volatility-scaled)",
-    "family": "momentum",
-    "grade": "B",
-    "account": "long-term",
-    "stage": "catalogued",
-    "rank": null,
-    "score": 10,
-    "module": null,
-    "status": "catalogued: needs a long-short stock momentum portfolio we do not hold",
-    "grade_why": "one strong study, confirmed by Daniel & Moskowitz-style dynamic momentum; long-short stocks"
-   },
-   {
     "id": "CLOSE-AUCTION-IMBALANCE",
     "name": "Closing-auction imbalance",
     "family": "intraday",
@@ -2087,6 +2186,19 @@
     "module": null,
     "status": "already tested: H-020 dead",
     "grade_why": "two studies (Gao et al. 2018; Baltussen et al. 2021 link it to gamma hedging)"
+   },
+   {
+    "id": "HKS2010-INTRADAY-PERIODICITY",
+    "name": "Intraday return periodicity",
+    "family": "intraday",
+    "grade": "B",
+    "account": "day trading",
+    "stage": "blocked",
+    "rank": null,
+    "score": 11,
+    "module": null,
+    "status": "blocked: needs minute bars stored; queued",
+    "grade_why": "one strong study"
    },
    {
     "id": "KS2018-7.2-VIXBASIS",
@@ -2391,8 +2503,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-19T04:25:12Z",
-  "tries": 247663,
+  "generated": "2026-12-21T13:44:29Z",
+  "tries": 247664,
   "verdicts": {
    "loop:asset_growth": {
     "version": 1,
@@ -2441,7 +2553,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247663 tries",
+    "verdict": "not significant after 247664 tries",
     "passed": false
    },
    "loop:industry_lead": {
