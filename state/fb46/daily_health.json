@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-20T00:55:55+00:00",
- "since": "2026-12-19T01:16:03+00:00",
+ "checked": "2026-12-21T01:15:02+00:00",
+ "since": "2026-12-20T00:55:55+00:00",
  "attention": false,
  "summary": {
-  "HEALTHY": 11,
-  "DEGRADED": 4,
+  "HEALTHY": 10,
+  "DEGRADED": 5,
   "UNKNOWN": 2
  },
  "components": [
@@ -17,12 +17,12 @@
   {
    "component": "Macro data (FRED)",
    "status": "HEALTHY",
-   "detail": "generated 2026-12-18T01:44 (2.0 days ago), errors none",
+   "detail": "generated 2026-12-18T01:44 (3.0 days ago), errors none",
    "evidence": "state/macro.json"
   },
   {
    "component": "News intelligence (FB43)",
-   "status": "HEALTHY",
+   "status": "DEGRADED",
    "detail": "source probe 2026-12-19T00:41; failing sources: none",
    "evidence": "state/news/status.json"
   },
@@ -132,7 +132,7 @@
   },
   {
    "file": "state/fb46/health_log.jsonl",
-   "entries": 15,
+   "entries": 16,
    "intact": true,
    "detail": "intact"
   },
@@ -166,10 +166,10 @@
     "data_max_age_days": "4"
    }
   },
-  "checked": "2026-12-20T00:55:55+00:00"
+  "checked": "2026-12-21T01:15:02+00:00"
  },
  "gates": {
-  "since": "2026-12-19T01:16:03+00:00",
+  "since": "2026-12-20T00:55:55+00:00",
   "bots": {
    "day-trader": {
     "reviewed": 0,
@@ -186,7 +186,7 @@
   }
  },
  "data": {
-  "reference_market_day": "2026-12-18",
+  "reference_market_day": "2026-12-21",
   "counts": {
    "OK": 0,
    "WARN": 56,
@@ -248,7 +248,7 @@
     "symbol": "PDBC",
     "issues": [
      "2026-12-03: -25.5% vs -0.4% for DBC: unadjusted distribution or split in the fund's adjusted price",
-     "stale: last bar 2026-12-04, 10 market days behind 2026-12-18"
+     "stale: last bar 2026-12-04, 11 market days behind 2026-12-21"
     ]
    }
   ]
@@ -314,7 +314,7 @@
    "file": "daytrade_kernels.yml",
    "status": "HEALTHY",
    "last_run": "2026-12-14T00:35 schedule success",
-   "next_run_utc": "2026-12-20 23:40",
+   "next_run_utc": "2026-12-27 23:40",
    "owner": "claude-1"
   },
   {
@@ -376,8 +376,8 @@
    "name": "FB46 daily health check",
    "file": "fb46_health.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-20T00:55 schedule in_progress",
-   "next_run_utc": "2026-12-20 22:13",
+   "last_run": "2026-12-21T01:14 schedule in_progress",
+   "next_run_utc": "2026-12-21 22:13",
    "owner": "claude-3"
   },
   {
@@ -593,7 +593,7 @@
    "file": "orb_research.yml",
    "status": "FAILED",
    "last_run": "2026-12-14T00:09 schedule failure",
-   "next_run_utc": "2026-12-20 23:15",
+   "next_run_utc": "2026-12-27 23:15",
    "owner": "claude-1"
   },
   {
@@ -786,5 +786,5 @@
    "owner": "claude-1"
   }
  ],
- "actions_minutes_7d": 733.5
+ "actions_minutes_7d": 727.9
 }
