@@ -2,7 +2,7 @@
 categories:
   - "[[Bot docs]]"
 type: desk
-updated: 2026-12-18
+updated: 2026-12-21
 tags: [trading-desk, agents]
 ---
 
@@ -13,24 +13,25 @@ Six roles, one job each, each writing only its own outbox. Work moves between th
 > [!info] Paper only
 > No role places an order. The bots' own runs trade on the paper accounts, past the kill switch and the risk officer. Only Oliver approves a strategy.
 
-Queue: **intact** · 1 open of 1 tickets
+Queue: **intact** · 2 open of 2 tickets
 
 ## Who is doing what
 
 | role | held by | now | last output |
 |---|---|---|---|
-| Researcher | claude-1 | idle: nothing assigned | Catalogue 60 strategies, 25 tested; 0 shortlisted ideas untested; opened 0 ticket(s) (2026-12-18T10:52) |
-| Quant | claude-3 | working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16) | 37 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:credit_lead@v1:0c9a71322b4d10f3 rejected (2026-12-18T10:52) |
-| Risk manager | workflow | idle: nothing assigned | Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0 (2026-12-18T10:52) |
-| Trader | workflow | idle: nothing assigned | Only approved paper strategies run: day-trader no-trade; long-term paper (core@v1); last long-term run 2026-12-08 with 0 fill(s) (2026-12-18T10:52) |
-| Analyst | claude-2 | idle: nothing assigned | 3 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s) (2026-12-18T10:52) |
-| Auditor | workflow | idle: nothing assigned | Desk queue intact; chains intact; safety checks pass; audited 0 (2026-12-18T10:52) |
+| Researcher | claude-1 | idle: nothing assigned | Catalogue 60 strategies, 29 tested; 1 shortlisted ideas untested; opened 1 ticket(s) (2026-12-21T12:28) |
+| Quant | claude-3 | working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16) | 41 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:credit_lead@v1:0c9a71322b4d10f3 rejected (2026-12-21T12:28) |
+| Risk manager | workflow | idle: nothing assigned | Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0 (2026-12-21T12:28) |
+| Trader | workflow | idle: nothing assigned | Only approved paper strategies run: day-trader no-trade; long-term paper (core@v1); last long-term run 2026-12-08 with 0 fill(s) (2026-12-21T12:28) |
+| Analyst | claude-2 | idle: nothing assigned | 3 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s) (2026-12-21T12:28) |
+| Auditor | workflow | idle: nothing assigned | Desk queue intact; chains intact; safety checks pass; audited 0 (2026-12-21T12:28) |
 
 ## Open tickets
 
 | ticket | type | route | status | subject |
 |---|---|---|---|---|
 | RS-0001 | IDEA | researcher → quant | taken | Dash for cash (month-end liquidity needs) (grade B, shortlist #16) |
+| RS-0002 | IDEA | researcher → quant | taken | Risk-managed momentum (volatility-scaled) (grade B, shortlist #15) |
 
 ## Recently closed
 
