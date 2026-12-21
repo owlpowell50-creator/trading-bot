@@ -39,7 +39,7 @@ McCormick & Company Receives FTC Antitrust Clearance for Unilever Foods Combinat
 
 ## AFFECTED MARKETS
 
-- MCCORMICK & CO INC (MKC): CIK 63754, NYSE, sector Consumer Staples (SIC 2090 Miscellaneous Food Preparations & Kindred Products, approximate mapping)
+- [[MCCORMICK & CO INC (MKC)|MCCORMICK & CO INC (MKC)]]: CIK 63754, NYSE, sector Consumer Staples (SIC 2090 Miscellaneous Food Preparations & Kindred Products, approximate mapping)
 - Instruments: MKC, XLP
 - Countries: —
 
@@ -126,4 +126,4 @@ McCormick & Company Receives FTC Antitrust Clearance for Unilever Foods Combinat
 
 - 2026-12-19T00:41:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-19T00:41:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MCCORMICK & CO INC (MKC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MCCORMICK & CO INC (MKC)]] · [[00 - Trading Opportunity Agent]]

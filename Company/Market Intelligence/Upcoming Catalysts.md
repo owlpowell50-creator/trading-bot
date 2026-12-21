@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-19
+updated: 2026-12-21
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-19 00:41 UTC (19:41 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-21 21:19 UTC (16:19 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -20,29 +20,31 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-19 00
 
 ## News today on symbols the bots trade
 
-- MU: [[EV-20261217-MU-technology-or-product-e11a80|Micron and Wolfspeed Announce $600 Million Strategic Collaboration]] (MEDIUM)
-- AMZN: Amazon Pay India CEO Vikas Bansal Resigns (LOW)
-- V: Visa Expands Cardholder Benefits and Launches New Installment Credential Solution (LOW)
-- INTC: DFI Presents Intel-Powered Edge-AI Platforms at Embedded World 2026 (LOW)
-- COST: Sports Research Expands Costco Partnership with Five New Product Launches (LOW)
-- META: UK High Court Dismisses Meta's Legal Challenge Against Ofcom Penalty Calculations (LOW)
-- BA: Boeing and Airbus Aircraft Deliveries to VietJet to Resume Following Settlement (LOW)
-- CRM: CloudFiles Launches MCP Server for Salesforce Integration (LOW)
-- MU: [[EV-20261218-MU-results-cef93e|Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billi]] (MEDIUM)
-- CRM: Ellipsis Health Raises $70 Million Series B Funding Co-Led by Salesforce (LOW)
-- DIS: EU Reviews Regulations for Streaming Content Quotas (LOW)
-- LLY: Edison Scientific Collaborates with Eli Lilly (LOW)
-- UBER: Uber and Darden Restaurants Form Exclusive Long-Term Partnership (LOW)
-- NVDA: NVIDIA Implements New Export Control Reporting Requirements for Cloud Providers (LOW)
-- TSLA: Seaport Global Securities Adjusts Tesla Price Target (LOW)
-- XOM: Mizuho Securities Upgrades Exxon Mobil to Outperform (LOW)
-- ADBE: Wells Fargo Adjusts Adobe Price Target (LOW)
-- CAT: Bernstein Adjusts Caterpillar Price Target to $575 From $664 (LOW)
-- MA: BMO Capital Adjusts Mastercard Price Target to $740 From $702 (LOW)
-- DIS: Disney China and Shanghai Disney Resort Partner with Ant Group for Digital Payments (pending)
-- AMZN: Amazon Partners with Zipline for Drone Delivery (pending)
-- BAC: BofA Global Research Initiates Coverage on Cloudflare (pending)
-- AAPL: Federal Judge Reduces Apple's Patent Damages Award to $2 (pending)
+- NVDA: US Senate Passes AI Chip Export-Control Package (pending)
+- COST: Costco Reports Strong Fiscal First-Quarter Sales and Tariff Refund Progress (pending)
+- AMZN: Amazon, X-energy, and Vistra Announce New Nuclear Energy Collaboration (pending)
+- TSLA: Tesla Launches Supervised Pilot Shuttle Program in Grünheide (pending)
+- DIS: Brazilian Court Grants Injunction Against Disney Over HDR Video Patents (pending)
+- JPM: Jefferies Adjusts Price Target on JPMorgan Chase to $315 From $360 (pending)
+- NVDA: European Commission to Evaluate NVIDIA's Planned Acquisition of Hugging Face (pending)
+- NVDA: NVIDIA Partners with Sheba Medical Center to Launch AI Research Hub in Israel (pending)
+- BAC: Jefferies Adjusts Price Target on Bank of America to $55 From $60 (pending)
+- LLY: Truist Securities Raises Price Target on Eli Lilly (pending)
+- MA: Analyst Updates Price Target for Mastercard (pending)
+- MSFT: Microsoft CEO Satya Nadella Calls for Cybersecurity Reset and Priority Access to AI Models (pending)
+- BAC: Bank of America Strategists Warn of Risks to S&P 500 Index Fund Strategy (pending)
+- MU: Citic Securities Adjusts Price Target on Micron Technology (pending)
+- BA: Atlas Air and Nippon Cargo Airlines Expand Partnership with Two Additional Boeing 747-400  (pending)
+- AMZN: Blackstone Digital Infrastructure Trust Completes $5 Billion Data Center Joint Venture Acq (pending)
+- WMT: SellCord Announces Partnership with Vibe.co for Walmart Connect CTV Advertising (pending)
+- V: MoonPay Launches Stablecoin-Powered Card Program Using Visa Network (pending)
+- COST: Aqua Sola to Launch in Select Costco Ontario Warehouses (pending)
+- META: Meta Joins SAIL Collaborative AI Licensing Framework (pending)
+- ADBE: Adobe Launches New Tools for Retailers to Manage AI Shopping Agents (pending)
+- ORCL: Cognizant Launches AI Offering Integrating OpenAI Models with Oracle Finance Workflows (pending)
+- TSLA: Tesla Receives Swiss Regulatory Approval for Assisted Driving System (pending)
+- AMZN: Amazon Reaches $8.25 Million Settlement in D.C. Prime Delivery Lawsuit (pending)
+- META: Stifel Maintains Buy Rating and $765 Price Target for Meta Platforms (pending)
 
 ## Results dates announced by companies (12)
 

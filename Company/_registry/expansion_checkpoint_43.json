@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-19T00:41:38+00:00",
+ "updated": "2026-12-21T21:19:21+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 345,
-   "newest": "2026-12-19T00:02:13+00:00",
-   "checked": "2026-12-19T00:41:38+00:00"
+   "items": 1649,
+   "newest": "2026-12-21T21:02:07+00:00",
+   "checked": "2026-12-21T21:19:21+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 3,
-   "newest": "2026-12-17T20:30:00+00:00",
-   "checked": "2026-12-19T00:41:38+00:00"
+   "items": 4,
+   "newest": "2026-12-21T21:00:00+00:00",
+   "checked": "2026-12-21T21:19:21+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-18T22:29:59+00:00",
-   "checked": "2026-12-19T00:41:38+00:00"
+   "newest": "2026-12-21T21:18:28+00:00",
+   "checked": "2026-12-21T21:19:21+00:00"
   }
  },
- "last_refresh": "2026-12-19T00:41:38+00:00",
+ "last_refresh": "2026-12-21T21:19:21+00:00",
  "totals": {
-  "processed": 20426,
-  "no_event_type": 9023,
-  "new_events": 10281,
-  "linked_follow_ups": 509,
-  "duplicates_removed": 80,
-  "already_known": 533,
-  "pruned": 319
+  "processed": 22179,
+  "no_event_type": 9844,
+  "new_events": 11184,
+  "linked_follow_ups": 528,
+  "duplicates_removed": 89,
+  "already_known": 534,
+  "pruned": 1280
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 10082,
- "material_events": 197,
+ "events_stored": 10024,
+ "material_events": 202,
  "materiality_counts": {
   "HIGH": 41,
-  "MEDIUM": 156,
-  "LOW": 9885,
+  "MEDIUM": 161,
+  "LOW": 9822,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261218-LAZ-merger-or-acquisition-0f581d",
- "assessments": 534,
- "outcomes": 861,
+ "latest_material_event": "EV-20261221-MO-deal-break-f2e7f2",
+ "assessments": 544,
+ "outcomes": 906,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

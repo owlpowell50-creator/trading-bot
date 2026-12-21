@@ -39,7 +39,7 @@ Hims & Hers Adds Novo's Glemway to Weight Loss Offering Following FDA Approval. 
 
 ## AFFECTED MARKETS
 
-- Hims & Hers Health, Inc. (HIMS): CIK 1773751, NYSE, sector Health Care (SIC 8011 Services-Offices & Clinics of  Doctors of  Medicine, approximate mapping)
+- [[Hims & Hers Health, Inc. (HIMS)|Hims & Hers Health, Inc. (HIMS)]]: CIK 1773751, NYSE, sector Health Care (SIC 8011 Services-Offices & Clinics of  Doctors of  Medicine, approximate mapping)
 - Instruments: HIMS, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Hims & Hers Adds Novo's Glemway to Weight Loss Offering Following FDA Approval. 
 
 - 2026-12-19T00:41:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-19T00:41:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Hims & Hers Health, Inc. (HIMS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Hims & Hers Health, Inc. (HIMS)]] · [[00 - Trading Opportunity Agent]]

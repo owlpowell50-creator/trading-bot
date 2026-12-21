@@ -39,7 +39,7 @@ Lazard Advises Inflexion on Acquisition of Minority Stake in Lane Clark & Peacoc
 
 ## AFFECTED MARKETS
 
-- Lazard, Inc. (LAZ): CIK 1311370, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Lazard, Inc. (LAZ)|Lazard, Inc. (LAZ)]]: CIK 1311370, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: LAZ, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Lazard Advises Inflexion on Acquisition of Minority Stake in Lane Clark & Peacoc
 
 - 2026-12-19T00:41:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-19T00:41:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Lazard, Inc. (LAZ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Lazard, Inc. (LAZ)]] · [[00 - Trading Opportunity Agent]]

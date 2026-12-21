@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-18
+updated: 2026-12-21
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-18 · **Last successful refresh:** 2026-12-19 00:41 UTC (19:41 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-21 · **Last successful refresh:** 2026-12-21 21:19 UTC (16:19 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,45 +20,33 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 345 | 2026-12-19 00:02 UTC (19:02 New York) |
-| fed_press | working | 3 | 2026-12-17 20:30 UTC (15:30 New York) |
-| sec_8k | working | 100 | 2026-12-18 22:29 UTC (17:29 New York) |
+| alpaca_news | working | 1649 | 2026-12-21 21:02 UTC (16:02 New York) |
+| fed_press | working | 4 | 2026-12-21 21:00 UTC (16:00 New York) |
+| sec_8k | working | 100 | 2026-12-21 21:18 UTC (16:18 New York) |
 
-Last run: 448 items processed, 300 new events, 1 duplicate copies linked instead of re-reported, 17 follow-ups linked.
+Last run: 1753 items processed, 903 new events, 9 duplicate copies linked instead of re-reported, 19 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 13:32 UTC)
-- **HIGH** [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01 delisting notice; I]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:17 UTC)
-- **HIGH** [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-18 12:04 UTC)
-- **HIGH** [[EV-20261218-RHP-restructuring-fad052|Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Group and Updates 2026 Outlook]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-18 12:32 UTC)
-- **HIGH** [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 completed acquisition o]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-18 13:52 UTC)
-- **HIGH** [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (bankruptcy; BEARISH SCENARIO; 2026-12-18 23:02 UTC)
-- **MEDIUM** [[EV-20261217-KLAR-merger-or-acquisition-9565b1|Klarna Investor Heartland A/S Acquires 9.2 Million Shares for $128 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 13:02 UTC)
-- **MEDIUM** [[EV-20261217-NUE-results-3c1a7c|Nucor Issues Q4 Earnings Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-17 13:02 UTC)
-- **MEDIUM** [[EV-20261217-NWG-merger-or-acquisition-473b1b|NatWest Group Enters Agreement to Acquire Investec Group's UK Corporate Broking and Equities Franchise]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:01 UTC)
-- **MEDIUM** [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-17 14:31 UTC)
-- **MEDIUM** [[EV-20261217-GEHC-merger-or-acquisition-88cece|Eckert & Ziegler Acquires GE HealthCare Manufacturing Site in Braunschweig]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:32 UTC)
-- **MEDIUM** [[EV-20261217-IVZ-merger-or-acquisition-96b19e|Invesco Global Equity Income to Merge With BlackRock Income and Growth Investment]] (merger or acquisition; ALREADY REFLECTED IN PRICE; 2026-12-17 14:32 UTC)
+- **MEDIUM** [[EV-20261221-DD-merger-or-acquisition-f529e2|DuPont to Acquire Nelipak Healthcare Packaging]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 12:31 UTC)
+- **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
+- **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
+- **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-17 13:32 UTC)
-- **HIGH** [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01 delisting notice; I]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 14:17 UTC)
-- **HIGH** [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (results; ALREADY REFLECTED IN PRICE; 2026-12-18 12:04 UTC)
-- **HIGH** [[EV-20261218-RHP-restructuring-fad052|Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Group and Updates 2026 Outlook]] (restructuring; ALREADY REFLECTED IN PRICE; 2026-12-18 12:32 UTC)
-- **HIGH** [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 completed acquisition o]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-18 13:52 UTC)
-- **HIGH** [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (bankruptcy; BEARISH SCENARIO; 2026-12-18 23:02 UTC)
-- **MEDIUM** [[EV-20261217-KLAR-merger-or-acquisition-9565b1|Klarna Investor Heartland A/S Acquires 9.2 Million Shares for $128 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-17 13:02 UTC)
-- **MEDIUM** [[EV-20261217-NUE-results-3c1a7c|Nucor Issues Q4 Earnings Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-17 13:02 UTC)
+- **MEDIUM** [[EV-20261221-DD-merger-or-acquisition-f529e2|DuPont to Acquire Nelipak Healthcare Packaging]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 12:31 UTC)
+- **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
+- **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
+- **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-17 14:31 UTC)
+- nothing material in the window
 
 ## Credit
 
-- **HIGH** [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (bankruptcy; BEARISH SCENARIO; 2026-12-18 23:02 UTC)
+- nothing material in the window
 
 ## Macroeconomics
 
@@ -70,38 +58,21 @@ Last run: 448 items processed, 300 new events, 1 duplicate copies linked instead
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-17 14:31 UTC)
-- **MEDIUM** [[EV-20261218-EQT-merger-or-acquisition-ee106e|EQT Corporation Agrees to Acquire Range Resources Corporation for $13.6 Billion]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-18 19:01 UTC)
+- nothing material in the window
 
 ## Sector implications
 
-- Communication Services: IRDM, T
-- Consumer Discretionary: CTAS, DRI
-- Consumer Staples: MKC
-- Energy: EQT
-- Financials: AJG, BX, IVZ, KLAR, LAZ, MKTX, NWG
-- Health Care: GEHC, HIMS, MRK, TEVA
-- Industrials: CCL, MAS, NSC
-- Information Technology: BB, MU, NVDA, ORCL, XYZ
-- Materials: GFI, SBSW
-- Real Estate: ESS, RHP
-- unmapped (SIC 3021): NKE
-- unmapped (SIC 3312): NUE
-- unmapped (SIC 3600): GEV
-- unmapped (SIC 3751): HOG
+- Consumer Staples: MO
+- Financials: MRX
+- Health Care: BBIO
+- Materials: DD
 
 ## Trading implications
 
-- [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition;]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261218-RHP-restructuring-fad052|Ryman Hospitality Properties Concludes Strategic Review of Opry Entertainment Gr]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Ite]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261217-KLAR-merger-or-acquisition-9565b1|Klarna Investor Heartland A/S Acquires 9.2 Million Shares for $128 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261217-NUE-results-3c1a7c|Nucor Issues Q4 Earnings Outlook]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261217-NWG-merger-or-acquisition-473b1b|NatWest Group Enters Agreement to Acquire Investec Group's UK Corporate Broking ]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261221-DD-merger-or-acquisition-f529e2|DuPont to Acquire Nelipak Healthcare Packaging]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacc]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -156,4 +127,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-18]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-21]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

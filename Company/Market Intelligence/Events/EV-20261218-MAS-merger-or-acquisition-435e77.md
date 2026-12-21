@@ -39,7 +39,7 @@ Oatey Co. Acquires BrassCraft Manufacturing Company from Masco Corporation. Clas
 
 ## AFFECTED MARKETS
 
-- MASCO CORP /DE/ (MAS): CIK 62996, NYSE, sector Industrials (SIC 3430 Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures, approximate mapping)
+- [[MASCO CORP DE (MAS)|MASCO CORP /DE/ (MAS)]]: CIK 62996, NYSE, sector Industrials (SIC 3430 Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures, approximate mapping)
 - Instruments: MAS, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ Oatey Co. Acquires BrassCraft Manufacturing Company from Masco Corporation. Clas
 
 - 2026-12-19T00:41:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-19T00:41:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MASCO CORP DE (MAS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MASCO CORP DE (MAS)]] · [[00 - Trading Opportunity Agent]]

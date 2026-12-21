@@ -39,7 +39,7 @@ EQT Corporation Agrees to Acquire Range Resources Corporation for $13.6 Billion.
 
 ## AFFECTED MARKETS
 
-- EQT Corp (EQT): CIK 33213, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
+- [[EQT Corp (EQT)|EQT Corp (EQT)]]: CIK 33213, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
 - Instruments: EQT, XLE
 - Countries: —
 
@@ -126,4 +126,4 @@ EQT Corporation Agrees to Acquire Range Resources Corporation for $13.6 Billion.
 
 - 2026-12-19T00:41:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-19T00:41:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · EQT Corp (EQT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[EQT Corp (EQT)]] · [[00 - Trading Opportunity Agent]]
