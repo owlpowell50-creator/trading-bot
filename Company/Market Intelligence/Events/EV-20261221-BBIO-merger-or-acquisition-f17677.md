@@ -39,7 +39,7 @@ BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million. Classi
 
 ## AFFECTED MARKETS
 
-- BridgeBio Pharma, Inc. (BBIO): CIK 1743881, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[BridgeBio Pharma, Inc. (BBIO)|BridgeBio Pharma, Inc. (BBIO)]]: CIK 1743881, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: BBIO, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million. Classi
 
 - 2026-12-21T21:19:21+00:00: materiality pending -> MEDIUM (analysis 2026-12-21T21:19:21+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · BridgeBio Pharma, Inc. (BBIO) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BridgeBio Pharma, Inc. (BBIO)]] · [[00 - Trading Opportunity Agent]]

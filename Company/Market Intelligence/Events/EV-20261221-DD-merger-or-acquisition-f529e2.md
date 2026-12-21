@@ -39,7 +39,7 @@ DuPont to Acquire Nelipak Healthcare Packaging. Classified **INSUFFICIENT EVIDEN
 
 ## AFFECTED MARKETS
 
-- DuPont de Nemours, Inc. (DD): CIK 1666700, NYSE, sector Materials (SIC 2821 Plastic Materials, Synth Resins & Nonvulcan Elastomers, approximate mapping)
+- [[DuPont de Nemours, Inc. (DD)|DuPont de Nemours, Inc. (DD)]]: CIK 1666700, NYSE, sector Materials (SIC 2821 Plastic Materials, Synth Resins & Nonvulcan Elastomers, approximate mapping)
 - Instruments: DD, XLB
 - Countries: —
 
@@ -126,4 +126,4 @@ DuPont to Acquire Nelipak Healthcare Packaging. Classified **INSUFFICIENT EVIDEN
 
 - 2026-12-21T21:19:21+00:00: materiality pending -> MEDIUM (analysis 2026-12-21T21:19:21+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DuPont de Nemours, Inc. (DD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DuPont de Nemours, Inc. (DD)]] · [[00 - Trading Opportunity Agent]]

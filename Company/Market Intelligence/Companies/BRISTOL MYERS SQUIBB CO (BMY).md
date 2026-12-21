@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-21 [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-14 [[EV-20261214-BMY-clinical-trial-result-4b9fe7|Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary Endpoint]] (HIGH, ALREADY REFLECTED IN PRICE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

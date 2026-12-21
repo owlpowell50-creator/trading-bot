@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-21 · **Last successful refresh:** 2026-12-21 21:19 UTC (16:19 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-21 · **Last successful refresh:** 2026-12-21 22:06 UTC (17:06 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 1649 | 2026-12-21 21:02 UTC (16:02 New York) |
-| fed_press | working | 4 | 2026-12-21 21:00 UTC (16:00 New York) |
-| sec_8k | working | 100 | 2026-12-21 21:18 UTC (16:18 New York) |
+| alpaca_news | working | 15 | 2026-12-21 22:01 UTC (17:01 New York) |
+| fed_press | working | 1 | 2026-12-21 21:00 UTC (16:00 New York) |
+| sec_8k | working | 100 | 2026-12-21 22:05 UTC (17:05 New York) |
 
-Last run: 1753 items processed, 903 new events, 9 duplicate copies linked instead of re-reported, 19 follow-ups linked.
+Last run: 116 items processed, 50 new events, 1 duplicate copies linked instead of re-reported, 2 follow-ups linked.
 
 ## Most important developments
 
@@ -32,6 +32,7 @@ Last run: 1753 items processed, 903 new events, 9 duplicate copies linked instea
 - **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
 - **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
 - **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
+- **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
 
 ## Equities
 
@@ -39,6 +40,7 @@ Last run: 1753 items processed, 903 new events, 9 duplicate copies linked instea
 - **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
 - **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
 - **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
+- **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
 
 ## Fixed income
 
@@ -64,7 +66,7 @@ Last run: 1753 items processed, 903 new events, 9 duplicate copies linked instea
 
 - Consumer Staples: MO
 - Financials: MRX
-- Health Care: BBIO
+- Health Care: BBIO, BMY
 - Materials: DD
 
 ## Trading implications
@@ -73,6 +75,7 @@ Last run: 1753 items processed, 903 new events, 9 duplicate copies linked instea
 - [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacc]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb']]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 

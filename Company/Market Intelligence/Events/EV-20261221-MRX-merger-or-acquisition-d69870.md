@@ -39,7 +39,7 @@ Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura. Classifi
 
 ## AFFECTED MARKETS
 
-- Marex Group Ltd (MRX): CIK 1997464, Nasdaq, sector Financials (SIC 6200 Security & Commodity Brokers, Dealers, Exchanges & Services, approximate mapping)
+- [[Marex Group Ltd (MRX)|Marex Group Ltd (MRX)]]: CIK 1997464, Nasdaq, sector Financials (SIC 6200 Security & Commodity Brokers, Dealers, Exchanges & Services, approximate mapping)
 - Instruments: MRX, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura. Classifi
 
 - 2026-12-21T21:19:21+00:00: materiality pending -> MEDIUM (analysis 2026-12-21T21:19:21+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Marex Group Ltd (MRX) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Marex Group Ltd (MRX)]] · [[00 - Trading Opportunity Agent]]

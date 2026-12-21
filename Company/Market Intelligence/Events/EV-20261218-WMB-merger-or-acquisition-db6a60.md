@@ -39,7 +39,7 @@ Williams Announces Acquisition of Momentum Midstream and New Infrastructure Proj
 
 ## AFFECTED MARKETS
 
-- WILLIAMS COMPANIES, INC. (WMB): CIK 107263, NYSE, sector Utilities (SIC 4922 Natural Gas Transmission, approximate mapping)
+- [[WILLIAMS COMPANIES, INC. (WMB)|WILLIAMS COMPANIES, INC. (WMB)]]: CIK 107263, NYSE, sector Utilities (SIC 4922 Natural Gas Transmission, approximate mapping)
 - Instruments: WMB, XLU
 - Countries: —
 
@@ -126,4 +126,4 @@ Williams Announces Acquisition of Momentum Midstream and New Infrastructure Proj
 
 - 2026-12-21T21:19:21+00:00: materiality pending -> MEDIUM (analysis 2026-12-21T21:19:21+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · WILLIAMS COMPANIES, INC. (WMB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[WILLIAMS COMPANIES, INC. (WMB)]] · [[00 - Trading Opportunity Agent]]
