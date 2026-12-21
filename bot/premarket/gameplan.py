@@ -58,7 +58,7 @@ def long_term_setup(bot: dict, last: dict | None, day: date) -> dict:
     new_month = sig_date is not None and sig_date[:7] < (day.replace(day=1) - timedelta(days=1)).isoformat()[:7]
     if new_month:
         txt = (f"{', '.join(active)} is a month-end rotation. A new month-end signal is due (last signal {sig_date}): "
-               f"the bot's run near today's close (about 15:45 New York) computes it and trades on paper only if the risk "
+               f"the bot's run at about 10:30 New York computes it and trades on paper only if the risk "
                f"layer allows.")
     else:
         txt = (f"{', '.join(active)} is a month-end rotation; its last signal ({sig_date or 'NO DATA'}) targets {tgt_s}. "

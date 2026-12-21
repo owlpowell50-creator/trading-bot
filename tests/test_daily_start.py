@@ -29,45 +29,65 @@ class Api:
         return [o for o in self.orders if o["at"] >= after]
 
 
+def crons(name):
+    """Every start of a weekday's work, as (days before it, hour, minute) in UTC."""
+    out = []
+    for m, a, b, d in re.findall(r'cron: "(\d+) (\d+)-(\d+) \* \* (0-4|1-5)"', (D.ROOT / f".github/workflows/{name}.yml").read_text()):
+        out += [(1 if d == "0-4" else 0, h, int(m)) for h in range(int(a), int(b) + 1)]
+    return out
+
+
 class Clock(unittest.TestCase):
-    def go(self, s):
+    def go(self, s, slot="trade"):
         """The New York minute at which a start arriving at `s` goes ahead, or None."""
-        wait, why = D.plan(utc(s))
+        wait, why = D.plan(utc(s), slot)
         return None if why else (utc(s) + timedelta(seconds=wait)).astimezone(D.NY).strftime("%H:%M")
 
-    def test_winter_and_summer_both_trade_at_1545_new_york(self):
-        self.assertEqual(self.go("2026-12-22T16:00"), "15:45")
-        self.assertEqual(self.go("2027-07-13T15:00"), "15:45")
+    def test_winter_and_summer_both_trade_at_1030_new_york(self):
+        self.assertEqual(self.go("2026-12-22T11:00"), "10:30")
+        self.assertEqual(self.go("2027-07-13T10:00"), "10:30")
 
-    def test_half_day_moves_to_15_minutes_before_the_early_close(self):
-        self.assertEqual(self.go("2026-12-24T14:00"), "12:45")
-        self.assertIsNone(self.go("2026-12-24T18:00"))
+    def test_a_late_start_may_trade_but_never_in_the_last_hour(self):
+        self.assertEqual(self.go("2026-12-22T18:10"), "13:10")
+        self.assertEqual(self.go("2026-12-22T20:00"), "15:00")
+        self.assertIsNone(self.go("2026-12-22T20:01"))
+        self.assertEqual(self.go("2026-12-24T17:00"), "12:00")       # half day: the market shuts at 13:00
+        self.assertIsNone(self.go("2026-12-24T17:01"))
 
-    def test_no_run_on_a_holiday_or_a_weekend(self):
+    def test_research_comes_two_hours_before_trading_and_the_review_after_the_close(self):
+        self.assertEqual(self.go("2026-12-22T10:00", "research"), "08:30")
+        self.assertIsNone(self.go("2026-12-22T15:20", "research"))
+        self.assertEqual(self.go("2026-12-22T18:00", "review"), "16:30")
+        self.assertEqual(self.go("2026-12-24T16:00", "review"), "13:30")
+        self.assertEqual(self.go("2026-12-23T02:00", "review"), "21:00")   # late is better than no report
+
+    def test_nothing_on_a_holiday_or_a_weekend(self):
         for day in ("2026-12-25", "2027-01-01", "2026-12-26"):
-            self.assertIsNone(self.go(day + "T16:00"), day)
+            for slot in D.RECORD:
+                self.assertIsNone(self.go(day + "T14:00", slot), (day, slot))
 
-    def test_too_early_and_too_late_starts_stop(self):
-        self.assertIsNone(self.go("2026-12-22T14:00"))
-        self.assertIsNone(self.go("2026-12-22T20:51"))
-        self.assertEqual(self.go("2026-12-22T20:49"), "15:49")
+    def test_a_start_that_comes_far_too_early_leaves_it_to_a_later_one(self):
+        self.assertIsNone(self.go("2026-12-22T09:00"))
 
     def test_the_wait_fits_in_a_github_job(self):
-        limit = int(re.search(r"  wait:.*?timeout-minutes: (\d+)", WF, re.S).group(1))
-        self.assertLess(D.MAX_WAIT + 5, limit)
-        self.assertLessEqual(limit, 360)
+        for name in ("daily", "day_research", "day_report"):
+            wf = (D.ROOT / f".github/workflows/{name}.yml").read_text()
+            limit = int(re.search(r"  wait:.*?timeout-minutes: (\d+)", wf, re.S).group(1))
+            self.assertLess(D.MAX_WAIT + 5, limit)
+            self.assertLessEqual(limit, 360)
 
-    def test_any_single_delay_seen_in_december_still_leaves_two_starts_in_time(self):
-        minute, a, b = map(int, re.search(r'cron: "(\d+) (\d+)-(\d+) \* \* 1-5"', WF).groups())
-        for day in ("2026-12-22", "2026-12-24", "2027-07-13"):
-            for late in range(0, 14 * 60 + 1, 10):
-                ok = sum(1 for h in range(a, b + 1)
-                         if not D.plan(utc(f"{day}T{h:02d}:{minute:02d}") + timedelta(minutes=late))[1])
-                self.assertGreaterEqual(ok, 2, f"{day}, {late} minutes late")
+    def test_any_one_delay_seen_in_december_still_leaves_two_starts_in_time(self):
+        for name, slot in (("daily", "trade"), ("day_research", "research"), ("day_report", "review")):
+            for day in ("2026-12-22", "2026-12-24", "2027-07-13"):
+                for late in range(0, 14 * 60 + 1, 10):
+                    ok = sum(1 for back, h, m in crons(name)
+                             if not D.plan(utc(f"{day}T{h:02d}:{m:02d}") - timedelta(days=back) + timedelta(minutes=late), slot)[1]
+                             and (utc(f"{day}T{h:02d}:{m:02d}") - timedelta(days=back) + timedelta(minutes=late)).astimezone(D.NY).date().isoformat() == day)
+                    self.assertGreaterEqual(ok, 2, f"{name} {day}, {late} minutes late")
 
 
 class OnlyOnce(unittest.TestCase):
-    NOW = utc("2026-12-22T20:46")
+    NOW = utc("2026-12-22T15:31")
 
     def setUp(self):
         self.t = tempfile.TemporaryDirectory()
@@ -111,6 +131,14 @@ class OnlyOnce(unittest.TestCase):
             D.gate(self.NOW, False, Api(error="GET /v2/orders: HTTP 500 x"), self.root)
         self.assertIsNone(D.gate(self.NOW, False, Api(error="GET /v2/orders: HTTP 401 x"), self.root))
 
+    def test_research_and_report_run_once_a_day_and_never_ask_the_broker(self):
+        api = Api()
+        for slot, now in (("research", utc("2026-12-22T13:31")), ("review", utc("2026-12-22T21:31"))):
+            self.assertIsNone(D.gate(now, False, api, self.root, slot))
+            (self.root / D.RECORD[slot]).write_text(json.dumps({"date": "2026-12-22"}))
+            self.assertIn("already happened", D.gate(now, False, api, self.root, slot))
+        self.assertEqual(api.asked, [])
+
     def test_the_client_can_only_read(self):
         from bot.reality import brokers as BR
         seen = []
@@ -124,7 +152,7 @@ class Workflow(unittest.TestCase):
         run = WF[WF.index("\n  run:"):]
         self.assertRegex(run, r"checkout@v5\n\s+with:\n\s+ref: main")
         self.assertRegex(run, r"group: trading-bot\s")
-        self.assertLess(run.index("daily_start.py gate"), run.index("python run.py daily"))
+        self.assertLess(run.index("daily_start.py gate trade"), run.index("python run.py daily"))
         for name in ("Self-tests", "Daily run", "Save notes"):
             self.assertRegex(run, rf"- name: {name}[^\n]*\n(?:\s+(?:id|#)[^\n]*\n)*\s+if: steps\.gate\.outputs\.skip != '1'")
 

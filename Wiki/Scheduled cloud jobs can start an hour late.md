@@ -70,9 +70,13 @@ Three missed days in a row, every one green in the Actions list. Source: `gh api
 
 Four missed weekdays in a row (15-18 Dec), all green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50341828710, 50388977645, 50177323117 and 50208585177, read 18 Dec 2026 21:44 UTC.
 
-**Changed on 21 Dec 2026, the daily run** (`.github/workflows/daily.yml`, `tools/daily_start.py`; the owner's yes to an earlier start). One start every hour from 02:23 to 19:23 UTC. The first to arrive within 5 hours 40 minutes of the trading time waits for it (15 minutes before the close: 15:45 New York, 12:45 on a half day); the others stop. With one fixed delay anywhere from 0 to 14 hours, at least two starts arrive in time.
+**Changed on 21 Dec 2026** (`tools/daily_start.py`; the owner's working day for the bots, in Chicago time). Three workflows have a start every hour. The first to arrive within 5 hours 40 minutes of its time waits for it; the others stop.
+- **7:30 AM research** (`day_research.yml`): starts the news, pre-market and opportunity jobs. Not after 9:15 AM.
+- **9:30 AM trading** (`daily.yml`): a late start may still trade until 2 PM, never in the last hour.
+- **3:30 PM review and report** (`day_report.yml`): late is better than never, until 10:50 PM.
 - **Only one trades:** one trading job at a time, on the newest `main` (a queued run otherwise reads the commit from when it was queued), and none once an order has gone to the account that day, even if the first run's record was lost.
-- **Not solved:** if GitHub starts nothing at all before the trading time, as on 15 Dec, the day is still missed. A start from outside GitHub's scheduler (the *Run workflow* button) begins within seconds.
+- **Holidays and half days** come from the exchange calendar in `state/reality/calendar.json`.
+- **Not solved:** if GitHub starts nothing at all in time, as on 15 Dec, the day is still missed. A start from outside GitHub's scheduler (the *Run workflow* button) begins within seconds. The day trader and the theme baskets keep their old schedules.
 
 ## Why it matters
 

@@ -1,0 +1,57 @@
+# The bots' morning research at 7:30 AM Chicago, two hours before trading (owner's request, 21 Dec 2026). It only starts
+# the research jobs that exist (news, pre-market briefing, opportunity scans) on time: their own schedules arrive hours
+# late. Research only: none of them can place an order. Start times and the once-a-day guard: tools/daily_start.py.
+name: Morning research
+on:
+  schedule:
+    - cron: "41 18-23 * * 0-4"   # the evening before, because starts come up to 14 hours late
+    - cron: "41 0-13 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write              # to start the three research workflows
+jobs:
+  wait:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: day-research-wait       # one start waits; the rest queue or drop out
+      cancel-in-progress: false
+    outputs:
+      skip: ${{ steps.clock.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the time
+        id: clock
+        run: python3 tools/daily_start.py wait research
+  run:
+    needs: wait
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: day-research
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Still in time, not done yet today
+        id: gate
+        run: python tools/daily_start.py gate research
+      - name: Start the research jobs
+        if: steps.gate.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run news.yml --ref main -f command=run
+          gh workflow run premarket.yml --ref main -f alert=no
+          gh workflow run opportunity.yml --ref main -f args="scan --universe index:sp500 --horizon swing"
+          python -c "import json,datetime as d; from zoneinfo import ZoneInfo as Z; n=d.datetime.now(Z('America/New_York')); json.dump({'date': n.date().isoformat(), 'started': n.isoformat(timespec='seconds'), 'jobs': ['news', 'premarket', 'opportunity']}, open('state/day_research.json','w'), indent=1)"
+      - name: Save the mark that today's research was started
+        if: steps.gate.outputs.skip != '1'
+        run: bash tools/save.sh "Morning research started $(TZ=America/New_York date +%F)" state/day_research.json

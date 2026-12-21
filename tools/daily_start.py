@@ -1,10 +1,15 @@
-"""When may the long-term bot's daily run go ahead? Used by .github/workflows/daily.yml.
+"""When may each part of the bots' day go ahead? Used by daily.yml, day_research.yml and day_report.yml.
 
-GitHub starts scheduled jobs hours late (Wiki: Scheduled cloud jobs can start an hour late), so the workflow has many
-start times and this file turns whichever of them arrives in time into one run at the usual moment:
+The owner's day (21 Dec 2026), in New York time (Chicago is an hour earlier):
+    research  08:30         two hours before trading, for ideas
+    trade     10:30         an hour after the open; never in the last hour, so a late start may still trade until 15:00
+    review    close + 30    16:30: go over the day's trades, record lessons, write the owner's report
+GitHub starts scheduled jobs hours late (Wiki: Scheduled cloud jobs can start an hour late), so each workflow has many
+start times and this file turns whichever of them arrives in time into one run:
 
-    python tools/daily_start.py wait    sleep until 15 minutes before the close (15:45 New York; 12:45 on a half day)
-    python tools/daily_start.py gate    just before the bot runs: still in time, not run yet today, no order sent today
+    python tools/daily_start.py wait SLOT    sleep until the slot's time
+    python tools/daily_start.py gate SLOT    just before the work: still in time, not done yet today, and for `trade`
+                                             no order sent today
 
 Both write skip=1 to GITHUB_OUTPUT when this start has nothing to do. Neither can place an order: the broker is read
 through bot/reality/brokers.py, which only sends GET requests.
@@ -24,9 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 NY = ZoneInfo("America/New_York")
-BEFORE_CLOSE = 15          # minutes: the owner's rule of 9 Dec 2026, trade near the close
-GRACE = 5                  # minutes after that a start may still go ahead
-GATE_GRACE = 8             # the same for the last check, a little longer: that job may have queued behind another
+GATE_GRACE = 8             # minutes past the latest time for the last check: that job may have queued behind another
+RECORD = {"trade": "state/last_run.json", "research": "state/day_research.json", "review": "state/day_report.json"}
 MAX_WAIT = 340             # minutes: a GitHub job is stopped after 6 hours, so an earlier start leaves it to a later one
 
 
@@ -46,24 +50,36 @@ def close_time(day: str, root: Path = None):
     return d.replace(hour=16) if d.weekday() < 5 else None
 
 
-def plan(now: datetime, root: Path = None, grace: int = GRACE) -> tuple:
+def slot_times(slot: str, close: datetime) -> tuple:
+    """(when the slot starts, the latest moment it may still start) on the day that ends at `close`."""
+    at = lambda h, m: close.replace(hour=h, minute=m)  # noqa: E731
+    if slot == "research":
+        return at(8, 30), at(10, 15)
+    if slot == "trade":
+        return at(10, 30), close - timedelta(minutes=60)
+    if slot == "review":
+        return close + timedelta(minutes=30), at(23, 50)
+    raise ValueError(slot)
+
+
+def plan(now: datetime, slot: str = "trade", root: Path = None, grace: int = 0) -> tuple:
     """(seconds to wait, None) or (0, why this start is skipped)."""
     ny = now.astimezone(NY)
     close = close_time(ny.date().isoformat(), root)
     if close is None:
         return 0, f"{ny:%a %d %b}: the market is shut today"
-    go = close - timedelta(minutes=BEFORE_CLOSE)
-    if ny > go + timedelta(minutes=grace):
-        return 0, f"New York time {ny:%H:%M}: too late for today's {go:%H:%M} run"
+    go, latest = slot_times(slot, close)
+    if ny > latest + timedelta(minutes=grace):
+        return 0, f"New York time {ny:%H:%M}: too late for today's {slot} ({go:%H:%M}, at the latest {latest:%H:%M})"
     wait = max(0, int((go - ny).total_seconds()))
     if wait > MAX_WAIT * 60:
-        return 0, f"New York time {ny:%H:%M}: too early for today's {go:%H:%M} run, a later start takes it"
+        return 0, f"New York time {ny:%H:%M}: too early for today's {slot} at {go:%H:%M}, a later start takes it"
     return wait, None
 
 
-def already_ran(day: str, root: Path = None) -> bool:
+def already_ran(day: str, root: Path = None, slot: str = "trade") -> bool:
     try:
-        return json.loads(((root or ROOT) / "state/last_run.json").read_text()).get("date") == day
+        return json.loads(((root or ROOT) / RECORD[slot]).read_text()).get("date") == day
     except Exception:  # noqa: BLE001
         return False
 
@@ -74,17 +90,19 @@ def orders_today(now: datetime, api) -> int:
     return len(api.get(BR.PAPER, "/v2/orders", {"status": "all", "limit": 50, "after": start.isoformat()}) or [])
 
 
-def gate(now: datetime, manual: bool, api=None, root: Path = None):
+def gate(now: datetime, manual: bool, api=None, root: Path = None, slot: str = "trade"):
     """Why the bot must not run now, or None. A manual start skips the clock and the record (as before), never the
     broker check: once an order went out today, nothing starts the bot again today, even if that run's record was lost.
     Any problem reading the orders stops the run, except refused or missing keys: those cannot trade, and the bot's own
     run turns them into a plain alert."""
     if not manual:
-        _, why = plan(now, root, GATE_GRACE)
+        _, why = plan(now, slot, root, GATE_GRACE)
         if why:
             return why
-        if already_ran(now.astimezone(NY).date().isoformat(), root):
-            return "today's run already happened"
+        if already_ran(now.astimezone(NY).date().isoformat(), root, slot):
+            return f"today's {slot} already happened"
+    if slot != "trade":
+        return None
     try:
         if api is None:
             from bot.reality import brokers as BR
@@ -102,14 +120,15 @@ def main(argv, env=None, now=None, sleep=time.sleep) -> int:
     manual = env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
     now = now or datetime.now(NY)
     why = None
-    if argv == ["wait"]:
+    slot = argv[1] if len(argv) == 2 else None
+    if slot in RECORD and argv[0] == "wait":
         if not manual:
-            secs, why = plan(now)
+            secs, why = plan(now, slot)
             if not why:
                 print(f"New York time {now.astimezone(NY):%H:%M}: waiting {secs // 60} min.", flush=True)
                 sleep(secs)
-    elif argv == ["gate"]:
-        why = gate(now, manual)
+    elif slot in RECORD and argv[0] == "gate":
+        why = gate(now, manual, slot=slot)
     else:
         print(__doc__)
         return 2

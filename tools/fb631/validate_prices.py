@@ -34,7 +34,8 @@ def main(out=ROOT / "data" / "fb631" / "pricecheck_validation.json"):
     # PDBC: Yahoo's ADJUSTED series on 3 Dec 2026; Alpaca's adjusted return that day from the FB46 cross-check (gap 24.87%);
     # the distribution from bot/reality's security master (Alpaca corporate actions, rate 4.48708, ex 2026-12-03)
     px = [r for r in _rows(ROOT / "data" / "risk42_extra.csv", "PDBC") if r["date"] >= "2026-10-01"]
-    ycl = [{"date": r["date"], "open": r["close"], "high": r["close"], "low": r["close"], "close": r["adjclose"], "volume": 1.0} for r in px]
+    ycl = [{"date": r["date"], "open": r["close"], "high": r["close"], "low": r["close"], "close": r["close"], "volume": 1.0} for r in px]
+    # `close`, because the file's adjusted price carries the payout since 21 Dec 2026; Yahoo's adjusted price did not
     cc = [x for x in json.loads((ROOT / "state" / "fb46" / "crosscheck.json").read_text())["results"] if x["symbol"] == "PDBC"][0]
     a = next(r for r in ycl if r["date"] == "2026-12-02")
     b = next(r for r in ycl if r["date"] == "2026-12-03")

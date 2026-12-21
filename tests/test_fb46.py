@@ -120,7 +120,28 @@ class KillSwitch(unittest.TestCase):
 
 class Data(unittest.TestCase):
     def test_pdbc_distribution_miss_is_found(self):
-        self.assertTrue(any(d["fund"] == "PDBC" and d["date"] == "2026-12-03" for d in Q.proxy_divergence()))
+        # the price file has carried the payout since 21 Dec 2026 (tools/risk42/payouts.py); the check itself is tested on
+        # the prices as they were, and on a real fall of the same size that no payout explains
+        import shutil
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from tools.risk42 import payouts as P
+        flagged = lambda: any(d["fund"] == "PDBC" and d["date"] == "2026-12-03" for d in Q.proxy_divergence())  # noqa: E731
+        self.assertFalse(flagged())
+        with tempfile.TemporaryDirectory() as t:
+            shutil.copytree(Q.ROOT / "data", Path(t) / "data", ignore=lambda d, fs: [f for f in fs if f not in Q.FILES])
+            f = Path(t) / "data" / "risk42_extra.csv"
+            lines = [x.split(",") for x in f.read_text().split()]
+            f.write_text("\n".join(",".join([s, d, c, "adjclose" if s == "symbol" else c]) for s, d, c, _ in lines) + "\n")
+            with mock.patch.object(Q, "ROOT", Path(t)):
+                self.assertTrue(flagged(), "an adjusted price without the payout is found")
+                P.correct_file(f, {})
+                self.assertTrue(flagged(), "a real fall with no recorded payout stays refused")
+                P.correct_file(f, {"PDBC": {"2026-12-03": 1.50}})
+                self.assertTrue(flagged(), "a payout too small to explain the fall changes nothing")
+                P.correct_file(f, {"PDBC": {"2026-12-03": 4.48708}})
+                self.assertFalse(flagged())
 
     def test_files_have_no_duplicates_or_disorder(self):
         r = Q.run(date(2026, 12, 5))

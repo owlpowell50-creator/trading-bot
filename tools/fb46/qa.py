@@ -36,7 +36,8 @@ def _norm_put() -> float:
 def q_pdbc():
     ref = "no"                                                      # DBC fell 0.4% that day; a distribution, not a crash
     def base():
-        p = _px("PDBC", "risk42_extra.csv")
+        with (ROOT / "data" / "risk42_extra.csv").open() as fh:     # as traded: the adjusted price now carries the payout
+            p = {r["date"]: float(r["close"]) for r in csv.DictReader(fh) if r["symbol"] == "PDBC"}
         r = p["2026-12-03"] / p["2026-12-02"] - 1                  # pre-FB46: the price file taken at face value
         return "yes" if r < -0.2 else "no"
     def new():

@@ -2,6 +2,7 @@
 
 Runs on GitHub (the cloud workspace cannot reach Yahoo): .github/workflows/risk42_data.yml.
 Writes data/risk42_extra.csv: symbol,date,close,adjclose. A symbol that fails is reported, never invented.
+A recorded payout Yahoo has not put into the adjusted price yet is put in (tools/risk42/payouts.py).
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from bot.data import _fetch_yahoo  # noqa: E402
+from tools.risk42 import payouts  # noqa: E402
 
 SYMBOLS = {"PDBC": "Invesco Optimum Yield Diversified Commodity (proxy DBC)", "SGOV": "iShares 0-3 Month Treasury Bond (proxy BIL)"}
 OUT = Path(__file__).resolve().parents[2] / "data" / "risk42_extra.csv"
@@ -32,6 +34,8 @@ def main() -> int:
         w = csv.writer(f)
         w.writerow(["symbol", "date", "close", "adjclose"])
         w.writerows(rows)
+    for x in payouts.correct_file(OUT):
+        print(x)
     for x in failed:
         print("FAILED", x)
     return 1 if failed else 0

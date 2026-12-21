@@ -1,14 +1,16 @@
 # Runs the trading bot on GitHub's servers every weekday, even when your Mac is off. (Alpaca paper since 2026-11-12, keys added)
-# Trades near the close (owner's instruction, 9 Dec 2026): 15 minutes before it, 15:45 New York on a normal day and 12:45
-# on a half day, when spreads are tight and prices are close to the closing prices the backtests use.
-# GitHub starts scheduled jobs 1 to 14 hours late (Dec 2026), so there is a start every hour (owner's yes, 21 Dec 2026).
-# The first to arrive within 5h40 of the trading time waits for it; earlier, later and surplus ones stop by themselves.
+# Trades at 10:30 New York, 9:30 Chicago (owner's instruction, 21 Dec 2026; before that 15 minutes before the close). The
+# rule ranks funds once a month on month-end closes, so the hour is not part of it: over the 107 monthly rebalances with
+# full prices since 2017, trading at 10:30 instead of 15:45 changed a rebalance by +0.03% on average, within chance.
+# GitHub starts scheduled jobs 1 to 14 hours late (Dec 2026), so there is a start every hour. The first to arrive within
+# 5h40 of 10:30 waits for it; one that arrives later may still trade until an hour before the close; the rest stop.
 # tools/daily_start.py decides, in New York time, so daylight saving needs nothing. Only one run can trade: one at a time
 # (concurrency), on the newest state, and never once an order has gone to the account today.
 name: Trading bot daily run
 on:
   schedule:
-    - cron: "23 2-19 * * 1-5"    # 02:23 to 19:23 UTC
+    - cron: "23 20-23 * * 0-4"   # the evening before, because starts come up to 14 hours late
+    - cron: "23 0-19 * * 1-5"
   workflow_dispatch: {}        # "Run workflow" button for a manual run
   # No push trigger: a run on push records today's date, and then today's scheduled run skips itself.
   # No catch-up input either: a run before the open values the account at pre-market prices (on 3 Dec 2026 that was
@@ -28,9 +30,9 @@ jobs:
       skip: ${{ steps.clock.outputs.skip }}
     steps:
       - uses: actions/checkout@v5
-      - name: Wait for the trading time (15 minutes before the close)
+      - name: Wait for the trading time
         id: clock
-        run: python3 tools/daily_start.py wait
+        run: python3 tools/daily_start.py wait trade
   run:
     needs: wait
     if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
@@ -51,7 +53,7 @@ jobs:
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-        run: python tools/daily_start.py gate
+        run: python tools/daily_start.py gate trade
       - name: Self-tests
         if: steps.gate.outputs.skip != '1'
         run: python run.py test
