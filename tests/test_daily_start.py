@@ -147,6 +147,18 @@ class OnlyOnce(unittest.TestCase):
         self.assertEqual([m for m, _ in seen], ["GET"])
 
 
+class Starter(unittest.TestCase):
+    def slept(self, **env):
+        out = []
+        D.main(["wait", "trade"], env, utc("2026-12-22T15:20"), out.append)
+        return out
+
+    def test_an_outside_starter_waits_like_a_scheduled_start_and_the_button_does_not(self):
+        self.assertEqual(self.slept(GITHUB_EVENT_NAME="workflow_dispatch", TIMED="yes"), [600])
+        self.assertEqual(self.slept(GITHUB_EVENT_NAME="schedule", TIMED="no"), [600])
+        self.assertEqual(self.slept(GITHUB_EVENT_NAME="workflow_dispatch", TIMED="no"), [])
+
+
 class Workflow(unittest.TestCase):
     def test_the_trading_job_reads_the_newest_state_and_runs_alone(self):
         run = WF[WF.index("\n  run:"):]

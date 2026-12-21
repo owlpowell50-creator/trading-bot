@@ -6,13 +6,20 @@ name: Daily report
 on:
   schedule:
     - cron: "53 6-21 * * 1-5"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      timed:
+        description: "yes = behave like a scheduled start: wait for the time, once a day (for a starter outside GitHub)"
+        required: false
+        default: "no"
+env:
+  TIMED: ${{ github.event.inputs.timed || 'no' }}
 permissions:
   contents: write
   actions: read               # to name jobs that failed today
 jobs:
   wait:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
@@ -27,7 +34,7 @@ jobs:
         run: python3 tools/daily_start.py wait review
   run:
     needs: wait
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.timed != 'yes') || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:

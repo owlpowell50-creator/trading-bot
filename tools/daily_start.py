@@ -117,7 +117,8 @@ def gate(now: datetime, manual: bool, api=None, root: Path = None, slot: str = "
 
 def main(argv, env=None, now=None, sleep=time.sleep) -> int:
     env = os.environ if env is None else env
-    manual = env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    # the Run workflow button starts at once; a starter outside GitHub sets timed=yes and gets the scheduled behaviour
+    manual = env.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and env.get("TIMED") != "yes"
     now = now or datetime.now(NY)
     why = None
     slot = argv[1] if len(argv) == 2 else None

@@ -11,16 +11,23 @@ on:
   schedule:
     - cron: "23 20-23 * * 0-4"   # the evening before, because starts come up to 14 hours late
     - cron: "23 0-19 * * 1-5"
-  workflow_dispatch: {}        # "Run workflow" button for a manual run
+  workflow_dispatch:           # "Run workflow" button for a manual run
+    inputs:
+      timed:
+        description: "yes = behave like a scheduled start: wait for the time, once a day (for a starter outside GitHub)"
+        required: false
+        default: "no"
   # No push trigger: a run on push records today's date, and then today's scheduled run skips itself.
   # No catch-up input either: a run before the open values the account at pre-market prices (on 3 Dec 2026 that was
   # PDBC's ex-distribution price), so it cannot record the previous day's close. A missed day stays missed.
+env:
+  TIMED: ${{ github.event.inputs.timed || 'no' }}
 permissions:
   contents: write              # lets the run save the updated notes back to the repo
   issues: write                # trade / problem alerts arrive as Issues -> email + GitHub app push
 jobs:
   wait:                        # its own job, so a manual run never queues behind a start that is still waiting
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
@@ -35,7 +42,7 @@ jobs:
         run: python3 tools/daily_start.py wait trade
   run:
     needs: wait
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.timed != 'yes') || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     concurrency:
