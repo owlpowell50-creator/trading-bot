@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-21",
+ "generated": "2026-12-21T22:06:22Z",
+ "text": "The bots made no paper trades today.\n\n**Researched**\n- Market briefing at 3:09 PM, after the open: the market was volatile, with 38% of the funds and stocks it follows above their 50-day average.\n\n**Traded, and why**\n- Nothing traded.\n\n**Result today**\n- S&P 500 (SPY): +0.58%.\n- The long-term bot: +0.00%, now $91,621.\n- The day trader: +0.00%, now $98,281.\n- The theme baskets: +3.34%, now $108,185.\n\n**Learned**\n- The long-term account finished 0.6% behind the S&P 500: it holds other things than US stocks, so one day says little.\n\n**Needs you**\n- The long-term bot did not run today.\n- Jobs that failed today: .github/workflows/key_check.yml, .github/workflows/rehearsal.yml.",
+ "trades": 0,
+ "spy": 0.005829701227812123,
+ "accounts": {
+  "long-term": {
+   "equity": 91620.7,
+   "change": 9.778414986616468e-07,
+   "trades": 0
+  },
+  "day-trader": {
+   "equity": 98281.36,
+   "change": 0.0,
+   "trades": 0
+  },
+  "themes": {
+   "equity": 108185.39,
+   "change": 0.0334042175609226,
+   "trades": 0
+  }
+ },
+ "needs_owner": [
+  "The long-term bot did not run today",
+  "Jobs that failed today: .github/workflows/key_check.yml, .github/workflows/rehearsal.yml"
+ ]
+}
