@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-21",
  "synthetic": false,
- "sessions": 2752,
+ "sessions": 2757,
  "from": "2016-01-04",
- "to": "2026-12-11",
+ "to": "2026-12-18",
  "symbols": [
   "SPY",
   "QQQ",
@@ -44,77 +44,80 @@
  "families": {
   "ORB": {
    "genotypes": 48,
-   "best_mean_bp_per_symbol_day": -1.146,
-   "median_mean_bp_per_symbol_day": -2.053
+   "best_mean_bp_per_symbol_day": -1.121,
+   "median_mean_bp_per_symbol_day": -2.048
   },
   "ORB_PAIR": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": 1.691,
-   "median_mean_bp_per_symbol_day": 0.721
+   "best_mean_bp_per_symbol_day": 1.768,
+   "median_mean_bp_per_symbol_day": 0.795
   },
   "SKILL_CORE": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": -0.726,
-   "median_mean_bp_per_symbol_day": -1.118
+   "best_mean_bp_per_symbol_day": -0.703,
+   "median_mean_bp_per_symbol_day": -1.102
   },
   "VWAP_REVERT": {
    "genotypes": 8,
-   "best_mean_bp_per_symbol_day": 0.101,
-   "median_mean_bp_per_symbol_day": -1.241
+   "best_mean_bp_per_symbol_day": 0.092,
+   "median_mean_bp_per_symbol_day": -1.256
   },
   "VWAP_TREND": {
    "genotypes": 8,
-   "best_mean_bp_per_symbol_day": -0.627,
-   "median_mean_bp_per_symbol_day": -1.72
+   "best_mean_bp_per_symbol_day": -0.597,
+   "median_mean_bp_per_symbol_day": -1.713
   },
   "RSI": {
    "genotypes": 27,
-   "best_mean_bp_per_symbol_day": 0.151,
-   "median_mean_bp_per_symbol_day": -4.888
+   "best_mean_bp_per_symbol_day": 0.148,
+   "median_mean_bp_per_symbol_day": -4.93
   },
   "STOCHASTIC": {
    "genotypes": 18,
-   "best_mean_bp_per_symbol_day": -7.971,
-   "median_mean_bp_per_symbol_day": -10.751
+   "best_mean_bp_per_symbol_day": -8.013,
+   "median_mean_bp_per_symbol_day": -10.743
   },
   "MACD": {
    "genotypes": 9,
-   "best_mean_bp_per_symbol_day": -2.009,
-   "median_mean_bp_per_symbol_day": -11.889
+   "best_mean_bp_per_symbol_day": -2.018,
+   "median_mean_bp_per_symbol_day": -11.883
   },
   "GAP": {
    "genotypes": 6,
-   "best_mean_bp_per_symbol_day": 0.121,
-   "median_mean_bp_per_symbol_day": -0.295
+   "best_mean_bp_per_symbol_day": 0.145,
+   "median_mean_bp_per_symbol_day": -0.298
   },
   "INTRADAY_MOMENTUM": {
    "genotypes": 4,
-   "best_mean_bp_per_symbol_day": -3.539,
-   "median_mean_bp_per_symbol_day": -3.646
+   "best_mean_bp_per_symbol_day": -3.541,
+   "median_mean_bp_per_symbol_day": -3.649
   },
   "RANDOM": {
    "genotypes": 20,
-   "best_mean_bp_per_symbol_day": -3.303,
-   "median_mean_bp_per_symbol_day": -3.572
+   "best_mean_bp_per_symbol_day": -3.438,
+   "median_mean_bp_per_symbol_day": -3.663
   }
  },
  "live_orb_pair": {
-  "days_traded": 0,
-  "mean_bp_per_day": 0.0,
-  "mean_bp_per_trade_day": null,
-  "sharpe": null,
+  "days_traded": 1312,
+  "mean_bp_per_day": 2.709,
+  "mean_bp_per_trade_day": 5.693,
+  "sharpe": 0.804,
   "check": {
-   "error": "Alpaca GET /v2/stocks/bars?symbols=SPY%2CQQQ&timeframe=5Min&feed=sip&adjustment=raw&start=2026-12-05T12%3A00%3A00Z&end=2026-12-14T02%3A00%3A00Z&limit=10000&sort=asc: HTTP 403 {\"message\":\"subscription does not permit querying recent SIP data\"}\n"
+   "trades": 2382,
+   "avg_r": 0.08679899386704192,
+   "first_half_avg_r": 0.002036506098263798,
+   "second_half_avg_r": 0.153049405025137
   },
   "research_says": {
    "all": {
-    "n": 2371,
-    "avg": 0.08358255464638568,
-    "win": 0.48123154787009703,
-    "pf": 1.177546017568123,
-    "total": 198.17423706658036,
+    "n": 2382,
+    "avg": 0.08679899386704192,
+    "win": 0.4819479429051218,
+    "pf": 1.1848051542864628,
+    "total": 206.75520339129378,
     "maxdd": -33.57469169665225,
-    "t": 3.4352440680677363
+    "t": 3.5734100757383693
    },
    "first": {
     "n": 1045,
@@ -126,24 +129,24 @@
     "t": 0.05715747223422212
    },
    "second": {
-    "n": 1326,
-    "avg": 0.14784772865301268,
-    "win": 0.5067873303167421,
-    "pf": 1.3277953071554314,
-    "total": 196.04608819389466,
+    "n": 1337,
+    "avg": 0.153049405025137,
+    "win": 0.5078534031413613,
+    "pf": 1.3406683487853217,
+    "total": 204.62705451860802,
     "maxdd": -14.994532558775607,
-    "t": 4.463391553651732
+    "t": 4.636237128766565
    }
   }
  },
  "live_skill_core": {
-  "days_traded": 2744,
-  "mean_bp_per_day": -7.168,
-  "mean_bp_per_trade_day": -7.189,
+  "days_traded": 2749,
+  "mean_bp_per_day": -7.165,
+  "mean_bp_per_trade_day": -7.186,
   "sharpe": -0.97,
-  "trades": 8131,
+  "trades": 8145,
   "avg_r": -0.0559
  },
- "npz_mb": 43.8,
- "seconds": 140
+ "npz_mb": 43.9,
+ "seconds": 117
 }

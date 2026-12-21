@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-06
+updated: 2026-12-21
 tags:
   - type/research
   - department/trading
@@ -16,9 +16,9 @@ tags:
 
 # 17 - Day Trader Research
 
-The live day trader's exact rules replayed on every session since 2016 for SPY and QQQ (5,494 symbol-days of real 5-minute prices), measured in R (1R = the planned risk on a trade, so +0.10 means each trade earns a tenth of what it risks, on average). Costs of 2 bp per round trip are included.
+The live day trader's exact rules replayed on every session since 2016 for SPY and QQQ (5,514 symbol-days of real 5-minute prices), measured in R (1R = the planned risk on a trade, so +0.10 means each trade earns a tenth of what it risks, on average). Costs of 2 bp per round trip are included.
 
-**Live rules:** 5,364 trades, 48% winners, average **-0.022R**, profit factor 0.96. Exits: 2,287 stops, 1,846 targets, 1,231 at the 15:55 close.
+**Live rules:** 5,384 trades, 48% winners, average **-0.021R**, profit factor 0.96. Exits: 2,295 stops, 1,854 targets, 1,235 at the 15:55 close.
 
 A change only counts if it improves **both** halves of the history (2016-2020 and 2021-now). Anything that helps in one half only is probably luck.
 
@@ -26,31 +26,31 @@ A change only counts if it improves **both** halves of the history (2016-2020 an
 
 | Version | Trades | Win | Avg R | PF | Avg R 2016-20 | Avg R 2021-now | Worst run (R) |
 |---|---|---|---|---|---|---|---|
-| 1.5x range (live) | 5364 | 48% | -0.022 | 0.96 | -0.074 | +0.020 | -191.4 |
-| 1.0x range | 5364 | 54% | -0.049 | 0.89 | -0.087 | -0.018 | -265.1 |
-| 2.0x range | 5364 | 44% | -0.008 | 0.98 | -0.065 | +0.037 | -170.8 |
-| 3.0x range | 5364 | 42% | +0.006 | 1.01 | -0.048 | +0.051 | -127.8 |
-| no target, hold to 15:55 | 5364 | 41% | +0.006 | 1.01 | -0.048 | +0.049 | -152.6 |
+| 1.5x range (live) | 5384 | 48% | -0.021 | 0.96 | -0.074 | +0.021 | -191.4 |
+| 1.0x range | 5384 | 54% | -0.049 | 0.89 | -0.087 | -0.018 | -266.4 |
+| 2.0x range | 5384 | 44% | -0.007 | 0.99 | -0.065 | +0.039 | -170.8 |
+| 3.0x range | 5384 | 42% | +0.007 | 1.01 | -0.048 | +0.052 | -127.8 |
+| no target, hold to 15:55 | 5384 | 41% | +0.007 | 1.01 | -0.048 | +0.051 | -152.6 |
 
 ## Filters (on the live 1.5x target)
 
 | Filter | Trades | Win | Avg R | PF | Avg R 2016-20 | Avg R 2021-now | Worst run (R) |
 |---|---|---|---|---|---|---|---|
-| Trend: trade only with the 20-day average | 2898 | 50% | +0.024 | 1.05 | -0.038 | +0.074 | -67.7 |
-| Trend: trade only with the 50-day average | 2889 | 49% | +0.004 | 1.01 | -0.043 | +0.043 | -78.3 |
-| Skip wide ranges (range > 60% of daily ATR) | 5081 | 47% | -0.022 | 0.95 | -0.073 | +0.018 | -175.9 |
-| Skip narrow ranges (range < 20% of daily ATR) | 4437 | 48% | -0.015 | 0.97 | -0.060 | +0.022 | -144.1 |
-| Breakout before 10:30 only | 4787 | 48% | -0.015 | 0.97 | -0.063 | +0.022 | -142.6 |
-| Breakout after 10:30 only | 577 | 45% | -0.079 | 0.82 | -0.151 | +0.003 | -63.8 |
-| Trade with the gap (gap and breakout same way) | 2671 | 48% | -0.004 | 0.99 | -0.047 | +0.030 | -66.2 |
-| Skip big gaps (over 1%) | 4719 | 47% | -0.030 | 0.94 | -0.082 | +0.014 | -195.9 |
+| Trend: trade only with the 20-day average | 2911 | 50% | +0.026 | 1.06 | -0.038 | +0.077 | -67.7 |
+| Trend: trade only with the 50-day average | 2899 | 49% | +0.004 | 1.01 | -0.043 | +0.044 | -78.3 |
+| Skip wide ranges (range > 60% of daily ATR) | 5098 | 47% | -0.022 | 0.95 | -0.073 | +0.018 | -175.9 |
+| Skip narrow ranges (range < 20% of daily ATR) | 4455 | 48% | -0.014 | 0.97 | -0.060 | +0.024 | -144.1 |
+| Breakout before 10:30 only | 4804 | 48% | -0.014 | 0.97 | -0.063 | +0.023 | -142.6 |
+| Breakout after 10:30 only | 580 | 45% | -0.078 | 0.82 | -0.151 | +0.004 | -63.8 |
+| Trade with the gap (gap and breakout same way) | 2682 | 48% | -0.003 | 0.99 | -0.047 | +0.031 | -66.2 |
+| Skip big gaps (over 1%) | 4734 | 47% | -0.030 | 0.94 | -0.082 | +0.014 | -195.9 |
 | Skip high-volatility regimes (20-day vol > 25%) | 4551 | 48% | -0.021 | 0.96 | -0.071 | +0.020 | -158.8 |
-| Only high-volatility regimes (20-day vol > 18%) | 1762 | 46% | -0.050 | 0.90 | -0.074 | -0.036 | -101.5 |
-| Longs only | 2790 | 50% | +0.003 | 1.01 | -0.024 | +0.024 | -53.4 |
-| Shorts only | 2574 | 45% | -0.048 | 0.91 | -0.129 | +0.016 | -154.7 |
-| SPY and QQQ break the same way | 4318 | 52% | +0.065 | 1.15 | +0.013 | +0.105 | -38.9 |
-| Against yesterday's move (mean reversion) | 2701 | 47% | -0.033 | 0.93 | -0.075 | +0.003 | -119.9 |
-| With the 5-day move | 2669 | 49% | -0.002 | 0.99 | -0.048 | +0.036 | -83.8 |
+| Only high-volatility regimes (20-day vol > 18%) | 1782 | 46% | -0.048 | 0.90 | -0.074 | -0.032 | -101.5 |
+| Longs only | 2800 | 50% | +0.003 | 1.01 | -0.024 | +0.025 | -53.4 |
+| Shorts only | 2584 | 45% | -0.047 | 0.91 | -0.129 | +0.017 | -154.7 |
+| SPY and QQQ break the same way | 4334 | 52% | +0.065 | 1.15 | +0.013 | +0.106 | -38.9 |
+| Against yesterday's move (mean reversion) | 2707 | 47% | -0.032 | 0.93 | -0.075 | +0.004 | -119.9 |
+| With the 5-day move | 2680 | 49% | -0.001 | 1.00 | -0.048 | +0.039 | -83.8 |
 
 Passes both halves: Trend: trade only with the 20-day average, Trend: trade only with the 50-day average, Skip narrow ranges (range < 20% of daily ATR), Breakout before 10:30 only, Trade with the gap (gap and breakout same way), Longs only, SPY and QQQ break the same way, With the 5-day move
 
@@ -58,19 +58,20 @@ Passes both halves: Trend: trade only with the 20-day average, Trend: trade only
 
 | Version | Trades | Win | Avg R | PF | Avg R 2016-20 | Avg R 2021-now | Worst run (R) |
 |---|---|---|---|---|---|---|---|
-| Trend: trade only with the 20-day average + Skip narrow ranges (range < 20% of daily ATR) | 2417 | 50% | +0.029 | 1.06 | -0.035 | +0.083 | -62.6 |
-| Trend: trade only with the 20-day average + Trade with the gap (gap and breakout same way) | 1672 | 52% | +0.064 | 1.14 | +0.016 | +0.104 | -26.6 |
-| Trend: trade only with the 20-day average + SPY and QQQ break the same way | 2352 | 54% | +0.116 | 1.28 | +0.042 | +0.175 | -32.9 |
-| Trend: trade only with the 50-day average + Skip narrow ranges (range < 20% of daily ATR) | 2385 | 49% | +0.007 | 1.02 | -0.041 | +0.048 | -66.1 |
-| Trend: trade only with the 50-day average + Trade with the gap (gap and breakout same way) | 1637 | 52% | +0.051 | 1.11 | +0.009 | +0.087 | -25.0 |
-| Trend: trade only with the 50-day average + SPY and QQQ break the same way | 2346 | 53% | +0.091 | 1.21 | +0.036 | +0.137 | -29.1 |
-| Skip narrow ranges (range < 20% of daily ATR) + Breakout before 10:30 only | 3909 | 48% | -0.005 | 0.99 | -0.047 | +0.029 | -108.6 |
-| Skip narrow ranges (range < 20% of daily ATR) + Trade with the gap (gap and breakout same way) | 2223 | 48% | -0.002 | 1.00 | -0.044 | +0.032 | -63.5 |
-| Breakout before 10:30 only + Trade with the gap (gap and breakout same way) | 2386 | 49% | +0.006 | 1.01 | -0.028 | +0.032 | -44.5 |
-| Trade with the gap (gap and breakout same way) + Longs only | 1567 | 51% | +0.033 | 1.07 | +0.004 | +0.057 | -25.7 |
-| Trade with the gap (gap and breakout same way) + SPY and QQQ break the same way | 2156 | 53% | +0.094 | 1.21 | +0.052 | +0.125 | -23.1 |
-| Trade with the gap (gap and breakout same way) + With the 5-day move | 1356 | 51% | +0.041 | 1.09 | +0.032 | +0.048 | -19.2 |
-| SPY and QQQ break the same way + With the 5-day move | 2142 | 53% | +0.100 | 1.23 | +0.052 | +0.139 | -27.1 |
+| Trend: trade only with the 20-day average + Skip narrow ranges (range < 20% of daily ATR) | 2429 | 50% | +0.032 | 1.07 | -0.035 | +0.087 | -62.6 |
+| Trend: trade only with the 20-day average + Trade with the gap (gap and breakout same way) | 1678 | 52% | +0.065 | 1.15 | +0.016 | +0.106 | -26.6 |
+| Trend: trade only with the 20-day average + SPY and QQQ break the same way | 2363 | 55% | +0.118 | 1.28 | +0.042 | +0.178 | -32.9 |
+| Trend: trade only with the 50-day average + Skip narrow ranges (range < 20% of daily ATR) | 2394 | 49% | +0.008 | 1.02 | -0.041 | +0.050 | -66.1 |
+| Trend: trade only with the 50-day average + Trade with the gap (gap and breakout same way) | 1642 | 52% | +0.052 | 1.11 | +0.009 | +0.087 | -25.0 |
+| Trend: trade only with the 50-day average + SPY and QQQ break the same way | 2354 | 53% | +0.092 | 1.21 | +0.036 | +0.138 | -29.1 |
+| Skip narrow ranges (range < 20% of daily ATR) + Breakout before 10:30 only | 3924 | 48% | -0.003 | 0.99 | -0.047 | +0.030 | -108.6 |
+| Skip narrow ranges (range < 20% of daily ATR) + Trade with the gap (gap and breakout same way) | 2233 | 48% | -0.001 | 1.00 | -0.044 | +0.034 | -63.5 |
+| Breakout before 10:30 only + Trade with the gap (gap and breakout same way) | 2395 | 49% | +0.007 | 1.01 | -0.028 | +0.033 | -44.5 |
+| Breakout before 10:30 only + SPY and QQQ break the same way | 3959 | 52% | +0.074 | 1.17 | +0.031 | +0.106 | -34.1 |
+| Trade with the gap (gap and breakout same way) + Longs only | 1573 | 51% | +0.033 | 1.07 | +0.004 | +0.057 | -25.7 |
+| Trade with the gap (gap and breakout same way) + SPY and QQQ break the same way | 2164 | 53% | +0.094 | 1.22 | +0.052 | +0.126 | -23.1 |
+| Trade with the gap (gap and breakout same way) + With the 5-day move | 1360 | 51% | +0.042 | 1.09 | +0.032 | +0.049 | -19.2 |
+| SPY and QQQ break the same way + With the 5-day move | 2151 | 53% | +0.102 | 1.24 | +0.052 | +0.143 | -27.1 |
 
 ## The pair rule without hindsight
 
@@ -78,37 +79,37 @@ The 'SPY and QQQ break the same way' filter above peeks ahead: at SPY's breakout
 
 | Version | Trades | Win | Avg R | PF | Avg R 2016-20 | Avg R 2021-now | Worst run (R) |
 |---|---|---|---|---|---|---|---|
-| Confirmed pair, target 1.5x range (live) | 4317 | 50% | -0.002 | 0.99 | -0.055 | +0.038 | -123.6 |
-| Confirmed pair, target 1.0x range | 4317 | 56% | -0.033 | 0.92 | -0.077 | +0.001 | -185.7 |
-| Confirmed pair, target 2.0x range | 4317 | 47% | +0.014 | 1.03 | -0.041 | +0.056 | -99.3 |
-| Confirmed pair, target 3.0x range | 4317 | 44% | +0.023 | 1.05 | -0.031 | +0.064 | -95.6 |
-| Confirmed pair, target no target, hold to 15:55 | 4317 | 43% | +0.022 | 1.04 | -0.033 | +0.066 | -110.6 |
-| Confirmed pair + Trend: trade only with the 20-day average | 2371 | 53% | +0.049 | 1.11 | -0.024 | +0.107 | -61.8 |
-| Confirmed pair + With the 5-day move | 2142 | 52% | +0.035 | 1.08 | -0.013 | +0.075 | -48.7 |
-| Confirmed pair + Trade with the gap (gap and breakout same way) | 2156 | 51% | +0.024 | 1.05 | -0.018 | +0.056 | -52.1 |
-| Confirmed pair + Skip narrow ranges (range < 20% of daily ATR) | 3602 | 49% | -0.002 | 1.00 | -0.049 | +0.035 | -109.4 |
+| Confirmed pair, target 1.5x range (live) | 4333 | 50% | -0.002 | 1.00 | -0.055 | +0.039 | -123.6 |
+| Confirmed pair, target 1.0x range | 4333 | 56% | -0.033 | 0.92 | -0.077 | +0.001 | -185.7 |
+| Confirmed pair, target 2.0x range | 4333 | 47% | +0.015 | 1.03 | -0.041 | +0.058 | -99.3 |
+| Confirmed pair, target 3.0x range | 4333 | 44% | +0.024 | 1.05 | -0.031 | +0.066 | -95.6 |
+| Confirmed pair, target no target, hold to 15:55 | 4333 | 44% | +0.024 | 1.05 | -0.033 | +0.068 | -110.6 |
+| Confirmed pair + Trend: trade only with the 20-day average | 2382 | 53% | +0.051 | 1.12 | -0.024 | +0.110 | -61.8 |
+| Confirmed pair + With the 5-day move | 2151 | 52% | +0.038 | 1.09 | -0.013 | +0.079 | -48.7 |
+| Confirmed pair + Trade with the gap (gap and breakout same way) | 2164 | 51% | +0.024 | 1.06 | -0.018 | +0.057 | -52.1 |
+| Confirmed pair + Skip narrow ranges (range < 20% of daily ATR) | 3616 | 49% | -0.000 | 1.00 | -0.049 | +0.037 | -109.4 |
 
 ## Exits and stops on the rule now live (pair confirmed + 20-day trend)
 
 | Version | Trades | Win | Avg R | PF | Avg R 2016-20 | Avg R 2021-now | Worst run (R) |
 |---|---|---|---|---|---|---|---|
-| Live rule now, target 1.5x range (live) | 2371 | 53% | +0.049 | 1.11 | -0.024 | +0.107 | -41.3 |
-| Live rule now, target 1.5x range (live), stop at the range middle | 2370 | 41% | +0.020 | 1.03 | -0.068 | +0.089 | -94.5 |
-| Live rule now, target 1.0x range | 2371 | 58% | +0.010 | 1.03 | -0.039 | +0.048 | -39.6 |
-| Live rule now, target 1.0x range, stop at the range middle | 2370 | 46% | -0.034 | 0.94 | -0.091 | +0.012 | -127.1 |
-| Live rule now, target 2.0x range | 2371 | 50% | +0.065 | 1.14 | -0.021 | +0.132 | -39.7 |
-| Live rule now, target 2.0x range, stop at the range middle | 2370 | 38% | +0.043 | 1.07 | -0.063 | +0.126 | -89.0 |
-| Live rule now, target 3.0x range | 2371 | 48% | +0.084 | 1.18 | +0.002 | +0.148 | -33.6 |
-| Live rule now, target 3.0x range, stop at the range middle | 2370 | 36% | +0.074 | 1.11 | -0.037 | +0.162 | -79.5 |
-| Live rule now, target no target, hold to 15:55 | 2371 | 47% | +0.088 | 1.18 | +0.012 | +0.147 | -39.9 |
-| Live rule now, target no target, hold to 15:55, stop at the range middle | 2370 | 35% | +0.083 | 1.12 | -0.026 | +0.168 | -82.4 |
+| Live rule now, target 1.5x range (live) | 2382 | 53% | +0.051 | 1.12 | -0.024 | +0.110 | -41.3 |
+| Live rule now, target 1.5x range (live), stop at the range middle | 2381 | 41% | +0.023 | 1.04 | -0.068 | +0.094 | -94.5 |
+| Live rule now, target 1.0x range | 2382 | 58% | +0.011 | 1.03 | -0.039 | +0.050 | -38.6 |
+| Live rule now, target 1.0x range, stop at the range middle | 2381 | 46% | -0.032 | 0.94 | -0.091 | +0.015 | -124.6 |
+| Live rule now, target 2.0x range | 2382 | 50% | +0.068 | 1.15 | -0.021 | +0.137 | -39.7 |
+| Live rule now, target 2.0x range, stop at the range middle | 2381 | 38% | +0.047 | 1.07 | -0.063 | +0.133 | -89.0 |
+| Live rule now, target 3.0x range | 2382 | 48% | +0.087 | 1.18 | +0.002 | +0.153 | -33.6 |
+| Live rule now, target 3.0x range, stop at the range middle | 2381 | 36% | +0.079 | 1.12 | -0.037 | +0.170 | -79.5 |
+| Live rule now, target no target, hold to 15:55 | 2382 | 47% | +0.091 | 1.19 | +0.012 | +0.152 | -39.9 |
+| Live rule now, target no target, hold to 15:55, stop at the range middle | 2381 | 36% | +0.088 | 1.13 | -0.026 | +0.176 | -82.4 |
 
 ## Adding more index ETFs
 
 | Version | Trades | Win | Avg R | PF | Avg R 2016-20 | Avg R 2021-now | Worst run (R) |
 |---|---|---|---|---|---|---|---|
-| IWM on the live rule (SPY+QQQ confirm, IWM breaks too, 20-day trend, 3x target) | 911 | 46% | -0.005 | 0.99 | -0.009 | -0.002 | -22.8 |
-| DIA on the live rule (SPY+QQQ confirm, DIA breaks too, 20-day trend, 3x target) | 942 | 45% | -0.030 | 0.94 | -0.106 | +0.039 | -60.6 |
+| IWM on the live rule (SPY+QQQ confirm, IWM breaks too, 20-day trend, 3x target) | 916 | 46% | -0.003 | 0.99 | -0.009 | +0.002 | -22.8 |
+| DIA on the live rule (SPY+QQQ confirm, DIA breaks too, 20-day trend, 3x target) | 946 | 45% | -0.027 | 0.94 | -0.106 | +0.044 | -60.6 |
 
 ## By year: original rules vs the rules now live
 
@@ -124,19 +125,19 @@ The 'SPY and QQQ break the same way' filter above peeks ahead: at SPY's breakout
 | 2023 | 498 | -0.007 | -3.6 | 224 | +0.157 | +35.2 |
 | 2024 | 504 | -0.003 | -1.3 | 212 | +0.119 | +25.1 |
 | 2025 | 500 | +0.049 | +24.6 | 214 | +0.202 | +43.2 |
-| 2026 | 465 | -0.024 | -10.9 | 213 | +0.055 | +11.8 |
+| 2026 | 485 | -0.016 | -8.0 | 224 | +0.091 | +20.3 |
 
 ## Recommendation
 
-**Live since 30 Nov 2026:** both SPY and QQQ must break out the same way, only with the 20-day trend, target 3x the opening range. 2,371 trades since 2016, average +0.084R (+0.002 in 2016-20, +0.148 in 2021-now), profitable in 9 of 11 calendar years. Chosen from the tests above, so expect live results somewhat below these numbers. The Bot Brain compares the two every day.
+**Live since 30 Nov 2026:** both SPY and QQQ must break out the same way, only with the 20-day trend, target 3x the opening range. 2,382 trades since 2016, average +0.087R (+0.002 in 2016-20, +0.153 in 2021-now), profitable in 9 of 11 calendar years. Chosen from the tests above, so expect live results somewhat below these numbers. The Bot Brain compares the two every day.
 
 Plain-English summary: [[13 - The Live Rules and the Evidence]].
 
 ## Try to kill it (breaker tests on the live rule)
 
-- Before 2023-08-28: 1658 trades, +0.060R avg, +99.9R total
-- Last 30% of history (from 2023-08-28): 713 trades, +0.138R avg, +98.3R total
-- Same, at double costs: 713 trades, +0.082R avg, +58.8R total
+- Before 2023-09-08: 1667 trades, +0.058R avg, +97.3R total
+- Last 30% of history (from 2023-09-08): 715 trades, +0.153R avg, +109.5R total
+- Same, at double costs: 715 trades, +0.098R avg, +70.1R total
 - 2020 at double costs: 215 trades, -0.010R avg, -2.2R total
 - 2022 at double costs: 227 trades, +0.142R avg, +32.1R total
 
