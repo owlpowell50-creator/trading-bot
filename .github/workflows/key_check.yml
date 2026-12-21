@@ -23,6 +23,9 @@ jobs:
         run: PYTHONPATH=. python3 tools/key_check.py
       - name: Do the differently named keys work (paper host, GET only)
         env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           APCA_THEMES_API_KEY: ${{ secrets.APCA_THEMES_API_KEY }}
           APCA_THEMES_API_KEY_ID: ${{ secrets.APCA_THEMES_API_KEY_ID }}
@@ -64,6 +67,23 @@ jobs:
           THEMES_ALPACA_API_ID: ${{ secrets.THEMES_ALPACA_API_ID }}
           THEMES_ALPACA_API: ${{ secrets.THEMES_ALPACA_API }}
           THEMES_ALPACA_KEYID: ${{ secrets.THEMES_ALPACA_KEYID }}
+          THEMES_KEY_ID: ${{ secrets.THEMES_KEY_ID }}
+          THEMES_API_KEY: ${{ secrets.THEMES_API_KEY }}
+          THEMES_API_KEY_ID: ${{ secrets.THEMES_API_KEY_ID }}
+          THEME_KEY_ID: ${{ secrets.THEME_KEY_ID }}
+          THEMES_APCA_API_KEY: ${{ secrets.THEMES_APCA_API_KEY }}
+          THEMES_APCA_API_KEY_ID: ${{ secrets.THEMES_APCA_API_KEY_ID }}
+          THEMES_APCA_KEY: ${{ secrets.THEMES_APCA_KEY }}
+          APCA_API_KEY: ${{ secrets.APCA_API_KEY }}
+          APCA_KEY_ID: ${{ secrets.APCA_KEY_ID }}
+          APCA_API_THEMES_KEY_ID: ${{ secrets.APCA_API_THEMES_KEY_ID }}
+          APCA_API_KEY_ID_THEMES: ${{ secrets.APCA_API_KEY_ID_THEMES }}
+          APCA_THEMES_KEYS_ID: ${{ secrets.APCA_THEMES_KEYS_ID }}
+          APCA_THEMES_KEY_IDS: ${{ secrets.APCA_THEMES_KEY_IDS }}
+          APCA_THEMES: ${{ secrets.APCA_THEMES }}
+          THEMES: ${{ secrets.THEMES }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
           APCA_THEMES_SECRET_KEY: ${{ secrets.APCA_THEMES_SECRET_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
@@ -73,4 +93,69 @@ jobs:
           APCA_THEMES_API_SECRET_KEY: ${{ secrets.APCA_THEMES_API_SECRET_KEY }}
           APCA_THEMES_SECRET: ${{ secrets.APCA_THEMES_SECRET }}
           ALPACA_THEMES_SECRET_KEY: ${{ secrets.ALPACA_THEMES_SECRET_KEY }}
+          THEMES_SECRET_KEY: ${{ secrets.THEMES_SECRET_KEY }}
+          THEMES_API_SECRET_KEY: ${{ secrets.THEMES_API_SECRET_KEY }}
         run: PYTHONPATH=. python3 tools/key_check.py names
+      - name: On the Variables tab instead (true or false only)
+        run: |
+          echo "variable THEMES_APCA_KEY_ID: ${{ vars.THEMES_APCA_KEY_ID != '' }}"
+          echo "variable APCA_THEMES_API_KEY: ${{ vars.APCA_THEMES_API_KEY != '' }}"
+          echo "variable APCA_THEMES_API_KEY_ID: ${{ vars.APCA_THEMES_API_KEY_ID != '' }}"
+          echo "variable APCA_THEMES_KEY: ${{ vars.APCA_THEMES_KEY != '' }}"
+          echo "variable APCA_THEMES_KEY_ID: ${{ vars.APCA_THEMES_KEY_ID != '' }}"
+          echo "variable APCA_THEMES_ID: ${{ vars.APCA_THEMES_ID != '' }}"
+          echo "variable APCA_THEMES_API_ID: ${{ vars.APCA_THEMES_API_ID != '' }}"
+          echo "variable APCA_THEMES_API: ${{ vars.APCA_THEMES_API != '' }}"
+          echo "variable APCA_THEMES_KEYID: ${{ vars.APCA_THEMES_KEYID != '' }}"
+          echo "variable ALPACA_THEMES_API_KEY: ${{ vars.ALPACA_THEMES_API_KEY != '' }}"
+          echo "variable ALPACA_THEMES_API_KEY_ID: ${{ vars.ALPACA_THEMES_API_KEY_ID != '' }}"
+          echo "variable ALPACA_THEMES_KEY: ${{ vars.ALPACA_THEMES_KEY != '' }}"
+          echo "variable ALPACA_THEMES_KEY_ID: ${{ vars.ALPACA_THEMES_KEY_ID != '' }}"
+          echo "variable ALPACA_THEMES_ID: ${{ vars.ALPACA_THEMES_ID != '' }}"
+          echo "variable ALPACA_THEMES_API_ID: ${{ vars.ALPACA_THEMES_API_ID != '' }}"
+          echo "variable ALPACA_THEMES_API: ${{ vars.ALPACA_THEMES_API != '' }}"
+          echo "variable ALPACA_THEMES_KEYID: ${{ vars.ALPACA_THEMES_KEYID != '' }}"
+          echo "variable APCA_THEME_API_KEY: ${{ vars.APCA_THEME_API_KEY != '' }}"
+          echo "variable APCA_THEME_API_KEY_ID: ${{ vars.APCA_THEME_API_KEY_ID != '' }}"
+          echo "variable APCA_THEME_KEY: ${{ vars.APCA_THEME_KEY != '' }}"
+          echo "variable APCA_THEME_KEY_ID: ${{ vars.APCA_THEME_KEY_ID != '' }}"
+          echo "variable APCA_THEME_ID: ${{ vars.APCA_THEME_ID != '' }}"
+          echo "variable APCA_THEME_API_ID: ${{ vars.APCA_THEME_API_ID != '' }}"
+          echo "variable APCA_THEME_API: ${{ vars.APCA_THEME_API != '' }}"
+          echo "variable APCA_THEME_KEYID: ${{ vars.APCA_THEME_KEYID != '' }}"
+          echo "variable ALPACA_THEME_API_KEY: ${{ vars.ALPACA_THEME_API_KEY != '' }}"
+          echo "variable ALPACA_THEME_API_KEY_ID: ${{ vars.ALPACA_THEME_API_KEY_ID != '' }}"
+          echo "variable ALPACA_THEME_KEY: ${{ vars.ALPACA_THEME_KEY != '' }}"
+          echo "variable ALPACA_THEME_KEY_ID: ${{ vars.ALPACA_THEME_KEY_ID != '' }}"
+          echo "variable ALPACA_THEME_ID: ${{ vars.ALPACA_THEME_ID != '' }}"
+          echo "variable ALPACA_THEME_API_ID: ${{ vars.ALPACA_THEME_API_ID != '' }}"
+          echo "variable ALPACA_THEME_API: ${{ vars.ALPACA_THEME_API != '' }}"
+          echo "variable ALPACA_THEME_KEYID: ${{ vars.ALPACA_THEME_KEYID != '' }}"
+          echo "variable THEMES_ALPACA_API_KEY: ${{ vars.THEMES_ALPACA_API_KEY != '' }}"
+          echo "variable THEMES_ALPACA_API_KEY_ID: ${{ vars.THEMES_ALPACA_API_KEY_ID != '' }}"
+          echo "variable THEMES_ALPACA_KEY: ${{ vars.THEMES_ALPACA_KEY != '' }}"
+          echo "variable THEMES_ALPACA_KEY_ID: ${{ vars.THEMES_ALPACA_KEY_ID != '' }}"
+          echo "variable THEMES_ALPACA_ID: ${{ vars.THEMES_ALPACA_ID != '' }}"
+          echo "variable THEMES_ALPACA_API_ID: ${{ vars.THEMES_ALPACA_API_ID != '' }}"
+          echo "variable THEMES_ALPACA_API: ${{ vars.THEMES_ALPACA_API != '' }}"
+          echo "variable THEMES_ALPACA_KEYID: ${{ vars.THEMES_ALPACA_KEYID != '' }}"
+          echo "variable THEMES_KEY_ID: ${{ vars.THEMES_KEY_ID != '' }}"
+          echo "variable THEMES_API_KEY: ${{ vars.THEMES_API_KEY != '' }}"
+          echo "variable THEMES_API_KEY_ID: ${{ vars.THEMES_API_KEY_ID != '' }}"
+          echo "variable THEME_KEY_ID: ${{ vars.THEME_KEY_ID != '' }}"
+          echo "variable THEMES_APCA_API_KEY: ${{ vars.THEMES_APCA_API_KEY != '' }}"
+          echo "variable THEMES_APCA_API_KEY_ID: ${{ vars.THEMES_APCA_API_KEY_ID != '' }}"
+          echo "variable THEMES_APCA_KEY: ${{ vars.THEMES_APCA_KEY != '' }}"
+          echo "variable APCA_API_THEMES_KEY_ID: ${{ vars.APCA_API_THEMES_KEY_ID != '' }}"
+          echo "variable APCA_API_KEY_ID_THEMES: ${{ vars.APCA_API_KEY_ID_THEMES != '' }}"
+          echo "variable APCA_THEMES_KEYS_ID: ${{ vars.APCA_THEMES_KEYS_ID != '' }}"
+          echo "variable APCA_THEMES_KEY_IDS: ${{ vars.APCA_THEMES_KEY_IDS != '' }}"
+          echo "variable APCA_THEMES: ${{ vars.APCA_THEMES != '' }}"
+          echo "variable THEMES: ${{ vars.THEMES != '' }}"
+          echo "variable THEMES_APCA_SECRET_KEY: ${{ vars.THEMES_APCA_SECRET_KEY != '' }}"
+          echo "variable APCA_THEMES_SECRET_KEY: ${{ vars.APCA_THEMES_SECRET_KEY != '' }}"
+          echo "variable APCA_THEMES_API_SECRET_KEY: ${{ vars.APCA_THEMES_API_SECRET_KEY != '' }}"
+          echo "variable APCA_THEMES_SECRET: ${{ vars.APCA_THEMES_SECRET != '' }}"
+          echo "variable ALPACA_THEMES_SECRET_KEY: ${{ vars.ALPACA_THEMES_SECRET_KEY != '' }}"
+          echo "variable THEMES_SECRET_KEY: ${{ vars.THEMES_SECRET_KEY != '' }}"
+          echo "variable THEMES_API_SECRET_KEY: ${{ vars.THEMES_API_SECRET_KEY != '' }}"
