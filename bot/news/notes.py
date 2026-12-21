@@ -248,8 +248,14 @@ def company_notes(ev_all: dict) -> int:
         L += ["", "Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the "
               "provider's tags and checked against it, never guessed from text.", ""]
         _write(COMP_DIR / f"{name}.md", L)
-    for p in COMP_DIR.glob("*.md"):            # generated notes only: one that no event refers to any more is removed
-        if p.stem not in by:
+    # Generated notes only: one that no event refers to any more is removed. An event note stays on disk after its
+    # LOW event is pruned from events.json (store.prune), so a company note it still links is kept, not removed:
+    # removing it left [[links]] that resolve to nothing and turned the Checks run red (18-19 Dec 2026).
+    linked = set()
+    for p in EVENTS_DIR.glob("*.md"):
+        linked |= {m.split("|", 1)[0].strip() for m in re.findall(r"\[\[([^\]]+)\]\]", p.read_text(encoding="utf-8"))}
+    for p in COMP_DIR.glob("*.md"):
+        if p.stem not in by and p.stem not in linked:
             p.unlink()
     return len(by)
 

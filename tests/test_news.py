@@ -610,5 +610,27 @@ class Notes(unittest.TestCase):
                     self.assertIn(target, names, f"{p.name} links to a missing note: {target}")
 
 
+@unittest.skipIf(np is None, "needs numpy (bot.news.notes imports the analysis module)")
+class CompanyNotesKeepLinked(unittest.TestCase):
+    def test_company_note_linked_by_a_pruned_events_note_is_kept(self):
+        # A LOW event leaves events.json after store.KEEP_LOW_DAYS but its note stays; the company note it links must
+        # stay too, or the vault gets [[links]] to nothing (Checks red, 18-19 Dec 2026). An unlinked one still goes.
+        saved = (N.EVENTS_DIR, N.COMP_DIR)
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                N.EVENTS_DIR, N.COMP_DIR = Path(td) / "Events", Path(td) / "Companies"
+                N.EVENTS_DIR.mkdir()
+                N.COMP_DIR.mkdir()
+                (N.EVENTS_DIR / "EV-20261204-OLD-results-abc123.md").write_text(
+                    "- [[Old Co (OLD)|Old Co (OLD)]]: CIK 1\nRelated: [[Old Co (OLD)]]\n", encoding="utf-8")
+                (N.COMP_DIR / "Old Co (OLD).md").write_text("# Old Co (OLD)\n", encoding="utf-8")
+                (N.COMP_DIR / "Stale Co (STL).md").write_text("# Stale Co (STL)\n", encoding="utf-8")
+                self.assertEqual(N.company_notes({}), 0)
+                self.assertTrue((N.COMP_DIR / "Old Co (OLD).md").exists())
+                self.assertFalse((N.COMP_DIR / "Stale Co (STL).md").exists())
+        finally:
+            N.EVENTS_DIR, N.COMP_DIR = saved
+
+
 if __name__ == "__main__":
     unittest.main()
