@@ -3,7 +3,7 @@ categories:
   - "[[Evergreen]]"
 created: 2026-12-02
 source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-18 Dec 2026"
-updated: 2026-12-18
+updated: 2026-12-21
 tags:
   - evergreen
 ---
@@ -69,6 +69,10 @@ Three missed days in a row, every one green in the Actions list. Source: `gh api
 - The 17 Dec Heartbeat ran at 02:20 UTC (21:20 New York, still 17 Dec) and flagged both missing reports (Issue #106).
 
 Four missed weekdays in a row (15-18 Dec), all green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50341828710, 50388977645, 50177323117 and 50208585177, read 18 Dec 2026 21:44 UTC.
+
+**Changed on 21 Dec 2026, the daily run** (`.github/workflows/daily.yml`, `tools/daily_start.py`; the owner's yes to an earlier start). One start every hour from 02:23 to 19:23 UTC. The first to arrive within 5 hours 40 minutes of the trading time waits for it (15 minutes before the close: 15:45 New York, 12:45 on a half day); the others stop. With one fixed delay anywhere from 0 to 14 hours, at least two starts arrive in time.
+- **Only one trades:** one trading job at a time, on the newest `main` (a queued run otherwise reads the commit from when it was queued), and none once an order has gone to the account that day, even if the first run's record was lost.
+- **Not solved:** if GitHub starts nothing at all before the trading time, as on 15 Dec, the day is still missed. A start from outside GitHub's scheduler (the *Run workflow* button) begins within seconds.
 
 ## Why it matters
 
