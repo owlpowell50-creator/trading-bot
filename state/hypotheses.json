@@ -1249,6 +1249,19 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol 30e6c1a8d4035f4a: CAGR 7.4%, worst fall -34.8%, Sharpe 0.53 vs SPY 0.54; deflated Sharpe (global count) 0.009; grid 9 per version",
    "updated": "2026-12-14",
    "variants": 9
+  },
+  {
+   "id": "H-099",
+   "idea": "Turn of the year (Santa Claus rally): hold SPY from the 6th-last trading day of December to the 2nd trading day of January, T-bills otherwise",
+   "key": "2nd 6th bills claus day december from hold january last otherwise rally santa spy t to trading turn year",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-21",
+   "status": "dead",
+   "why": "Failed 4 of 7 pre-registered kill tests (research desk 21 Dec 2026): K1 lost to buy-and-hold per day held in the second half (2009-2025: 5.4 vs 5.9 bp/day); K3 same at double costs; K5 full-sample excess t=1.01 (bar 2.0); K6 the December-only variant also lost in the second half. Passed K2 (last 30% 7.2 vs 6.2 bp/day, t=0.22), K4 (worst-year windows all positive) and K7 (not just the turn-of-month days). The first half's edge rests mostly on the Dec 2008 window (+8.7% excess); without it the mean excess is about +0.18% a window. VFINX 1980-1992 windows lost to buy-and-hold (-3.8 vs 5.5 bp/day). Consistent with publication decay (McLean & Pontiff) and data snooping in calendar rules (Sullivan, Timmermann & White 2001).",
+   "evidence": "SPY adjclose, data/history.csv, 33 windows Dec 1993..Dec 2025 (7 daily returns each), 4 bp round trip, 8 bp double cost. V1 net bp/day vs B&H: full 10.9 vs 4.6 (excess +0.44%/window, t=1.01, 19/33 positive); h1 1993-2008 16.9 vs 3.2 (t=1.16); h2 2009-2025 5.4 vs 5.9 (t=-0.12); last 30% 2016-2025 7.2 vs 6.2 (t=0.22). 8 bp: h2 4.8 vs 5.9. Worst-year windows excess: Dec 2008 +8.74%, Dec 2020 +0.38%, Dec 2022 +1.25%. V2 last 5 Dec days only: full t=0.02, h2 2.6 vs 5.9. V1 without the 3 turn-of-month days: excess +0.33%, t=1.25. VFINX 1980-1992: -3.8 vs 5.5 bp/day, t=-0.64. Script: research desk scratch, header pre-registered.",
+   "updated": "2026-12-21",
+   "variants": 2
   }
  ]
 }

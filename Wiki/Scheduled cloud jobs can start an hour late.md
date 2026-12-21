@@ -70,6 +70,13 @@ Three missed days in a row, every one green in the Actions list. Source: `gh api
 
 Four missed weekdays in a row (15-18 Dec), all green in the Actions list. Source: `gh api repos/.../actions/runs` and logs of runs 50341828710, 50388977645, 50177323117 and 50208585177, read 18 Dec 2026 21:44 UTC.
 
+**A fifth day, Mon 21 Dec 2026: the delay grew to about 8 hours.**
+- **Morning runs:** GitHub ran no day-trader morning trigger before 20:15 UTC (15:15 New York). The four that came, at 20:15, 20:59, 21:18 and 21:37 UTC, each printed "not this trigger's hour (daylight-saving twin), exiting" and ended green.
+- **Daily run:** none for 21 Dec had started by 21:45 UTC.
+- **Weekend:** the quiet weekend did not clear the backlog. Few jobs are scheduled then (Trade lessons, FB46 health, Quant Firm stock research), yet the delay was longer on Monday than on Friday.
+
+That makes five missed weekdays in a row (15-18 and 21 Dec). Source: `gh api repos/.../actions/runs` and logs of runs 50889392030, 50897768769, 50901492938 and 50905055098, read 21 Dec 2026 21:45 UTC.
+
 **Changed on 21 Dec 2026** (`tools/daily_start.py`; the owner's working day for the bots, in Chicago time). Three workflows have a start every hour. The first to arrive within 5 hours 40 minutes of its time waits for it; the others stop.
 - **7:30 AM research** (`day_research.yml`): starts the news, pre-market and opportunity jobs. Not after 9:15 AM.
 - **9:30 AM trading** (`daily.yml`): a late start may still trade until 2 PM, never in the last hour.
