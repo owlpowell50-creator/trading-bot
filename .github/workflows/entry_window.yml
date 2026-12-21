@@ -1,0 +1,30 @@
+# Entry-hours test for the day trader (owner's question, 21 Dec 2026). Research only: replays saved bars, never trades.
+name: Entry hours test
+on:
+  push:
+    branches: [claude/entry-window-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            data/orb_5min.json.gz
+            data/orb_5min_extra.json.gz
+          key: orb-bars-${{ github.run_id }}
+          restore-keys: orb-bars-
+      - uses: actions/cache/restore@v5
+        with:
+          path: data/dt5
+          key: dt5-bars-${{ github.run_id }}
+          restore-keys: dt5-bars-
+      - run: python -m tools.entry_window
