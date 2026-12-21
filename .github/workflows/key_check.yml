@@ -1,0 +1,23 @@
+# Temporary, on this branch only: asks Alpaca's PAPER host whether each bot's key pair is accepted.
+# GET /v2/account and /v2/positions only. No orders, nothing saved, no key, account number or balance printed.
+name: Key check (read-only)
+on:
+  push:
+    branches: [claude/key-check-readonly]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Ask the paper host about each pair
+        env:
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: PYTHONPATH=. python3 tools/key_check.py
