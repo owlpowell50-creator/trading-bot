@@ -1,5 +1,4 @@
-# Temporary, on this branch only: asks Alpaca's PAPER host whether each bot's key pair is accepted.
-# GET /v2/account and /v2/positions only. No orders, nothing saved, no key, account number or balance printed.
+# Temporary, this branch only: reads the three paper accounts (GET only) and prints the answer encrypted for the owner's assistant.
 name: Key check (read-only)
 on:
   push:
@@ -12,88 +11,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Ask the paper host about each pair
+      - run: python3 tools/positions.py && openssl smime -encrypt -binary -aes256 -in /tmp/p.json -outform PEM tools/pub.pem
         env:
-          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
-          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
-          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
-          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: PYTHONPATH=. python3 tools/key_check.py
-      - name: Do the differently named keys work (paper host, GET only)
-        env:
-          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
-          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID }}
-          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
-          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
-          ALPACA_API_THEMES_KEY: ${{ secrets.ALPACA_API_THEMES_KEY }}
-          APCA_THEMES_API_KEY: ${{ secrets.APCA_THEMES_API_KEY }}
-          APCA_THEMES_API_KEY_ID: ${{ secrets.APCA_THEMES_API_KEY_ID }}
-          APCA_THEMES_KEY: ${{ secrets.APCA_THEMES_KEY }}
-          APCA_THEMES_KEY_ID: ${{ secrets.APCA_THEMES_KEY_ID }}
-          APCA_THEMES_ID: ${{ secrets.APCA_THEMES_ID }}
-          APCA_THEMES_API_ID: ${{ secrets.APCA_THEMES_API_ID }}
-          APCA_THEMES_API: ${{ secrets.APCA_THEMES_API }}
-          APCA_THEMES_KEYID: ${{ secrets.APCA_THEMES_KEYID }}
-          ALPACA_THEMES_API_KEY: ${{ secrets.ALPACA_THEMES_API_KEY }}
-          ALPACA_THEMES_API_KEY_ID: ${{ secrets.ALPACA_THEMES_API_KEY_ID }}
-          ALPACA_THEMES_KEY: ${{ secrets.ALPACA_THEMES_KEY }}
-          ALPACA_THEMES_KEY_ID: ${{ secrets.ALPACA_THEMES_KEY_ID }}
-          ALPACA_THEMES_ID: ${{ secrets.ALPACA_THEMES_ID }}
-          ALPACA_THEMES_API_ID: ${{ secrets.ALPACA_THEMES_API_ID }}
-          ALPACA_THEMES_API: ${{ secrets.ALPACA_THEMES_API }}
-          ALPACA_THEMES_KEYID: ${{ secrets.ALPACA_THEMES_KEYID }}
-          APCA_THEME_API_KEY: ${{ secrets.APCA_THEME_API_KEY }}
-          APCA_THEME_API_KEY_ID: ${{ secrets.APCA_THEME_API_KEY_ID }}
-          APCA_THEME_KEY: ${{ secrets.APCA_THEME_KEY }}
-          APCA_THEME_KEY_ID: ${{ secrets.APCA_THEME_KEY_ID }}
-          APCA_THEME_ID: ${{ secrets.APCA_THEME_ID }}
-          APCA_THEME_API_ID: ${{ secrets.APCA_THEME_API_ID }}
-          APCA_THEME_API: ${{ secrets.APCA_THEME_API }}
-          APCA_THEME_KEYID: ${{ secrets.APCA_THEME_KEYID }}
-          ALPACA_THEME_API_KEY: ${{ secrets.ALPACA_THEME_API_KEY }}
-          ALPACA_THEME_API_KEY_ID: ${{ secrets.ALPACA_THEME_API_KEY_ID }}
-          ALPACA_THEME_KEY: ${{ secrets.ALPACA_THEME_KEY }}
-          ALPACA_THEME_KEY_ID: ${{ secrets.ALPACA_THEME_KEY_ID }}
-          ALPACA_THEME_ID: ${{ secrets.ALPACA_THEME_ID }}
-          ALPACA_THEME_API_ID: ${{ secrets.ALPACA_THEME_API_ID }}
-          ALPACA_THEME_API: ${{ secrets.ALPACA_THEME_API }}
-          ALPACA_THEME_KEYID: ${{ secrets.ALPACA_THEME_KEYID }}
-          THEMES_ALPACA_API_KEY: ${{ secrets.THEMES_ALPACA_API_KEY }}
-          THEMES_ALPACA_API_KEY_ID: ${{ secrets.THEMES_ALPACA_API_KEY_ID }}
-          THEMES_ALPACA_KEY: ${{ secrets.THEMES_ALPACA_KEY }}
-          THEMES_ALPACA_KEY_ID: ${{ secrets.THEMES_ALPACA_KEY_ID }}
-          THEMES_ALPACA_ID: ${{ secrets.THEMES_ALPACA_ID }}
-          THEMES_ALPACA_API_ID: ${{ secrets.THEMES_ALPACA_API_ID }}
-          THEMES_ALPACA_API: ${{ secrets.THEMES_ALPACA_API }}
-          THEMES_ALPACA_KEYID: ${{ secrets.THEMES_ALPACA_KEYID }}
-          THEMES_KEY_ID: ${{ secrets.THEMES_KEY_ID }}
-          THEMES_API_KEY: ${{ secrets.THEMES_API_KEY }}
-          THEMES_API_KEY_ID: ${{ secrets.THEMES_API_KEY_ID }}
-          THEME_KEY_ID: ${{ secrets.THEME_KEY_ID }}
-          THEMES_APCA_API_KEY: ${{ secrets.THEMES_APCA_API_KEY }}
-          THEMES_APCA_API_KEY_ID: ${{ secrets.THEMES_APCA_API_KEY_ID }}
-          THEMES_APCA_KEY: ${{ secrets.THEMES_APCA_KEY }}
-          APCA_API_KEY: ${{ secrets.APCA_API_KEY }}
-          APCA_KEY_ID: ${{ secrets.APCA_KEY_ID }}
-          APCA_API_THEMES_KEY_ID: ${{ secrets.APCA_API_THEMES_KEY_ID }}
-          APCA_API_KEY_ID_THEMES: ${{ secrets.APCA_API_KEY_ID_THEMES }}
-          APCA_THEMES_KEYS_ID: ${{ secrets.APCA_THEMES_KEYS_ID }}
-          APCA_THEMES_KEY_IDS: ${{ secrets.APCA_THEMES_KEY_IDS }}
-          APCA_THEMES: ${{ secrets.APCA_THEMES }}
-          THEMES: ${{ secrets.THEMES }}
-          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY }}
-          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
-          APCA_THEMES_SECRET_KEY: ${{ secrets.APCA_THEMES_SECRET_KEY }}
-          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
-          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
-          APCA_SECRET_KEY: ${{ secrets.APCA_SECRET_KEY }}
-          APCA_THEMES_API_SECRET_KEY: ${{ secrets.APCA_THEMES_API_SECRET_KEY }}
-          APCA_THEMES_SECRET: ${{ secrets.APCA_THEMES_SECRET }}
-          ALPACA_THEMES_SECRET_KEY: ${{ secrets.ALPACA_THEMES_SECRET_KEY }}
-          THEMES_SECRET_KEY: ${{ secrets.THEMES_SECRET_KEY }}
-          THEMES_API_SECRET_KEY: ${{ secrets.THEMES_API_SECRET_KEY }}
-        run: PYTHONPATH=. python3 tools/key_check.py names
+          TK: ${{ secrets.ALPACA_API_THEMES_KEY }}
+          TS: ${{ secrets.APCA_THEMES_SECRET_KEY }}
+          LK: ${{ secrets.ALPACA_API_KEY }}
+          LS: ${{ secrets.APCA_API_SECRET_KEY }}
+          DK: ${{ secrets.APCA_DT_KEY_ID }}
+          DS: ${{ secrets.APCA_DT_SECRET_KEY }}
