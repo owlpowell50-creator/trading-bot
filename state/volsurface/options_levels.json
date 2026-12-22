@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T00:45:20Z",
+ "checked": "2026-12-22T02:46:38Z",
  "accounts": {
   "day trader paper account": {
    "options_approved_level": 3,
@@ -9,7 +9,11 @@
    "meaning": "level 2 plus spreads (multi-leg, defined risk)"
   },
   "long-term paper account": {
-   "error": "Alpaca GET /v2/account: HTTP 401"
+   "options_approved_level": 3,
+   "options_trading_level": 3,
+   "status": "ACTIVE",
+   "trading_blocked": false,
+   "meaning": "level 2 plus spreads (multi-leg, defined risk)"
   }
  }
 }

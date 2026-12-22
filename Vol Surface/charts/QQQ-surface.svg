@@ -1,75 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
 <rect width="720" height="440" fill="#ffffff"/>
-<text x="16" y="20" font-size="14" font-weight="600" fill="#191919">QQQ implied vol surface 2026-12-18</text>
-<text x="16" y="38" fill="#666666">across: strike as % of forward (74% to 122%); into the page: 7 to 365 days; up and darker: higher vol (17% to 81%)</text>
-<polygon points="281.7,367.4 262.4,373.1 241.8,359.9 261.1,346.0" fill="#b4d2f4" stroke="#ffffff" stroke-width="1"><title>7-14d, 100-105%: 17.4%</title></polygon>
-<polygon points="182.5,351.7 163.1,344.3 142.5,341.7 161.8,340.0" fill="#a3c8f2" stroke="#ffffff" stroke-width="1"><title>30-60d, 116-122%: 21.6%</title></polygon>
-<polygon points="241.8,359.9 222.4,355.7 201.8,350.4 221.1,342.0" fill="#b0d0f4" stroke="#ffffff" stroke-width="1"><title>14-30d, 105-111%: 18.2%</title></polygon>
-<polygon points="301.1,343.0 281.7,367.4 261.1,346.0 280.4,324.9" fill="#a7caf2" stroke="#ffffff" stroke-width="1"><title>7-14d, 95-100%: 20.6%</title></polygon>
-<polygon points="201.8,350.4 182.5,351.7 161.8,340.0 181.2,333.8" fill="#afcff4" stroke="#ffffff" stroke-width="1"><title>30-60d, 111-116%: 18.5%</title></polygon>
-<polygon points="261.1,346.0 241.8,359.9 221.1,342.0 240.5,327.1" fill="#b0d0f4" stroke="#ffffff" stroke-width="1"><title>14-30d, 100-105%: 18.3%</title></polygon>
-<polygon points="320.4,312.8 301.1,343.0 280.4,324.9 299.8,300.2" fill="#8cbaee" stroke="#ffffff" stroke-width="1"><title>7-14d, 90-95%: 27.5%</title></polygon>
-<polygon points="161.8,340.0 142.5,341.7 121.9,329.7 141.2,323.8" fill="#abcdf3" stroke="#ffffff" stroke-width="1"><title>60-91d, 116-122%: 19.6%</title></polygon>
-<polygon points="221.1,342.0 201.8,350.4 181.2,333.8 200.5,322.3" fill="#b1d1f4" stroke="#ffffff" stroke-width="1"><title>30-60d, 105-111%: 17.9%</title></polygon>
-<polygon points="280.4,324.9 261.1,346.0 240.5,327.1 259.8,309.1" fill="#a2c8f2" stroke="#ffffff" stroke-width="1"><title>14-30d, 95-100%: 21.8%</title></polygon>
-<polygon points="339.7,272.5 320.4,312.8 299.8,300.2 319.1,273.7" fill="#65a3e7" stroke="#ffffff" stroke-width="1"><title>7-14d, 86-90%: 36.5%</title></polygon>
-<polygon points="181.2,333.8 161.8,340.0 141.2,323.8 160.5,315.3" fill="#afcff4" stroke="#ffffff" stroke-width="1"><title>60-91d, 111-116%: 18.5%</title></polygon>
-<polygon points="240.5,327.1 221.1,342.0 200.5,322.3 219.8,308.1" fill="#abcdf3" stroke="#ffffff" stroke-width="1"><title>30-60d, 100-105%: 19.6%</title></polygon>
-<polygon points="299.8,300.2 280.4,324.9 259.8,309.1 279.1,289.2" fill="#8ebcee" stroke="#ffffff" stroke-width="1"><title>14-30d, 90-95%: 27.0%</title></polygon>
-<polygon points="359.0,235.3 339.7,272.5 319.1,273.7 338.4,246.2" fill="#3184e1" stroke="#ffffff" stroke-width="1"><title>7-14d, 82-86%: 46.5%</title></polygon>
-<polygon points="141.2,323.8 121.9,329.7 101.3,314.6 120.6,305.3" fill="#abcdf3" stroke="#ffffff" stroke-width="1"><title>91-182d, 116-122%: 19.5%</title></polygon>
-<polygon points="200.5,322.3 181.2,333.8 160.5,315.3 179.9,303.4" fill="#adcef3" stroke="#ffffff" stroke-width="1"><title>60-91d, 105-111%: 19.1%</title></polygon>
-<polygon points="259.8,309.1 240.5,327.1 219.8,308.1 239.2,292.9" fill="#9fc6f1" stroke="#ffffff" stroke-width="1"><title>30-60d, 95-100%: 22.6%</title></polygon>
-<polygon points="319.1,273.7 299.8,300.2 279.1,289.2 298.5,270.0" fill="#75acea" stroke="#ffffff" stroke-width="1"><title>14-30d, 86-90%: 32.8%</title></polygon>
-<polygon points="378.4,195.8 359.0,235.3 338.4,246.2 357.8,226.2" fill="#1e6dc6" stroke="#ffffff" stroke-width="1"><title>7-14d, 78-82%: 55.7%</title></polygon>
-<polygon points="160.5,315.3 141.2,323.8 120.6,305.3 139.9,294.4" fill="#abcdf3" stroke="#ffffff" stroke-width="1"><title>91-182d, 111-116%: 19.7%</title></polygon>
-<polygon points="219.8,308.1 200.5,322.3 179.9,303.4 199.2,289.9" fill="#a6caf2" stroke="#ffffff" stroke-width="1"><title>60-91d, 100-105%: 20.9%</title></polygon>
-<polygon points="279.1,289.2 259.8,309.1 239.2,292.9 258.5,276.7" fill="#91bdef" stroke="#ffffff" stroke-width="1"><title>30-60d, 90-95%: 26.3%</title></polygon>
-<polygon points="338.4,246.2 319.1,273.7 298.5,270.0 317.8,250.2" fill="#5a9ce5" stroke="#ffffff" stroke-width="1"><title>14-30d, 82-86%: 38.9%</title></polygon>
-<polygon points="397.7,159.1 378.4,195.8 357.8,226.2 377.1,199.4" fill="#1657a1" stroke="#ffffff" stroke-width="1"><title>7-14d, 74-78%: 64.8%</title></polygon>
-<polygon points="120.6,305.3 101.3,314.6 80.6,296.3 100.0,287.0" fill="#a8cbf3" stroke="#ffffff" stroke-width="1"><title>182-273d, 116-122%: 20.3%</title></polygon>
-<polygon points="179.9,303.4 160.5,315.3 139.9,294.4 159.3,282.7" fill="#a6caf2" stroke="#ffffff" stroke-width="1"><title>91-182d, 105-111%: 20.7%</title></polygon>
-<polygon points="239.2,292.9 219.8,308.1 199.2,289.9 218.5,276.1" fill="#9cc4f1" stroke="#ffffff" stroke-width="1"><title>60-91d, 95-100%: 23.4%</title></polygon>
-<polygon points="298.5,270.0 279.1,289.2 258.5,276.7 277.8,260.7" fill="#80b3ec" stroke="#ffffff" stroke-width="1"><title>30-60d, 86-90%: 30.2%</title></polygon>
-<polygon points="357.8,226.2 338.4,246.2 317.8,250.2 337.1,229.3" fill="#3c8ae2" stroke="#ffffff" stroke-width="1"><title>14-30d, 78-82%: 44.5%</title></polygon>
-<polygon points="139.9,294.4 120.6,305.3 100.0,287.0 119.3,277.0" fill="#a5caf2" stroke="#ffffff" stroke-width="1"><title>182-273d, 111-116%: 21.0%</title></polygon>
-<polygon points="199.2,289.9 179.9,303.4 159.3,282.7 178.6,271.1" fill="#a0c6f1" stroke="#ffffff" stroke-width="1"><title>91-182d, 100-105%: 22.4%</title></polygon>
-<polygon points="258.5,276.7 239.2,292.9 218.5,276.1 237.9,262.4" fill="#92beef" stroke="#ffffff" stroke-width="1"><title>60-91d, 90-95%: 26.0%</title></polygon>
-<polygon points="317.8,250.2 298.5,270.0 277.8,260.7 297.2,245.0" fill="#70a9e9" stroke="#ffffff" stroke-width="1"><title>30-60d, 82-86%: 34.0%</title></polygon>
-<polygon points="377.1,199.4 357.8,226.2 337.1,229.3 356.5,210.6" fill="#247adb" stroke="#ffffff" stroke-width="1"><title>14-30d, 74-78%: 49.9%</title></polygon>
-<polygon points="100.0,287.0 80.6,296.3 60.0,280.2 79.3,270.7" fill="#a6caf2" stroke="#ffffff" stroke-width="1"><title>273-365d, 116-122%: 21.0%</title></polygon>
-<polygon points="159.3,282.7 139.9,294.4 119.3,277.0 138.6,265.7" fill="#a1c7f1" stroke="#ffffff" stroke-width="1"><title>182-273d, 105-111%: 22.1%</title></polygon>
-<polygon points="218.5,276.1 199.2,289.9 178.6,271.1 197.9,259.4" fill="#99c2f0" stroke="#ffffff" stroke-width="1"><title>91-182d, 95-100%: 24.2%</title></polygon>
-<polygon points="277.8,260.7 258.5,276.7 237.9,262.4 257.2,247.5" fill="#86b7ed" stroke="#ffffff" stroke-width="1"><title>60-91d, 86-90%: 28.9%</title></polygon>
-<polygon points="337.1,229.3 317.8,250.2 297.2,245.0 316.5,228.1" fill="#5e9ee6" stroke="#ffffff" stroke-width="1"><title>30-60d, 78-82%: 38.2%</title></polygon>
-<polygon points="119.3,277.0 100.0,287.0 79.3,270.7 98.7,261.0" fill="#a3c8f2" stroke="#ffffff" stroke-width="1"><title>273-365d, 111-116%: 21.6%</title></polygon>
-<polygon points="178.6,271.1 159.3,282.7 138.6,265.7 158.0,254.5" fill="#9cc4f0" stroke="#ffffff" stroke-width="1"><title>182-273d, 100-105%: 23.5%</title></polygon>
-<polygon points="237.9,262.4 218.5,276.1 197.9,259.4 217.2,247.3" fill="#91beef" stroke="#ffffff" stroke-width="1"><title>91-182d, 90-95%: 26.1%</title></polygon>
-<polygon points="297.2,245.0 277.8,260.7 257.2,247.5 276.5,233.0" fill="#7aafeb" stroke="#ffffff" stroke-width="1"><title>60-91d, 82-86%: 31.8%</title></polygon>
-<polygon points="356.5,210.6 337.1,229.3 316.5,228.1 335.8,211.6" fill="#4891e4" stroke="#ffffff" stroke-width="1"><title>30-60d, 74-78%: 42.2%</title></polygon>
-<polygon points="138.6,265.7 119.3,277.0 98.7,261.0 118.0,249.4" fill="#9fc6f1" stroke="#ffffff" stroke-width="1"><title>273-365d, 105-111%: 22.6%</title></polygon>
-<polygon points="197.9,259.4 178.6,271.1 158.0,254.5 177.3,244.3" fill="#97c1f0" stroke="#ffffff" stroke-width="1"><title>182-273d, 95-100%: 24.7%</title></polygon>
-<polygon points="257.2,247.5 237.9,262.4 217.2,247.3 236.6,235.2" fill="#89b9ed" stroke="#ffffff" stroke-width="1"><title>91-182d, 86-90%: 28.1%</title></polygon>
-<polygon points="316.5,228.1 297.2,245.0 276.5,233.0 295.9,218.2" fill="#6da7e8" stroke="#ffffff" stroke-width="1"><title>60-91d, 78-82%: 34.7%</title></polygon>
-<polygon points="158.0,254.5 138.6,265.7 118.0,249.4 137.3,239.0" fill="#9bc3f0" stroke="#ffffff" stroke-width="1"><title>273-365d, 100-105%: 23.8%</title></polygon>
-<polygon points="217.2,247.3 197.9,259.4 177.3,244.3 196.6,232.5" fill="#92beef" stroke="#ffffff" stroke-width="1"><title>182-273d, 90-95%: 26.0%</title></polygon>
-<polygon points="276.5,233.0 257.2,247.5 236.6,235.2 255.9,222.5" fill="#80b3ec" stroke="#ffffff" stroke-width="1"><title>91-182d, 82-86%: 30.3%</title></polygon>
-<polygon points="335.8,211.6 316.5,228.1 295.9,218.2 315.2,203.8" fill="#60a0e6" stroke="#ffffff" stroke-width="1"><title>60-91d, 74-78%: 37.7%</title></polygon>
-<polygon points="177.3,244.3 158.0,254.5 137.3,239.0 156.7,229.0" fill="#97c1f0" stroke="#ffffff" stroke-width="1"><title>273-365d, 95-100%: 24.7%</title></polygon>
-<polygon points="236.6,235.2 217.2,247.3 196.6,232.5 215.9,221.5" fill="#8cbaee" stroke="#ffffff" stroke-width="1"><title>182-273d, 86-90%: 27.5%</title></polygon>
-<polygon points="295.9,218.2 276.5,233.0 255.9,222.5 275.2,209.8" fill="#76adea" stroke="#ffffff" stroke-width="1"><title>91-182d, 78-82%: 32.5%</title></polygon>
-<polygon points="196.6,232.5 177.3,244.3 156.7,229.0 176.0,217.9" fill="#93beef" stroke="#ffffff" stroke-width="1"><title>273-365d, 90-95%: 25.8%</title></polygon>
-<polygon points="255.9,222.5 236.6,235.2 215.9,221.5 235.3,209.2" fill="#85b6ed" stroke="#ffffff" stroke-width="1"><title>182-273d, 82-86%: 29.0%</title></polygon>
-<polygon points="315.2,203.8 295.9,218.2 275.2,209.8 294.6,197.1" fill="#6da7e8" stroke="#ffffff" stroke-width="1"><title>91-182d, 74-78%: 34.8%</title></polygon>
-<polygon points="215.9,221.5 196.6,232.5 176.0,217.9 195.3,207.3" fill="#8ebcee" stroke="#ffffff" stroke-width="1"><title>273-365d, 86-90%: 27.0%</title></polygon>
-<polygon points="275.2,209.8 255.9,222.5 235.3,209.2 254.6,197.2" fill="#7eb2eb" stroke="#ffffff" stroke-width="1"><title>182-273d, 78-82%: 30.8%</title></polygon>
-<polygon points="235.3,209.2 215.9,221.5 195.3,207.3 214.6,195.8" fill="#89b8ed" stroke="#ffffff" stroke-width="1"><title>273-365d, 82-86%: 28.2%</title></polygon>
-<polygon points="294.6,197.1 275.2,209.8 254.6,197.2 273.9,184.8" fill="#76adea" stroke="#ffffff" stroke-width="1"><title>182-273d, 74-78%: 32.5%</title></polygon>
-<polygon points="254.6,197.2 235.3,209.2 214.6,195.8 234.0,184.4" fill="#82b5ec" stroke="#ffffff" stroke-width="1"><title>273-365d, 78-82%: 29.7%</title></polygon>
-<polygon points="273.9,184.8 254.6,197.2 234.0,184.4 253.3,173.3" fill="#7cb1eb" stroke="#ffffff" stroke-width="1"><title>273-365d, 74-78%: 31.2%</title></polygon>
-<text x="335.8" y="227.6" text-anchor="middle" fill="#666666">74%</text>
-<text x="301.1" y="359.0" text-anchor="middle" fill="#666666">95%</text>
-<text x="163.1" y="360.3" text-anchor="middle" fill="#666666">122%</text>
-<text x="270.4" y="377.1" fill="#666666">7d</text>
-<text x="68.0" y="284.2" fill="#666666">365d</text>
+<text x="16" y="20" font-size="14" font-weight="600" fill="#191919">QQQ implied vol surface 2026-12-21</text>
+<text x="16" y="38" fill="#666666">across: strike as % of forward (74% to 122%); into the page: 7 to 365 days; up and darker: higher vol (15% to 82%)</text>
+<polygon points="281.7,366.9 262.4,369.9 241.8,359.9 261.1,347.0" fill="#b3d1f4" stroke="#ffffff" stroke-width="1"><title>7-14d, 100-105%: 15.8%</title></polygon>
+<polygon points="301.1,341.6 281.7,366.9 261.1,347.0 280.4,326.8" fill="#a7cbf2" stroke="#ffffff" stroke-width="1"><title>7-14d, 95-100%: 18.9%</title></polygon>
+<polygon points="201.8,347.2 182.5,347.3 161.8,338.0 181.2,331.7" fill="#abcdf3" stroke="#ffffff" stroke-width="1"><title>30-60d, 111-116%: 18.0%</title></polygon>
+<polygon points="261.1,347.0 241.8,359.9 221.1,340.8 240.5,326.0" fill="#b0d0f4" stroke="#ffffff" stroke-width="1"><title>14-30d, 100-105%: 16.7%</title></polygon>
+<polygon points="320.4,306.3 301.1,341.6 280.4,326.8 299.8,303.6" fill="#8bbaee" stroke="#ffffff" stroke-width="1"><title>7-14d, 90-95%: 26.4%</title></polygon>
+<polygon points="161.8,338.0 142.5,340.4 121.9,328.3 141.2,322.3" fill="#a9cbf3" stroke="#ffffff" stroke-width="1"><title>60-91d, 116-122%: 18.5%</title></polygon>
+<polygon points="221.1,340.8 201.8,347.2 181.2,331.7 200.5,320.2" fill="#aecff4" stroke="#ffffff" stroke-width="1"><title>30-60d, 105-111%: 17.1%</title></polygon>
+<polygon points="280.4,326.8 261.1,347.0 240.5,326.0 259.8,307.5" fill="#a2c8f2" stroke="#ffffff" stroke-width="1"><title>14-30d, 95-100%: 20.2%</title></polygon>
+<polygon points="181.2,331.7 161.8,338.0 141.2,322.3 160.5,313.4" fill="#accef3" stroke="#ffffff" stroke-width="1"><title>60-91d, 111-116%: 17.6%</title></polygon>
+<polygon points="240.5,326.0 221.1,340.8 200.5,320.2 219.8,306.5" fill="#a9cbf3" stroke="#ffffff" stroke-width="1"><title>30-60d, 100-105%: 18.5%</title></polygon>
+<polygon points="299.8,303.6 280.4,326.8 259.8,307.5 279.1,288.7" fill="#8fbcee" stroke="#ffffff" stroke-width="1"><title>14-30d, 90-95%: 25.3%</title></polygon>
+<polygon points="141.2,322.3 121.9,328.3 101.3,312.4 120.6,303.2" fill="#a8cbf3" stroke="#ffffff" stroke-width="1"><title>91-182d, 116-122%: 18.6%</title></polygon>
+<polygon points="200.5,320.2 181.2,331.7 160.5,313.4 179.9,302.3" fill="#aaccf3" stroke="#ffffff" stroke-width="1"><title>60-91d, 105-111%: 18.1%</title></polygon>
+<polygon points="259.8,307.5 240.5,326.0 219.8,306.5 239.2,291.2" fill="#9dc4f1" stroke="#ffffff" stroke-width="1"><title>30-60d, 95-100%: 21.7%</title></polygon>
+<polygon points="160.5,313.4 141.2,322.3 120.6,303.2 139.9,293.0" fill="#a8cbf2" stroke="#ffffff" stroke-width="1"><title>91-182d, 111-116%: 18.8%</title></polygon>
+<polygon points="219.8,306.5 200.5,320.2 179.9,302.3 199.2,288.6" fill="#a3c8f2" stroke="#ffffff" stroke-width="1"><title>60-91d, 100-105%: 20.0%</title></polygon>
+<polygon points="279.1,288.7 259.8,307.5 239.2,291.2 258.5,275.3" fill="#8fbcee" stroke="#ffffff" stroke-width="1"><title>30-60d, 90-95%: 25.4%</title></polygon>
+<polygon points="120.6,303.2 101.3,312.4 80.6,294.3 100.0,285.4" fill="#a5c9f2" stroke="#ffffff" stroke-width="1"><title>182-273d, 116-122%: 19.5%</title></polygon>
+<polygon points="179.9,302.3 160.5,313.4 139.9,293.0 159.3,281.4" fill="#a4c9f2" stroke="#ffffff" stroke-width="1"><title>91-182d, 105-111%: 19.7%</title></polygon>
+<polygon points="239.2,291.2 219.8,306.5 199.2,288.6 218.5,274.4" fill="#9ac3f0" stroke="#ffffff" stroke-width="1"><title>60-91d, 95-100%: 22.5%</title></polygon>
+<polygon points="298.5,269.1 279.1,288.7 258.5,275.3 277.8,259.4" fill="#7fb2eb" stroke="#ffffff" stroke-width="1"><title>30-60d, 86-90%: 29.4%</title></polygon>
+<polygon points="139.9,293.0 120.6,303.2 100.0,285.4 119.3,275.1" fill="#a3c8f2" stroke="#ffffff" stroke-width="1"><title>182-273d, 111-116%: 20.1%</title></polygon>
+<polygon points="199.2,288.6 179.9,302.3 159.3,281.4 178.6,270.3" fill="#9ec5f1" stroke="#ffffff" stroke-width="1"><title>91-182d, 100-105%: 21.3%</title></polygon>
+<polygon points="258.5,275.3 239.2,291.2 218.5,274.4 237.9,260.0" fill="#8fbcee" stroke="#ffffff" stroke-width="1"><title>60-91d, 90-95%: 25.4%</title></polygon>
+<polygon points="317.8,249.2 298.5,269.1 277.8,259.4 297.2,243.5" fill="#6ea8e9" stroke="#ffffff" stroke-width="1"><title>30-60d, 82-86%: 33.5%</title></polygon>
+<polygon points="100.0,285.4 80.6,294.3 60.0,277.7 79.3,268.0" fill="#a2c8f2" stroke="#ffffff" stroke-width="1"><title>273-365d, 116-122%: 20.3%</title></polygon>
+<polygon points="159.3,281.4 139.9,293.0 119.3,275.1 138.6,264.2" fill="#9fc5f1" stroke="#ffffff" stroke-width="1"><title>182-273d, 105-111%: 21.2%</title></polygon>
+<polygon points="218.5,274.4 199.2,288.6 178.6,270.3 197.9,258.2" fill="#97c1f0" stroke="#ffffff" stroke-width="1"><title>91-182d, 95-100%: 23.2%</title></polygon>
+<polygon points="277.8,259.4 258.5,275.3 237.9,260.0 257.2,246.0" fill="#83b5ec" stroke="#ffffff" stroke-width="1"><title>60-91d, 86-90%: 28.3%</title></polygon>
+<polygon points="337.1,229.4 317.8,249.2 297.2,243.5 316.5,228.2" fill="#5d9ee6" stroke="#ffffff" stroke-width="1"><title>30-60d, 78-82%: 37.5%</title></polygon>
+<polygon points="119.3,275.1 100.0,285.4 79.3,268.0 98.7,257.8" fill="#a0c6f1" stroke="#ffffff" stroke-width="1"><title>273-365d, 111-116%: 21.0%</title></polygon>
+<polygon points="178.6,270.3 159.3,281.4 138.6,264.2 158.0,253.7" fill="#9ac3f0" stroke="#ffffff" stroke-width="1"><title>182-273d, 100-105%: 22.4%</title></polygon>
+<polygon points="237.9,260.0 218.5,274.4 197.9,258.2 217.2,245.4" fill="#8fbcee" stroke="#ffffff" stroke-width="1"><title>91-182d, 90-95%: 25.4%</title></polygon>
+<polygon points="297.2,243.5 277.8,259.4 257.2,246.0 276.5,231.7" fill="#77aeea" stroke="#ffffff" stroke-width="1"><title>60-91d, 82-86%: 31.2%</title></polygon>
+<polygon points="356.5,211.2 337.1,229.4 316.5,228.2 335.8,211.4" fill="#4892e4" stroke="#ffffff" stroke-width="1"><title>30-60d, 74-78%: 41.4%</title></polygon>
+<polygon points="138.6,264.2 119.3,275.1 98.7,257.8 118.0,247.2" fill="#9cc4f0" stroke="#ffffff" stroke-width="1"><title>273-365d, 105-111%: 21.9%</title></polygon>
+<polygon points="197.9,258.2 178.6,270.3 158.0,253.7 177.3,242.2" fill="#95c0ef" stroke="#ffffff" stroke-width="1"><title>182-273d, 95-100%: 23.7%</title></polygon>
+<polygon points="257.2,246.0 237.9,260.0 217.2,245.4 236.6,232.7" fill="#86b7ed" stroke="#ffffff" stroke-width="1"><title>91-182d, 86-90%: 27.7%</title></polygon>
+<polygon points="316.5,228.2 297.2,243.5 276.5,231.7 295.9,217.5" fill="#6ba7e8" stroke="#ffffff" stroke-width="1"><title>60-91d, 78-82%: 34.0%</title></polygon>
+<polygon points="158.0,253.7 138.6,264.2 118.0,247.2 137.3,237.2" fill="#98c2f0" stroke="#ffffff" stroke-width="1"><title>273-365d, 100-105%: 22.9%</title></polygon>
+<polygon points="217.2,245.4 197.9,258.2 177.3,242.2 196.6,230.9" fill="#8fbcee" stroke="#ffffff" stroke-width="1"><title>182-273d, 90-95%: 25.3%</title></polygon>
+<polygon points="276.5,231.7 257.2,246.0 236.6,232.7 255.9,220.6" fill="#7db1eb" stroke="#ffffff" stroke-width="1"><title>91-182d, 82-86%: 29.8%</title></polygon>
+<polygon points="335.8,211.4 316.5,228.2 295.9,217.5 315.2,202.9" fill="#5f9fe6" stroke="#ffffff" stroke-width="1"><title>60-91d, 74-78%: 37.0%</title></polygon>
+<polygon points="177.3,242.2 158.0,253.7 137.3,237.2 156.7,226.2" fill="#94bfef" stroke="#ffffff" stroke-width="1"><title>273-365d, 95-100%: 24.0%</title></polygon>
+<polygon points="236.6,232.7 217.2,245.4 196.6,230.9 215.9,219.5" fill="#89b8ed" stroke="#ffffff" stroke-width="1"><title>182-273d, 86-90%: 27.0%</title></polygon>
+<polygon points="295.9,217.5 276.5,231.7 255.9,220.6 275.2,207.9" fill="#74acea" stroke="#ffffff" stroke-width="1"><title>91-182d, 78-82%: 32.0%</title></polygon>
+<polygon points="196.6,230.9 177.3,242.2 156.7,226.2 176.0,216.0" fill="#8fbcee" stroke="#ffffff" stroke-width="1"><title>273-365d, 90-95%: 25.2%</title></polygon>
+<polygon points="255.9,220.6 236.6,232.7 215.9,219.5 235.3,207.7" fill="#82b4ec" stroke="#ffffff" stroke-width="1"><title>182-273d, 82-86%: 28.6%</title></polygon>
+<polygon points="315.2,202.9 295.9,217.5 275.2,207.9 294.6,195.4" fill="#6ba6e8" stroke="#ffffff" stroke-width="1"><title>91-182d, 74-78%: 34.2%</title></polygon>
+<polygon points="215.9,219.5 196.6,230.9 176.0,216.0 195.3,204.6" fill="#8bbaee" stroke="#ffffff" stroke-width="1"><title>273-365d, 86-90%: 26.5%</title></polygon>
+<polygon points="275.2,207.9 255.9,220.6 235.3,207.7 254.6,196.0" fill="#7bb0eb" stroke="#ffffff" stroke-width="1"><title>182-273d, 78-82%: 30.2%</title></polygon>
+<polygon points="235.3,207.7 215.9,219.5 195.3,204.6 214.6,193.3" fill="#85b6ed" stroke="#ffffff" stroke-width="1"><title>273-365d, 82-86%: 27.8%</title></polygon>
+<polygon points="294.6,195.4 275.2,207.9 254.6,196.0 273.9,183.9" fill="#74acea" stroke="#ffffff" stroke-width="1"><title>182-273d, 74-78%: 31.9%</title></polygon>
+<polygon points="254.6,196.0 235.3,207.7 214.6,193.3 234.0,182.0" fill="#7fb3ec" stroke="#ffffff" stroke-width="1"><title>273-365d, 78-82%: 29.3%</title></polygon>
+<polygon points="273.9,183.9 254.6,196.0 234.0,182.0 253.3,170.3" fill="#79afeb" stroke="#ffffff" stroke-width="1"><title>273-365d, 74-78%: 30.8%</title></polygon>
+<text x="335.8" y="227.4" text-anchor="middle" fill="#666666">74%</text>
+<text x="301.1" y="357.6" text-anchor="middle" fill="#666666">95%</text>
+<text x="142.5" y="356.4" text-anchor="middle" fill="#666666">122%</text>
+<text x="270.4" y="373.9" fill="#666666">7d</text>
+<text x="68.0" y="281.7" fill="#666666">365d</text>
 </svg>
