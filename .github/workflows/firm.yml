@@ -37,4 +37,4 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Quant Firm stopped $(date -u +%F)" --body "The firm's daily run failed or the paper guard stopped it. See the run log and state/firm/guard_last.json." || true
+        run: gh issue create --title "Quant Firm stopped $(date -u +%F)" --body "The firm's daily run failed or the paper guard stopped it. See the run log; a stop that is still set is in state/firm/guard_stop.json." || true

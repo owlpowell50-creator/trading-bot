@@ -12,8 +12,14 @@ def main(argv):
         return guard.run(offline="--offline" in argv)
     if cmd == "daily":
         st = agents.daily(offline="--online" not in argv)
-        print(json.dumps({k: st[k] for k in ("date", "guard", "needs_owner")} if "guard" in st else st, indent=1, default=str))
-        return 2 if st.get("status") == "STOPPED" else 0
+        if st.get("status") == "STOPPED":
+            s = guard.stopped() or st["guard"]
+            print(f"STOPPED: the firm did not run. The paper guard's stop of {str(s.get('at', '?'))[:10]} is still set "
+                  f"(state/firm/guard_stop.json): {'; '.join(s.get('failed') or ['no reason saved'])}. "
+                  f"The guard's check in this run: {st['guard']['status']}. A stop stays until it is cleared, and only the owner clears it.")
+            return 2
+        print(json.dumps({k: st[k] for k in ("date", "guard", "needs_owner")}, indent=1, default=str))
+        return 0
     if cmd == "weekly":
         from . import report
         from bot import data

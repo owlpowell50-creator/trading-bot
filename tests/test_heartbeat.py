@@ -328,5 +328,35 @@ class ResearchDeskMisses(Case):
         self.assertIs(self.line(self.checks(), "Research desk")[1], True)
 
 
+class ALateStartChecksTheRightDay(unittest.TestCase):
+    """GitHub has started this job up to 11 hours late. On 16 Dec 2026 it ran at 5:13 AM New York and reported every record
+    of a day that had not begun as missing (Issue 98)."""
+
+    def day(self, y, m, d, h, mi=0):
+        from datetime import datetime
+        return HB.session_day(datetime(y, m, d, h, mi, tzinfo=HB.NY))
+
+    def test_an_evening_run_checks_that_day(self):
+        self.assertEqual(self.day(2026, 12, 21, 18, 20), "2026-12-21")
+        self.assertEqual(self.day(2026, 12, 21, 22, 56), "2026-12-21")
+
+    def test_a_run_after_midnight_checks_the_day_that_just_ended(self):
+        self.assertEqual(self.day(2026, 12, 16, 5, 13), "2026-12-15")
+
+    def test_a_friday_run_that_starts_on_saturday_still_checks_friday(self):
+        self.assertEqual(self.day(2026, 12, 19, 0, 30), "2026-12-18")
+
+
+class OnlyMainCounts(unittest.TestCase):
+    """21 Dec 2026: two throwaway test workflows on side branches were listed as failed jobs."""
+
+    def test_the_run_list_is_asked_for_main_only(self):
+        from unittest import mock
+        with mock.patch.object(HB.subprocess, "run") as run:
+            HB._gh_runs()
+        cmd = run.call_args[0][0]
+        self.assertEqual(cmd[cmd.index("--branch") + 1], "main")
+
+
 if __name__ == "__main__":
     unittest.main()

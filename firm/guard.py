@@ -25,6 +25,7 @@ import re
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Callable, List, Optional, Tuple
 
 from . import LIVE_TRADING, bus
@@ -127,3 +128,8 @@ def run(offline: bool = False) -> int:
 
 def stopped() -> Optional[dict]:
     return json.loads(STOP_FILE.read_text()) if STOP_FILE.exists() else None
+
+
+def stops_since(day: str, path: Path = bus.BUS) -> int:
+    """How often the guard stopped the firm since `day`, from the message log: it outlives a cleared stop file."""
+    return sum(m["from"] == "GUARD" and m["type"] == "ALERT" and m["ts"][:10] >= day for m in bus.read(path))

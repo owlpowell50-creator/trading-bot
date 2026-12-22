@@ -218,7 +218,7 @@ def daily(today: str = None, offline: bool = True) -> dict:
     with report.RUNS.open("a") as f:
         f.write(json.dumps({"date": today, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                             "guard": g["status"], "needs_owner": len(needs)}) + "\n")
-    sc = report.scorecard(hist, today, mistakes, guard_stops=1 if guard.stopped() else 0)
+    sc = report.scorecard(hist, today, mistakes, guard_stops=guard.stops_since(report.quarter(today)["start"]))
     state = {"date": today, "guard": g["status"], "needs_owner": needs, "messages": msgs,
              "research": {k: res[k] for k in ("passed", "lead", "skeptic")}, "data_quality": dq,
              "risk": rsk, "execution": exe, "scorecard": sc}

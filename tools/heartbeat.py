@@ -8,7 +8,7 @@ and exits 1 with a short list if something is missing, so the workflow can open 
 It fails closed: a check it cannot make is a miss, never a pass. A run list that cannot be fetched, a state file
 that cannot be read and a crash of this script all end in exit 1 with the reason written to heartbeat.md.
 
-    python tools/heartbeat.py [YYYY-MM-DD]     (default: today in New York)
+    python tools/heartbeat.py [YYYY-MM-DD]     (default: today in New York; before noon, the day before)
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -73,8 +73,14 @@ def failed_runs(runs: list, day: str) -> tuple[list, list]:
     return failed, sorted(bad - set(failed))
 
 
-def _gh_runs():
-    return subprocess.run(["gh", "run", "list", "--limit", str(LIMIT), "--json", "name,conclusion,createdAt,event"],
+def session_day(now: datetime) -> str:
+    """The New York day this run is about. GitHub can start the evening run hours late (5:13 AM on 16 Dec 2026), so a run
+    before noon checks the day before, not a day that has not traded yet."""
+    return (now.astimezone(NY) - timedelta(hours=12)).date().isoformat()
+
+
+def _gh_runs():      # main only: a test workflow on a side branch is not one of the bots' jobs
+    return subprocess.run(["gh", "run", "list", "--branch", "main", "--limit", str(LIMIT), "--json", "name,conclusion,createdAt,event"],
                           capture_output=True, text=True, timeout=60)
 
 
@@ -182,7 +188,7 @@ def _publish(text: str, root: Path) -> None:
 
 def _run(argv, root: Path, runner) -> int:
     from tools.scoreboard import HOLIDAYS      # imported here so a broken import is reported instead of killing the script
-    day = argv[1] if len(argv) > 1 else datetime.now(NY).date().isoformat()
+    day = argv[1] if len(argv) > 1 else session_day(datetime.now(NY))
     if datetime.fromisoformat(day).weekday() >= 5 or day in HOLIDAYS:
         print(f"{day}: market closed - nothing expected"); return 0
     res = checks(day, root, runner)
