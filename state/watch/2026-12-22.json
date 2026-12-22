@@ -62,6 +62,72 @@
 "news": {},
 "flags": [],
 "started_today": []
+},
+{
+"at": "2026-12-22T16:00:00Z",
+"accounts": {
+"long-term": {
+"change": -0.0002,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 3,
+"last_trade": "2026-12-22T15:34:53Z",
+"moves": [
+[
+"PDBC",
+0.006
+],
+[
+"VNQ",
+0.0044
+],
+[
+"SGOV",
+0.0
+]
+]
+},
+"day-trader": {
+"change": 0.0,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": []
+},
+"themes": {
+"change": -0.0088,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"AMD",
+-0.0723
+],
+[
+"LUNR",
+-0.0674
+],
+[
+"VRT",
+-0.0659
+]
+]
+}
+},
+"market": {
+"SPY": -0.0063,
+"QQQ": -0.017
+},
+"news": {},
+"flags": [
+"AMD in the theme baskets moved -7% today"
+],
+"started_today": [
+"10:00"
+]
 }
 ]
 }
