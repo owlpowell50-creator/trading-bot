@@ -830356,6 +830356,70 @@
      "reason": "text only, event-type rules 2026-12-05f"
     }
    ]
+  },
+  "EV-20261222-1588272-disclosure-43510c": {
+   "id": "EV-20261222-1588272-disclosure-43510c",
+   "key": "disclosure|1588272|2026-12-22",
+   "category": "disclosure",
+   "categories": [
+    "disclosure"
+   ],
+   "headline": "NexPoint Capital, Inc.: 8-K Item 8.01 other events",
+   "first_published": "2026-12-22T19:58:48+00:00",
+   "event_at": "2026-12-22T19:58:48+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-22T20:00:36+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "NexPoint Capital, Inc.: 8-K Item 8.01 other events",
+     "url": "https://www.sec.gov/Archives/edgar/data/1588272/000119312526506722/0001193125-26-506722-index.htm",
+     "published_at": "2026-12-22T19:58:48+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-22T20:00:36+00:00",
+     "provider_id": "0001193125-26-506722",
+     "items": [
+      "8.01"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": null,
+     "cik": 1588272,
+     "name": "NexPoint Capital, Inc.",
+     "exchange": null,
+     "kind": "company (no listed ticker)",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "disclosure",
+     "LOW",
+     "Item 8.01"
+    ]
+   ],
+   "summary": "Filed:  2026-12-22  AccNo:  0001193125-26-506722  Size:  280 KB\n Item 8.01: Other Events",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-22T20:00:36+00:00",
+   "versions": []
   }
  }
 }
