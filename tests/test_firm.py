@@ -234,6 +234,21 @@ class Equities(unittest.TestCase):
         sc = playbook.score(old)
         self.assertEqual((sc["P13"], sc["P14"], sc["P16"]), ("PASS", "PASS", "PASS"))
 
+    def test_member_list_keeps_the_tested_years_and_follows_the_live_file(self):
+        import io
+        import urllib.error
+        from unittest import mock
+        from firm import equities as EQ
+        lists = {EQ.MEMBERS_OLD_URL: 'date,tickers\n2016-01-04,"AAA,BKNG"\n2018-06-01,"BBB,BKNG"\n2026-08-18,"OLD"\n',
+                 EQ.MEMBERS_URL: 'date,tickers\n2016-01-04,"AAA,PCLN"\n2018-12-24,"BBB,BKNG,CCC"\n2026-12-04,"NEW"\n'}
+        rows = EQ.load_members(lists.__getitem__)
+        self.assertEqual([EQ.members_on(rows, d) for d in ("2017-01-03", "2019-01-14", EQ.MEMBERS_SEAM, "2026-08-18", "2026-12-07")],
+                         [{"AAA", "BKNG"}, {"BBB", "BKNG"}, {"BBB", "BKNG", "CCC"}, {"BBB", "BKNG", "CCC"}, {"NEW"}])
+        gone = urllib.error.HTTPError(EQ.MEMBERS_URL, 404, "Not Found", {}, io.BytesIO())
+        with mock.patch.object(EQ.urllib.request, "urlopen", side_effect=gone):      # the message says what to look at
+            with self.assertRaisesRegex(RuntimeError, "renamed or moved"):
+                EQ._text(EQ.MEMBERS_URL)
+
     def test_never_trades(self):
         import inspect
         from firm import equities

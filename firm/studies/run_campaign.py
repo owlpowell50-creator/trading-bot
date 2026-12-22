@@ -1,4 +1,4 @@
-import json, math, os, sys, urllib.request
+import json, math, os, sys
 ROOT, OUT = sys.argv[1], sys.argv[2]
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
@@ -11,8 +11,7 @@ extra = len(research.FAMILY) + len(equities.FAMILY) + len(equities.SECTOR_FAMILY
 h = data.load_history()
 a = campaign.timing(h)
 resA = campaign.score(a["books"], a["spy"], a["rf"], a["dates"], pool, extra)
-with urllib.request.urlopen(equities.MEMBERS_URL, timeout=60) as r:
-    rows = equities.parse_members(r.read().decode())
+rows = equities.load_members()
 cache = os.path.join(OUT, "sp_px.json")
 if os.path.exists(cache):
     px = json.load(open(cache))
