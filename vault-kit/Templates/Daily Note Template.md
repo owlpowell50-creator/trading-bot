@@ -1,4 +1,7 @@
 ---
+categories:
+  - "[[Daily]]"
+created: {{date}}
 tags:
   - daily
 ---

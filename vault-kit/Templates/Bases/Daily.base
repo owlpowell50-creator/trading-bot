@@ -1,9 +1,3 @@
-filters:
-  or:
-    - file.name.contains(this.file.name)
-    - created.toString().contains(this.file.name)
-    - date.toString().contains(this.file.name)
-    - file.links.contains(this.file)
 properties:
   file.name:
     displayName: "Entry"
@@ -16,6 +10,11 @@ views:
     name: On this day
     filters:
       and:
+        - or:
+            - file.name.contains(this.file.name)
+            - created.toString().contains(this.file.name)
+            - date.toString().contains(this.file.name)
+            - file.links.contains(this.file)
         - '!file.tags.contains("daily")'
         - file.name != this.file.name
         - '!file.inFolder("Templates")'
@@ -26,3 +25,14 @@ views:
     sort:
       - property: file.name
         direction: ASC
+  - type: table
+    name: Daily notes
+    filters:
+      and:
+        - file.inFolder("Daily")
+    order:
+      - file.name
+      - created
+    sort:
+      - property: file.name
+        direction: DESC

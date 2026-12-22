@@ -74,7 +74,7 @@ def write_journal(run: dict) -> Path:
              f"**Mode:** `{run['mode']}` · **Strategy:** `{run['strategy']}` · "
              f"**Data through:** {run['data_through']}", ""]
     status = run["status"]
-    icon = {"TRADED": "success", "NO CHANGE": "info", "BLOCKED": "danger", "HALTED": "danger",
+    icon = {"TRADED": "success", "NO CHANGE": "info", "INCOMPLETE": "danger", "BLOCKED": "danger", "HALTED": "danger",
             "HOLD": "info"}.get(status, "note")
     lines += [f"> [!{icon}] {status}", f"> {run['headline']}", ""]
     if run.get("problems"):
@@ -122,7 +122,7 @@ def write_journal(run: dict) -> Path:
         lines += ["## How much could I lose? (today's holdings)", "",
                   "Actual asset moves from past crashes applied to the target book. "
                   "Scenarios are not limits: gaps and illiquidity can make real losses bigger. "
-                  "See [[13 - How Much Could I Lose?]].", "",
+                  "See [[15 - Crisis Simulation]].", "",
                   "| Scenario | Return | Loss |", "|---|---|---|"]
         for sc in run["scenarios"]:
             lines.append(f"| {sc['scenario']} | {pct(sc['return'])} | {money(sc['loss_value'])} |")
@@ -204,7 +204,7 @@ def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
                  f"| Drawdown | {pct(run['drawdown'])} (halt at {pct0(-run['halt_at'], 0)}) |", ""]
     lines = [FM.format(type="dashboard", updated=d, extra_tags="\n  - type/dashboard"),
              "# Trading Bot — Dashboard", "", "Every account at a glance, and whether this page is current: [[00 - Start Here]]", "",
-             f"> [!{'danger' if run['status'] in ('BLOCKED', 'HALTED') else 'success' if run['status'] == 'TRADED' else 'info'}] "
+             f"> [!{'danger' if run['status'] in ('INCOMPLETE', 'BLOCKED', 'HALTED') else 'success' if run['status'] == 'TRADED' else 'info'}] "
              f"🤖 Bot is {'PAUSED' if run['status'] in ('BLOCKED', 'HALTED') else 'ACTIVE'} — last run {d} at {run.get('time', '')}: **{run['status']}**",
              f"> {run['headline']}",
              nxt, "",
@@ -248,7 +248,7 @@ def write_backtest_report(res: dict, cfg: dict):
          "# Backtest Report — 1997 to today, every crash included", "",
          f"Period **{res['start']} → {res['end']}** · costs **{res['cost_bps']:.0f} bps** per unit traded · "
          f"signal at month-end close, filled at the **next day's** close · "
-         f"vol cap **{res['vol_cap']:.1%}** (from a {cfg['worst_month_loss']:.0%} worst month, see [[08 - Risk Limits and Escalation]]) · "
+         f"vol cap **{res['vol_cap']:.1%}** (from a {cfg['worst_month_loss']:.0%} worst month, see [[02 - Risk Limits]]) · "
          f"max **{cfg['max_single_asset']:.0%}** in one asset · no-trade band **{res['band']:.0%}**.", "",
          "Before an ETF existed its Vanguard mutual-fund twin is used (VFINX→SPY, VGTSX→EFA, VFITX→IEF, "
          "VUSTX→TLT, VGSIX→VNQ); cash earns the 3-month T-bill rate. Dividends are reinvested in every series.", "",
@@ -331,7 +331,7 @@ def write_backtest_report(res: dict, cfg: dict):
     for k, (cg, dd) in res["cost_sensitivity"].items():
         L.append(f"| {k} bps | {pct0(cg)} | {pct(dd)} |")
     L += ["", "Real UCITS ETF spreads at IBKR are usually a few bps; 10 bps is a cautious all-in assumption. "
-          "See [[11 - Is the Potential Edge Bigger Than the Costs?]].", ""]
+          "See [[A fast-reverting signal is only an edge if it out-earns its turnover]].", ""]
     L += ["## First half vs second half", "", "| | 1997–2011 return | 1997–2011 worst fall | 2012–2026 return | 2012–2026 worst fall |",
           "|---|---|---|---|---|"]
     for n in order:
@@ -360,8 +360,8 @@ def write_backtest_report(res: dict, cfg: dict):
           "losses banked 4 years. Check with a tax professional in the country that taxes you.",
           "- The ETFs it trades track the same indexes as the funds whose history drives the signal, but some are younger "
           "or cheaper share classes (VOO for SPY, IEFA for EFA, GLDM for GLD, PDBC for DBC).",
-          "", "Related: [[Guide - Backtesting]] · [[07 - Model Risk and Assumption Failure]] · "
-          "[[02 - Momentum and Trend Following]] · [[05 - Drawdowns and Recovery]]", ""]
+          "", "Related: [[01 - How the Bot Works]] · [[A backtest must beat the best rule on random data, not zero]] · "
+          "[[Momentum across asset classes is the long-term bot's edge]] · [[15 - Crisis Simulation]]", ""]
     _write(ROOT / "03 - Backtest Report.md", "\n".join(L))
 
 
