@@ -19,7 +19,7 @@ through all of it. Research only; nothing here trades.
      (calm, crash and after every 15% fall of SPY) is computed in the same evaluation
   6. the loop's own additions: results in four market regimes (bull, bear, sideways, high volatility) and the
      parameter-stability surface; a pass on a SHARP PEAK is downgraded to "insufficient evidence" (stricter than the
-     bar, never looser)
+     bar, never looser), and so is a pass that no longer beats SPY when it trades a day after the signal (next_day)
   7. Dec 2025 onward is replayed with the frozen parameters and REPORTED ONLY (owner's rule of 9 Dec 2026: replay and
      learn, no new rules)
   8. the experiment goes into the memory log, and its verdict into the hypothesis ledger (dead or testing; never alive)
@@ -146,6 +146,21 @@ def walk_forward(m, T: dict) -> dict:
             "surface": surf, "pick_scores": scores_at}
 
 
+def next_day(m, T: dict, frozen: str) -> dict:
+    """The frozen parameters traded at the signal's own close and one day later, as the bots trade (Sharpe over cash,
+    development years only, so it is no look at the holdout). A rule that needs the close it is computed from is not
+    tradable: found 22 Dec 2026, when IBS fell from 0.59 to 0.17."""
+    p = next(x for x in SF.grid_points(m.GRID) if SF.label(x) == frozen)
+    late = B.run(m, p, T["days"], T["closes"], T["filters"], delay=1)
+    n = sum(1 for d in late["dates"] if d <= bar.DEV_END)
+    cash = B.D.returns(T["closes"][D.CASH])[1:]
+    spy = B.D.returns(T["closes"][D.BENCHMARK])[1:]
+    sh = lambda r: SF.sharpe_excess(r[:n], cash[:n])  # noqa: E731
+    out = {"through": bar.DEV_END, "same_close": sh(T["runs"][frozen]["returns"]), "next_day": sh(late["returns"]), "benchmark": sh(spy)}
+    out["holds"] = out["next_day"] is not None and out["benchmark"] is not None and out["next_day"] > out["benchmark"]
+    return out
+
+
 def _spec(m, entry: dict, version: int, patches: List[str], n_grid: int, family: str) -> dict:
     return {
         "hypothesis": f"{entry['name']} (v{version}): {entry['hypothesis']}",
@@ -246,6 +261,10 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
     if verdict == "pass" and shape["shape"] == "sharp peak":
         verdict = "insufficient evidence"
         reasons.append("the parameter surface is a sharp peak (the loop prefers broad plateaus): not a pass")
+    late = next_day(m, T, W["frozen"])
+    if verdict == "pass" and not late["holds"]:
+        verdict = "insufficient evidence"
+        reasons.append("traded one day after the signal, as the bots trade, it no longer beats SPY on the development years")
     if look["burned"] and verdict == "pass":
         verdict = "insufficient evidence"
         reasons.append(f"holdout already used ({look['prior']} earlier look(s) at this idea's holdout): this result is not "
@@ -262,7 +281,7 @@ def run_idea(sid: str, patches: Optional[List[str]] = None, parent: Optional[str
         "calendar_years": ev["calendar_years"], "cost_sensitivity": ev["cost_sensitivity"],
         "regimes": ev["regimes"], "regimes4": reg4, "surface": shape, "surface_scores": W["surface"],
         "walk_forward_picks": W["picks"], "frozen_params": W["frozen"], "existing_bar": ev["existing_bar"],
-        "trial_counts": ev.get("trial_counts"), "replay_after_last_usable": replay, "trades": len(trades),
+        "trial_counts": ev.get("trial_counts"), "replay_after_last_usable": replay, "next_day_trading": late, "trades": len(trades),
         "missing": ev["missing"], "loop_problems": ev.get("loop_problems", []),
         "holdout_look": {k: lk[k] for k in ("look_number", "counts_as_new_trial", "declared_in_protocol", "at")},
         "regime_change": OF.regime_change(dates, W["returns"], spy, T["days"]),
@@ -300,7 +319,8 @@ def _slim(s: dict) -> dict:
     """What the memory log keeps (the registry has the full evaluation)."""
     keep = ("verdict", "harness_verdict", "reasons", "strategy", "benchmark", "excess", "deflated_sharpe", "min_track_record",
             "regimes4", "surface", "walk_forward_picks", "frozen_params", "replay_after_last_usable", "trades", "missing",
-            "trial_counts", "loop_problems", "holdout_look", "error_bars")
+            "trial_counts", "loop_problems", "holdout_look", "error_bars",
+            "next_day_trading")
     out = {k: s.get(k) for k in keep}
     out["pbo"] = None if not s.get("pbo") else {k: s["pbo"].get(k) for k in ("pbo", "n_combinations") if k in s["pbo"]}
     out["split"] = {k: s["split"].get(k) for k in ("development", "validation", "holdout", "out_of_sample", "sharpe_kept_out_of_sample")}

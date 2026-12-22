@@ -55,6 +55,11 @@ def load_bars(http, start=START, end=None):
     return cache
 
 
+# when the live bot can act on the rule (New York; .github/workflows/daytrade.yml): the morning session ends at 10:45, nothing
+# runs until 14:20, and the close session has no 20-day trend line, so the rule never enters there
+LIVE_HOURS = (("Entered before 10:45 (the live bot trades these)", "09:45", "10:45"),
+              ("Entered 10:45 to 14:20 (no session running)", "10:45", "14:20"),
+              ("Entered 14:20 to 15:05 (close session, which never enters)", "14:20", "15:10"))
 EXTRA = ["IWM", "DIA"]
 CACHE_X = ROOT / "data" / "orb_5min_extra.json.gz"
 
@@ -257,6 +262,11 @@ def try_to_kill(tr, sealed_frac=0.30, crisis_years=("2020", "2022")):
     return out
 
 
+def ledger_status(passed, entry):
+    """This weekly job may mark the rule dead, never alive: only the owner does that. A pass leaves the status it has."""
+    return "dead" if not passed else (entry or {}).get("status") or "testing"
+
+
 def stats(rs):
     if not rs:
         return dict(n=0)
@@ -370,6 +380,9 @@ def run(http=None):
                 adopted_tr = list(tr)
                 for t in tr:
                     adopted_years.setdefault(t["date"][:4], []).append(t["r"])
+                for name_h, lo_h, hi_h in LIVE_HOURS:
+                    al_h, a_h, b_h = split([t for t in tr if lo_h <= t["bar"] < hi_h])
+                    rows.append(dict(kind="hours", name=name_h, all=al_h, first=a_h, second=b_h, kept=al_h.get("n", 0) / max(1, al.get("n", 0))))
             rows.append(dict(kind="adopted", name=f"Live rule now, target {name}" + (", stop at the range middle" if mid else ""),
                              all=al, first=a, second=b, kept=al.get("n", 0) / b_all["n"]))
     # ---- extra index ETFs on the live rule ----
@@ -394,8 +407,8 @@ def run(http=None):
     kill_it = try_to_kill(adopted_tr)
     try:
         from bot import ledger as L
-        L.record("Live rule: SPY+QQQ confirmed breakout, 20-day trend, 3x target", "day trader",
-                 "alive" if kill_it["passed"] else "dead",
+        idea = "Live rule: SPY+QQQ confirmed breakout, 20-day trend, 3x target"
+        L.record(idea, "day trader", ledger_status(kill_it["passed"], L.find(L.load(), idea)),
                  "survived the breaker tests" if kill_it["passed"] else "failed: " + "; ".join(kill_it["failed"]),
                  f"last 30%: {kill_it['sealed']['avg']:+.3f}R; at 2x costs {kill_it['sealed_2x']['avg']:+.3f}R",
                  variants=len(rows) + len(combos))
@@ -448,6 +461,10 @@ def write_note(res):
          [_row(r) for r in res["rows"] if r["kind"] == "confirmed"] + ["",
           "## Exits and stops on the rule now live (pair confirmed + 20-day trend)", "", H] + \
          [_row(r) for r in res["rows"] if r["kind"] == "adopted"] + ["",
+          "## The hours the live bot really trades", "",
+          "The rows above count every entry up to 15:05 New York. The live bot can act on only the first of these three groups. "
+          "Measured on history already used to choose the rule, so it describes the gap and proves nothing new.", "", H] + \
+         [_row(r) for r in res["rows"] if r["kind"] == "hours"] + ["",
           "## Adding more index ETFs", "", H] + [_row(r) for r in res["rows"] if r["kind"] == "extra"] + ["",
           "## By year: original rules vs the rules now live", "", "| Year | Original trades | Original avg R | Original total R | Now-live trades | Now-live avg R | Now-live total R |", "|---|---|---|---|---|---|---|"] + \
          [f"| {y} | {s['n']} | {s['avg']:+.3f} | {s['total']:+.1f} | {res['years_adopted'].get(y, {}).get('n', 0)} | "
@@ -461,7 +478,7 @@ def write_note(res):
               f"{live_row['all']['n']:,} trades since 2016, average {live_row['all']['avg']:+.3f}R ({live_row['first']['avg']:+.3f} in 2016-20, "
               f"{live_row['second']['avg']:+.3f} in 2021-now), profitable in {pos} of {len(ya)} calendar years. "
               "Chosen from the tests above, so expect live results somewhat below these numbers. The Bot Brain compares the two every day.",
-              "", "Plain-English summary: [[13 - The Live Rules and the Evidence]]."]
+              "", "How it trades each day: [[12 - Live Day Trading]]."]
     k = res.get("kill_it")
     if k:
         f = lambda st: f"{st.get('n', 0)} trades, {st.get('avg', 0):+.3f}R avg, {st.get('total', 0):+.1f}R total" if st.get("n") else "no trades"

@@ -37,9 +37,12 @@ def apply_band(cur: Dict[str, float], tgt: Dict[str, float], band: float = BAND)
 
 
 def run(module, p: dict, days: List[str], closes: Dict[str, list], filters=(), cost_bps: float = COST_BPS,
-        band: float = BAND) -> dict:
-    """{"dates", "returns" (net), "costs" (daily cost charged), "weights" (held after each day), "trades"} for days[1:]."""
+        band: float = BAND, delay: int = 0) -> dict:
+    """delay = trading days between the close that gives the signal and the close that trades it (the bots: 1).
+    {"dates", "returns" (net), "costs" (daily cost charged), "weights" (held after each day), "trades"} for days[1:]."""
     tg = module.targets(closes, days, p, filters)
+    if delay:
+        tg = [None] * delay + list(tg[:-delay])
     rets = {s: D.returns(closes[s]) for s in closes}
     syms = sorted(set(module.UNIVERSE))
     w: Dict[str, float] = {}
@@ -53,6 +56,9 @@ def run(module, p: dict, days: List[str], closes: Dict[str, list], filters=(), c
             if cut:
                 clipped.append({"date": days[i], "cut": cut})
             t = apply_band(w, {s: x for s, x in t.items() if x > 1e-9}, band)
+            gross = sum(t.values())
+            if gross > 1.0:                              # holdings the band left alone plus new ones: no money for more than 100%
+                t = {s: x / gross for s, x in t.items()}
             turnover = sum(abs(t.get(s, 0.0) - w.get(s, 0.0)) for s in set(t) | set(w))
             if turnover > 1e-9:
                 cost = turnover * cost_bps / 1e4
