@@ -3528,9 +3528,294 @@
    "hist_avg_r": 0.194,
    "skip": "time machine: close to break-even",
    "date": "2026-12-14"
+  },
+  {
+   "symbol": "MSFT",
+   "time": "10:15 AM",
+   "price": 460.91,
+   "or_high": 460.65,
+   "or_low": 456.88,
+   "stop": 458.76,
+   "target": 465.21,
+   "news": [
+    "legal"
+   ],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 25 % (target first 24.2 % vs stop first 73.9 %).",
+   "p_target": 0.242,
+   "p_stop": 0.7386,
+   "avg_r": -0.245,
+   "sessions": 42,
+   "hist_trades": 24,
+   "hist_avg_r": -0.201,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "NVDA",
+   "time": "10:00 AM",
+   "price": 136.36,
+   "or_high": 136.22,
+   "or_low": 133.91,
+   "skip": "breakout at 10:00 AM already passed",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "XOM",
+   "time": "10:10 AM",
+   "price": 158.94,
+   "or_high": 158.89,
+   "or_low": 157.74,
+   "skip": "breakout at 10:10 AM already passed",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "V",
+   "time": "10:15 AM",
+   "price": 439.12,
+   "or_high": 438.78,
+   "or_low": 435.55,
+   "stop": 437.16,
+   "target": 443.04,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 32 % (target first 25.1 % vs stop first 52.4 %).",
+   "p_target": 0.2512,
+   "p_stop": 0.5242,
+   "avg_r": 0.07,
+   "sessions": 42,
+   "hist_trades": 25,
+   "hist_avg_r": 0.267,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "MA",
+   "time": "9:55 AM",
+   "price": 668.3,
+   "or_high": 667.89,
+   "or_low": 662.14,
+   "skip": "breakout at 9:55 AM already passed",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "AMZN",
+   "time": "10:20 AM",
+   "price": 271.68,
+   "or_high": 271.55,
+   "or_low": 269.89,
+   "stop": 270.72,
+   "target": 273.6,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 28 % (target first 28.0 % vs stop first 72.0 %).",
+   "p_target": 0.28,
+   "p_stop": 0.7197,
+   "avg_r": -0.159,
+   "sessions": 43,
+   "hist_trades": 28,
+   "hist_avg_r": -0.12,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "GOOGL",
+   "time": "10:20 AM",
+   "price": 288.87,
+   "or_high": 288.31,
+   "or_low": 286.85,
+   "stop": 287.58,
+   "target": 291.45,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 26.8 % vs stop first 72.5 %).",
+   "p_target": 0.2678,
+   "p_stop": 0.7246,
+   "avg_r": -0.185,
+   "sessions": 43,
+   "hist_trades": 18,
+   "hist_avg_r": 0.312,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "TSLA",
+   "time": "10:20 AM",
+   "price": 390.99,
+   "or_high": 389.49,
+   "or_low": 382.81,
+   "stop": 386.15,
+   "target": 400.67,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 22 % (target first 13.8 % vs stop first 48.7 %).",
+   "p_target": 0.1384,
+   "p_stop": 0.4867,
+   "avg_r": -0.059,
+   "sessions": 43,
+   "hist_trades": 25,
+   "hist_avg_r": -0.108,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "ORCL",
+   "time": "10:20 AM",
+   "price": 117.95,
+   "or_high": 117.94,
+   "or_low": 116.5,
+   "stop": 117.22,
+   "target": 119.41,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 25 % (target first 24.7 % vs stop first 75.3 %).",
+   "p_target": 0.247,
+   "p_stop": 0.7527,
+   "avg_r": -0.259,
+   "sessions": 42,
+   "hist_trades": 21,
+   "hist_avg_r": -0.235,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "MU",
+   "time": "10:20 AM",
+   "price": 771.67,
+   "or_high": 770.91,
+   "or_low": 747.93,
+   "stop": 759.42,
+   "target": 796.17,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 22.7 % vs stop first 61.7 %).",
+   "p_target": 0.2274,
+   "p_stop": 0.6173,
+   "avg_r": -0.096,
+   "sessions": 43,
+   "hist_trades": 25,
+   "hist_avg_r": -0.073,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "UBER",
+   "time": "10:20 AM",
+   "price": 61.12,
+   "or_high": 60.93,
+   "or_low": 60.48,
+   "stop": 60.7,
+   "target": 61.96,
+   "news": [
+    "analyst"
+   ],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 22.9 % vs stop first 66.0 %).",
+   "p_target": 0.2295,
+   "p_stop": 0.6601,
+   "avg_r": -0.156,
+   "sessions": 42,
+   "hist_trades": 20,
+   "hist_avg_r": 0.044,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "BA",
+   "time": "10:20 AM",
+   "price": 161.3,
+   "or_high": 161.24,
+   "or_low": 160.16,
+   "stop": 160.7,
+   "target": 162.5,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 30 % (target first 29.8 % vs stop first 70.1 %).",
+   "p_target": 0.2981,
+   "p_stop": 0.7014,
+   "avg_r": -0.105,
+   "sessions": 42,
+   "hist_trades": 24,
+   "hist_avg_r": 0.282,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "CAT",
+   "time": "10:25 AM",
+   "price": 572.34,
+   "or_high": 572.02,
+   "or_low": 565.0,
+   "stop": 568.51,
+   "target": 580.0,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 30 % (target first 28.0 % vs stop first 66.0 %).",
+   "p_target": 0.2802,
+   "p_stop": 0.6597,
+   "avg_r": -0.075,
+   "sessions": 42,
+   "hist_trades": 20,
+   "hist_avg_r": -0.089,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "META",
+   "time": "10:30 AM",
+   "price": 731.17,
+   "or_high": 730.29,
+   "or_low": 725.42,
+   "stop": 727.86,
+   "target": 737.79,
+   "news": [
+    "analyst",
+    "legal"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 36 % (target first 35.6 % vs stop first 64.1 %).",
+   "p_target": 0.3558,
+   "p_stop": 0.6415,
+   "avg_r": 0.072,
+   "sessions": 42,
+   "hist_trades": 21,
+   "hist_avg_r": -0.234,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "PLTR",
+   "time": "10:30 AM",
+   "price": 206.18,
+   "or_high": 206.01,
+   "or_low": 202.91,
+   "stop": 204.46,
+   "target": 209.62,
+   "news": [
+    "people"
+   ],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 33 % (target first 31.5 % vs stop first 63.7 %).",
+   "p_target": 0.3151,
+   "p_stop": 0.6373,
+   "avg_r": 0.014,
+   "sessions": 43,
+   "hist_trades": 25,
+   "hist_avg_r": -0.157,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-22"
+  },
+  {
+   "symbol": "JPM",
+   "time": "10:40 AM",
+   "price": 306.85,
+   "or_high": 306.6,
+   "or_low": 305.25,
+   "stop": 305.93,
+   "target": 308.69,
+   "news": [],
+   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 34 % (target first 33.3 % vs stop first 65.8 %).",
+   "p_target": 0.333,
+   "p_stop": 0.6576,
+   "avg_r": 0.012,
+   "sessions": 42,
+   "hist_trades": 22,
+   "hist_avg_r": -0.175,
+   "skip": "time machine: close to break-even",
+   "date": "2026-12-22"
   }
  ],
- "last_morning": "2026-12-14",
+ "last_morning": "2026-12-22",
  "last_close": "2026-12-14",
  "orb_log": [
   {
@@ -4091,6 +4376,78 @@
      "last_close": 711.16
     },
     "sma20": 651.369
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "time": "10:18:06",
+   "symbol": "SPY",
+   "decision": "skip",
+   "why": "confirmation at 09:50 already passed",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      727.055,
+      728.86
+     ],
+     "break": {
+      "bar": "09:50",
+      "side": "sell"
+     },
+     "last_bar": "10:10",
+     "last_close": 726.9
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      666.67,
+      670.215
+     ],
+     "break": {
+      "bar": "09:50",
+      "side": "sell"
+     },
+     "last_bar": "10:10",
+     "last_close": 666.38
+    },
+    "sma20": 718.0655
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "time": "10:18:06",
+   "symbol": "QQQ",
+   "decision": "skip",
+   "why": "confirmation at 09:50 already passed",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      666.67,
+      670.215
+     ],
+     "break": {
+      "bar": "09:50",
+      "side": "sell"
+     },
+     "last_bar": "10:10",
+     "last_close": 666.38
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      727.055,
+      728.86
+     ],
+     "break": {
+      "bar": "09:50",
+      "side": "sell"
+     },
+     "last_bar": "10:10",
+     "last_close": 726.9
+    },
+    "sma20": 650.7415
    }
   }
  ]
