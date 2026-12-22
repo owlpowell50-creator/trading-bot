@@ -211,7 +211,7 @@ def outcome_text(e: dict, o: dict) -> str:
     how = {"target": "It reached its target", "stop": "It hit its stop", "close": "It was closed before the bell, short of both its target and its stop",
            "time": "Its three days were up", "drop": "It fell too far and was sold", "rise": "It rose far enough and was sold"}.get(o["how"], "It was closed")
     exp = e.get("expect") or {}
-    text = f"{how}: {o['pnl']:+,.0f} dollars, {o['r']:+.1f} times the risk."
+    text = f"{how}: {'-' if round(o['pnl']) < 0 else '+'}${abs(o['pnl']):,.0f}, {o['r']:+.1f} times the risk."
     if o.get("best_r") is not None and o["r"] <= 0 and o["best_r"] >= 0.7:
         text += f" It had been {o['best_r']:.1f} times its risk ahead first."
     if (exp.get("from_trades") or 0) >= 5:

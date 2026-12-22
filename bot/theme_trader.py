@@ -233,7 +233,7 @@ def run(today: Optional[str] = None, http=None) -> dict:
 def _lab_line() -> str:
     from .lab import swing
     v = swing.pnl(root=STATE.parents[2])
-    return f" Of that, ${v:+,.0f} came from the small learning trades ([[Learning Lab]]), not from the baskets; the baskets' own values are below." if v else ""
+    return f" Of that, {'-' if v < 0 else '+'}${abs(v):,.0f} came from the small learning trades ([[Learning Lab]]), not from the baskets; the baskets' own values are below." if v else ""
 
 
 def note(st) -> str:

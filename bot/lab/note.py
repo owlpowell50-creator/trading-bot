@@ -11,6 +11,10 @@ BOOKS = {"day": ("The day trader's learning trades", list(dict.fromkeys(MORNING 
          "swing": (f"The theme account's learning trades (held {SWING_DAYS} days)", list(SWING))}
 
 
+def money(v: float) -> str:
+    return f"{'-' if round(v) < 0 else '+'}${abs(v):,.0f}"
+
+
 def _cell(x) -> str:
     return str(x).replace("|", "/").replace("\n", " ")
 
@@ -24,7 +28,7 @@ def table(book: str, trades: list, lessons: dict) -> list:
         own = own if own and own.get("idea") else None
         now = ("Stays the same, to compare with" if i == CONTROL else "Trades more" if own and own["way"] == "good" else "Trades at half size" if own else
                f"Still being measured ({s['n']} of {LN.MIN_IDEA})" if s["n"] < LN.MIN_IDEA else "No clear difference from luck")
-        rows.append(f"| {NAMES[i]} | {s['n']} | {s['wins']} | {s['avg']:+.2f}x risk | ${sum(t['pnl'] for t in ts):+,.0f} | {now} |" if ts else f"| {NAMES[i]} | 0 | | | | {now} |")
+        rows.append(f"| {NAMES[i]} | {s['n']} | {s['wins']} | {s['avg']:+.2f}x risk | {money(sum(t['pnl'] for t in ts))} | {now} |" if ts else f"| {NAMES[i]} | 0 | | | | {now} |")
     return rows
 
 
@@ -41,7 +45,7 @@ def write(day: str, path=None, root=None) -> None:
     for book, (title, _) in BOOKS.items():
         ts = LN.closed(logs[book])
         ls = {k: v for k, v in force.items() if v["book"] == book}
-        L += [f"## {title}", "", f"{'On' if allowed(book) else 'Off'}. {len(ts)} finished trades, ${sum(t['pnl'] for t in ts):+,.0f} in all.", ""] + table(book, ts, ls) + [""]
+        L += [f"## {title}", "", f"{'On' if allowed(book) else 'Off'}. {len(ts)} finished trades, {money(sum(t['pnl'] for t in ts))} in all.", ""] + table(book, ts, ls) + [""]
         L += ["**Lessons in use**", ""] + ([f"- {v['text']}. This is {v['strength']}." for v in ls.values()] or ["- None yet. Nothing changes until an idea has enough trades behind it."]) + [""]
         if ts:
             L += ["**Latest trades**", "", "| Day | Trade | Why | Expected | What happened |", "|---|---|---|---|---|"]
@@ -65,8 +69,8 @@ def report_lines(day: str, root=None) -> list:
         if ent or fin:
             best = max(fin, key=lambda t: t["r"], default=None)
             out.append(f"{len(ent)} learning trade{'s' * (len(ent) != 1)} opened in {who} and {len(fin)} finished"
-                       + (f": {sum(1 for t in fin if t['pnl'] > 0)} won, ${sum(t['pnl'] for t in fin):+,.0f} in all. Best idea today: "
-                          f"{NAMES[best['idea']].lower()} ({best['symbol']}, ${best['pnl']:+,.0f})" if best else ""))
+                       + (f": {sum(1 for t in fin if t['pnl'] > 0)} won, {money(sum(t['pnl'] for t in fin))} in all. Best idea today: "
+                          f"{NAMES[best['idea']].lower()} ({best['symbol']}, {money(best['pnl'])})" if best else ""))
     for r in logs["lessons"].load():
         if r["data"].get("day") == day:
             out.append(f"{'New lesson' if r['kind'] == 'learned' else 'Lesson dropped'}: {r['data']['text']}")
