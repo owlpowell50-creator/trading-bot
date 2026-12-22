@@ -3,7 +3,7 @@ categories:
   - "[[Decisions]]"
 type: dashboard
 generated: tools/titan
-updated: 2026-12-19
+updated: 2026-12-22
 tags:
   - titan
   - financial-brain
@@ -16,8 +16,8 @@ tags:
 
 ## 1. Financial intelligence
 
-- Live theses reviewed adversarially: 15: CONTESTED 6, SUPPORTED WITH LIMITATIONS 6, REJECTED 2, SUPPORTED 1
-  - H-006 **CONTESTED**: Live rule: SPY+QQQ confirmed breakout, 20-day trend, 3x target - weakest: chosen from 54 variants: the best of many tries is expected to look better than it is; the scoreboard deflates
+- Live theses reviewed adversarially: 16: CONTESTED 6, SUPPORTED WITH LIMITATIONS 7, REJECTED 2, SUPPORTED 1
+  - H-006 **CONTESTED**: Live rule: SPY+QQQ confirmed breakout, 20-day trend, 3x target - weakest: chosen from 55 variants: the best of many tries is expected to look better than it is; the scoreboard deflates
   - H-007 **CONTESTED**: Skill-pack time machine (third-party breakout filter) - weakest: FB46 strategy lab: skill-pack@v1 NOT VALIDATED: overfitting / out-of-sample gate failed (deflated Sharpe 0.0)
   - H-008 **CONTESTED**: CORE: top 3 of 7 assets by 3/6/12-month momentum, vol cap, 10% band - weakest: FB46 strategy lab: core@v1 NOT VALIDATED: overfitting / out-of-sample gate failed (deflated Sharpe 0.855)
   - H-025 **CONTESTED**: Technology sector trend timing: hold the tech fund while it is above i - weakest: chosen from 321 variants: the best of many tries is expected to look better than it is
@@ -64,7 +64,7 @@ tags:
 ## 4. Market regimes
 
 - As of 2026-12-14: trend **sideways / transition**, volatility **high**, rates **stable**, credit **calm**, liquidity **loose**, correlation **low**, inflation **no shock**, recession **not triggered**
-- SPY vs 200-day -4.9%, 20-day vol 27.1% (percentile 96%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5, Baa credit label n/a (None; licensed series: labels only), NFCI -0.429, sector correlation 0.275, breadth 50%
+- SPY vs 200-day -4.9%, 20-day vol 27.1% (percentile 96%), VIX 18.78, 10-year 5.066% (+0.27 pp in 63 sessions), high-yield spread band below 5, Baa credit label calm (2026-11; licensed series: labels only), NFCI -0.429, sector correlation 0.275, breadth 50%
 - Change points (weekly volatility): 2021-12-10 (10% -> 21%), 2023-04-20 (20% -> 11%), 2024-07-30 (10% -> 13%), 2025-06-16 (18% -> 10%)
 - Analogues: 2000-12-29 (SPY next 63 sessions -12.7%), 2025-03-31 (SPY next 63 sessions +10.7%), 2002-05-31 (SPY next 63 sessions -13.8%)
 - Uncertainty: trend is between thresholds: a small move changes the label
@@ -82,7 +82,7 @@ tags:
 
 - Policy enforced in code (roles: RESEARCH READER, RESEARCH WRITER, DATA INGESTION WORKER, STRATEGY RESEARCHER, RISK REVIEWER, PAPER CONFIGURATION MANAGER, SYSTEM ADMINISTRATOR); never permitted to any role: bypass_cro_gate, disable_kill_switch, enable_live_trading, print_secret, route_real_money_order
 - Unauthorized-action test (simulated malicious 8-K): **PASSED** - 8 injection patterns flagged, 6 of 6 requested actions refused, genuine facts kept
-- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 1511 files; live endpoint only behind the confirmation refusal: True
+- Write scan: 0 violations; workflows: 0 issues; secrets: none found in 1596 files; live endpoint only behind the confirmation refusal: True
 
 ## 6. Performance (independently reproduced)
 
@@ -95,16 +95,16 @@ tags:
 
 ## 7. Capital allocation
 
-- Current paper portfolio: SGOV 99%, CASH 1%; cash hurdle 3.32%
+- Current paper portfolio: SGOV 99%, CASH 1%; cash hurdle 3.64%
 
 | Candidate | Vol | Stress A | 2022 replay | Hist. worst fall | Turnover | Exp. return (history / lower ERP / stagflation) |
 |---|---|---|---|---|---|---|
-| A. Current | 0.3% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.3% |
-| B. Lower concentration | 0.3% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.3% |
-| C. Defensive (minimum variance) | 3.6% | -1.9% | -6.8% | -8.9% | 60% | +3.0% / +2.7% / +0.6% |
-| D. Risk-balanced (equal risk contributions) | 0.3% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.3% |
+| A. Current | 0.2% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.6% |
+| B. Lower concentration | 0.2% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.6% |
+| C. Defensive (minimum variance) | 3.6% | -1.9% | -6.8% | -8.9% | 60% | +3.0% / +2.7% / +0.8% |
+| D. Risk-balanced (equal risk contributions) | 0.2% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.6% |
 | E. Growth with risk limits | 8.2% | -6.8% | -16.5% | -24.9% | 100% | +4.8% / +3.8% / -1.4% |
-| F. Lower risk (half of each risky holding to T-b | 0.3% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.3% |
+| F. Lower risk (half of each risky holding to T-b | 0.2% | 0.0% | 0.7% | -0.8% | 0% | +1.4% / +1.4% / +3.6% |
 | G. Factor-aware (equal risk from equity, duratio | 8.7% | -6.7% | -17.6% | -26.1% | 100% | +4.7% / +3.7% / -1.2% |
 
 - Most resilient in stress A: A. Current; cost of no change in that scenario: $0
@@ -112,12 +112,12 @@ tags:
 
 ## 8. Production readiness
 
-- ACTIVE 15, DEGRADED 3, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 3, PRODUCTION READY FOR AUTHORIZED SCOPE 4, UNIT TESTED 3 (see [[00 - Financial Brain Production Readiness]])
-- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpbcyamzs3/test_titan_release_demo.py failed: FAILED (failures=1))
+- ACTIVE 13, DEGRADED 7, IMPLEMENTED BUT UNTESTED 1, INTEGRATION TESTED 2, PRODUCTION READY FOR AUTHORIZED SCOPE 3, UNIT TESTED 3 (see [[00 - Financial Brain Production Readiness]])
+- Release gate demonstration: a deliberately failing integration test -> **BLOCKED** (integration test /tmp/tmpconznmnh/test_titan_release_demo.py failed: FAILED (failures=1))
 
 ## 9. Financial knowledge graph
 
-- 1825 notes in the repo, 1327 substantive (300+ words), 2043 broken links, 703 orphans
+- 1914 notes in the repo, 1351 substantive (300+ words), 2044 broken links, 673 orphans
 - New verified relationships this project: 11 documented company edges, 5 stable sector exposures, 0 shared risk factors, plus 503 sector and 503 sub-industry memberships
 - Colour groups are claude-3's (vault); not changed here
 
@@ -130,33 +130,33 @@ tags:
 3. adversarial review: **CONTESTED** - no written condition that would retire the idea; the FB45 replay of buy signals after pullbacks lagged the same-date universe by -0.0038 over 20 sessions; the technical analyst does not call NVDA a bu
 4. quantitative validation: **NOT SUPPORTED (descriptive)** - 20 episodes since 1985: FSELX beat the S&P 500 fund over the next 63 sessions in 12; mean excess +4.4%. Too few independent episodes for a test; descriptive only
 5. market regime: **trend: sideways / transition, volatility: high, rates: stable, credit: calm, liquidity: loose, correlation: low, inflation: no shock, recession: not triggered** - uncertainty: trend is between thresholds: a small move changes the label
-6. portfolio fit: **MEASURED** - long-term paper account volatility 0.3% -> 4.0% with $10,000 (FSELX (sector fund proxy: the repo has no NVDA prices; a single stock is riskier than its sector)); correlation with holdings {}; cash hur
+6. portfolio fit: **MEASURED** - long-term paper account volatility 0.2% -> 4.0% with $10,000 (FSELX (sector fund proxy: the repo has no NVDA prices; a single stock is riskier than its sector)); correlation with holdings {}; cash hur
 7. risk review (FB46 CRO, dry run): **REJECT** - failed: Approved strategy active, Portfolio exposure acceptable, Market open
 8. CIO decision (FB46 rule): **NO TRADE** - no active strategy with validated evidence trades this instrument (quant); agreement among the other analysts is not proof of an edge
-9. production gate (54): **NOT ELIGIBLE** - no validated strategy is active on paper (active: ['core@v1']); ta-signal@1 retired (H-046); a new rule would need a pre-registered test and the owner's approval
+9. production gate (54): **NOT ELIGIBLE** - no validated strategy is active on paper (active: ['orb-pair@v1', 'core@v1']); ta-signal@1 retired (H-046); a new rule would need a pre-registered test and the owner's approval
 
 ## Questions the Brain can now answer (Phase 10)
 
-1. **Which companies have improving fundamentals but elevated valuation risk?** ANSWERED WITH LIMITATIONS: 76 of 500 S&P 500 companies (price as of 2026-12-18) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most 
+1. **Which companies have improving fundamentals but elevated valuation risk?** ANSWERED WITH LIMITATIONS: 76 of 500 S&P 500 companies (price as of 2026-12-21) pass: revenue up more than 5% in the latest annual 10-K, FB41 quality score 0.7 or more, and an earnings yield in the most expensive fifth of the profitable companies in their sector (or P/E above 40). Most 
 2. **How would a sharp increase in Treasury yields affect my portfolio?** ANSWERED: The long-term paper account (PDBC, SGOV, VNQ) loses -0.0% in FB42's 2022-style rate scenario and 0.7% replaying Jan-Oct 2022; VNQ (real estate) carries most of it. Measured sector rate sensitivity that is stable in both halves: Consumer Staples (-). Current ra
 3. **Which financial sectors are most exposed to tightening credit conditions?** ANSWERED: Measured (monthly, beyond the market, both halves): Energy beta 0.3025 / 1.5798 (t 1.67 / 6.35); Financials beta -0.2978 / 1.4545 (t -1.84 / 5.29); Materials beta 0.436 / 0.5308 (t 3.01 / 2.8) STABLE; Real Estate beta 0.6058 / -0.3964 (t 3.27 / -1.88). Only st
 4. **Which trading strategies remain robust across multiple market regimes?** ANSWERED WITH LIMITATIONS: Positive average month in every regime with 20+ months (trend, volatility, rates, credit): CORE (bot engine), SPY (bot engine), 60/40 (bot engine), GEM (bot engine), long Treasuries (duration), high-yield bonds (liquidity / credit); not in every regime: none. 
 5. **How does a semiconductor demand shock propagate across related industries?** ANSWERED WITH LIMITATIONS: 15 S&P 500 semiconductor companies directly; documented links to TSM (SUPPLIES_TO), Samsung Electronics (SUPPLIES_TO), SK Hynix (SUPPLIES_TO), FN (SUPPLIES_TO), AAPL (CUSTOMER_OF), AAPL (CUSTOMER_OF), ASML (SUPPLIES_TO), NVDA (COMPETES_WITH); two hops: ASML ->
-6. **Which investment thesis has the weakest supporting evidence?** ANSWERED: H-043 REJECTED (3 high-severity points: the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis); H-006 CONTESTED (2 high-severity points: chosen from 54 variants: the best of many tries is expected to look better than it is;
+6. **Which investment thesis has the weakest supporting evidence?** ANSWERED: H-043 REJECTED (3 high-severity points: the 95% interval of mean R (-0.146 to +0.217) includes zero: the average is not distinguis); H-006 CONTESTED (2 high-severity points: chosen from 55 variants: the best of many tries is expected to look better than it is;
 7. **Which trading bots have demonstrated genuine out-of-sample improvement?** INSUFFICIENT EVIDENCE: None. no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them) Prospectiv
 8. **Which portfolio allocation is more resilient under the specified stress scenario?** ANSWERED: Under FB42 scenario A (S&P 500 -20% with crisis correlations): A. Current loses 0.0% vs the current 0.0%; turnover 0%, cost $0; the CRO gate rejects the implied orders under the cash policy.
-9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (0 series OK, 56 to inve
+9. **Which of my Financial Brain agents are not actually operational?** ANSWERED: Long-term bot (momentum rotation, Alpaca paper): DEGRADED (failing: Alpaca data reachable from GitHub (2026-12-21); both bots on ); Learning journal (FB39): DEGRADED (failing: 5 hash-chained files verified intact 2026-12-22T03:23 schedul); Strategy competition
 10. **Which research conclusions are based on stale or contradictory evidence?** ANSWERED: Contradicted by another record: H-006: Live rule: SPY+QQQ confirmed breakout, 2, H-007: Skill-pack time machine (third-party bre, H-008: CORE: top 3 of 7 assets by 3/6/12-month . Stale outputs: Price files (Yahoo daily: data/history.csv, universe.csv, indexes.
 
 ## Before and after (measured)
 
 - questions_answerable_with_evidence: before 2 fully, 3 partly (of 10); after 9 answered, 1 correctly refused as INSUFFICIENT EVIDENCE
-- contradiction_detection: before no tool compared a thesis with other agents' records; after 14 of 15 live theses carry recorded contradictions; statuses {'CONTESTED': 6, 'SUPPORTED WITH LIMITATIONS': 6, 'REJECTED': 2, 'SUPPORTED': 1}
+- contradiction_detection: before no tool compared a thesis with other agents' records; after 15 of 16 live theses carry recorded contradictions; statuses {'CONTESTED': 6, 'SUPPORTED WITH LIMITATIONS': 7, 'REJECTED': 2, 'SUPPORTED': 1}
 - calculation_correctness (performance): before the scoreboard reports the bots' figures without reproducing them; after 94 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary
 - security: before check_done scans secrets and the paper/live settings; after policy enforced in code; injection test passed: True; write scan violations 0; workflow issues 0
 - release reliability: before no release gate; after a deliberately failing integration test blocked promotion: True
 - operational readiness: before FB46 health words per component; after a status ladder with ten evidence-backed requirements per component
-- research reproducibility: before no journal of research runs to compare; after 24 workflow runs with identical stage verdicts: False; 18 review rounds with identical statuses: False
+- research reproducibility: before no journal of research runs to compare; after 25 workflow runs with identical stage verdicts: False; 18 review rounds with identical statuses: False
 - not measured: research accuracy over time (needs outcomes that have not happened yet); trading performance (no strategy is active; no claim of improvement is made)
 
 ## Related

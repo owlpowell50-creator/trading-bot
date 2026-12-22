@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-19T01:46:47Z",
+ "timestamp": "2026-12-22T03:34:52Z",
  "as_of": "2026-12-14",
  "measurements": {
   "as_of": "2026-12-14",
@@ -24,6 +24,8 @@
    "hy_band": "below 5",
    "hy_widening": false,
    "hy_date": "2026-12-04",
+   "baa_label": "calm",
+   "baa_month": "2026-11",
    "hy_minus_treasuries_63d": -0.0356
   },
   "liquidity": {
@@ -61,7 +63,7 @@
    "trend": "SPY vs 200-day average beyond +-3% with the average's slope agreeing",
    "volatility": "R1: 20-day vol percentile in 252 days",
    "rates": "10-year yield change over 63 sessions beyond 0.4 pp",
-   "credit": "HY spread above 6, or up 1 pp in 13 weeks",
+   "credit": "Moody's Baa minus 10-year Treasury (monthly, last complete month) above 3.5 pp, or up 0.5 pp in 3 months",
    "liquidity": "NFCI above 0 = tighter than average",
    "correlation": "average pairwise 63-day correlation of ten sector funds",
    "inflation": "commodities +20% in 126 days with yields rising",
@@ -119,8 +121,8 @@
  "sources": [
   "data/history.csv (SPY, Yahoo)",
   "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
-  "state/macro.json (FRED: NFCI, T10Y3M, SAHM values; BAMLH0A0HYM2 as derived bands only) with publication lags",
-  "FRED BAA10Y / AAA10Y monthly averages (Moody's; used once the month has ended; the series stays inside the GitHub run, state/titan/credit_history.json keeps derived labels)"
+  "state/macro.json (SAHM from BLS; NFCI and the BAMLH0A0HYM2 bands paused since Dec 2026 and unused once 5 weeks old) with publication lags",
+  "state/titan/credit_history.json: derived labels of Moody's Baa minus 10-year monthly averages (paused after Nov 2026; then the fund proxy)"
  ],
  "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model",
  "strategy_sensitivity": {
@@ -182,19 +184,19 @@
     },
     "credit": {
      "calm": {
-      "months": 303,
-      "mean_monthly": 0.0075,
-      "t": 5.24
+      "months": 317,
+      "mean_monthly": 0.0077,
+      "t": 5.45
      },
      "stressed": {
-      "months": 17,
-      "mean_monthly": 0.0108,
-      "t": 1.57
+      "months": 15,
+      "mean_monthly": 0.0067,
+      "t": 0.88
      },
      "widening": {
-      "months": 27,
-      "mean_monthly": 0.0091,
-      "t": 1.83
+      "months": 15,
+      "mean_monthly": 0.0098,
+      "t": 2.42
      }
     }
    },
@@ -252,19 +254,19 @@
     },
     "credit": {
      "calm": {
-      "months": 303,
-      "mean_monthly": 0.0086,
-      "t": 3.74
+      "months": 317,
+      "mean_monthly": 0.007,
+      "t": 2.91
      },
      "stressed": {
-      "months": 17,
-      "mean_monthly": 0.0139,
-      "t": 0.73
+      "months": 15,
+      "mean_monthly": 0.0082,
+      "t": 0.51
      },
      "widening": {
-      "months": 27,
-      "mean_monthly": 0.0012,
-      "t": 0.11
+      "months": 15,
+      "mean_monthly": 0.0338,
+      "t": 4.16
      }
     }
    },
@@ -322,19 +324,19 @@
     },
     "credit": {
      "calm": {
-      "months": 303,
-      "mean_monthly": 0.0062,
-      "t": 4.42
+      "months": 317,
+      "mean_monthly": 0.0057,
+      "t": 3.92
      },
      "stressed": {
-      "months": 17,
-      "mean_monthly": 0.0118,
-      "t": 1.07
+      "months": 15,
+      "mean_monthly": 0.0081,
+      "t": 0.83
      },
      "widening": {
-      "months": 27,
-      "mean_monthly": 0.006,
-      "t": 0.96
+      "months": 15,
+      "mean_monthly": 0.0198,
+      "t": 4.28
      }
     }
    },
@@ -392,19 +394,19 @@
     },
     "credit": {
      "calm": {
-      "months": 303,
-      "mean_monthly": 0.0071,
-      "t": 3.46
+      "months": 317,
+      "mean_monthly": 0.0076,
+      "t": 3.69
      },
      "stressed": {
-      "months": 17,
-      "mean_monthly": 0.0205,
-      "t": 1.95
+      "months": 15,
+      "mean_monthly": 0.0061,
+      "t": 0.77
      },
      "widening": {
-      "months": 27,
-      "mean_monthly": 0.0087,
-      "t": 1.22
+      "months": 15,
+      "mean_monthly": 0.0167,
+      "t": 1.7
      }
     }
    },
@@ -462,19 +464,19 @@
     },
     "credit": {
      "calm": {
-      "months": 303,
-      "mean_monthly": 0.0026,
-      "t": 1.43
+      "months": 317,
+      "mean_monthly": 0.0038,
+      "t": 2.11
      },
      "stressed": {
-      "months": 17,
-      "mean_monthly": 0.0038,
-      "t": 0.32
+      "months": 15,
+      "mean_monthly": 0.0109,
+      "t": 0.85
      },
      "widening": {
-      "months": 27,
-      "mean_monthly": 0.0184,
-      "t": 3.79
+      "months": 15,
+      "mean_monthly": -0.0009,
+      "t": -0.16
      }
     }
    },
@@ -532,19 +534,19 @@
     },
     "credit": {
      "calm": {
-      "months": 303,
-      "mean_monthly": 0.004,
-      "t": 4.11
+      "months": 317,
+      "mean_monthly": 0.003,
+      "t": 2.74
      },
      "stressed": {
-      "months": 17,
-      "mean_monthly": 0.0127,
-      "t": 0.98
+      "months": 15,
+      "mean_monthly": 0.0263,
+      "t": 2.73
      },
      "widening": {
-      "months": 27,
-      "mean_monthly": 0.0062,
-      "t": 1.17
+      "months": 15,
+      "mean_monthly": 0.0161,
+      "t": 3.18
      }
     }
    }

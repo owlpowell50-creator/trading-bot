@@ -1,13 +1,11 @@
 {
- "ran": "2026-12-19T01:42:40Z",
+ "ran": "2026-12-22T03:31:55Z",
  "parts": {
   "credit_history": {
-   "ok": false,
+   "ok": true,
    "summary": {
-    "errors": [
-     "RuntimeError: FRED BAA10Y: HTTP Error 403: Forbidden",
-     "RuntimeError: FRED AAA10Y: HTTP Error 403: Forbidden"
-    ]
+    "paused": "the St. Louis Fed's website refuses automatic downloads since 18 Dec 2026 and its terms rule them out; Moody's has no other free outlet. The labels stop at the last month that was read; after that tools/titan/regime.py uses its fund proxy",
+    "errors": []
    }
   },
   "stock_stats": {
