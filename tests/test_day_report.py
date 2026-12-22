@@ -91,6 +91,15 @@ class TheThreeLines(unittest.TestCase):
         self.assertEqual(D.did_it_run(DAY, self.root), "Partly. The long-term bot and the day trader's afternoon session ran. "
                                                        "The day trader's morning session and the theme baskets didn't.")
 
+    def test_a_half_day_is_not_a_miss_for_the_day_trader(self):
+        day = "2026-12-24"
+        self.put("state/reality/calendar.json", {"sessions": [{"date": "2026-12-23", "close": "16:00"}, {"date": day, "close": "13:00"},
+                                                              {"date": "2026-12-28", "close": "16:00"}]})
+        self.ran(trade=day, themes=day)
+        self.assertEqual(D.did_it_run(day, self.root), "Yes. The long-term bot and the theme baskets ran. The day trader sits out half days.")
+        self.ran(themes=day)
+        self.assertEqual(D.did_it_run(day, self.root), "Partly. The long-term bot didn't run. The day trader sits out half days.")
+
     def test_only_what_he_alone_can_do_is_asked_of_him(self):
         self.ran()
         r = D.build(DAY, ACC, 0.0, ["I couldn't read the day trader's account (URLError)"], ["Titan"], self.root)

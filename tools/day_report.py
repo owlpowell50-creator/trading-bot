@@ -187,13 +187,20 @@ def did_it_run(day: str, root: Path) -> str:
     ran = {slot: DS.already_ran(day, root, slot) for slot in ("trade", "morning", "close", "themes")}
     yes, no = [], []
     (yes if ran["trade"] else no).append(SOURCES["long-term"])
-    if ran["morning"] == ran["close"]:
+    shut = DS.close_time(day, root)
+    half_day = shut is not None and shut.hour < 16 and not ran["morning"] and not ran["close"]      # it sits those out by its own rule
+    if half_day:
+        pass
+    elif ran["morning"] == ran["close"]:
         (yes if ran["morning"] else no).append(SOURCES["day-trader"])
     else:
         half = {"morning": "the day trader's morning session", "close": "the day trader's afternoon session"}
         yes.append(half["morning" if ran["morning"] else "close"])
         no.append(half["close" if ran["morning"] else "morning"])
     (yes if ran["themes"] else no).append(SOURCES["themes"])
+    if half_day:
+        out = f"{'Partly' if yes else 'No'}. {_cap(_and(no))} didn't run." if no else f"Yes. {_cap(_and(yes))} ran."
+        return out + " The day trader sits out half days."
     if not no:
         return "Yes, all three bots ran."
     if not yes:
