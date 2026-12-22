@@ -1134,7 +1134,7 @@ def check_lock(r: Report):
     cfg = _j.loads((ROOT / "state" / "strategy_config.json").read_text()) if (ROOT / "state" / "strategy_config.json").exists() else {}
     unapproved = [f"{b}:{s}" for b, c in (cfg.get("bots") or {}).items() if c.get("mode") == "paper"
                   for s in c.get("active") or [] if not AL.approved(b, s)]
-    r.ok(not unapproved, "Every strategy on paper orders is approved on the list or grandfathered" + (f" (not: {unapproved})" if unapproved else ""))
+    r.ok(not unapproved, "Every strategy on paper orders is approved on the list, grandfathered or an owner's exception" + (f" (not: {unapproved})" if unapproved else ""))
     gate = (ROOT / "bot" / "cro_gate.py").read_text()
     r.ok("risk_guard.pre_order" in gate, "Both bots run the locked guard before every order (bot/cro_gate.check)")
     wf = (ROOT / ".github" / "workflows" / "owner_decision.yml")

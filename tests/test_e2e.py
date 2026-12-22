@@ -77,15 +77,16 @@ def fake_broker(clock, posts):
 class DayTraderCycle(unittest.TestCase):
     """A full synthetic morning: SPY breaks up at 09:50, QQQ confirms at 09:55; the pair rule fires at 10:00."""
 
-    def run_session(self, cfg):
+    def run_session(self, cfg, real_guard=False):
         self._d = tempfile.TemporaryDirectory()
         d = Path(self._d.name)
         # the locked risk layer (bot/risk_guard.pre_order) is tested in tests/test_risk_guard.py; this synthetic session
         # tests the day trader's own cycle and the risk officer, so the guard is set aside here
         from bot import risk_guard
         _g = unittest.mock.patch.object(risk_guard, "pre_order", return_value=(True, ""))
-        _g.start()
-        self.addCleanup(_g.stop)
+        if not real_guard:
+            _g.start()
+            self.addCleanup(_g.stop)
         saved = (dl.STATE, dl.ALERT, OFF.FILE, SC.FILE, dl.et_now, dl.time.sleep, KS.peak_equity, CR.check, CR.status)
         clock, posts = FakeClock("09:44"), []
         try:
@@ -118,6 +119,20 @@ class DayTraderCycle(unittest.TestCase):
         self.assertLessEqual(risks[0], 250.0 + 1)                # the second same-direction trade at half risk
         self.assertTrue(dl.PAPER.startswith("https://paper-api.alpaca.markets"))
         self.assertEqual([x["decision"] for x in st["orb_log"]], ["enter", "enter"])
+
+    def test_the_owners_exception_trades_through_the_real_guard_and_only_while_it_stands(self):
+        from bot import approval_list as AL
+        cfg = {"paper_only": True, "bots": {"day-trader": {"mode": "paper", "active": ["orb-pair@v1"], "shadow": ["skill-pack@v1"]},
+                                            "long-term": {"mode": "paper", "active": ["core@v1"], "shadow": []}}}
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(LC, "STATE", Path(d)):
+            SC._record("day-trader", cfg["bots"]["day-trader"], {}, "t", "t", None)
+            posts, st, _ = self.run_session(cfg, real_guard=True)
+            self.assertEqual(sorted(p["symbol"] for p in posts), ["QQQ", "SPY"])
+            self.assertTrue(all(p["order_class"] == "bracket" and "stop_loss" in p for p in posts))
+            with unittest.mock.patch.object(AL, "OWNER_EXCEPTIONS", []):
+                posts, st, _ = self.run_session(cfg, real_guard=True)
+            self.assertEqual(posts, [])
+            self.assertTrue(all(x["decision"] == "blocked" and "no owner approval" in x["why"] for x in st["orb_log"]))
 
     def test_no_trade_policy_sends_nothing_and_journals_shadow_decisions(self):
         cfg = {"paper_only": True, "bots": {"day-trader": {"mode": "no-trade", "active": [], "shadow": ["orb-pair@v1"]},

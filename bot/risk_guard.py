@@ -16,7 +16,8 @@ other order is refused unless ALL of these hold:
      A missing field is a refusal, never a guess.
   5. Test before deploy and human approval: state/strategy_config.json matches its latest activation record (a hand
      edit is caught), the strategy is active for that bot, and the owner approved it on the approval list after it
-     passed the evidence pipeline (bot/approval_list.py) - or it is the grandfathered core@v1 on the long-term account.
+     passed the evidence pipeline (bot/approval_list.py) - or it is the grandfathered core@v1 on the long-term account,
+     or one of the owner's paper exceptions (approval_list.OWNER_EXCEPTIONS).
 
 Every refusal is appended to the hash-chained state/risklock/triggers.jsonl with the limit it hit; the dashboard shows
 the last time each limit triggered. The guard fails closed: if it cannot run, an order that adds risk is not sent.
@@ -493,17 +494,19 @@ def write_notes(root: Path = ROOT) -> List[Path]:
          "| ID | Status | Bot | Strategy / item | Evidence | Filed | Decided |", "|---|---|---|---|---|---|---|"]
     for i in reversed(s["approvals"]["items"]):
         ev = ", ".join(f"`{c['id']}` ({'pass' if c.get('passed') else c.get('why', c.get('source', ''))})" for c in i.get("evidence") or []) \
-            or (f"owner grant {i.get('owner_grant')}, {i.get('activation')}" if i["status"] == "grandfathered" else "–")
+            or (f"owner grant {i.get('owner_grant')}, {i.get('activation')}" if i["status"] == "grandfathered" else
+                f"NOT passed; owner's exception. Overrides {i['overrides']}" if i["status"] == "owner-exception" else "–")
         what = i.get("strategy") or i.get("title") or "?"
         st = {"pending": "**PENDING**", "approved": "approved", "rejected": "rejected", "refused": "refused (evidence failed)",
-              "grandfathered": "grandfathered"}.get(i["status"], i["status"])
+              "grandfathered": "grandfathered", "owner-exception": "**owner's exception (paper only)**"}.get(i["status"], i["status"])
         A.append(f"| {i['id']} | {st} | {i.get('bot', '–')} | {_md_cell(what)} | {_md_cell(ev)} | {i.get('at', '')[:10]} | "
                  f"{(i.get('decided_at') or '–')[:10]} |")
     if s["approvals"]["problems"]:
         A += ["\n> [!danger] Approval list problems\n" + "".join(f"> - {_md_cell(p)}\n" for p in s["approvals"]["problems"])]
     A += ["\nEvidence ids: `loop:...` = research-loop experiment ([[00 - Research Loop]]); a protocol id = evidence registry "
           "(`state/evidence/registry.jsonl`); `GV-...` = version gate. Grandfathered: put on paper by Oliver before this list "
-          "existed; any change goes through the list. See [[00 - Risk Lock]].\n"]
+          "existed; any change goes through the list. Owner's exception: Oliver lets it trade on paper without passing evidence, by "
+          "merging the pull request that added it; all limits still apply and it never counts towards go-live. See [[00 - Risk Lock]].\n"]
     p2 = d / "Approval List.md"
     p2.write_text("\n".join(A) + "\n")
     return [p1, p2]

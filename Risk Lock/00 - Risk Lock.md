@@ -6,7 +6,7 @@ department: risk
 tags:
   - trading-bot
   - risk-lock
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # Risk Lock

@@ -742,11 +742,16 @@ def write_note(st, today):
                 "real bracket orders in a separate Alpaca paper account (practice money): $500 risk a trade (a second same-direction "
                 "SPY/QQQ trade gets half), $5,000 a day, flat by 15:55 New York.", ""]
     else:
+        both = "skill-pack@v1" in (pol.get("active") or ["skill-pack@v1"])
         head = ["> [!success] Real orders in a separate Alpaca paper account",
-                "> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, "
-                "and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. "
-                "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** across both (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open). "
-                "Every entry also passes the Financial Brain 46.0 risk officer first (`bot/cro_gate.py`, since 5 Dec 2026), which refuses it during a CRO stop, on stale data or past the size limits; its decisions are in `state/fb46/gate_day-trader.jsonl`.", ""]
+                ("> Two strategies, one account: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, "
+                 "and the **day-trader-skill pack** ([[14 - Skill Pack Day Trader]]: scanner → exit plan → news → time machine → sizing) on 30 liquid stocks. "
+                 if both else
+                 "> One strategy sends orders: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, under the "
+                 "owner's paper exception OX-0001 ([[Approval List]]): it has **not** passed the evidence tests. The skill pack "
+                 "([[14 - Skill Pack Day Trader]]) only logs what it would have done. ") +
+                "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open). "
+                "Every entry also passes the locked risk guard and the Financial Brain 46.0 risk officer first (`bot/cro_gate.py`), which refuse it during a stop, on stale data or past the size limits; the officer's decisions are in `state/fb46/gate_day-trader.jsonl`.", ""]
     rec = None
     try:
         rec = json.loads((STATE.parent / "daytrade_reconcile.json").read_text())
