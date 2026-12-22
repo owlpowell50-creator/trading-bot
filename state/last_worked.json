@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T00:49:16Z",
+ "updated": "2026-12-22T15:50:51Z",
  "hours": {
   "days": "market days",
   "start": "07:30",
@@ -7,35 +7,29 @@
   "time_zone": "America/Chicago"
  },
  "check_every_minutes": 15,
- "flags": [
-  "ASTS in the theme baskets moved +17% today",
-  "PL in the theme baskets moved +7% today",
-  "The day trader's morning session did not run",
-  "The long-term bot has not run today",
-  "The theme baskets have not run today"
- ],
+ "flags": [],
  "bots": {
   "long-term": {
    "name": "Long-term bot",
-   "last_worked": "2026-12-22T00:49:16Z",
-   "what": "Checked its 1 holdings",
-   "last_trade": null
+   "last_worked": "2026-12-22T15:50:51Z",
+   "what": "Checked its 3 holdings",
+   "last_trade": "2026-12-22T15:34:53Z"
   },
   "day-trader": {
    "name": "Day trader",
-   "last_worked": "2026-12-22T00:49:16Z",
+   "last_worked": "2026-12-22T15:50:51Z",
    "what": "Checked its account: nothing held",
    "last_trade": null
   },
   "themes": {
    "name": "Theme baskets",
-   "last_worked": "2026-12-22T00:49:16Z",
+   "last_worked": "2026-12-22T15:50:51Z",
    "what": "Checked its 49 holdings",
    "last_trade": null
   },
   "news": {
    "name": "News reader",
-   "last_worked": "2026-12-21T22:06:15Z",
+   "last_worked": "2026-12-22T02:44:35Z",
    "what": "Read the news"
   },
   "opportunity": {
