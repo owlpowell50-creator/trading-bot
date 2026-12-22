@@ -184,11 +184,11 @@ def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
     if owed > 0 and s0:
         pk = max(e for _, e in adj) if adj else run["equity"] + owed
         eq_adj = run["equity"] + owed
-        acct += [f"| Equity (broker) | {money(run['equity'])} |",
-                 f"| Fund payouts the paper broker never credited | +{money(owed)} (`state/distributions.json`) |",
-                 f"| **Equity counting them** | **{money(eq_adj)}** |",
+        acct += [f"| **Worth now, fund payouts counted** | **{money(eq_adj)}** |",
+                 f"| **Return since start** | **{pct(eq_adj / s0 - 1)}** |",
                  f"| Started with | {money(s0)} |",
-                 f"| **Return since start** | **{pct(eq_adj / s0 - 1)} counting payouts** · broker figure {pct(run['equity'] / s0 - 1)} |",
+                 f"| The broker's own figure | {money(run['equity'])}, or {pct(run['equity'] / s0 - 1)} |",
+                 f"| Fund payouts it never credited | +{money(owed)} (`state/distributions.json`) |",
                  f"| Peak (counting payouts) | {money(pk)} |",
                  f"| Drawdown | {pct(eq_adj / pk - 1)} counting payouts · broker {pct(run['drawdown'])} (the halt at "
                  f"{pct0(-run['halt_at'], 0)} uses the broker figure) |", "",
@@ -203,7 +203,7 @@ def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
                  f"| Peak | {money(run['peak'])} |",
                  f"| Drawdown | {pct(run['drawdown'])} (halt at {pct0(-run['halt_at'], 0)}) |", ""]
     lines = [FM.format(type="dashboard", updated=d, extra_tags="\n  - type/dashboard"),
-             "# Trading Bot — Dashboard", "",
+             "# Trading Bot — Dashboard", "", "Every account at a glance, and whether this page is current: [[00 - Start Here]]", "",
              f"> [!{'danger' if run['status'] in ('BLOCKED', 'HALTED') else 'success' if run['status'] == 'TRADED' else 'info'}] "
              f"🤖 Bot is {'PAUSED' if run['status'] in ('BLOCKED', 'HALTED') else 'ACTIVE'} — last run {d} at {run.get('time', '')}: **{run['status']}**",
              f"> {run['headline']}",
@@ -224,7 +224,7 @@ def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
         h = history[-60:]
         series = {"Equity": [x[1] for x in h]}
         if owed > 0:
-            series["Counting payouts"] = [x[1] for x in adj[-60:]]
+            series = {"Counting payouts": [x[1] for x in adj[-60:]], "Broker's figure": series["Equity"]}
         lines += ["", "## Equity"] + mermaid_lines("Paper account value", [x[0][5:] for x in h], series, "Value")
     lines += ["", "## Notes", "",
               "- [[06 - One-Month Trial]] — **live paper trial vs the S&P 500**",
@@ -234,7 +234,7 @@ def write_dashboard(run: dict, history: List[tuple], recent: List[dict]):
               "- [[01 - How the Bot Works]] — the rules, in plain words",
               "- [[02 - Risk Limits]] — **edit this to change the bot's settings**",
               "- [[03 - Backtest Report]] — 1997–2026 evidence incl. every crash",
-              "- [[04 - How to Run It]] — commands, schedule, going live",
+              "- [[04 - How to Run It]] — the bots' day, and your buttons",
               "- [[05 - Fixes to the Old Engine]] — what was broken and what changed", ""]
     _write(ROOT / "00 - Bot Dashboard.md", "\n".join(lines))
 

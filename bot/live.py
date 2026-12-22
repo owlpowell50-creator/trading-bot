@@ -140,18 +140,19 @@ def write_live_account(snap: dict, instruments: Dict[str, dict], start_capital: 
          "| | |", "|---|---|",
          f"| Account | {a.get('account_number') or '—'} · {a.get('status') or ''} · {a.get('currency') or 'USD'} |",
          f"| Started with | ${start_capital:,.2f} on 2026-11-12 |",
-         f"| **Equity now** | **${equity:,.2f}** |",
-         f"| Change since start | {equity - start_capital:+,.2f} ({(equity / start_capital - 1) * 100:+.2f}%) |",
+         *([f"| **Worth now, fund payouts counted** | **${equity + owed:,.2f}** |",          # the fair figure first (owner, 22 Dec 2026)
+            f"| **Since start, fund payouts counted** | **{equity + owed - start_capital:+,.2f} ({((equity + owed) / start_capital - 1) * 100:+.2f}%)** |",
+            f"| Fund payouts the paper broker never credited | +{owed:,.2f} (`state/distributions.json`) |"] if owed else []),
+         f"| {'The figure at the broker' if owed else '**Equity now**'} | {'' if owed else '**'}${equity:,.2f}{'' if owed else '**'} |",
+         f"| {'Since start, by that figure' if owed else 'Change since start'} | {equity - start_capital:+,.2f} ({(equity / start_capital - 1) * 100:+.2f}%) |",
          f"| Change today | {equity - last:+,.2f} ({((equity / last - 1) * 100) if last else 0:+.2f}%) |",
          f"| Invested | ${_f(a.get('long_market_value')):,.2f} |",
          f"| Cash | ${_f(a.get('cash')):,.2f} |",
          f"| Unrealised P&L (open positions) | {unreal:+,.2f} |",
          f"| Realised P&L (closed lots) | {sum(real.values()):+,.2f} |"]
     if owed:
-        L += [f"| Fund payouts the paper broker never credited | +{owed:,.2f} (`state/distributions.json`) |",
-              f"| Equity with those payouts | ${equity + owed:,.2f} ({((equity + owed) / start_capital - 1) * 100:+.2f}% since start) |",
-              "", "> [!info] Alpaca's paper accounts do not pay dividends: a fund's price drops on its ex-date but no cash "
-              "arrives. A real account would get it, so the second figure is the fairer score. The kill switch and every "
+        L += ["", "> [!info] Alpaca's paper accounts do not pay dividends: a fund's price drops on its ex-date but no cash "
+              "arrives. A real account would get it, so the first figure is the fairer score. The kill switch and every "
               "risk limit still use the broker's own equity."]
     L += ["", "## Positions", ""]
     if not snap["positions"]:
