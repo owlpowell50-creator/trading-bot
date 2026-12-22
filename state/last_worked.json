@@ -1,0 +1,57 @@
+{
+ "updated": "2026-12-22T00:49:16Z",
+ "hours": {
+  "days": "market days",
+  "start": "07:30",
+  "end": "17:00",
+  "time_zone": "America/Chicago"
+ },
+ "check_every_minutes": 15,
+ "flags": [
+  "ASTS in the theme baskets moved +17% today",
+  "PL in the theme baskets moved +7% today",
+  "The day trader's morning session did not run",
+  "The long-term bot has not run today",
+  "The theme baskets have not run today"
+ ],
+ "bots": {
+  "long-term": {
+   "name": "Long-term bot",
+   "last_worked": "2026-12-22T00:49:16Z",
+   "what": "Checked its 1 holdings",
+   "last_trade": null
+  },
+  "day-trader": {
+   "name": "Day trader",
+   "last_worked": "2026-12-22T00:49:16Z",
+   "what": "Checked its account: nothing held",
+   "last_trade": null
+  },
+  "themes": {
+   "name": "Theme baskets",
+   "last_worked": "2026-12-22T00:49:16Z",
+   "what": "Checked its 49 holdings",
+   "last_trade": null
+  },
+  "news": {
+   "name": "News reader",
+   "last_worked": "2026-12-21T22:06:15Z",
+   "what": "Read the news"
+  },
+  "opportunity": {
+   "name": "Idea scanner",
+   "last_worked": "2026-12-21T22:06:44Z",
+   "what": "Scanned prices for ideas"
+  },
+  "premarket": {
+   "name": "Morning briefing",
+   "last_worked": "2026-12-21T22:06:42Z",
+   "what": "Wrote the market briefing"
+  },
+  "report": {
+   "name": "Daily report",
+   "last_worked": "2026-12-21T22:06:22Z",
+   "what": "Reviewed the day and wrote the report"
+  }
+ }
+}

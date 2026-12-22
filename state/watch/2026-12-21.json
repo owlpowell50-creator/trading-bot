@@ -1,0 +1,65 @@
+{
+"date": "2026-12-21",
+"checks": [
+{
+"at": "2026-12-22T00:49:16Z",
+"accounts": {
+"long-term": {
+"change": 0.0001,
+"holdings": 1,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"SGOV",
+0.0001
+]
+]
+},
+"day-trader": {
+"change": 0.0,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": []
+},
+"themes": {
+"change": 0.0332,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"ASTS",
+0.1689
+],
+[
+"PL",
+0.0703
+],
+[
+"BKSY",
+0.0697
+]
+]
+}
+},
+"market": {
+"SPY": 0.0064,
+"QQQ": -0.0001
+},
+"news": {},
+"flags": [
+"ASTS in the theme baskets moved +17% today",
+"PL in the theme baskets moved +7% today",
+"The day trader's morning session did not run",
+"The long-term bot has not run today",
+"The theme baskets have not run today"
+],
+"started_today": []
+}
+]
+}
