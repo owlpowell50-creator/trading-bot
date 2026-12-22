@@ -1,0 +1,29 @@
+# Polaris study (owner request 22 Dec 2026): the firm's public 13F filings from SEC EDGAR. Reads only, never trades.
+name: Polaris filings
+on:
+  push:
+    branches: [claude/polaris-13f]
+    paths: [tools/polaris/fetch13f.py, .github/workflows/polaris_13f.yml]
+permissions:
+  contents: write
+concurrency:
+  group: polaris-13f
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python tools/polaris/fetch13f.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/polaris/holdings.csv
+          git commit -m "Polaris 13F holdings $(date -u +%F)"
+          git push origin HEAD:claude/polaris-13f
