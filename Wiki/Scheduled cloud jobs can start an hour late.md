@@ -3,7 +3,7 @@ categories:
   - "[[Evergreen]]"
 created: 2026-12-02
 source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-18 Dec 2026"
-updated: 2026-12-21
+updated: 2026-12-22
 tags:
   - evergreen
 ---
@@ -77,13 +77,15 @@ Four missed weekdays in a row (15-18 Dec), all green in the Actions list. Source
 
 That makes five missed weekdays in a row (15-18 and 21 Dec). Source: `gh api repos/.../actions/runs` and logs of runs 50889392030, 50897768769, 50901492938 and 50905055098, read 21 Dec 2026 21:45 UTC.
 
-**Changed on 21 Dec 2026** (`tools/daily_start.py`; the owner's working day for the bots, in Chicago time). Three workflows have a start every hour. The first to arrive within 5 hours 40 minutes of its time waits for it; the others stop.
+**Changed on 21 Dec 2026** (`tools/daily_start.py`; the owner's working day for the bots, in Chicago time). Five workflows have a start every hour. The first to arrive within 5 hours 40 minutes of its time waits for it; the others stop.
 - **7:30 AM research** (`day_research.yml`): starts the news, pre-market and opportunity jobs. Not after 9:15 AM.
 - **9:30 AM trading** (`daily.yml`): a late start may still trade until 2 PM, never in the last hour.
+- **9:30 AM theme baskets** (`firm-themes.yml`, before 15:45 New York): the same hours as trading. They only place orders on the last trading day of a month; on other days the run records their value.
+- **8:20 and 1:15 PM day trader** (`daytrade.yml`): its two sessions, with the entry windows they always had (to 9:45 AM, and from 1:20 PM). The morning may start until 9:30 AM, the afternoon until the close, because an open trade must still be closed.
 - **3:30 PM review and report** (`day_report.yml`): late is better than never, until 10:50 PM.
 - **Only one trades:** one trading job at a time, on the newest `main` (a queued run otherwise reads the commit from when it was queued), and none once an order has gone to the account that day, even if the first run's record was lost.
 - **Holidays and half days** come from the exchange calendar in `state/reality/calendar.json`.
-- **Not solved:** if GitHub starts nothing at all in time, as on 15 Dec, the day is still missed. A start from outside GitHub's scheduler (the *Run workflow* button) begins within seconds. The day trader and the theme baskets keep their old schedules.
+- **Not solved:** if GitHub starts nothing at all in time, as on 15 Dec, the day is still missed. A start from outside GitHub's scheduler (the *Run workflow* button) begins within seconds.
 
 ## Why it matters
 

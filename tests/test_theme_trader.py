@@ -56,6 +56,22 @@ class ThemeTrader(unittest.TestCase):
         t.run("2026-12-11", http=f)
         self.assertEqual(f.sent, [])
 
+    def test_a_second_run_the_same_day_reuses_the_order_ids_so_the_broker_refuses_it(self):
+        ids = []
+        for _ in range(2):
+            f = Fake()                                  # the account still looks empty: the first orders are not filled yet
+            t.run("2026-12-31", http=f)
+            ids.append(sorted(o["client_order_id"] for o in f.sent))
+        self.assertEqual(ids[0], ids[1])
+        self.assertEqual(len(set(ids[0])), len(t.target()))
+        self.assertTrue(all(i.startswith("themes-20261231-") for i in ids[0]))
+
+    def test_month_end_asks_for_a_date_that_exists(self):
+        for day, last in (("2027-02-26", "2027-02-28"), ("2027-04-30", "2027-04-30"), ("2028-02-29", "2028-02-29")):
+            asked = []
+            t.month_end_today(lambda m, p: asked.append(p) or [{"date": day}], day)
+            self.assertIn(f"end={last}", asked[0])
+
     def test_refuses_other_bots_account_and_keys(self):
         with self.assertRaises(RuntimeError):
             t.check_account(Fake(positions=[{"symbol": "SGOV", "market_value": "1"}]))

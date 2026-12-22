@@ -1,53 +1,61 @@
 # Theme baskets paper trader (EXPERIMENTAL; owner's decision 9 Dec 2026: "start trading them all").
 # Paper only. Trades its own Alpaca paper account (secrets THEMES_APCA_KEY_ID / THEMES_APCA_SECRET_KEY); without them
 # it keeps a simulated paper book from closing prices. Orders only on the first run and on the last trading day of each
-# month, near the close (15:45 New York). The firm's paper guard runs first.
+# month. The firm's paper guard runs first.
+# Runs at 10:30 New York, 9:30 Chicago, like the long-term bot (owner's working day, 21 Dec 2026; before that 15:45). GitHub
+# starts scheduled jobs hours late, so there is a start every hour and tools/daily_start.py lets one through a day.
 # The secrets may also be saved as ALPACA_API_THEMES_KEY / APCA_THEMES_SECRET_KEY (the owner's names, 21 Dec 2026).
 name: Quant Firm theme baskets (experimental, paper)
 on:
   schedule:
-    - cron: "25 19 * * 1-5"
-    - cron: "45 19 * * 1-5"
-  workflow_dispatch: {}
+    - cron: "33 20-23 * * 0-4"   # the evening before, because starts come up to 14 hours late
+    - cron: "33 0-19 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      timed:
+        description: "yes = behave like a scheduled start: wait for the time, once a day (for a starter outside GitHub)"
+        required: false
+        default: "no"
+env:
+  TIMED: ${{ github.event.inputs.timed || 'no' }}
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: firm-themes
-  cancel-in-progress: false
 jobs:
-  themes:
+  wait:
+    if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 355
+    concurrency:
+      group: firm-themes-wait    # one start waits; the rest queue or drop out
+      cancel-in-progress: false
+    outputs:
+      skip: ${{ steps.clock.outputs.skip }}
     steps:
       - uses: actions/checkout@v5
+      - name: Wait for the time
+        id: clock
+        run: python3 tools/daily_start.py wait themes
+  themes:
+    needs: wait
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.timed != 'yes') || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: firm-themes
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main              # the newest state, not the commit from when this start was queued hours ago
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Skip if today's run already happened
+      - name: Still in time, not run yet today
         id: gate
-        run: |
-          last=$(python -c "import json;print(json.load(open('state/firm/themes_live.json'))['history'][-1]['date'])" 2>/dev/null || echo none)
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$last" = "$(date -u +%F)" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
-      - name: Wait for 15:45 New York (skip outside 13:00-15:50 on scheduled runs)
-        if: steps.gate.outputs.skip != '1'
-        id: clock
-        run: |
-          python - <<'PY'
-          import os, time
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
-          ny = datetime.now(ZoneInfo("America/New_York"))
-          mins = ny.hour * 60 + ny.minute
-          manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-          out = open(os.environ["GITHUB_OUTPUT"], "a")
-          if not manual and not (13 * 60 <= mins <= 15 * 60 + 50):
-              out.write("skip=1\n")
-          elif not manual and mins < 15 * 60 + 45:
-              time.sleep(max(0, (15 * 60 + 45 - mins) * 60 - ny.second))
-          PY
+        run: python tools/daily_start.py gate themes
       - name: Paper guard (stops on any live key or endpoint)
-        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1'
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
@@ -55,7 +63,7 @@ jobs:
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
         run: python -m firm guard
       - name: Theme baskets (paper)
-        if: steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1'
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
           APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
@@ -65,7 +73,7 @@ jobs:
           THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
         run: python -m bot.theme_trader
       - name: Save
-        if: always() && steps.gate.outputs.skip != '1' && steps.clock.outputs.skip != '1'
+        if: always() && steps.gate.outputs.skip != '1'
         run: bash tools/save.sh "Theme baskets $(date -u +%F)" state/firm/themes_live.json "Quant Firm/08 - Theme Baskets Live.md"
       - name: Alert on failure
         if: failure()

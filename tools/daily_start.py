@@ -1,8 +1,12 @@
-"""When may each part of the bots' day go ahead? Used by daily.yml, day_research.yml and day_report.yml.
+"""When may each part of the bots' day go ahead? Used by daily.yml, day_research.yml, day_report.yml, firm-themes.yml and
+daytrade.yml.
 
 The owner's day (21 Dec 2026), in New York time (Chicago is an hour earlier):
     research  08:30         two hours before trading, for ideas
     trade     10:30         an hour after the open; never in the last hour, so a late start may still trade until 15:00
+    themes    10:30         the theme baskets, in the same hours as `trade` (their orders: month's last trading day)
+    morning   09:20         the day trader's opening session (its rule reads the 09:30-09:45 range; it ends at 10:45)
+    close     14:15         the day trader's afternoon session, which ends flat at 15:55
     review    close + 30    16:30: go over the day's trades, record lessons, write the owner's report
 GitHub starts scheduled jobs hours late (Wiki: Scheduled cloud jobs can start an hour late), so each workflow has many
 start times and this file turns whichever of them arrives in time into one run:
@@ -30,7 +34,10 @@ sys.path.insert(0, str(ROOT))
 
 NY = ZoneInfo("America/New_York")
 GATE_GRACE = 8             # minutes past the latest time for the last check: that job may have queued behind another
-RECORD = {"trade": "state/last_run.json", "research": "state/day_research.json", "review": "state/day_report.json"}
+RECORD = {"trade": "state/last_run.json", "research": "state/day_research.json", "review": "state/day_report.json",
+          "themes": "state/firm/themes_live.json", "morning": "state/daytrade_live.json", "close": "state/daytrade_live.json"}
+LAST_DAY = {"themes": lambda d: d["history"][-1]["date"], "morning": lambda d: d.get("last_morning"),
+            "close": lambda d: d.get("last_close")}          # where the record keeps its last day; else its "date"
 MAX_WAIT = 340             # minutes: a GitHub job is stopped after 6 hours, so an earlier start leaves it to a later one
 
 
@@ -55,8 +62,12 @@ def slot_times(slot: str, close: datetime) -> tuple:
     at = lambda h, m: close.replace(hour=h, minute=m)  # noqa: E731
     if slot == "research":
         return at(8, 30), at(10, 15)
-    if slot == "trade":
+    if slot in ("trade", "themes"):
         return at(10, 30), close - timedelta(minutes=60)
+    if slot == "morning":
+        return at(9, 20), at(10, 30)
+    if slot == "close":                       # late is still worth it: an open day trade must be closed
+        return at(14, 15), close - timedelta(minutes=2)
     if slot == "review":
         return close + timedelta(minutes=30), at(23, 50)
     raise ValueError(slot)
@@ -69,6 +80,8 @@ def plan(now: datetime, slot: str = "trade", root: Path = None, grace: int = 0) 
     if close is None:
         return 0, f"{ny:%a %d %b}: the market is shut today"
     go, latest = slot_times(slot, close)
+    if go > latest:
+        return 0, f"half day: the market shuts at {close:%H:%M}, before today's {slot}"
     if ny > latest + timedelta(minutes=grace):
         return 0, f"New York time {ny:%H:%M}: too late for today's {slot} ({go:%H:%M}, at the latest {latest:%H:%M})"
     wait = max(0, int((go - ny).total_seconds()))
@@ -79,7 +92,8 @@ def plan(now: datetime, slot: str = "trade", root: Path = None, grace: int = 0) 
 
 def already_ran(day: str, root: Path = None, slot: str = "trade") -> bool:
     try:
-        return json.loads(((root or ROOT) / RECORD[slot]).read_text()).get("date") == day
+        rec = json.loads(((root or ROOT) / RECORD[slot]).read_text())
+        return LAST_DAY.get(slot, lambda d: d.get("date"))(rec) == day
     except Exception:  # noqa: BLE001
         return False
 

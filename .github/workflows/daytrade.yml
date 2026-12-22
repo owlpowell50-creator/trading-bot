@@ -1,27 +1,18 @@
 # Live (paper) day-trading in a SEPARATE Alpaca paper account: Opening Range Breakout on SPY/QQQ
 # plus the day-trader-skill pack pipeline (vendor/day-trader-skill) on 30 liquid stocks.
 #
-# Kept short to stay inside GitHub's free Actions minutes (private repo: 2,000 min/month):
-#   morning job   ~07:05 -> 10:45 New York  (five start times between 07:05 and 08:50: on 1 and 2 Dec GitHub delivered the
-#                 morning run 66 and 131 minutes late and both days were missed. The first run to arrive between 07:00
-#                 and 10:59 New York runs the session and marks the day in state/daytrade_live.json; later triggers that
-#                 day exit at once. A late arrival still trades the rest of the window; it never chases a passed breakout.)
-#   close job     ~12:20 -> 15:57 New York  (three start times; waits, flattens at 15:55, report, commit. On 2 Dec it
-#                 arrived 64+ minutes late and reached the flatten with 31 minutes to spare, so it now starts two hours
-#                 earlier. It opens no new trades before 14:20, its old start, so the entry window is unchanged.)
+#   morning job   09:20 -> 10:45 New York  (one session a day, marked in state/daytrade_live.json. A late arrival, until
+#                 10:30, still trades the rest of the window; it never chases a passed breakout.)
+#   close job     14:15 -> 15:57 New York  (opens nothing before 14:20, flattens at 15:55, report, commit)
 # Open trades in between are protected by their bracket orders, which sit at the broker.
-# Two cron lines per job because of daylight saving; the script only proceeds in the right New York hour.
+# GitHub started scheduled jobs 1 to 14 hours late in Dec 2026, and the sessions of 15-18 and 21 Dec were all missed. So
+# there is a start every hour, each start looks at both sessions, and tools/daily_start.py (New York time, holidays, half
+# days) lets one start through for each. Which strategies may send orders is not decided here: state/strategy_config.json.
 name: Day trader
 on:
   schedule:
-    - cron: "20 11 * * 1-5"   # 07:20 New York in summer (06:20 in winter: the hour gate exits)
-    - cron: "5 12 * * 1-5"    # 08:05 summer / 07:05 winter; the script waits for the open
-    - cron: "50 12 * * 1-5"   # 08:50 summer / 07:50 winter
-    - cron: "5 13 * * 1-5"    # 09:05 summer / 08:05 winter
-    - cron: "50 13 * * 1-5"   # 09:50 summer / 08:50 winter
-    - cron: "20 17 * * 1-5"     # close job: 12:20 New York in winter / 13:20 in summer, waits for 15:55
-    - cron: "20 18 * * 1-5"     # 13:20 winter / 14:20 summer
-    - cron: "20 19 * * 1-5"     # 14:20 winter / 15:20 summer
+    - cron: "43 20-23 * * 0-4"   # the evening before, because starts come up to 14 hours late
+    - cron: "43 0-19 * * 1-5"
   workflow_dispatch:
     inputs:
       check:
@@ -32,17 +23,52 @@ on:
         description: "Only rebuild today's report from the broker's fills (no trading)"
         required: false
         default: "no"
+      timed:
+        description: "yes = behave like a scheduled start: wait for the time, once a day (for a starter outside GitHub)"
+        required: false
+        default: "no"
+env:
+  TIMED: ${{ github.event.inputs.timed || 'no' }}
 permissions:
   contents: write
   issues: write              # blocked or skipped orders are sent to the owner as an Issue (email / GitHub app)
-concurrency:
-  group: daytrade
-  cancel-in-progress: false
 jobs:
-  morning:
-    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.report != 'yes') || endsWith(github.event.schedule, '11 * * 1-5') || endsWith(github.event.schedule, '12 * * 1-5') || endsWith(github.event.schedule, '13 * * 1-5')
+  wait-morning:
+    if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 300          # a 07:05 start waits for the open and trades until 10:45 (public repo: minutes are free)
+    timeout-minutes: 355
+    concurrency:
+      group: daytrade-morning-wait    # one start waits; the rest queue or drop out
+      cancel-in-progress: false
+    outputs:
+      skip: ${{ steps.clock.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the session
+        id: clock
+        run: python3 tools/daily_start.py wait morning
+  wait-close:
+    if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: daytrade-close-wait    # one start waits; the rest queue or drop out
+      cancel-in-progress: false
+    outputs:
+      skip: ${{ steps.clock.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the session
+        id: clock
+        run: python3 tools/daily_start.py wait close
+  morning:
+    needs: wait-morning
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.timed != 'yes' && github.event.inputs.report != 'yes') || (needs.wait-morning.result == 'success' && needs.wait-morning.outputs.skip != '1')) }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: daytrade            # the two sessions share one account: never two at once
+      cancel-in-progress: false
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
         with:
@@ -51,12 +77,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+      - name: Still in time, not done yet today
+        id: gate
+        run: python tools/daily_start.py gate morning
       - name: Trade the open (until 10:45 New York)
         id: dt
+        if: steps.gate.outputs.skip != '1'
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python run.py daytrade-live --until 10:45 ${{ github.event_name == 'schedule' && '--gate-hour 7,8,9,10' || '' }} ${{ github.event.inputs.check == 'yes' && '--check' || '' }}
+        run: python run.py daytrade-live --until 10:45 ${{ (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') && '--gate-hour 9,10' || '' }} ${{ github.event.inputs.check == 'yes' && '--check' || '' }}
       - name: Save the skill pack's decisions
         if: steps.dt.outputs.active == '1'
         run: bash tools/save.sh "Day trader morning decisions $(date -u +%F)" state/daytrade_live.json state/halt.json state/risklock state/fb46/gate_day-trader.jsonl
@@ -67,9 +97,13 @@ jobs:
         run: |
           gh issue create --title "Day trader $(date -u +%F): orders blocked or skipped - please review" --body-file state/dt_alert.md
   close:
-    if: endsWith(github.event.schedule, '17 * * 1-5') || endsWith(github.event.schedule, '18 * * 1-5') || endsWith(github.event.schedule, '19 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.report == 'yes')
+    needs: wait-close
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.timed != 'yes' && github.event.inputs.report == 'yes') || (needs.wait-close.result == 'success' && needs.wait-close.outputs.skip != '1')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 270          # a 12:20 start waits until the 15:55 flatten, then reports
+    concurrency:
+      group: daytrade            # the two sessions share one account: never two at once
+      cancel-in-progress: false
+    timeout-minutes: 150          # from 14:15 to the 15:55 flatten, then the report
     steps:
       - uses: actions/checkout@v5
         with:
@@ -78,12 +112,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+      - name: Still in time, not done yet today
+        id: gate
+        run: python tools/daily_start.py gate close
       - name: Flatten at 15:55 and write the report
         id: dt
+        if: steps.gate.outputs.skip != '1'
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-        run: python run.py daytrade-live ${{ github.event.inputs.report == 'yes' && '--report-only' || '--until 15:57 --flatten 15:55 --gate-hour 12,13,14,15 --entries-from 14:20 --report' }}
+        run: python run.py daytrade-live ${{ github.event.inputs.report == 'yes' && '--report-only' || '--until 15:57 --flatten 15:55 --gate-hour 14,15 --entries-from 14:20 --report' }}
       - name: Refresh the Bot Brain with today's day-trading results
         id: brain
         if: steps.dt.outputs.active == '1'

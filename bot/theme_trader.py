@@ -16,6 +16,7 @@ State: state/firm/themes_live.json. Notes: "Quant Firm/08 - Theme Baskets Live.m
 """
 from __future__ import annotations
 
+import calendar
 import json
 import os
 import urllib.error
@@ -94,7 +95,8 @@ def last_closes(api, syms) -> Dict[str, float]:
 
 
 def month_end_today(api, today: str) -> bool:
-    cal = api("GET", f"/v2/calendar?start={today}&end={today[:8]}31")
+    last = calendar.monthrange(int(today[:4]), int(today[5:7]))[1]      # the broker refuses a date like 31 February
+    cal = api("GET", f"/v2/calendar?start={today}&end={today[:8]}{last}")
     days = [c["date"] for c in cal]
     return bool(days) and days[-1] == today
 
@@ -161,6 +163,8 @@ def run(today: Optional[str] = None, http=None) -> dict:
                 body = ({"symbol": s, "notional": f"{abs(diff):.2f}", "side": "sell", "type": "market", "time_in_force": "day"}
                         if diff < 0 else
                         {"symbol": s, "notional": f"{diff * 0.995:.2f}", "side": "buy", "type": "market", "time_in_force": "day"})
+                # one order per name and day: a second run the same day is refused by the broker, never filled twice
+                body["client_order_id"] = f"themes-{today.replace('-', '')}-{s}"
                 try:
                     o = live("POST", "/v2/orders", body)
                     sent.append({"date": today, "symbol": s, "side": body["side"], "notional": body["notional"], "id": o.get("id"),

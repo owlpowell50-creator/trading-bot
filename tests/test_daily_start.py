@@ -61,6 +61,16 @@ class Clock(unittest.TestCase):
         self.assertEqual(self.go("2026-12-24T16:00", "review"), "13:30")
         self.assertEqual(self.go("2026-12-23T02:00", "review"), "21:00")   # late is better than no report
 
+    def test_the_day_traders_two_sessions_and_the_theme_baskets(self):
+        self.assertEqual(self.go("2026-12-22T10:00", "morning"), "09:20")
+        self.assertEqual(self.go("2026-12-22T15:30", "morning"), "10:30")
+        self.assertIsNone(self.go("2026-12-22T15:31", "morning"))            # its window ends at 10:45
+        self.assertEqual(self.go("2026-12-22T15:31", "close"), "14:15")
+        self.assertEqual(self.go("2026-12-22T20:56", "close"), "15:56")      # an open trade must still be closed
+        self.assertIsNone(self.go("2026-12-24T15:00", "close"))              # half day: the day trader sits it out
+        self.assertEqual(self.go("2026-12-31T11:00", "themes"), "10:30")
+        self.assertIsNone(self.go("2026-12-31T20:01", "themes"))
+
     def test_nothing_on_a_holiday_or_a_weekend(self):
         for day in ("2026-12-25", "2027-01-01", "2026-12-26"):
             for slot in D.RECORD:
@@ -70,15 +80,18 @@ class Clock(unittest.TestCase):
         self.assertIsNone(self.go("2026-12-22T09:00"))
 
     def test_the_wait_fits_in_a_github_job(self):
-        for name in ("daily", "day_research", "day_report"):
+        for name, waits in (("daily", 1), ("day_research", 1), ("day_report", 1), ("firm-themes", 1), ("daytrade", 2)):
             wf = (D.ROOT / f".github/workflows/{name}.yml").read_text()
-            limit = int(re.search(r"  wait:.*?timeout-minutes: (\d+)", wf, re.S).group(1))
-            self.assertLess(D.MAX_WAIT + 5, limit)
-            self.assertLessEqual(limit, 360)
+            limits = [int(x) for x in re.findall(r"\n  wait[a-z-]*:[^\n]*\n.*?timeout-minutes: (\d+)", wf, re.S)]
+            self.assertEqual(len(limits), waits, name)
+            for limit in limits:
+                self.assertLess(D.MAX_WAIT + 5, limit)
+                self.assertLessEqual(limit, 360)
 
     def test_any_one_delay_seen_in_december_still_leaves_two_starts_in_time(self):
-        for name, slot in (("daily", "trade"), ("day_research", "research"), ("day_report", "review")):
-            for day in ("2026-12-22", "2026-12-24", "2027-07-13"):
+        for name, slot in (("daily", "trade"), ("day_research", "research"), ("day_report", "review"),
+                           ("firm-themes", "themes"), ("daytrade", "morning"), ("daytrade", "close")):
+            for day in ("2026-12-22", "2027-07-13") if slot == "close" else ("2026-12-22", "2026-12-24", "2027-07-13"):
                 for late in range(0, 14 * 60 + 1, 10):
                     ok = sum(1 for back, h, m in crons(name)
                              if not D.plan(utc(f"{day}T{h:02d}:{m:02d}") - timedelta(days=back) + timedelta(minutes=late), slot)[1]
@@ -139,6 +152,19 @@ class OnlyOnce(unittest.TestCase):
             self.assertIn("already happened", D.gate(now, False, api, self.root, slot))
         self.assertEqual(api.asked, [])
 
+    def test_the_themes_and_each_day_trading_session_run_once_a_day(self):
+        (self.root / "state/firm").mkdir()
+        for slot, now, done in (("themes", "2026-12-22T15:31", {"history": [{"date": "2026-12-21"}, {"date": "2026-12-22"}]}),
+                                ("morning", "2026-12-22T14:21", {"last_morning": "2026-12-22"}),
+                                ("close", "2026-12-22T19:16", {"last_close": "2026-12-22"})):
+            f = self.root / D.RECORD[slot]
+            f.unlink(missing_ok=True)
+            self.assertIsNone(D.gate(utc(now), False, None, self.root, slot))
+            f.write_text(json.dumps(done))
+            self.assertIn("already happened", D.gate(utc(now), False, None, self.root, slot))
+        f.write_text(json.dumps({"last_morning": "2026-12-22"}))      # the morning's mark does not stop the close
+        self.assertIsNone(D.gate(utc("2026-12-22T19:16"), False, None, self.root, "close"))
+
     def test_the_client_can_only_read(self):
         from bot.reality import brokers as BR
         seen = []
@@ -167,6 +193,17 @@ class Workflow(unittest.TestCase):
         self.assertLess(run.index("daily_start.py gate trade"), run.index("python run.py daily"))
         for name in ("Self-tests", "Daily run", "Save notes"):
             self.assertRegex(run, rf"- name: {name}[^\n]*\n(?:\s+(?:id|#)[^\n]*\n)*\s+if: steps\.gate\.outputs\.skip != '1'")
+
+    def test_the_other_trading_jobs_do_too(self):
+        for name, job, slot, work in (("firm-themes", "themes", "themes", "python -m bot.theme_trader"),
+                                      ("daytrade", "morning", "morning", "daytrade-live --until 10:45"),
+                                      ("daytrade", "close", "close", "--flatten 15:55")):
+            wf = (D.ROOT / f".github/workflows/{name}.yml").read_text()
+            run = wf[wf.index(f"\n  {job}:"):]
+            self.assertRegex(run, r"checkout@v5\n\s+with:\n\s+ref: main")
+            self.assertLess(run.index(f"daily_start.py gate {slot}"), run.index(work))
+            step = run[:run.index(work)]
+            self.assertIn("if: steps.gate.outputs.skip != '1'", step[step.rindex("- name:"):])
 
 
 if __name__ == "__main__":
