@@ -22,7 +22,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Dict, Optional
 
 from firm import themes
@@ -102,20 +102,6 @@ def month_end_today(api, today: str) -> bool:
     return bool(days) and days[-1] == today
 
 
-def last_rebalance(st) -> Optional[str]:
-    return st.get("last_rebalance") or max((h["date"] for h in st["history"] if h.get("rebalanced")), default=None)
-
-
-def missed_month_end(api, today: str, last: Optional[str]) -> bool:
-    """True when no run landed on the last trading day of the previous month (GitHub starts some days not at all), so
-    that month's rebalance is still owed. The first run of the new month then makes it up, once."""
-    if not last:
-        return False
-    end = date.fromisoformat(today[:8] + "01") - timedelta(days=1)
-    days = [c["date"] for c in api("GET", f"/v2/calendar?start={end.isoformat()[:8]}01&end={end.isoformat()}")]
-    return any(last < d <= end.isoformat() for d in days)
-
-
 def load() -> dict:
     if STATE.exists():
         return json.loads(STATE.read_text())
@@ -157,13 +143,12 @@ def run(today: Optional[str] = None, http=None) -> dict:
     px = last_closes(data, sorted(set(themes.ALL) | {"SPY", "QQQ"}))
     tw = target(set(px))
     first = st["started"] is None
-    due = first or month_end_today(data, today) or missed_month_end(data, today, last_rebalance(st))
+    due = first or month_end_today(data, today)
     if first:
         st["started"] = today
         st["bench"] = {"SPY": px.get("SPY"), "QQQ": px.get("QQQ")}
     if due:
         rebalance_sleeves(st, px)
-        st["last_rebalance"] = today
     sent = []
     if live is not None:
         acct = check_account(live) if http is None else live("GET", "/v2/account")

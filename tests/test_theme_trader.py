@@ -72,17 +72,6 @@ class ThemeTrader(unittest.TestCase):
             t.month_end_today(lambda m, p: asked.append(p) or [{"date": day}], day)
             self.assertIn(f"end={last}", asked[0])
 
-    def test_a_missed_month_end_is_made_up_once_on_the_next_run(self):
-        class Cal(Fake):
-            def __call__(self, method, path, body=None, host=None):
-                if path.startswith("/v2/calendar"):
-                    return [{"date": {"2026-11": "2026-11-30", "2026-12": "2026-12-31", "2027-01": "2027-01-29"}[path[-10:-3]]}]
-                return super().__call__(method, path, body, host)
-        t.run("2026-12-10", http=Cal())
-        self.assertFalse(t.run("2026-12-30", http=Cal())["rebalanced"])
-        self.assertTrue(t.run("2027-01-04", http=Cal())["rebalanced"])        # nothing ran on 31 December
-        self.assertFalse(t.run("2027-01-05", http=Cal())["rebalanced"])
-
     def test_refused_orders_are_counted_and_shown(self):
         class Refuse(Fake):
             def __call__(self, method, path, body=None, host=None):
