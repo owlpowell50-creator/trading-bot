@@ -20,10 +20,6 @@ NY = DL.NY
 ORDERS_OFF_FROM = "2026-12-07"
 # Days with a real morning session under the rules now in force: the replay is checked against what really happened.
 CHECK_DAYS = ["2026-11-30", "2026-12-03", "2026-12-04", "2026-12-08", "2026-12-10", "2026-12-11", "2026-12-14"]
-DT_MISSED = {
-    "2026-12-01": "GitHub started the morning job about two hours late, so no session ran",
-    "2026-12-02": "GitHub started the morning job about an hour late; only the closing job ran",
-}
 LT_FIRST_MISSED_TRADE = "2026-12-09"     # core@v1 switched back on 03:37 UTC that day; its first run failed
 COST_SIDE_DT = 3.17 / 2 / 1e4            # measured on the bot's own fills (state/costs.json, 14 Dec 2026)
 
@@ -102,6 +98,9 @@ def history(api, days: set) -> list:
         d = datetime.fromtimestamp(t, timezone.utc).astimezone(NY).date().isoformat()
         if e and d in days:
             rows[d] = round(float(e), 2)
+    last = max(days)                                  # today's close is not in the history until tomorrow
+    if last not in rows and last == datetime.now(NY).date().isoformat():
+        rows[last] = round(float(api.account_summary()["equity"]), 2)
     return sorted(rows.items())
 
 
@@ -116,15 +115,27 @@ def _hm_bars(raw, day: date, upto: datetime | None = None) -> list:
     return out
 
 
+def trend_lines(D: Data, day: date) -> dict:
+    """The 20-day averages as the bot would have read them before the open. Alpaca's adjusted closes are restated after
+    every later dividend (SPY's of 18 Dec 2026 lowers all earlier ones), so the later restatement is divided out again:
+    without this the replay took a SPY trade on 3 Dec that the bot had refused by 12 cents."""
+    q = (DL.SYMBOLS, (day - timedelta(days=DL.TREND_DAYS * 2 + 15)).isoformat(), (day - timedelta(days=1)).isoformat(), "1Day", "sip")
+    adj, raw = D.bars(*q, "all"), D.bars(*q, "raw")
+    out = {}
+    for s in DL.SYMBOLS:
+        a = [b for b in adj.get(s, []) if b["t"][:10] < day.isoformat()]
+        r = [b for b in raw.get(s, []) if b["t"][:10] < day.isoformat()]
+        if len(a) >= DL.TREND_DAYS and r and r[-1]["t"][:10] == a[-1]["t"][:10]:
+            out[s] = sum(b["c"] for b in a[-DL.TREND_DAYS:]) / DL.TREND_DAYS * r[-1]["c"] / a[-1]["c"]
+    return out
+
+
 def day_session(D: Data, news: NewsApi, day: date, equity: float, hist: dict) -> dict:
     """One day-trading session: the live polls (09:45-10:45 and, for the closing job, 14:20-15:00 New York) on completed
     IEX bars, as the bot reads them. ORB pair rule on SPY/QQQ plus the skill pack on its 30 stocks."""
     lo, hi = _iso(DL.at(day, "09:30")), _iso(DL.at(day, "16:00"))
     ix = D.bars(DL.SYMBOLS, lo, hi)
-    sma_raw = D.bars(DL.SYMBOLS, (day - timedelta(days=DL.TREND_DAYS * 2 + 15)).isoformat(), (day - timedelta(days=1)).isoformat(),
-                     "1Day", "sip", "all")
-    sma = {s: sum(b["c"] for b in bs[-DL.TREND_DAYS:]) / DL.TREND_DAYS
-           for s, bs in ((s, [b for b in bs if b["t"][:10] < day.isoformat()]) for s, bs in sma_raw.items()) if len(bs) >= DL.TREND_DAYS}
+    sma = trend_lines(D, day)
     stocks = {}
     for i in range(0, len(SK.WATCH), 15):
         stocks.update(D.bars(SK.WATCH[i:i + 15], lo, hi))
@@ -205,7 +216,7 @@ def skill_history(D: Data, day: date) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ long-term bot
-def long_term(D: Data, api, real: dict, days: list) -> dict:
+def long_term(D: Data, api, days: list) -> dict:
     """core@v1 on 9 Dec 2026: the target the bot had already recorded on 8 Dec, sized by its own order planner, bought at
     15:45 New York (its trading time from that day), after its own assumed cost of 10 bp a side; then held."""
     from bot.config import US_INSTRUMENTS, load
@@ -244,18 +255,29 @@ def long_term(D: Data, api, real: dict, days: list) -> dict:
     after = [d for d in days if d >= day.isoformat()]
     closes = {s: {b["t"][:10]: float(b["c"]) for b in bs}
               for s, bs in D.bars(sorted(units), after[0], _iso(datetime.now(NY) - timedelta(minutes=30)), "1Day", "sip").items()}
-    pts, idle = [], []
+    r = api.get(BR.DATA, "/v1/corporate-actions",     # listed by processing date, which can be days after the ex-date
+                {"symbols": ",".join(sorted(units)), "start": day.isoformat(),
+                 "end": (date.fromisoformat(after[-1]) + timedelta(days=30)).isoformat(), "limit": 1000}) or {}
+    owed = sorted(({"symbol": x["symbol"], "ex_date": x["ex_date"], "rate": float(x["rate"]),
+                    "amount": round(units[x["symbol"]] * float(x["rate"]), 2)}
+                   for x in (r.get("corporate_actions") or {}).get("cash_dividends") or []
+                   if day.isoformat() < x["ex_date"] <= after[-1]), key=lambda x: x["ex_date"])
+    pts, shown = [], []
     for d in after:
         if not all(d in closes.get(s, {}) for s in units):
             raise RuntimeError(f"no closing price for every holding on {d}: not guessing")
-        pts.append([d, round(cash + sum(n * closes[s][d] for s, n in units.items()), 2)])
-        idle.append([d, round(held["cash"] + held["SGOV"] * closes["SGOV"][d], 2)])
-    r = api.get(BR.DATA, "/v1/corporate-actions", {"symbols": ",".join(sorted(units)), "start": day.isoformat(), "end": after[-1],
-                                                   "limit": 1000}) or {}
-    owed = [{"symbol": x["symbol"], "ex_date": x["ex_date"], "amount": round(units[x["symbol"]] * float(x["rate"]), 2)}
-            for x in (r.get("corporate_actions") or {}).get("cash_dividends") or [] if x["ex_date"] > day.isoformat()]
+        v = cash + sum(n * closes[s][d] for s, n in units.items())
+        shown.append([d, round(v, 2)])
+        pts.append([d, round(v + sum(x["amount"] for x in owed if x["ex_date"] <= d), 2)])
+    # a fall of 8% or more in one day with no payout to explain it is a data fault until someone has looked
+    for s in units:
+        ds = [d for d in after]
+        for x, y in zip(ds, ds[1:]):
+            div = sum(o["rate"] for o in owed if o["symbol"] == s and o["ex_date"] == y)
+            if abs((closes[s][y] + div) / closes[s][x] - 1) > 0.08:
+                raise RuntimeError(f"{s} moved {(closes[s][y] + div) / closes[s][x] - 1:+.1%} on {y} with no payout listed: not guessing")
     return {"signal_date": sig["date"], "target": {syms[a]: round(w, 4) for a, w in sig["target"].items()}, "trades": trades,
-            "cash_left": round(cash, 2), "points": pts, "idle_check": idle, "payouts_not_credited": owed}
+            "cash_left": round(cash, 2), "points": pts, "points_broker_would_show": shown, "payouts_not_credited": owed}
 
 
 def positions_8dec() -> dict:
@@ -266,33 +288,60 @@ def positions_8dec() -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ all of it
+def _state(name: str) -> dict:
+    return json.loads((ROOT / "state" / name).read_text())
+
+
+def ran_days() -> dict:
+    """The sessions each bot really ran, from its own records."""
+    st = _state("daytrade_live.json")
+    dt = {x["date"] for k in ("skill_log", "orb_log", "trades") for x in st.get(k) or []} | {st.get("last_morning")}
+    return {"long-term": {r["date"] for r in _state("runs.json")["runs"]}, "day-trader": dt - {None},
+            "themes": {h["date"] for h in _state("firm/themes_live.json")["history"]}}
+
+
+def orders_on_from(sessions: list) -> str | None:
+    """First session the day trader's orders are on again after the owner's no-trade policy, or None while they are off."""
+    c = _state("strategy_config.json")["bots"]["day-trader"]
+    if c["mode"] == "no-trade":
+        return None
+    since = datetime.fromisoformat(c["since"].replace("Z", "+00:00"))
+    return next((d for d in sessions if d >= ORDERS_OFF_FROM and DL.at(date.fromisoformat(d), "09:45") >= since), "9999-12-31")
+
+
 def collect(log=print) -> dict:
+    """Refresh the real history; replay only the days not replayed before, so an estimate never changes once written."""
+    from . import chart
     api = clients()
     md = api["day-trader"]
     cal = sessions(md)
     days = [r["date"] for r in cal]
     half = {r["date"] for r in cal if r["close"] < "16:00"}
     D, news = Data(md), NewsApi(md)
-    real = {k: history(a, set(days)) for k, a in api.items()}
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    real = {k: [list(x) for x in history(a, set(days))] for k, a in api.items()}
     for k, v in real.items():
         log(f"{k}: {len(v)} real days, {v[0]} .. {v[-1]}")
-    lt = long_term(D, md, dict(real["long-term"]), days)
+    ran = ran_days()
+    back = min((d for d in ran["long-term"] if d >= LT_FIRST_MISSED_TRADE), default="9999")
+    gap = [d for d in days if d < back]                 # until the long-term bot runs again
+    lt = old.get("long_term") or {}
+    if not lt or lt["points"][-1][0] != gap[-1]:
+        lt = long_term(D, md, gap)
     log("long-term:", json.dumps(lt))
-    dt_real = dict(real["day-trader"])
-    st = json.loads((ROOT / "state" / "daytrade_live.json").read_text())
-    ran = {d["date"] for d in st["days"]}
-    todo = sorted(set(DT_MISSED) | {d for d in days if d >= ORDERS_OFF_FROM} | set(CHECK_DAYS))
-    res = {}
-    for d in todo:
-        if d in half:
-            continue
-        before = [v for k, v in sorted(dt_real.items()) if k < d]
+    on = orders_on_from(days)
+    off = [d for d in days if d >= ORDERS_OFF_FROM and (on is None or d < on)]
+    res = dict(old.get("day_trader") or {})
+    missed = [d for d in days if "2026-11-16" < d and d not in ran["day-trader"] and d not in half]
+    for d in sorted((set(missed) | set(off) | set(CHECK_DAYS)) - set(res)):
         dd = date.fromisoformat(d)
+        before = [v for k, v in real["day-trader"] if k < d]
         res[d] = day_session(D, news, dd, before[-1], skill_history(D, dd))
         log(f"{d}: {json.dumps(res[d]['trades'])} | skipped {len(res[d]['skipped'])}")
     out = {"label": "ESTIMATED: replayed days are not results and never enter any record, score or gate",
            "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "sessions": days, "half_days": sorted(half),
-           "real": {k: [list(x) for x in v] for k, v in real.items()}, "long_term": lt, "day_trader": res,
-           "day_trader_ran": sorted(ran)}
+           "real": real, "long_term": lt, "day_trader": dict(sorted(res.items())), "orders_off": off}
+    owed = _state("distributions.json")["entries"]
+    out["chart"] = chart.build(out, ran, owed)
     OUT.write_text(json.dumps(out, indent=1))
     return out
