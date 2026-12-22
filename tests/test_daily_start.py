@@ -283,7 +283,10 @@ class Hold(unittest.TestCase):
             self.assertEqual((go(), len(out)), (0, 1))          # said: this start holds for Tuesday
 
     def test_every_wait_has_its_hold_and_the_button_skips_both(self):
-        import yaml
+        try:
+            import yaml
+        except ImportError:             # the daily run tests itself on bare Python: an error here would stop its trading
+            self.skipTest("needs PyYAML")
         holder = yaml.safe_load((D.ROOT / ".github/workflows/hold.yml").read_text())["jobs"]
         self.assertEqual(len(holder), D.HOLDS)
         self.assertNotIn("secrets.", (D.ROOT / ".github/workflows/hold.yml").read_text())
