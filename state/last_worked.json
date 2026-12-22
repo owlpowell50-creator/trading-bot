@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:00:01Z",
+ "updated": "2026-12-22T20:15:01Z",
  "hours": {
   "days": "market days",
   "start": "07:30",
@@ -8,33 +8,34 @@
  },
  "check_every_minutes": 15,
  "flags": [
-  "LUNR in the theme baskets moved -8% today",
-  "ASTS in the theme baskets moved -8% today",
+  "ASTS in the theme baskets moved -9% today",
+  "LUNR in the theme baskets moved -9% today",
+  "RKLB in the theme baskets moved -8% today",
   "VRT in the theme baskets moved -7% today",
-  "RKLB in the theme baskets moved -7% today"
+  "FLY in the theme baskets moved -7% today"
  ],
  "bots": {
   "long-term": {
    "name": "Long-term bot",
-   "last_worked": "2026-12-22T20:00:01Z",
+   "last_worked": "2026-12-22T20:15:01Z",
    "what": "Checked its 3 holdings",
    "last_trade": "2026-12-22T15:34:53Z"
   },
   "day-trader": {
    "name": "Day trader",
-   "last_worked": "2026-12-22T20:00:01Z",
+   "last_worked": "2026-12-22T20:15:01Z",
    "what": "Checked its account: nothing held",
    "last_trade": null
   },
   "themes": {
    "name": "Theme baskets",
-   "last_worked": "2026-12-22T20:00:01Z",
+   "last_worked": "2026-12-22T20:15:01Z",
    "what": "Checked its 49 holdings",
    "last_trade": null
   },
   "news": {
    "name": "News reader",
-   "last_worked": "2026-12-22T19:40:18Z",
+   "last_worked": "2026-12-22T20:00:36Z",
    "what": "Read the news"
   },
   "opportunity": {
