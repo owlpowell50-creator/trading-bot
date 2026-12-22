@@ -248,7 +248,7 @@ def write_note(st: dict, today: str):
          "# 11 - Day Trading Simulator", "",
          "> [!success] Real market data — written automatically after every bot run",
          f"> Source: {st['source']}. Each finished trading day since {st['start']} is replayed bar by bar with the "
-         "Opening Range Breakout rules from [[05 - Intraday Setups]] and the limits in [[12 - Day Trading Simulator]]. "
+         "Opening Range Breakout rules and limits explained in [[17 - Day Trader Research]]. "
          "Prices and times are real; no orders are sent (the $25,000 is practice money).", ""]
     if st.get("stopped"):
         L += [f"> [!danger] {st['stopped_note']}", ""]
@@ -283,5 +283,5 @@ def write_note(st: dict, today: str):
     for d in reversed(st["days"][-60:]):
         L.append(f"| {d['date']} | {d['trades']} | {d['pnl']:+,.2f} | ${d['equity']:,.2f} |"
                  + (f" {d['note']}" if d.get("note") else ""))
-    L += ["", "Back to [[00 - Bot Dashboard]] · rules: [[12 - Day Trading Simulator]]", ""]
+    L += ["", "Back to [[00 - Bot Dashboard]] · rules: [[17 - Day Trader Research]]", ""]
     _write(ROOT / "11 - Day Trading Simulator.md", "\n".join(L))

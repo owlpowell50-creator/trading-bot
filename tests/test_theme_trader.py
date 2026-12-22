@@ -72,6 +72,15 @@ class ThemeTrader(unittest.TestCase):
             t.month_end_today(lambda m, p: asked.append(p) or [{"date": day}], day)
             self.assertIn(f"end={last}", asked[0])
 
+    def test_refused_orders_are_counted_and_shown(self):
+        class Refuse(Fake):
+            def __call__(self, method, path, body=None, host=None):
+                if path == "/v2/orders" and body["symbol"] == "GEV":
+                    raise RuntimeError("Alpaca POST /v2/orders: HTTP 422")
+                return super().__call__(method, path, body, host)
+        self.assertEqual(t.run("2026-12-10", http=Refuse())["failed_orders"], 1)
+        self.assertIn("orders were refused on 2026-12-10: GEV", t.NOTE.read_text())
+
     def test_refuses_other_bots_account_and_keys(self):
         with self.assertRaises(RuntimeError):
             t.check_account(Fake(positions=[{"symbol": "SGOV", "market_value": "1"}]))

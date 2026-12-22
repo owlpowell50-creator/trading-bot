@@ -53,7 +53,7 @@ def chains(state: Path) -> List[dict]:
 
 def run(state: Path = STATE, trip: bool = True, jobs: Optional[dict] = None, data_report: Optional[dict] = None) -> dict:
     since = _since_last(state)
-    dr = data_report or Q.run()
+    dr = data_report or Q.run(H.ny_today())
     jb = jobs or H.job_registry()
     comps = H.components(None, jb, dr)
     comps = [c for c in comps if c["component"] not in ("Obsidian vault links", "Graph colour configuration", "Agent coordination")]

@@ -58,3 +58,15 @@ jobs:
       - name: Show the checklist on the run page
         if: always()
         run: cat checks.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+  bare-python:
+    # The daily run tests itself on Python 3.11 with nothing installed and does not trade if a test fails. The job above
+    # installs packages first, so a test that needed one passed here and would have stopped the bot (PyYAML, 22 Dec 2026).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests exactly as the daily run starts them
+        run: python run.py test

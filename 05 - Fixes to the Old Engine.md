@@ -88,4 +88,4 @@ While adding the `adjclose` column, a write from the sync sandbox left a rollbac
 - **Survivorship bias:** the stock universe is today's listed companies only. This can't be fixed without data that includes delisted stocks (e.g. Norgate).
 - **Two years of prices** for individual stocks isn't enough to judge a strategy. The bot uses 1986–2026 asset-class data instead.
 
-Related: [[07 - Model Risk and Assumption Failure]] · [[10 - Postmortems and Lessons]] · [[Guide - Backtesting]]
+Related: [[A backtest must beat the best rule on random data, not zero]] · [[A decision made at the close cannot trade at that close]] · [[03 - Backtest Report]]

@@ -217,6 +217,7 @@ def cmd_daily(args):
             status, headline = "DRY RUN", f"{len(orders)} orders planned, not sent (--dry-run)."
         else:
             run["orders"] = orders
+            failed = None
             if orders:
                 if cfg["mode"] == "paper":
                     run["fills"] = broker.execute(orders, prices, today)
@@ -224,11 +225,18 @@ def cmd_daily(args):
                     values = broker.values(prices)
                 else:
                     gate = long_term_gate(cfg, lt_cfg, cash_policy, values, equity, final, run["data_through"], today)
-                    run["fills"] = broker.execute(orders, today, gate=gate)
-                    values = broker.values()
+                    try:
+                        run["fills"] = broker.execute(orders, today, gate=gate)
+                    except Exception as e:  # noqa: BLE001 - record what did fill, say what failed, retry at the next run
+                        failed = f"{type(e).__name__}: {str(e)[:300]}"
+                        run["fills"] = [f for f in getattr(broker, "fills", None) or [] if f.get("units")]
                     bf = STATE / "broker_fills.json"
                     old = json.loads(bf.read_text()) if bf.exists() else []
                     bf.write_text(json.dumps(old + run["fills"], indent=1))
+                    try:
+                        values = broker.values()
+                    except Exception as e:  # noqa: BLE001 - the orders are already recorded
+                        failed = failed or f"the account could not be read after the orders ({type(e).__name__})"
                 blocked = getattr(broker, "blocked", [])
                 status = "TRADED"
                 headline = (f"Moved to the cash fund under the owner's cash paper policy: {len(orders)} orders." if cash_policy
@@ -241,10 +249,15 @@ def cmd_daily(args):
                         status, headline = "BLOCKED", "The risk officer (FB46 gate) refused every order. Nothing was sent."
                     else:
                         headline += f" The risk officer (FB46 gate) refused {len(blocked)} of them; they are retried next run."
+                if failed:                      # stopped part-way: the signal stays open, so the next run finishes the job
+                    status = "INCOMPLETE"
+                    headline = (f"The rebalance stopped part-way: {len(run['fills'])} of {len(orders)} orders filled. "
+                                "The rest is retried at the next run.")
+                    run["problems"].append(f"order failed: {failed}")
             else:
                 status, headline = "NO CHANGE", "Rebalance due, but holdings are already within the no-trade band."
                 blocked = []
-            if not blocked:
+            if not blocked and not failed:
                 state["last_signal"] = sig_date
             equity = sum(values.values())
             run["equity"] = equity
@@ -291,15 +304,15 @@ def cmd_daily(args):
     for pr in run["problems"]:
         print("  !", pr)
     print(f"Journal: {p}")
-    if status in ("TRADED", "BLOCKED", "HALTED", "OFF") or run["problems"]:
+    if status in ("TRADED", "INCOMPLETE", "BLOCKED", "HALTED", "OFF") or run["problems"]:
         write_alert(status if status != "HOLD" else "WARNING", headline, run, p)
-    return 1 if status in ("BLOCKED", "HALTED") else 0
+    return 1 if status in ("INCOMPLETE", "BLOCKED", "HALTED") else 0
 
 
 def write_alert(status, headline, run, journal_path):
     """state/alert.md -> the GitHub workflow turns it into an Issue, which GitHub
     emails / pushes to your phone. Not committed (see .gitignore)."""
-    icon = {"TRADED": "🟢", "BLOCKED": "🔴", "HALTED": "🛑", "WARNING": "⚠️", "OFF": "⏸️"}.get(status, "ℹ️")
+    icon = {"TRADED": "🟢", "INCOMPLETE": "🔴", "BLOCKED": "🔴", "HALTED": "🛑", "WARNING": "⚠️", "OFF": "⏸️"}.get(status, "ℹ️")
     lines = [f"{icon} **{status}** — {headline}", "",
              f"Equity {run['equity']:,.0f} · drawdown {run['drawdown']:.1%} · data through {run['data_through']}", ""]
     if run.get("orders"):

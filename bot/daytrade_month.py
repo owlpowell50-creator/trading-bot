@@ -92,5 +92,5 @@ def write_note(st: dict, today: str):
                      f"{t['stop']:.2f} | {t['target']:.2f} | {t['exit']:.2f} ({t['exit_time']}) | {t['shares']} | {t['pnl']:+,.2f} | {t['r']:+.2f} | {t['reason']} |")
     else:
         L.append("No trades — no breakout met the rules.")
-    L += ["", "Live results: [[12 - Live Day Trading]] · rules: [[12 - Day Trading Simulator]] · [[00 - Bot Dashboard]]", ""]
+    L += ["", "Live results: [[12 - Live Day Trading]] · rules: [[17 - Day Trader Research]] · [[00 - Bot Dashboard]]", ""]
     _write(ROOT / "13 - Day Trading Month Simulation.md", "\n".join(L))

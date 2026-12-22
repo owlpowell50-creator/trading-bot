@@ -19,6 +19,7 @@ from __future__ import annotations
 import calendar
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -182,7 +183,8 @@ def run(today: Optional[str] = None, http=None) -> dict:
     st["orders"] += sent
     sv = sleeve_values(st, px)
     row = {"date": today, "account": account, "sleeves": {b: round(v, 2) for b, v in sv.items()},
-           "spy": px.get("SPY"), "qqq": px.get("QQQ"), "rebalanced": due, "orders": len(sent)}
+           "spy": px.get("SPY"), "qqq": px.get("QQQ"), "rebalanced": due, "orders": len(sent),
+           "failed_orders": sum(1 for o in sent if o.get("error"))}
     st["history"] = [h for h in st["history"] if h["date"] != today] + [row]
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(st, indent=1))
@@ -203,8 +205,14 @@ def note(st) -> str:
     for k, v in h["sleeves"].items():
         lines.append(f"| {k} | ${v:,.0f} | {pct(v, START_CASH / len(SLEEVES))} |")
     lines += [f"| SPY | | {pct(h['spy'], b.get('SPY'))} |", f"| QQQ | | {pct(h['qqq'], b.get('QQQ'))} |", ""]
+    if h.get("failed_orders"):
+        lines += ["", f"> [!warning] {h['failed_orders']} of {h['orders']} orders were refused on {h['date']}: "
+                  + ", ".join(o["symbol"] for o in st["orders"] if o["date"] == h["date"] and o.get("error"))
+                  + ". Those holdings are off target until the next rebalance.", ""]
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=1))
+    _row = run()
+    print(json.dumps(_row, indent=1))
+    sys.exit(1 if _row["failed_orders"] else 0)     # the record is saved; the red run opens an issue

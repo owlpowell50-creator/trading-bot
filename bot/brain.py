@@ -514,12 +514,12 @@ def render(doc, cfg, dt, crisis):
     L += ["", f"Portfolio volatility now **{pct(pv['now']).lstrip('+')}**, planned **{pct(pv['target']).lstrip('+')}**, cap {cfg['vol_cap'] * 100:.1f}%.", "",
           "## Stress test on today's holdings", "", "| Scenario | One-month loss |", "|---|---|"]
     L += [f"| {k} | {pct(v)} |" for k, v in sorted(doc["stress"].items(), key=lambda kv: kv[1])]
-    L += ["", "*Scenarios from [[26 - Stress Scenario Library]].*", ""]
+    L += ["", "*Scenarios: asset moves in past crashes, applied to the holdings above. More in [[15 - Crisis Simulation]].*", ""]
     if dt:
         L += ["## Day trader", "", f"- Sessions reviewed: {', '.join(dt['days'][-5:]) or '—'}",
               f"- Closed trades {dt['closed']}, winners {dt['wins']}, P&L ${dt['pnl']:,.2f}, average R {('%+.2f' % dt['avg_r']) if dt['avg_r'] is not None else '—'}",
               f"- Skill pack decisions: " + (", ".join(f"{k} ({n})" for k, n in dt["skill_reasons"]) or "none"), ""]
-    L += ["---", "", "[[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[15 - Crisis Simulation]] · [[39 - The Monthly Rebalance, Step by Step]] · [[18 - Daily Risk Dashboard and Checks]]", ""]
+    L += ["---", "", "[[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[15 - Crisis Simulation]] · [[01 - How the Bot Works]] · [[02 - Risk Limits]]", ""]
     return "\n".join(L)
 
 

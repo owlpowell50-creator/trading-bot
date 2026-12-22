@@ -228,11 +228,12 @@ class AlpacaBroker:
                 txt = r.read().decode()
                 return json.loads(txt) if txt else {}
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403):
+            if e.code in (401, 403) and not (e.code == 403 and method == "POST" and path == "/v2/orders"):
                 raise BrokerKeysRefused(
                     f"Alpaca {method} {path}: HTTP {e.code} - the {'live' if 'paper' not in self.base else 'paper'} "
                     "host refused this account's keys (wrong or mismatched key ID / secret, or a live-account key "
                     "used on the paper host)") from e
+            # a 403 on an order is not about the keys: it is Alpaca's answer for too little buying power or too few shares
             raise RuntimeError(f"Alpaca {method} {path}: HTTP {e.code} {e.read().decode()[:300]}") from e
 
     def positions(self) -> Dict[str, dict]:
@@ -265,15 +266,31 @@ class AlpacaBroker:
             time.sleep(3)
         return o
 
+    def _send(self, body: dict) -> dict:
+        """POST one order. If the answer is lost on the way (time-out, dropped connection), ask the broker by our own
+        order id whether it took the order, so a fill is never missed and the order is never sent twice."""
+        try:
+            return self.http("POST", "/v2/orders", body)
+        except OSError:                        # URLError, time-outs and resets; a refusal is a RuntimeError
+            try:
+                found = self.http("GET", "/v2/orders:by_client_order_id?client_order_id=" + body["client_order_id"])
+            except Exception:  # noqa: BLE001 - not there, or still no connection: report the first error
+                found = None
+            if found and found.get("id"):
+                return found
+            raise
+
     def execute(self, orders: List[dict], date: str, gate=None) -> List[dict]:
         """Send the orders. `gate(order, symbol, body, held_qty, clock_open) -> (ok, why)` is the Financial Brain 46.0
         risk officer (bot/cro_gate.py), called immediately before each order; a refused order is skipped and listed
-        in self.blocked. run.py always passes it."""
+        in self.blocked. run.py always passes it. Every order carries an id of its own (day, symbol, side), which the
+        broker refuses to take twice. self.fills holds what has filled so far: when a later order fails and this raises,
+        the caller still records the earlier fills."""
+        self.fills = fills = []
+        self.blocked = []
         clock = self.http("GET", "/v2/clock")
         if not clock.get("is_open"):
             raise RuntimeError("US market is closed - Alpaca orders not sent (run during market hours)")
-        fills = []
-        self.blocked = []
         for o in orders:                       # sells come first (risk.plan_orders sorts them)
             sym = self.instruments[o["asset"]]["symbol"]
             if o["side"] == "SELL":
@@ -300,8 +317,13 @@ class AlpacaBroker:
                     self.blocked.append({"date": date, "asset": o["asset"], "symbol": sym, "side": o["side"],
                                          "value": o["value"], "why": why})
                     continue
-            sent = self.http("POST", "/v2/orders", body)
-            done = self._wait(sent["id"])
+            body["client_order_id"] = f"lt-{date.replace('-', '')}-{sym}-{o['side'].lower()}"
+            sent = self._send(body)
+            try:
+                done = self._wait(sent["id"])
+            except Exception as e:
+                raise RuntimeError(f"{sym} order {sent['id']} was accepted, but its result could not be read "
+                                   f"({type(e).__name__}); check Alpaca before the next run") from e
             fills.append({"date": date, "asset": o["asset"], "side": o["side"],
                           "units": float(done.get("filled_qty") or 0),
                           "price": float(done.get("filled_avg_price") or 0),

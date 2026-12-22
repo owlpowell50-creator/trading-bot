@@ -20,12 +20,12 @@ Once a month the bot looks at 7 big asset classes — US stocks, other developed
 | Step | Rule | Why | Vault note |
 |---|---|---|---|
 | 1. When | Last trading day of the month, after the close. Orders go out the next morning. | Monthly is slow enough that costs and tax stay low, fast enough to step aside in long bear markets. | [[07 - Turnover, Capacity, and Trading Costs]] |
-| 2. Score | Average of each asset's 3-, 6- and 12-month total return. | Blending three lookbacks avoids betting on one lucky window. | [[02 - Momentum and Trend Following]] |
-| 3. Pick | Top 3 scores. | Diversified across asset classes, not inside one. | [[02 - Concentration and Correlation]] |
-| 4. Crash filter | A pick must also beat T-bills over the same windows, otherwise its slot goes to T-bills. | "Absolute momentum": the thing that got it out of 2000–02, 2008 and most of 2022. | [[02 - Momentum and Trend Following]] (momentum crashes) |
-| 5. Size | Each pick weighted by 1 ÷ its recent volatility (bonds get more money than stocks for the same risk). | Equal risk, not equal money. | [[12 - Factor Exposures and Risk Budgeting]] |
-| 6. Cap | If the whole book's expected volatility is above the cap (22% with the current riskier settings, 11.9% with the calmer default), scale it down. No ETF above 80% (60% calmer). Never above 100% invested. | Limits derived from the worst month you can live with. | [[08 - Risk Limits and Escalation]], [[07 - Kelly Criterion and Estimation Error]] |
-| 7. Don't fidget | Skip changes smaller than 10 percentage points or €200. | Every unnecessary trade costs spread — and in Italy, 26% tax on any gain. | [[11 - Is the Potential Edge Bigger Than the Costs?]] |
+| 2. Score | Average of each asset's 3-, 6- and 12-month total return. | Blending three lookbacks avoids betting on one lucky window. | [[Momentum across asset classes is the long-term bot's edge]] |
+| 3. Pick | Top 3 scores. | Diversified across asset classes, not inside one. | [[18 - Long-Term Research]] |
+| 4. Crash filter | A pick must also beat T-bills over the same windows, otherwise its slot goes to T-bills. | "Absolute momentum": the thing that got it out of 2000–02, 2008 and most of 2022. | [[Momentum across asset classes is the long-term bot's edge]] (momentum crashes) |
+| 5. Size | Each pick weighted by 1 ÷ its recent volatility (bonds get more money than stocks for the same risk). | Equal risk, not equal money. | [[18 - Long-Term Research]] |
+| 6. Cap | If the whole book's expected volatility is above the cap (22% with the current riskier settings, 11.9% with the calmer default), scale it down. No ETF above 80% (60% calmer). Never above 100% invested. | Limits derived from the worst month you can live with. | [[02 - Risk Limits]], [[Quant Foundations]] |
+| 7. Don't fidget | Skip changes smaller than 10 percentage points or €200. | Every unnecessary trade costs spread — and in Italy, 26% tax on any gain. | [[A fast-reverting signal is only an edge if it out-earns its turnover]] |
 
 ## What it actually buys
 
