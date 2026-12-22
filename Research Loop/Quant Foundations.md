@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [research-loop, quant-foundations]
-generated: 2026-12-22T13:18:46Z
+generated: 2026-12-22T20:23:03Z
 ---
 
 # Quant foundations: error bars, autocorrelation, drag and Kelly
@@ -33,6 +33,8 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | min_var v3 | 0.49 | 0.04 to 0.95 | no | +3.1% | +1.4% to +4.9% | 0.000 | 0.51 (autocorrelated) | 0.90 |
 | oil_signal v1 | 0.56 | 0.16 to 1.00 | no | +9.2% | +2.6% to +15.9% | 0.000 | 0.66 (autocorrelated) | 0.75 |
 | pead v1 | 0.53 | 0.08 to 0.99 | no | +7.4% | +1.3% to +12.7% | 0.000 | 0.58 (autocorrelated) | 0.87 |
+| polaris_rotation v2 | 0.49 | 0.09 to 0.89 | no | +5.7% | +1.7% to +9.6% | 0.000 | 0.59 (autocorrelated) | 0.75 |
+| polaris_tactical v4 | 0.66 | 0.25 to 1.10 | no | +6.2% | +3.0% to +9.4% | 0.000 | 0.76 (autocorrelated) | 0.77 |
 | risk_parity v1 | 0.57 | 0.12 to 1.03 | no | +5.5% | +1.9% to +9.1% | 0.001 | 0.57 (autocorrelated) | 1.00 |
 | seasonality v2 | 0.50 | 0.08 to 0.93 | no | +7.5% | +1.3% to +13.2% | 0.000 | 0.56 (autocorrelated) | 0.79 |
 | sector_mom_ma v1 | 0.63 | 0.22 to 1.05 | no | +9.0% | +3.4% to +14.6% | 0.007 | 0.73 (autocorrelated) | 0.77 |
@@ -67,6 +69,8 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | min_var v3 | +3.2% | +3.1% | +0.03% | +0.08% |
 | oil_signal v1 | +10.0% | +9.2% | +0.83% | +1.23% |
 | pead v1 | +7.9% | +7.4% | +0.53% | +0.78% |
+| polaris_rotation v2 | +6.0% | +5.7% | +0.30% | +0.46% |
+| polaris_tactical v4 | +6.3% | +6.2% | +0.10% | +0.28% |
 | risk_parity v1 | +5.6% | +5.5% | +0.15% | +0.29% |
 | seasonality v2 | +8.2% | +7.5% | +0.69% | +0.95% |
 | sector_mom_ma v1 | +9.4% | +9.0% | +0.46% | +0.83% |
@@ -101,6 +105,8 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | min_var v3 | 5.7 | 0.56% | 0.75% | 0.64% | 1.00% | 110 (46) |
 | oil_signal v1 | 13.9 | 2.26% | 2.90% | 2.59% | 4.20% | 94 (46) |
 | pead v1 | 30.6 | 1.80% | 2.38% | 2.06% | 3.52% | 95 (46) |
+| polaris_rotation v2 | 9.5 | 1.38% | 1.77% | 1.58% | 2.44% | 94 (46) |
+| polaris_tactical v4 | 8.1 | 1.08% | 1.55% | 1.24% | 2.14% | 128 (46) |
 | risk_parity v1 | 7.8 | 1.10% | 1.28% | 1.26% | 1.84% | 82 (46) |
 | seasonality v2 | 23.2 | 1.99% | 2.43% | 2.29% | 3.74% | 84 (46) |
 | sector_mom_ma v1 | 6.2 | 1.85% | 2.47% | 2.13% | 3.37% | 111 (46) |
@@ -137,10 +143,12 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | min_var v3 | 12.49 | 0.97 to 24.46 | 6.24 | 3.12 | 1.00 | +3.1% | 56% |
 | oil_signal v1 | 3.56 | 0.94 to 7.07 | 1.78 | 0.89 | 0.89 | +8.1% | 56% |
 | pead v1 | 4.25 | 0.54 to 9.15 | 2.13 | 1.06 | 1.00 | +7.1% | 56% |
+| polaris_rotation v2 | 5.16 | 0.95 to 9.79 | 2.58 | 1.29 | 1.00 | +5.5% | 56% |
+| polaris_tactical v4 | 8.81 | 3.23 to 15.37 | 4.41 | 2.20 | 1.00 | +6.0% | 56% |
 | risk_parity v1 | 7.42 | 1.54 to 14.17 | 3.71 | 1.86 | 1.00 | +5.3% | 56% |
 | seasonality v2 | 3.62 | 0.54 to 7.58 | 1.81 | 0.91 | 0.91 | +6.7% | 56% |
 | sector_mom_ma v1 | 4.90 | 1.69 to 8.62 | 2.45 | 1.23 | 1.00 | +8.6% | 56% |
-| term_spread v1 | 6.22 | -6.28 to 19.60 | 3.11 | 1.55 | 1.00 | +1.9% | 56% |
+| term_spread v1 | 6.22 | -6.28 to 19.61 | 3.11 | 1.55 | 1.00 | +1.9% | 56% |
 | three_ma v1 | 7.21 | 1.68 to 13.13 | 3.61 | 1.80 | 1.00 | +5.5% | 56% |
 | trend_broad v2 | 15.81 | 4.20 to 29.35 | 7.91 | 3.95 | 1.00 | +3.7% | 56% |
 | tsmom v1 | 6.63 | 1.65 to 11.72 | 3.32 | 1.66 | 1.00 | +5.8% | 56% |

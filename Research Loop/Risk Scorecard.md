@@ -12,7 +12,7 @@ generated: tools/risk (python -m tools.risk run; never edit by hand)
 
 # Risk Scorecard
 
-> [!info] Measurement only. Generated 2026-12-22T02:55:39Z from `state/risk/scorecard.json`; market data through 2026-12-14. It never changes a limit and never trades.
+> [!info] Measurement only. Generated 2026-12-22T20:19:23Z from `state/risk/scorecard.json`; market data through 2026-12-22. It never changes a limit and never trades.
 
 Five measures for every strategy, both paper bots and the two accounts together: volatility of log returns (daily and ×√252, with a rolling 60-day line), one-day VaR at 95% and 99% three ways (historical, parametric normal, Monte Carlo Student-t), CVaR beyond each VaR, max drawdown with its dates, recovery and the current drawdown, and beta against SPY from R = α + βRm + ε with a rolling 126-day beta.
 
@@ -22,39 +22,41 @@ Current period: the live paper record for the bots and the accounts, the replay 
 
 | Name | Kind | Days | Vol a year | VaR 95% | CVaR 95% | Max DD | Current DD | Beta | Flags | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Long-term bot (paper) | bot | 18 | 18.0% | 2.12% | 2.29% | 7.0% | 2.5% | 0.42 | ok / ok / OUT | **outside range** |
+| Long-term bot (paper) | bot | 19 | 17.5% | 2.11% | 2.29% | 7.0% | 2.3% | 0.42 | ok / ok / OUT | **outside range** |
 | Day-trader bot (paper) | bot | 17 | 8.2% | 0.85% | 1.12% | 3.2% | 2.4% | -0.06 | ok / OUT! / OUT! | **outside range** |
 | ORB rules, one-year replay (SPY and QQQ) | strategy | 251 | 2.9% | 0.25% | 0.29% | 4.2% | 3.1% | -0.03 | – / – / – | **not judged** |
 | Both paper accounts together | portfolio | 11 | 13.5% | 1.17% | 1.27% | 3.1% | 0.8% | 0.23 | – / – / – | **not judged** |
-| Asset growth (investment) v1 | strategy | 261 | 15.3% | 1.49% | 2.01% | 8.9% | 6.5% | 0.82 | ok / ok / ok | **inside range** |
-| Variable-length moving-average rule v1 | strategy | 261 | 10.8% | 1.18% | 1.71% | 9.4% | 9.1% | 0.62 | ok / ok / ok | **inside range** |
-| Country momentum (single-country ETFs) v3 (patched: market_below_200d, stretched) | strategy | 261 | 23.9% | 1.41% | 3.26% | 24.8% | 14.5% | 1.00 | OUT / OUT / OUT | **outside range** |
-| Long-horizon country mean reversion v1 | strategy | 261 | 18.0% | 1.78% | 2.58% | 11.9% | 10.9% | 0.97 | ok / ok / ok | **inside range** |
-| Credit leads stocks (HYG vs IEF) v1 | strategy | 261 | 11.1% | 1.14% | 1.70% | 10.2% | 8.9% | 0.63 | ok / ok / ok | **inside range** |
-| Channel (Donchian) breakout v1 | strategy | 261 | 5.1% | 0.52% | 0.76% | 3.9% | 2.7% | 0.12 | ok / ok / ok | **inside range** |
-| Gross profitability (quality) v1 | strategy | 261 | 17.2% | 1.68% | 2.36% | 13.7% | 10.5% | 1.05 | ok / ok / ok | **inside range** |
-| Halloween indicator (sell in May) v1 | strategy | 261 | 10.0% | 1.04% | 1.65% | 8.0% | 7.2% | 0.54 | ok / ok / ok | **inside range** |
-| 52-week-high momentum (sector ETFs) v1 | strategy | 261 | 13.0% | 1.25% | 1.92% | 7.5% | 7.5% | 0.48 | ok / ok / ok | **inside range** |
-| Internal bar strength (SPY) v1 | strategy | 261 | 10.0% | 1.00% | 1.59% | 9.3% | 7.2% | 0.54 | OUT / ok / ok | **outside range** |
-| Industries lead the stock market v2 (patched: high_vol) | strategy | 261 | 6.2% | 0.57% | 1.04% | 3.6% | 2.0% | 0.21 | ok / ok / ok | **inside range** |
-| Intermediate-horizon momentum (12 to 7 months ago) v1 | strategy | 261 | 26.8% | 2.77% | 3.87% | 21.5% | 20.0% | 1.39 | OUT / ok / ok | **outside range** |
-| Low beta, long only (sector ETFs) v1 | strategy | 261 | 12.6% | 1.29% | 1.61% | 8.3% | 5.6% | 0.14 | ok / ok / ok | **inside range** |
-| Volatility timing across stocks, bonds and gold v3 (patched: down_month, high_vol) | strategy | 261 | 2.4% | 0.25% | 0.40% | 2.8% | 0.0% | 0.08 | ok / ok / ok | **inside range** |
-| Oil price changes predict stock returns v1 | strategy | 261 | 11.7% | 1.24% | 1.80% | 9.3% | 8.5% | 0.73 | ok / ok / ok | **inside range** |
-| Post-earnings-announcement drift v1 | strategy | 261 | 12.8% | 1.09% | 1.76% | 8.0% | 6.0% | 0.65 | ok / ok / ok | **inside range** |
-| Risk parity (unlevered) v1 | strategy | 261 | 6.6% | 0.70% | 0.96% | 4.9% | 4.1% | 0.28 | ok / ok / ok | **inside range** |
-| Same-calendar-month seasonality v2 (patched: stretched) | strategy | 261 | 12.6% | 1.14% | 1.86% | 8.5% | 6.8% | 0.68 | ok / ok / ok | **inside range** |
-| Sector momentum with a market moving-average filter (SPDRs) v1 | strategy | 261 | 11.9% | 1.30% | 1.79% | 7.5% | 7.5% | 0.50 | ok / ok / ok | **inside range** |
-| Bond duration timing on the yield-curve slope v1 | strategy | 261 | 4.2% | 0.41% | 0.57% | 5.0% | 1.8% | 0.04 | ok / ok / ok | **inside range** |
-| Three moving averages (SPY) v1 | strategy | 261 | 9.3% | 0.96% | 1.41% | 4.8% | 4.2% | 0.46 | ok / ok / ok | **inside range** |
-| Trend following on a broad ETF set v2 (patched: falling_knife) | strategy | 261 | 5.5% | 0.56% | 0.87% | 4.1% | 3.0% | 0.25 | ok / ok / ok | **inside range** |
-| Time-series momentum across asset classes v1 | strategy | 261 | 8.8% | 1.00% | 1.40% | 11.3% | 10.7% | 0.28 | ok / ok / ok | **inside range** |
-| Owner's rule E-956e9d7d v1 | strategy | 261 | 0.2% | 0.00% | 0.00% | 0.0% | 0.0% | 0.00 | ok / ok / ok | **inside range** |
-| Short-term reversal when the VIX is high v1 | strategy | 261 | 8.1% | 0.39% | 1.13% | 5.3% | 0.9% | 0.36 | ok / ok / ok | **inside range** |
-| Equity timing on the VIX term structure v1 | strategy | 261 | 12.7% | 1.25% | 1.84% | 9.6% | 8.7% | 0.83 | ok / ok / ok | **inside range** |
-| Volatility-managed stock market exposure v3 (patched: below_200d, high_vol) | strategy | 261 | 9.7% | 0.95% | 1.59% | 9.1% | 4.6% | 0.51 | ok / ok / ok | **inside range** |
+| Asset growth (investment) v1 | strategy | 267 | 15.1% | 1.49% | 2.01% | 8.9% | 6.5% | 0.77 | ok / ok / ok | **inside range** |
+| Variable-length moving-average rule v1 | strategy | 267 | 10.7% | 1.17% | 1.71% | 9.4% | 9.4% | 0.58 | ok / ok / ok | **inside range** |
+| Country momentum (single-country ETFs) v3 (patched: market_below_200d, stretched) | strategy | 267 | 23.6% | 1.39% | 3.26% | 24.8% | 14.7% | 0.94 | OUT / OUT / OUT | **outside range** |
+| Long-horizon country mean reversion v1 | strategy | 267 | 18.0% | 1.76% | 2.58% | 12.1% | 10.4% | 0.94 | ok / ok / ok | **inside range** |
+| Credit leads stocks (HYG vs IEF) v1 | strategy | 267 | 11.0% | 1.13% | 1.70% | 10.2% | 9.7% | 0.58 | ok / ok / ok | **inside range** |
+| Channel (Donchian) breakout v1 | strategy | 267 | 5.0% | 0.51% | 0.76% | 3.9% | 3.2% | 0.11 | ok / ok / ok | **inside range** |
+| Gross profitability (quality) v1 | strategy | 267 | 17.0% | 1.62% | 2.36% | 13.7% | 10.5% | 0.98 | ok / ok / ok | **inside range** |
+| Halloween indicator (sell in May) v1 | strategy | 267 | 10.3% | 1.03% | 1.65% | 8.1% | 3.7% | 0.56 | ok / ok / ok | **inside range** |
+| 52-week-high momentum (sector ETFs) v1 | strategy | 267 | 13.0% | 1.28% | 1.95% | 9.1% | 7.1% | 0.48 | ok / ok / ok | **inside range** |
+| Internal bar strength (SPY) v1 | strategy | 267 | 10.3% | 1.01% | 1.59% | 9.3% | 5.2% | 0.55 | OUT / ok / ok | **outside range** |
+| Industries lead the stock market v2 (patched: high_vol) | strategy | 267 | 6.2% | 0.57% | 1.04% | 3.6% | 2.2% | 0.20 | ok / ok / ok | **inside range** |
+| Intermediate-horizon momentum (12 to 7 months ago) v1 | strategy | 267 | 26.8% | 2.77% | 3.87% | 21.5% | 17.7% | 1.36 | ok / ok / ok | **inside range** |
+| Low beta, long only (sector ETFs) v1 | strategy | 267 | 12.7% | 1.31% | 1.61% | 8.3% | 4.1% | 0.16 | ok / ok / ok | **inside range** |
+| Volatility timing across stocks, bonds and gold v3 (patched: down_month, high_vol) | strategy | 267 | 2.4% | 0.25% | 0.41% | 2.8% | 0.3% | 0.07 | ok / ok / ok | **inside range** |
+| Oil price changes predict stock returns v1 | strategy | 267 | 12.0% | 1.24% | 1.80% | 9.4% | 5.1% | 0.74 | ok / ok / ok | **inside range** |
+| Post-earnings-announcement drift v1 | strategy | 267 | 12.6% | 1.08% | 1.76% | 8.0% | 6.0% | 0.60 | ok / ok / ok | **inside range** |
+| Polaris Greystone manager's four-fund rotation v2 (patched: falling_knife) | strategy | 267 | 10.3% | 1.06% | 1.47% | 8.0% | 4.8% | 0.59 | ok / ok / ok | **inside range** |
+| Polaris-style tactical stock and bond mix v4 (patched: below_200d, high_vol, market_below_200d) | strategy | 267 | 7.6% | 0.86% | 1.24% | 6.5% | 4.8% | 0.36 | ok / ok / ok | **inside range** |
+| Risk parity (unlevered) v1 | strategy | 267 | 6.5% | 0.70% | 0.96% | 4.9% | 3.9% | 0.27 | ok / ok / ok | **inside range** |
+| Same-calendar-month seasonality v2 (patched: stretched) | strategy | 267 | 12.8% | 1.14% | 1.87% | 8.5% | 4.0% | 0.68 | ok / ok / ok | **inside range** |
+| Sector momentum with a market moving-average filter (SPDRs) v1 | strategy | 267 | 12.0% | 1.34% | 1.83% | 9.1% | 6.9% | 0.50 | ok / ok / ok | **inside range** |
+| Bond duration timing on the yield-curve slope v1 | strategy | 267 | 4.2% | 0.41% | 0.58% | 5.0% | 2.6% | 0.02 | ok / ok / ok | **inside range** |
+| Three moving averages (SPY) v1 | strategy | 267 | 9.2% | 0.94% | 1.41% | 4.8% | 4.5% | 0.43 | ok / ok / ok | **inside range** |
+| Trend following on a broad ETF set v2 (patched: falling_knife) | strategy | 267 | 5.5% | 0.55% | 0.87% | 4.1% | 2.8% | 0.24 | ok / ok / ok | **inside range** |
+| Time-series momentum across asset classes v1 | strategy | 267 | 8.7% | 0.98% | 1.40% | 11.3% | 11.0% | 0.26 | ok / ok / ok | **inside range** |
+| Owner's rule E-956e9d7d v1 | strategy | 267 | 0.4% | 0.00% | 0.01% | 0.3% | 0.3% | 0.00 | ok / ok / ok | **inside range** |
+| Short-term reversal when the VIX is high v1 | strategy | 267 | 8.6% | 0.46% | 1.18% | 5.3% | 0.4% | 0.39 | ok / ok / ok | **inside range** |
+| Equity timing on the VIX term structure v1 | strategy | 267 | 12.9% | 1.25% | 1.84% | 9.7% | 5.2% | 0.83 | ok / ok / ok | **inside range** |
+| Volatility-managed stock market exposure v3 (patched: below_200d, high_vol) | strategy | 267 | 9.6% | 0.93% | 1.59% | 9.1% | 4.8% | 0.48 | ok / ok / ok | **inside range** |
 
-5 outside their backtest range, 24 inside, 2 not judged.
+4 outside their backtest range, 27 inside, 2 not judged.
 
 Locked limits for reference (read-only, `bot/risk_lock.py`): day trader max drawdown 8%, daily loss 2%; long-term halt at 25% drawdown. This scorecard does not apply or change them.
 
@@ -72,22 +74,22 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Long-term bot (paper)
 
 > [!warning] Risk: outside range
-> - Beta vs SPY: inside: 0.42 over the latest 18 days; backtest band -0.22 to 1.06, extremes -0.70 to 1.45 · low confidence (under 60 days)
-> - CVaR 95% (1 day): inside: 2.3% over the latest 18 days; backtest band 0.4% to 2.7%, extremes 0.0% to 4.1% · low confidence (under 60 days)
-> - Max drawdown: **OUTSIDE** (higher): 7.0% over the latest 18 days; backtest band 0.5% to 5.6%, extremes 0.0% to 9.7% · low confidence (under 60 days)
+> - Beta vs SPY: inside: 0.42 over the latest 19 days; backtest band -0.22 to 1.05, extremes -0.67 to 1.41 · low confidence (under 60 days)
+> - CVaR 95% (1 day): inside: 2.3% over the latest 19 days; backtest band 0.4% to 2.7%, extremes 0.1% to 4.1% · low confidence (under 60 days)
+> - Max drawdown: **OUTSIDE** (higher): 7.0% over the latest 19 days; backtest band 0.6% to 5.9%, extremes 0.1% to 9.7% · low confidence (under 60 days)
 >
 > | live paper account | |
 > |---|---|
-> | Period | 2026-11-12 to 2026-12-08 (18 days) · low confidence |
-> | Volatility (log returns) | 1.13% a day · 18.0% a year |
+> | Period | 2026-11-12 to 2026-12-22 (19 days) · low confidence |
+> | Volatility (log returns) | 1.10% a day · 17.5% a year |
 > | Rolling 60-day volatility, latest | – (under 60 days) |
-> | VaR 95% (historical · parametric · Monte Carlo) | 2.12% · 1.98% · 1.99% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.26% · 2.73% · 2.78% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 2.29% · 2.44% · 2.50% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.29% · 3.11% · 3.23% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 2.11% · 1.92% · 1.93% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.26% · 2.65% · 2.70% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 2.29% · 2.37% · 2.42% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.29% · 3.01% · 3.14% |
 > | Max drawdown | 7.0% (peak start of the record, low 2026-11-25, not recovered) |
-> | Current drawdown | 2.5% (18 days below the peak at start of the record) |
-> | Beta vs SPY · alpha a year (t) | 0.42 · -37.1% (-0.8) · R² 0.53 |
+> | Current drawdown | 2.3% (19 days below the peak at start of the record) |
+> | Beta vs SPY · alpha a year (t) | 0.42 · -38.3% (-0.9) · R² 0.53 |
 > | Rolling 126-day beta, latest | – (under 126 days) |
 >
 > | CORE backtest 1997-06 to 2026-11-11 | |
@@ -200,23 +202,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Asset growth (investment) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.77 over the latest 126 days; backtest band 0.00 to 1.12, extremes -0.03 to 1.17
+> - Beta vs SPY: inside: 0.69 over the latest 126 days; backtest band 0.00 to 1.12, extremes -0.03 to 1.17
 > - CVaR 95% (1 day): inside: 2.0% over the latest 252 days; backtest band 0.1% to 5.6%, extremes 0.0% to 5.9%
 > - Max drawdown: inside: 8.9% over the latest 252 days; backtest band 0.1% to 39.5%, extremes 0.1% to 39.7%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.96% a day · 15.3% a year |
-> | Rolling 60-day volatility, latest | 18.7% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.49% · 1.50% · 1.45% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.19% · 2.15% · 2.33% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 2.01% · 1.90% · 2.01% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 3.16% · 2.46% · 2.88% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.95% a day · 15.1% a year |
+> | Rolling 60-day volatility, latest | 18.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.49% · 1.48% · 1.44% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.18% · 2.12% · 2.31% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 2.01% · 1.88% · 1.99% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 3.16% · 2.44% · 2.89% |
 > | Max drawdown | 8.9% (peak 2026-11-04, low 2026-11-20, not recovered) |
-> | Current drawdown | 6.5% (27 days below the peak at 2026-11-04) |
-> | Beta vs SPY · alpha a year (t) | 0.82 · +15.7% (1.8) · R² 0.67 |
-> | Rolling 126-day beta, latest | 0.77 |
+> | Current drawdown | 6.5% (33 days below the peak at 2026-11-04) |
+> | Beta vs SPY · alpha a year (t) | 0.77 · +12.2% (1.3) · R² 0.62 |
+> | Rolling 126-day beta, latest | 0.69 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -237,23 +239,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Variable-length moving-average rule v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.58 over the latest 126 days; backtest band 0.00 to 0.85, extremes -0.03 to 0.87
+> - Beta vs SPY: inside: 0.52 over the latest 126 days; backtest band 0.00 to 0.85, extremes -0.03 to 0.87
 > - CVaR 95% (1 day): inside: 1.8% over the latest 252 days; backtest band 0.3% to 2.6%, extremes 0.1% to 3.0%
 > - Max drawdown: inside: 9.4% over the latest 252 days; backtest band 0.8% to 16.6%, extremes 0.2% to 16.7%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.68% a day · 10.8% a year |
-> | Rolling 60-day volatility, latest | 13.7% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.18% · 1.13% · 1.08% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.84% · 1.59% · 1.78% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.71% · 1.41% · 1.52% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.88% · 1.82% · 2.30% |
-> | Max drawdown | 9.4% (peak 2026-10-06, low 2026-11-23, not recovered) |
-> | Current drawdown | 9.1% (48 days below the peak at 2026-10-06) |
-> | Beta vs SPY · alpha a year (t) | 0.62 · -5.1% (-1.0) · R² 0.76 |
-> | Rolling 126-day beta, latest | 0.58 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.68% a day · 10.7% a year |
+> | Rolling 60-day volatility, latest | 13.3% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.17% · 1.12% · 1.07% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.82% · 1.57% · 1.76% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.71% · 1.40% · 1.51% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.88% · 1.80% · 2.28% |
+> | Max drawdown | 9.4% (peak 2026-10-06, low 2026-12-22, not recovered) |
+> | Current drawdown | 9.4% (54 days below the peak at 2026-10-06) |
+> | Beta vs SPY · alpha a year (t) | 0.58 · -7.7% (-1.4) · R² 0.72 |
+> | Rolling 126-day beta, latest | 0.52 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -274,23 +276,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Country momentum (single-country ETFs) v3 (patched: market_below_200d, stretched)
 
 > [!warning] Risk: outside range
-> - Beta vs SPY: **OUTSIDE** (higher): 1.46 over the latest 126 days; backtest band 0.00 to 1.23, extremes -0.03 to 1.50
-> - CVaR 95% (1 day): **OUTSIDE** (higher): 3.4% over the latest 252 days; backtest band 1.2% to 3.0%, extremes 0.3% to 3.4%
+> - Beta vs SPY: **OUTSIDE** (higher): 1.36 over the latest 126 days; backtest band 0.00 to 1.23, extremes -0.03 to 1.50
+> - CVaR 95% (1 day): **OUTSIDE** (higher): 3.3% over the latest 252 days; backtest band 1.2% to 3.0%, extremes 0.3% to 3.4%
 > - Max drawdown: **OUTSIDE** (higher): 24.8% over the latest 252 days; backtest band 6.1% to 18.8%, extremes 0.8% to 26.8%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 1.50% a day · 23.9% a year |
-> | Rolling 60-day volatility, latest | 42.0% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.41% · 2.39% · 2.20% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 4.45% · 3.38% · 3.96% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 3.26% · 3.00% · 3.31% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 7.54% · 3.87% · 5.23% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 1.49% a day · 23.6% a year |
+> | Rolling 60-day volatility, latest | 41.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.39% · 2.36% · 2.18% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 4.44% · 3.35% · 3.93% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 3.26% · 2.97% · 3.28% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 7.54% · 3.83% · 5.20% |
 > | Max drawdown | 24.8% (peak 2026-08-17, low 2026-11-20, not recovered) |
-> | Current drawdown | 14.5% (83 days below the peak at 2026-08-17) |
-> | Beta vs SPY · alpha a year (t) | 1.00 · +13.2% (0.7) · R² 0.41 |
-> | Rolling 126-day beta, latest | 1.46 |
+> | Current drawdown | 14.7% (89 days below the peak at 2026-08-17) |
+> | Beta vs SPY · alpha a year (t) | 0.94 · +8.8% (0.5) · R² 0.38 |
+> | Rolling 126-day beta, latest | 1.36 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -311,23 +313,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Long-horizon country mean reversion v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.83 over the latest 126 days; backtest band 0.00 to 1.37, extremes -0.03 to 1.90
+> - Beta vs SPY: inside: 0.78 over the latest 126 days; backtest band 0.00 to 1.37, extremes -0.03 to 1.90
 > - CVaR 95% (1 day): inside: 2.6% over the latest 252 days; backtest band 0.0% to 5.2%, extremes 0.0% to 5.6%
-> - Max drawdown: inside: 11.9% over the latest 252 days; backtest band 0.1% to 34.9%, extremes 0.0% to 34.9%
+> - Max drawdown: inside: 12.1% over the latest 252 days; backtest band 0.1% to 34.9%, extremes 0.0% to 34.9%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 1.14% a day · 18.0% a year |
-> | Rolling 60-day volatility, latest | 18.6% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.78% · 1.83% · 1.80% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.95% · 2.59% · 2.76% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 2.58% · 2.30% · 2.39% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 3.35% · 2.96% · 3.27% |
-> | Max drawdown | 11.9% (peak 2026-08-25, low 2026-11-20, not recovered) |
-> | Current drawdown | 10.9% (77 days below the peak at 2026-08-25) |
-> | Beta vs SPY · alpha a year (t) | 0.97 · +3.2% (0.3) · R² 0.67 |
-> | Rolling 126-day beta, latest | 0.83 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 1.13% a day · 18.0% a year |
+> | Rolling 60-day volatility, latest | 18.3% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.76% · 1.82% · 1.80% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.95% · 2.57% · 2.74% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 2.58% · 2.28% · 2.38% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 3.35% · 2.95% · 3.26% |
+> | Max drawdown | 12.1% (peak 2026-08-25, low 2026-12-15, not recovered) |
+> | Current drawdown | 10.4% (83 days below the peak at 2026-08-25) |
+> | Beta vs SPY · alpha a year (t) | 0.94 · -0.5% (0.0) · R² 0.66 |
+> | Rolling 126-day beta, latest | 0.78 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -348,23 +350,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Credit leads stocks (HYG vs IEF) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.56 over the latest 126 days; backtest band -0.15 to 0.83, extremes -0.21 to 0.84
+> - Beta vs SPY: inside: 0.48 over the latest 126 days; backtest band -0.15 to 0.83, extremes -0.21 to 0.84
 > - CVaR 95% (1 day): inside: 1.7% over the latest 252 days; backtest band 0.7% to 2.4%, extremes 0.6% to 2.6%
 > - Max drawdown: inside: 10.2% over the latest 252 days; backtest band 2.9% to 22.2%, extremes 2.1% to 32.2%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.70% a day · 11.1% a year |
-> | Rolling 60-day volatility, latest | 14.0% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.14% · 1.14% · 1.10% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.82% · 1.61% · 1.84% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.70% · 1.43% · 1.57% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.89% · 1.84% · 2.38% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.69% a day · 11.0% a year |
+> | Rolling 60-day volatility, latest | 13.6% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.13% · 1.13% · 1.10% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.79% · 1.60% · 1.84% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.70% · 1.42% · 1.56% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.89% · 1.83% · 2.39% |
 > | Max drawdown | 10.2% (peak 2026-10-06, low 2026-12-03, not recovered) |
-> | Current drawdown | 8.9% (48 days below the peak at 2026-10-06) |
-> | Beta vs SPY · alpha a year (t) | 0.63 · -2.0% (-0.4) · R² 0.75 |
-> | Rolling 126-day beta, latest | 0.56 |
+> | Current drawdown | 9.7% (54 days below the peak at 2026-10-06) |
+> | Beta vs SPY · alpha a year (t) | 0.58 · -5.1% (-0.8) · R² 0.68 |
+> | Rolling 126-day beta, latest | 0.48 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -385,23 +387,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Channel (Donchian) breakout v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.08 over the latest 126 days; backtest band -0.03 to 0.35, extremes -0.08 to 0.47
+> - Beta vs SPY: inside: 0.06 over the latest 126 days; backtest band -0.03 to 0.35, extremes -0.08 to 0.47
 > - CVaR 95% (1 day): inside: 0.8% over the latest 252 days; backtest band 0.5% to 1.2%, extremes 0.4% to 1.4%
 > - Max drawdown: inside: 3.9% over the latest 252 days; backtest band 2.6% to 10.2%, extremes 2.3% to 14.3%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.32% a day · 5.1% a year |
-> | Rolling 60-day volatility, latest | 4.0% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.52% · 0.52% · 0.50% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 0.84% · 0.74% · 0.81% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.76% · 0.65% · 0.70% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 1.21% · 0.84% · 1.01% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.32% a day · 5.0% a year |
+> | Rolling 60-day volatility, latest | 3.9% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.51% · 0.52% · 0.50% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 0.84% · 0.73% · 0.80% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.76% · 0.65% · 0.69% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.21% · 0.84% · 1.00% |
 > | Max drawdown | 3.9% (peak 2026-02-27, low 2026-11-17, not recovered) |
-> | Current drawdown | 2.7% (200 days below the peak at 2026-02-27) |
-> | Beta vs SPY · alpha a year (t) | 0.12 · +1.5% (0.3) · R² 0.14 |
-> | Rolling 126-day beta, latest | 0.08 |
+> | Current drawdown | 3.2% (206 days below the peak at 2026-02-27) |
+> | Beta vs SPY · alpha a year (t) | 0.11 · +0.5% (0.1) · R² 0.12 |
+> | Rolling 126-day beta, latest | 0.06 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -422,23 +424,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Gross profitability (quality) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 1.01 over the latest 126 days; backtest band 0.00 to 1.12, extremes -0.03 to 1.16
+> - Beta vs SPY: inside: 0.89 over the latest 126 days; backtest band 0.00 to 1.12, extremes -0.03 to 1.16
 > - CVaR 95% (1 day): inside: 2.4% over the latest 252 days; backtest band 0.2% to 5.4%, extremes 0.1% to 5.7%
 > - Max drawdown: inside: 13.7% over the latest 252 days; backtest band 0.5% to 33.2%, extremes 0.1% to 33.2%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 1.09% a day · 17.2% a year |
-> | Rolling 60-day volatility, latest | 22.0% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.68% · 1.74% · 1.69% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.89% · 2.47% · 2.74% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 2.36% · 2.19% · 2.38% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 3.61% · 2.82% · 3.49% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 1.07% a day · 17.0% a year |
+> | Rolling 60-day volatility, latest | 21.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.62% · 1.72% · 1.67% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.86% · 2.44% · 2.73% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 2.36% · 2.16% · 2.36% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 3.61% · 2.79% · 3.48% |
 > | Max drawdown | 13.7% (peak 2026-06-30, low 2026-11-20, not recovered) |
-> | Current drawdown | 10.5% (116 days below the peak at 2026-06-30) |
-> | Beta vs SPY · alpha a year (t) | 1.05 · +4.2% (0.6) · R² 0.85 |
-> | Rolling 126-day beta, latest | 1.01 |
+> | Current drawdown | 10.5% (122 days below the peak at 2026-06-30) |
+> | Beta vs SPY · alpha a year (t) | 0.98 · +0.0% (0.0) · R² 0.79 |
+> | Rolling 126-day beta, latest | 0.89 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -459,23 +461,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Halloween indicator (sell in May) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.51 over the latest 126 days; backtest band 0.02 to 0.77, extremes -0.02 to 0.81
+> - Beta vs SPY: inside: 0.56 over the latest 126 days; backtest band 0.02 to 0.77, extremes -0.02 to 0.81
 > - CVaR 95% (1 day): inside: 1.7% over the latest 252 days; backtest band 0.6% to 4.1%, extremes 0.4% to 4.1%
-> - Max drawdown: inside: 8.0% over the latest 252 days; backtest band 2.1% to 27.5%, extremes 1.7% to 27.5%
+> - Max drawdown: inside: 8.1% over the latest 252 days; backtest band 2.1% to 27.5%, extremes 1.7% to 27.5%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.63% a day · 10.0% a year |
-> | Rolling 60-day volatility, latest | 15.7% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.04% · 1.03% · 0.97% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.91% · 1.45% · 1.67% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.65% · 1.29% · 1.40% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.91% · 1.66% · 2.13% |
-> | Max drawdown | 8.0% (peak 2026-11-04, low 2026-11-20, not recovered) |
-> | Current drawdown | 7.2% (27 days below the peak at 2026-11-04) |
-> | Beta vs SPY · alpha a year (t) | 0.54 · -1.6% (-0.3) · R² 0.68 |
-> | Rolling 126-day beta, latest | 0.51 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.65% a day · 10.3% a year |
+> | Rolling 60-day volatility, latest | 17.1% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.03% · 1.05% · 1.00% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.87% · 1.49% · 1.71% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.65% · 1.32% · 1.43% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.91% · 1.71% · 2.20% |
+> | Max drawdown | 8.1% (peak 2026-11-04, low 2026-12-15, not recovered) |
+> | Current drawdown | 3.7% (33 days below the peak at 2026-11-04) |
+> | Beta vs SPY · alpha a year (t) | 0.56 · -0.6% (-0.1) · R² 0.70 |
+> | Rolling 126-day beta, latest | 0.56 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -496,23 +498,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### 52-week-high momentum (sector ETFs) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.41 over the latest 126 days; backtest band 0.00 to 1.02, extremes -0.03 to 1.06
+> - Beta vs SPY: inside: 0.38 over the latest 126 days; backtest band 0.00 to 1.02, extremes -0.03 to 1.06
 > - CVaR 95% (1 day): inside: 2.0% over the latest 252 days; backtest band 0.3% to 4.7%, extremes 0.1% to 5.0%
-> - Max drawdown: inside: 7.5% over the latest 252 days; backtest band 0.8% to 30.7%, extremes 0.2% to 30.7%
+> - Max drawdown: inside: 9.1% over the latest 252 days; backtest band 0.8% to 30.7%, extremes 0.2% to 30.7%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
 > | Volatility (log returns) | 0.82% a day · 13.0% a year |
-> | Rolling 60-day volatility, latest | 12.7% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.25% · 1.31% · 1.26% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.35% · 1.86% · 1.99% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.92% · 1.65% · 1.73% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.69% · 2.13% · 2.50% |
-> | Max drawdown | 7.5% (peak 2026-08-19, low 2026-12-14, not recovered) |
-> | Current drawdown | 7.5% (81 days below the peak at 2026-08-19) |
-> | Beta vs SPY · alpha a year (t) | 0.48 · +4.0% (0.4) · R² 0.32 |
-> | Rolling 126-day beta, latest | 0.41 |
+> | Rolling 60-day volatility, latest | 13.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.28% · 1.32% · 1.27% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.34% · 1.87% · 1.99% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.95% · 1.65% · 1.74% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.69% · 2.14% · 2.51% |
+> | Max drawdown | 9.1% (peak 2026-08-19, low 2026-12-16, not recovered) |
+> | Current drawdown | 7.1% (87 days below the peak at 2026-08-19) |
+> | Beta vs SPY · alpha a year (t) | 0.48 · +2.2% (0.2) · R² 0.32 |
+> | Rolling 126-day beta, latest | 0.38 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -539,16 +541,16 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.63% a day · 10.0% a year |
-> | Rolling 60-day volatility, latest | 15.2% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.00% · 1.03% · 0.97% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.58% · 1.46% · 1.63% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.59% · 1.29% · 1.41% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.68% · 1.67% · 2.21% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.65% a day · 10.3% a year |
+> | Rolling 60-day volatility, latest | 16.4% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.01% · 1.06% · 0.99% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.58% · 1.49% · 1.67% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.59% · 1.32% · 1.44% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.68% · 1.71% · 2.25% |
 > | Max drawdown | 9.3% (peak 2026-06-15, low 2026-11-20, not recovered) |
-> | Current drawdown | 7.2% (126 days below the peak at 2026-06-15) |
-> | Beta vs SPY · alpha a year (t) | 0.54 · -2.3% (-0.4) · R² 0.68 |
+> | Current drawdown | 5.2% (132 days below the peak at 2026-06-15) |
+> | Beta vs SPY · alpha a year (t) | 0.55 · -2.7% (-0.5) · R² 0.69 |
 > | Rolling 126-day beta, latest | 0.62 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
@@ -570,23 +572,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Industries lead the stock market v2 (patched: high_vol)
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.17 over the latest 126 days; backtest band 0.00 to 0.63, extremes -0.03 to 0.74
+> - Beta vs SPY: inside: 0.13 over the latest 126 days; backtest band 0.00 to 0.63, extremes -0.03 to 0.74
 > - CVaR 95% (1 day): inside: 1.1% over the latest 252 days; backtest band 0.1% to 1.3%, extremes 0.0% to 1.6%
 > - Max drawdown: inside: 3.6% over the latest 252 days; backtest band 0.8% to 7.1%, extremes 0.0% to 7.9%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
 > | Volatility (log returns) | 0.39% a day · 6.2% a year |
-> | Rolling 60-day volatility, latest | 6.4% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.57% · 0.62% · 0.58% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.32% · 0.89% · 0.99% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.04% · 0.79% · 0.84% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 1.71% · 1.02% · 1.33% |
+> | Rolling 60-day volatility, latest | 5.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.57% · 0.62% · 0.57% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.31% · 0.88% · 0.98% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.04% · 0.78% · 0.84% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.71% · 1.01% · 1.32% |
 > | Max drawdown | 3.6% (peak 2026-06-02, low 2026-06-10, recovered 2026-09-21 after 70 trading days) |
-> | Current drawdown | 2.0% (48 days below the peak at 2026-10-06) |
-> | Beta vs SPY · alpha a year (t) | 0.21 · +4.7% (0.9) · R² 0.26 |
-> | Rolling 126-day beta, latest | 0.17 |
+> | Current drawdown | 2.2% (54 days below the peak at 2026-10-06) |
+> | Beta vs SPY · alpha a year (t) | 0.20 · +3.5% (0.7) · R² 0.24 |
+> | Rolling 126-day beta, latest | 0.13 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -606,24 +608,24 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 
 ### Intermediate-horizon momentum (12 to 7 months ago) v1
 
-> [!warning] Risk: outside range
-> - Beta vs SPY: **OUTSIDE** (higher): 1.28 over the latest 126 days; backtest band 0.65 to 1.23, extremes -0.03 to 1.38
+> [!success] Risk: inside range
+> - Beta vs SPY: inside: 1.21 over the latest 126 days; backtest band 0.65 to 1.23, extremes -0.03 to 1.38
 > - CVaR 95% (1 day): inside: 4.0% over the latest 252 days; backtest band 1.5% to 7.6%, extremes 0.1% to 7.8%
 > - Max drawdown: inside: 21.5% over the latest 252 days; backtest band 5.4% to 40.4%, extremes 0.2% to 42.4%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
 > | Volatility (log returns) | 1.69% a day · 26.8% a year |
-> | Rolling 60-day volatility, latest | 29.5% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 2.77% · 2.74% · 2.65% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 5.00% · 3.85% · 4.21% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 3.87% · 3.42% · 3.63% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 5.50% · 4.40% · 5.23% |
+> | Rolling 60-day volatility, latest | 29.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 2.77% · 2.73% · 2.65% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 5.00% · 3.84% · 4.19% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 3.87% · 3.41% · 3.62% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 5.50% · 4.39% · 5.21% |
 > | Max drawdown | 21.5% (peak 2026-10-05, low 2026-11-20, not recovered) |
-> | Current drawdown | 20.0% (49 days below the peak at 2026-10-05) |
-> | Beta vs SPY · alpha a year (t) | 1.39 · -0.8% (-0.1) · R² 0.62 |
-> | Rolling 126-day beta, latest | 1.28 |
+> | Current drawdown | 17.7% (55 days below the peak at 2026-10-05) |
+> | Beta vs SPY · alpha a year (t) | 1.36 · -4.1% (-0.3) · R² 0.62 |
+> | Rolling 126-day beta, latest | 1.21 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -644,23 +646,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Low beta, long only (sector ETFs) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.12 over the latest 126 days; backtest band 0.00 to 0.85, extremes -0.03 to 0.91
+> - Beta vs SPY: inside: 0.17 over the latest 126 days; backtest band 0.00 to 0.85, extremes -0.03 to 0.91
 > - CVaR 95% (1 day): inside: 1.6% over the latest 252 days; backtest band 0.3% to 4.5%, extremes 0.1% to 4.8%
 > - Max drawdown: inside: 8.3% over the latest 252 days; backtest band 0.8% to 28.7%, extremes 0.2% to 28.7%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.80% a day · 12.6% a year |
-> | Rolling 60-day volatility, latest | 15.3% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.29% · 1.28% · 1.28% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.67% · 1.81% · 1.85% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.61% · 1.60% · 1.64% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.08% · 2.07% · 2.19% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.80% a day · 12.7% a year |
+> | Rolling 60-day volatility, latest | 15.9% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.31% · 1.28% · 1.29% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.67% · 1.82% · 1.86% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.61% · 1.61% · 1.65% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.08% · 2.08% · 2.19% |
 > | Max drawdown | 8.3% (peak 2026-02-27, low 2026-03-20, recovered 2026-08-19 after 104 trading days) |
-> | Current drawdown | 5.6% (20 days below the peak at 2026-11-13) |
-> | Beta vs SPY · alpha a year (t) | 0.14 · +6.8% (0.5) · R² 0.03 |
-> | Rolling 126-day beta, latest | 0.12 |
+> | Current drawdown | 4.1% (26 days below the peak at 2026-11-13) |
+> | Beta vs SPY · alpha a year (t) | 0.16 · +7.3% (0.6) · R² 0.04 |
+> | Rolling 126-day beta, latest | 0.17 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -681,23 +683,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Volatility timing across stocks, bonds and gold v3 (patched: down_month, high_vol)
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.03 over the latest 126 days; backtest band -0.06 to 0.29, extremes -0.08 to 0.36
+> - Beta vs SPY: inside: 0.02 over the latest 126 days; backtest band -0.06 to 0.29, extremes -0.08 to 0.36
 > - CVaR 95% (1 day): inside: 0.4% over the latest 252 days; backtest band 0.3% to 0.8%, extremes 0.3% to 0.9%
 > - Max drawdown: inside: 2.8% over the latest 252 days; backtest band 1.6% to 5.8%, extremes 1.3% to 6.1%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
 > | Volatility (log returns) | 0.15% a day · 2.4% a year |
-> | Rolling 60-day volatility, latest | 0.9% |
+> | Rolling 60-day volatility, latest | 0.7% |
 > | VaR 95% (historical · parametric · Monte Carlo) | 0.25% · 0.25% · 0.23% |
 > | VaR 99% (historical · parametric · Monte Carlo) | 0.53% · 0.35% · 0.39% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.40% · 0.31% · 0.33% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 0.64% · 0.40% · 0.49% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.41% · 0.31% · 0.33% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 0.64% · 0.40% · 0.50% |
 > | Max drawdown | 2.8% (peak 2026-02-25, low 2026-03-26, recovered 2026-09-03 after 111 trading days) |
-> | Current drawdown | 0.0% |
-> | Beta vs SPY · alpha a year (t) | 0.08 · +0.8% (0.4) · R² 0.24 |
-> | Rolling 126-day beta, latest | 0.03 |
+> | Current drawdown | 0.3% (1 days below the peak at 2026-12-21) |
+> | Beta vs SPY · alpha a year (t) | 0.07 · +0.2% (0.1) · R² 0.22 |
+> | Rolling 126-day beta, latest | 0.02 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -718,23 +720,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Oil price changes predict stock returns v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.74 over the latest 126 days; backtest band 0.67 to 0.88, extremes 0.44 to 0.90
+> - Beta vs SPY: inside: 0.75 over the latest 126 days; backtest band 0.67 to 0.88, extremes 0.44 to 0.90
 > - CVaR 95% (1 day): inside: 1.8% over the latest 252 days; backtest band 1.2% to 4.4%, extremes 0.8% to 4.6%
-> - Max drawdown: inside: 9.3% over the latest 252 days; backtest band 4.3% to 34.7%, extremes 2.1% to 42.0%
+> - Max drawdown: inside: 9.4% over the latest 252 days; backtest band 4.3% to 34.7%, extremes 2.1% to 42.0%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.74% a day · 11.7% a year |
-> | Rolling 60-day volatility, latest | 16.8% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.24% · 1.23% · 1.18% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.17% · 1.73% · 1.98% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.80% · 1.54% · 1.70% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.90% · 1.98% · 2.66% |
-> | Max drawdown | 9.3% (peak 2026-01-27, low 2026-11-20, not recovered) |
-> | Current drawdown | 8.5% (222 days below the peak at 2026-01-27) |
-> | Beta vs SPY · alpha a year (t) | 0.73 · -9.1% (-2.5) · R² 0.90 |
-> | Rolling 126-day beta, latest | 0.74 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.76% a day · 12.0% a year |
+> | Rolling 60-day volatility, latest | 17.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.24% · 1.25% · 1.20% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.16% · 1.76% · 2.03% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.80% · 1.56% · 1.73% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.90% · 2.01% · 2.70% |
+> | Max drawdown | 9.4% (peak 2026-01-27, low 2026-12-15, not recovered) |
+> | Current drawdown | 5.1% (228 days below the peak at 2026-01-27) |
+> | Beta vs SPY · alpha a year (t) | 0.74 · -8.8% (-2.4) · R² 0.90 |
+> | Rolling 126-day beta, latest | 0.75 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -755,23 +757,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Post-earnings-announcement drift v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.60 over the latest 126 days; backtest band 0.00 to 1.01, extremes -0.03 to 1.15
+> - Beta vs SPY: inside: 0.54 over the latest 126 days; backtest band 0.00 to 1.01, extremes -0.03 to 1.15
 > - CVaR 95% (1 day): inside: 1.8% over the latest 252 days; backtest band 0.0% to 5.3%, extremes 0.0% to 5.4%
 > - Max drawdown: inside: 8.0% over the latest 252 days; backtest band 0.1% to 34.8%, extremes 0.0% to 34.8%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.80% a day · 12.8% a year |
-> | Rolling 60-day volatility, latest | 17.4% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.09% · 1.25% · 1.23% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.99% · 1.79% · 1.95% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.76% · 1.58% · 1.70% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.91% · 2.06% · 2.51% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.79% a day · 12.6% a year |
+> | Rolling 60-day volatility, latest | 17.3% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.08% · 1.24% · 1.22% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.97% · 1.77% · 1.94% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.76% · 1.57% · 1.69% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.91% · 2.04% · 2.50% |
 > | Max drawdown | 8.0% (peak 2026-11-04, low 2026-11-20, not recovered) |
-> | Current drawdown | 6.0% (27 days below the peak at 2026-11-04) |
-> | Beta vs SPY · alpha a year (t) | 0.65 · +13.4% (1.7) · R² 0.59 |
-> | Rolling 126-day beta, latest | 0.60 |
+> | Current drawdown | 6.0% (33 days below the peak at 2026-11-04) |
+> | Beta vs SPY · alpha a year (t) | 0.60 · +10.5% (1.3) · R² 0.55 |
+> | Rolling 126-day beta, latest | 0.54 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -789,26 +791,100 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 >
 > Measurement only: this card never changes a limit and never trades. Source: `state/risk/scorecard.json`.
 
+### Polaris Greystone manager's four-fund rotation v2 (patched: falling_knife)
+
+> [!success] Risk: inside range
+> - Beta vs SPY: inside: 0.52 over the latest 126 days; backtest band -0.06 to 0.70, extremes -0.29 to 0.77
+> - CVaR 95% (1 day): inside: 1.5% over the latest 252 days; backtest band 0.8% to 1.8%, extremes 0.6% to 2.0%
+> - Max drawdown: inside: 8.0% over the latest 252 days; backtest band 2.8% to 13.1%, extremes 1.8% to 13.2%
+>
+> | replay since Dec 2025 (learning only) | |
+> |---|---|
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.65% a day · 10.3% a year |
+> | Rolling 60-day volatility, latest | 11.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.06% · 1.06% · 1.03% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.90% · 1.50% · 1.62% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.47% · 1.33% · 1.40% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.20% · 1.72% · 2.02% |
+> | Max drawdown | 8.0% (peak 2026-02-25, low 2026-03-27, recovered 2026-08-04 after 88 trading days) |
+> | Current drawdown | 4.8% (91 days below the peak at 2026-08-13) |
+> | Beta vs SPY · alpha a year (t) | 0.59 · -3.3% (-0.7) · R² 0.78 |
+> | Rolling 126-day beta, latest | 0.52 |
+>
+> | backtest 2007-07-03 to 2025-11-28 | |
+> |---|---|
+> | Period | 2007-07-03 to 2025-11-28 (4633 days) |
+> | Volatility (log returns) | 0.53% a day · 8.4% a year |
+> | Rolling 60-day volatility, latest | 8.0% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.83% · 0.84% · 0.78% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.53% · 1.20% · 1.34% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.28% · 1.06% · 1.16% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.09% · 1.38% · 1.77% |
+> | Max drawdown | 13.6% (peak 2021-11-09, low 2023-03-15, recovered 2024-03-01 after 242 trading days) |
+> | Current drawdown | 0.5% (11 days below the peak at 2025-11-12) |
+> | Beta vs SPY · alpha a year (t) | 0.20 · +3.9% (2.3) · R² 0.23 |
+> | Rolling 126-day beta, latest | 0.62 |
+>
+> Measurement only: this card never changes a limit and never trades. Source: `state/risk/scorecard.json`.
+
+### Polaris-style tactical stock and bond mix v4 (patched: below_200d, high_vol, market_below_200d)
+
+> [!success] Risk: inside range
+> - Beta vs SPY: inside: 0.30 over the latest 126 days; backtest band 0.00 to 0.83, extremes -0.03 to 0.87
+> - CVaR 95% (1 day): inside: 1.3% over the latest 252 days; backtest band 0.4% to 1.9%, extremes 0.0% to 2.3%
+> - Max drawdown: inside: 6.5% over the latest 252 days; backtest band 1.3% to 10.5%, extremes 0.1% to 11.4%
+>
+> | replay since Dec 2025 (learning only) | |
+> |---|---|
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.48% a day · 7.6% a year |
+> | Rolling 60-day volatility, latest | 9.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.86% · 0.80% · 0.76% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.51% · 1.13% · 1.26% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.24% · 1.00% · 1.06% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.80% · 1.29% · 1.57% |
+> | Max drawdown | 6.5% (peak 2026-01-12, low 2026-11-20, not recovered) |
+> | Current drawdown | 4.8% (238 days below the peak at 2026-01-12) |
+> | Beta vs SPY · alpha a year (t) | 0.36 · -6.0% (-1.2) · R² 0.55 |
+> | Rolling 126-day beta, latest | 0.30 |
+>
+> | backtest 2007-07-03 to 2025-11-28 | |
+> |---|---|
+> | Period | 2007-07-03 to 2025-11-28 (4633 days) |
+> | Volatility (log returns) | 0.48% a day · 7.6% a year |
+> | Rolling 60-day volatility, latest | 8.1% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.74% · 0.76% · 0.71% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.55% · 1.08% · 1.21% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.28% · 0.95% · 1.04% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.14% · 1.24% · 1.61% |
+> | Max drawdown | 11.4% (peak 2018-10-01, low 2019-08-05, recovered 2020-01-13 after 111 trading days) |
+> | Current drawdown | 0.6% (22 days below the peak at 2025-10-28) |
+> | Beta vs SPY · alpha a year (t) | 0.17 · +4.2% (2.7) · R² 0.20 |
+> | Rolling 126-day beta, latest | 0.53 |
+>
+> Measurement only: this card never changes a limit and never trades. Source: `state/risk/scorecard.json`.
+
 ### Risk parity (unlevered) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.21 over the latest 126 days; backtest band 0.06 to 0.42, extremes -0.09 to 0.47
+> - Beta vs SPY: inside: 0.20 over the latest 126 days; backtest band 0.06 to 0.42, extremes -0.09 to 0.47
 > - CVaR 95% (1 day): inside: 1.0% over the latest 252 days; backtest band 0.6% to 2.1%, extremes 0.5% to 2.3%
 > - Max drawdown: inside: 4.9% over the latest 252 days; backtest band 2.8% to 16.3%, extremes 2.4% to 16.3%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.41% a day · 6.6% a year |
-> | Rolling 60-day volatility, latest | 7.0% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.70% · 0.66% · 0.67% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.14% · 0.94% · 0.99% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.96% · 0.83% · 0.88% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 1.33% · 1.08% · 1.20% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.41% a day · 6.5% a year |
+> | Rolling 60-day volatility, latest | 6.6% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.70% · 0.66% · 0.66% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.13% · 0.94% · 0.99% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.96% · 0.83% · 0.87% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.33% · 1.07% · 1.19% |
 > | Max drawdown | 4.9% (peak 2026-08-25, low 2026-11-20, not recovered) |
-> | Current drawdown | 4.1% (77 days below the peak at 2026-08-25) |
-> | Beta vs SPY · alpha a year (t) | 0.28 · +3.5% (0.7) · R² 0.41 |
-> | Rolling 126-day beta, latest | 0.21 |
+> | Current drawdown | 3.9% (83 days below the peak at 2026-08-25) |
+> | Beta vs SPY · alpha a year (t) | 0.27 · +2.5% (0.5) · R² 0.40 |
+> | Rolling 126-day beta, latest | 0.20 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -829,23 +905,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Same-calendar-month seasonality v2 (patched: stretched)
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.71 over the latest 126 days; backtest band 0.00 to 1.02, extremes -0.03 to 1.06
+> - Beta vs SPY: inside: 0.72 over the latest 126 days; backtest band 0.00 to 1.02, extremes -0.03 to 1.06
 > - CVaR 95% (1 day): inside: 1.9% over the latest 252 days; backtest band 0.0% to 5.1%, extremes 0.0% to 5.2%
 > - Max drawdown: inside: 8.5% over the latest 252 days; backtest band 0.1% to 32.1%, extremes 0.0% to 32.1%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.80% a day · 12.6% a year |
-> | Rolling 60-day volatility, latest | 17.7% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.14% · 1.29% · 1.22% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.26% · 1.82% · 1.99% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.86% · 1.62% · 1.72% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.88% · 2.09% · 2.59% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.81% a day · 12.8% a year |
+> | Rolling 60-day volatility, latest | 18.6% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.14% · 1.29% · 1.24% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.23% · 1.84% · 2.03% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.87% · 1.63% · 1.74% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.88% · 2.10% · 2.63% |
 > | Max drawdown | 8.5% (peak 2026-11-04, low 2026-11-20, not recovered) |
-> | Current drawdown | 6.8% (27 days below the peak at 2026-11-04) |
-> | Beta vs SPY · alpha a year (t) | 0.68 · +1.4% (0.2) · R² 0.67 |
-> | Rolling 126-day beta, latest | 0.71 |
+> | Current drawdown | 4.0% (33 days below the peak at 2026-11-04) |
+> | Beta vs SPY · alpha a year (t) | 0.68 · +1.1% (0.2) · R² 0.68 |
+> | Rolling 126-day beta, latest | 0.72 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -866,23 +942,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Sector momentum with a market moving-average filter (SPDRs) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.42 over the latest 126 days; backtest band 0.00 to 1.16, extremes -0.03 to 1.31
-> - CVaR 95% (1 day): inside: 1.8% over the latest 252 days; backtest band 0.3% to 2.9%, extremes 0.1% to 3.2%
-> - Max drawdown: inside: 7.5% over the latest 252 days; backtest band 0.8% to 20.4%, extremes 0.2% to 22.6%
+> - Beta vs SPY: inside: 0.41 over the latest 126 days; backtest band 0.00 to 1.16, extremes -0.03 to 1.31
+> - CVaR 95% (1 day): inside: 1.9% over the latest 252 days; backtest band 0.3% to 2.9%, extremes 0.1% to 3.2%
+> - Max drawdown: inside: 9.1% over the latest 252 days; backtest band 0.8% to 20.4%, extremes 0.2% to 22.6%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.75% a day · 11.9% a year |
-> | Rolling 60-day volatility, latest | 12.8% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.30% · 1.20% · 1.15% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.10% · 1.70% · 1.78% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.79% · 1.50% · 1.55% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.56% · 1.95% · 2.24% |
-> | Max drawdown | 7.5% (peak 2026-10-29, low 2026-12-14, not recovered) |
-> | Current drawdown | 7.5% (31 days below the peak at 2026-10-29) |
-> | Beta vs SPY · alpha a year (t) | 0.50 · +6.4% (0.7) · R² 0.41 |
-> | Rolling 126-day beta, latest | 0.42 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.76% a day · 12.0% a year |
+> | Rolling 60-day volatility, latest | 13.7% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.34% · 1.20% · 1.16% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.08% · 1.71% · 1.78% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.83% · 1.52% · 1.56% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.56% · 1.96% · 2.25% |
+> | Max drawdown | 9.1% (peak 2026-10-29, low 2026-12-15, not recovered) |
+> | Current drawdown | 6.9% (37 days below the peak at 2026-10-29) |
+> | Beta vs SPY · alpha a year (t) | 0.50 · +4.6% (0.5) · R² 0.42 |
+> | Rolling 126-day beta, latest | 0.41 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -903,23 +979,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Bond duration timing on the yield-curve slope v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: -0.02 over the latest 126 days; backtest band -0.14 to 0.03, extremes -0.26 to 0.07
+> - Beta vs SPY: inside: -0.04 over the latest 126 days; backtest band -0.14 to 0.03, extremes -0.26 to 0.07
 > - CVaR 95% (1 day): inside: 0.6% over the latest 252 days; backtest band 0.1% to 0.8%, extremes 0.0% to 0.9%
 > - Max drawdown: inside: 5.0% over the latest 252 days; backtest band 0.3% to 10.2%, extremes 0.1% to 12.9%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
 > | Volatility (log returns) | 0.26% a day · 4.2% a year |
-> | Rolling 60-day volatility, latest | 5.1% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.41% · 0.43% · 0.44% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 0.69% · 0.61% · 0.64% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.57% · 0.54% · 0.57% |
+> | Rolling 60-day volatility, latest | 4.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.41% · 0.44% · 0.44% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 0.69% · 0.62% · 0.64% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.58% · 0.55% · 0.57% |
 > | CVaR 99% (historical · parametric · Monte Carlo) | 0.75% · 0.70% · 0.76% |
 > | Max drawdown | 5.0% (peak 2026-02-27, low 2026-10-05, not recovered) |
-> | Current drawdown | 1.8% (200 days below the peak at 2026-02-27) |
-> | Beta vs SPY · alpha a year (t) | 0.04 · -0.5% (-0.1) · R² 0.02 |
-> | Rolling 126-day beta, latest | -0.02 |
+> | Current drawdown | 2.6% (206 days below the peak at 2026-02-27) |
+> | Beta vs SPY · alpha a year (t) | 0.02 · -1.3% (-0.3) · R² 0.01 |
+> | Rolling 126-day beta, latest | -0.04 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -940,23 +1016,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Three moving averages (SPY) v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.41 over the latest 126 days; backtest band 0.00 to 0.83, extremes -0.03 to 0.85
+> - Beta vs SPY: inside: 0.36 over the latest 126 days; backtest band 0.00 to 0.83, extremes -0.03 to 0.85
 > - CVaR 95% (1 day): inside: 1.4% over the latest 252 days; backtest band 0.3% to 1.9%, extremes 0.1% to 2.2%
 > - Max drawdown: inside: 4.8% over the latest 252 days; backtest band 0.8% to 10.5%, extremes 0.2% to 12.6%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.58% a day · 9.3% a year |
-> | Rolling 60-day volatility, latest | 10.3% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.96% · 0.94% · 0.89% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.53% · 1.33% · 1.48% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.41% · 1.18% · 1.27% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.45% · 1.53% · 1.94% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.58% a day · 9.2% a year |
+> | Rolling 60-day volatility, latest | 9.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.94% · 0.93% · 0.88% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.51% · 1.32% · 1.46% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.41% · 1.17% · 1.26% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.45% · 1.51% · 1.91% |
 > | Max drawdown | 4.8% (peak 2026-10-06, low 2026-11-05, not recovered) |
-> | Current drawdown | 4.2% (48 days below the peak at 2026-10-06) |
-> | Beta vs SPY · alpha a year (t) | 0.46 · +3.0% (0.5) · R² 0.56 |
-> | Rolling 126-day beta, latest | 0.41 |
+> | Current drawdown | 4.5% (54 days below the peak at 2026-10-06) |
+> | Beta vs SPY · alpha a year (t) | 0.43 · +0.9% (0.1) · R² 0.52 |
+> | Rolling 126-day beta, latest | 0.36 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -977,23 +1053,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Trend following on a broad ETF set v2 (patched: falling_knife)
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.19 over the latest 126 days; backtest band -0.02 to 0.37, extremes -0.05 to 0.41
+> - Beta vs SPY: inside: 0.18 over the latest 126 days; backtest band -0.02 to 0.37, extremes -0.05 to 0.41
 > - CVaR 95% (1 day): inside: 0.9% over the latest 252 days; backtest band 0.3% to 1.1%, extremes 0.1% to 1.1%
 > - Max drawdown: inside: 4.1% over the latest 252 days; backtest band 1.2% to 8.9%, extremes 0.2% to 8.9%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.35% a day · 5.5% a year |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.34% a day · 5.5% a year |
 > | Rolling 60-day volatility, latest | 4.5% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.56% · 0.55% · 0.53% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.00% · 0.79% · 0.85% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.87% · 0.70% · 0.74% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 1.35% · 0.90% · 1.10% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.55% · 0.55% · 0.53% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.00% · 0.78% · 0.85% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.87% · 0.69% · 0.73% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.35% · 0.90% · 1.09% |
 > | Max drawdown | 4.1% (peak 2026-02-27, low 2026-03-20, recovered 2026-08-12 after 99 trading days) |
-> | Current drawdown | 3.0% (77 days below the peak at 2026-08-25) |
-> | Beta vs SPY · alpha a year (t) | 0.25 · +2.4% (0.6) · R² 0.47 |
-> | Rolling 126-day beta, latest | 0.19 |
+> | Current drawdown | 2.8% (83 days below the peak at 2026-08-25) |
+> | Beta vs SPY · alpha a year (t) | 0.24 · +1.4% (0.4) · R² 0.47 |
+> | Rolling 126-day beta, latest | 0.18 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -1014,23 +1090,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Time-series momentum across asset classes v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.18 over the latest 126 days; backtest band -0.08 to 0.66, extremes -0.24 to 0.80
+> - Beta vs SPY: inside: 0.16 over the latest 126 days; backtest band -0.08 to 0.66, extremes -0.24 to 0.80
 > - CVaR 95% (1 day): inside: 1.4% over the latest 252 days; backtest band 0.8% to 1.9%, extremes 0.5% to 2.0%
 > - Max drawdown: inside: 11.3% over the latest 252 days; backtest band 3.8% to 15.1%, extremes 2.6% to 18.5%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.55% a day · 8.8% a year |
-> | Rolling 60-day volatility, latest | 8.9% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.00% · 0.91% · 0.87% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.71% · 1.28% · 1.34% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.40% · 1.14% · 1.17% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 1.92% · 1.47% · 1.65% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.55% a day · 8.7% a year |
+> | Rolling 60-day volatility, latest | 8.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.98% · 0.90% · 0.86% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.71% · 1.27% · 1.33% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.40% · 1.13% · 1.16% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.92% · 1.45% · 1.65% |
 > | Max drawdown | 11.3% (peak 2026-08-14, low 2026-11-24, not recovered) |
-> | Current drawdown | 10.7% (84 days below the peak at 2026-08-14) |
-> | Beta vs SPY · alpha a year (t) | 0.28 · -1.2% (-0.2) · R² 0.23 |
-> | Rolling 126-day beta, latest | 0.18 |
+> | Current drawdown | 11.0% (90 days below the peak at 2026-08-14) |
+> | Beta vs SPY · alpha a year (t) | 0.26 · -2.5% (-0.3) · R² 0.22 |
+> | Rolling 126-day beta, latest | 0.16 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -1053,20 +1129,20 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 > [!success] Risk: inside range
 > - Beta vs SPY: inside: 0.00 over the latest 126 days; backtest band 0.00 to 0.23, extremes -0.03 to 0.72
 > - CVaR 95% (1 day): inside: 0.0% over the latest 252 days; backtest band 0.0% to 3.9%, extremes 0.0% to 4.0%
-> - Max drawdown: inside: 0.0% over the latest 252 days; backtest band 0.0% to 22.6%, extremes 0.0% to 22.6%
+> - Max drawdown: inside: 0.3% over the latest 252 days; backtest band 0.0% to 22.6%, extremes 0.0% to 22.6%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.01% a day · 0.2% a year |
-> | Rolling 60-day volatility, latest | 0.2% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.00% · 0.01% · 0.01% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 0.01% · 0.01% · 0.02% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.00% · 0.01% · 0.01% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 0.01% · 0.02% · 0.02% |
-> | Max drawdown | 0.0% (peak 2026-06-01, low 2026-06-02, recovered 2026-06-03 after 1 trading days) |
-> | Current drawdown | 0.0% |
-> | Beta vs SPY · alpha a year (t) | 0.00 · +3.6% (18.9) · R² 0.00 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.02% a day · 0.4% a year |
+> | Rolling 60-day volatility, latest | 0.7% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.00% · 0.03% · 0.02% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 0.01% · 0.04% · 0.05% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.01% · 0.04% · 0.04% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 0.12% · 0.05% · 0.08% |
+> | Max drawdown | 0.3% (peak 2026-12-21, low 2026-12-22, not recovered) |
+> | Current drawdown | 0.3% (1 days below the peak at 2026-12-21) |
+> | Beta vs SPY · alpha a year (t) | 0.00 · +3.3% (8.8) · R² 0.00 |
 > | Rolling 126-day beta, latest | 0.00 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
@@ -1076,7 +1152,7 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 > | Rolling 60-day volatility, latest | 0.2% |
 > | VaR 95% (historical · parametric · Monte Carlo) | 0.02% · 0.56% · 0.52% |
 > | VaR 99% (historical · parametric · Monte Carlo) | 0.19% · 0.80% · 0.91% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.39% · 0.71% · 0.77% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.38% · 0.71% · 0.77% |
 > | CVaR 99% (historical · parametric · Monte Carlo) | 1.69% · 0.91% · 1.22% |
 > | Max drawdown | 22.6% (peak 2020-02-21, low 2020-03-23, recovered 2023-10-10 after 894 trading days) |
 > | Current drawdown | 0.0% |
@@ -1088,23 +1164,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Short-term reversal when the VIX is high v1
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.39 over the latest 126 days; backtest band 0.00 to 0.66, extremes -0.01 to 0.73
+> - Beta vs SPY: inside: 0.43 over the latest 126 days; backtest band 0.00 to 0.66, extremes -0.01 to 0.73
 > - CVaR 95% (1 day): inside: 1.2% over the latest 252 days; backtest band 0.1% to 4.6%, extremes 0.0% to 5.0%
 > - Max drawdown: inside: 5.3% over the latest 252 days; backtest band 0.6% to 26.9%, extremes 0.0% to 28.7%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.51% a day · 8.1% a year |
-> | Rolling 60-day volatility, latest | 11.8% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.39% · 0.78% · 0.73% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.38% · 1.13% · 1.31% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.13% · 0.99% · 1.11% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 1.96% · 1.30% · 1.78% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.54% a day · 8.6% a year |
+> | Rolling 60-day volatility, latest | 13.5% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.46% · 0.82% · 0.77% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.37% · 1.18% · 1.36% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.18% · 1.04% · 1.16% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 1.96% · 1.36% · 1.86% |
 > | Max drawdown | 5.3% (peak 2026-11-11, low 2026-11-20, recovered 2026-12-01 after 6 trading days) |
-> | Current drawdown | 0.9% (1 days below the peak at 2026-12-11) |
-> | Beta vs SPY · alpha a year (t) | 0.36 · +11.6% (2.0) · R² 0.46 |
-> | Rolling 126-day beta, latest | 0.39 |
+> | Current drawdown | 0.4% (1 days below the peak at 2026-12-21) |
+> | Beta vs SPY · alpha a year (t) | 0.39 · +13.0% (2.2) · R² 0.49 |
+> | Rolling 126-day beta, latest | 0.43 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
@@ -1127,20 +1203,20 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 > [!success] Risk: inside range
 > - Beta vs SPY: inside: 0.84 over the latest 126 days; backtest band 0.18 to 0.88, extremes 0.07 to 0.89
 > - CVaR 95% (1 day): inside: 1.9% over the latest 252 days; backtest band 1.2% to 3.0%, extremes 0.8% to 3.2%
-> - Max drawdown: inside: 9.6% over the latest 252 days; backtest band 4.4% to 21.8%, extremes 2.2% to 29.8%
+> - Max drawdown: inside: 9.7% over the latest 252 days; backtest band 4.4% to 21.8%, extremes 2.2% to 29.8%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.80% a day · 12.7% a year |
-> | Rolling 60-day volatility, latest | 17.8% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 1.25% · 1.29% · 1.24% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 2.28% · 1.83% · 2.03% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.84% · 1.62% · 1.76% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 3.06% · 2.09% · 2.62% |
-> | Max drawdown | 9.6% (peak 2026-10-06, low 2026-11-20, not recovered) |
-> | Current drawdown | 8.7% (48 days below the peak at 2026-10-06) |
-> | Beta vs SPY · alpha a year (t) | 0.83 · +0.4% (4.0) · R² 1.00 |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.81% a day · 12.9% a year |
+> | Rolling 60-day volatility, latest | 18.8% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 1.25% · 1.31% · 1.26% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 2.26% · 1.85% · 2.06% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.84% · 1.64% · 1.78% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 3.06% · 2.12% · 2.67% |
+> | Max drawdown | 9.7% (peak 2026-10-06, low 2026-12-15, not recovered) |
+> | Current drawdown | 5.2% (54 days below the peak at 2026-10-06) |
+> | Beta vs SPY · alpha a year (t) | 0.83 · +0.4% (3.1) · R² 1.00 |
 > | Rolling 126-day beta, latest | 0.84 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
@@ -1162,23 +1238,23 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 ### Volatility-managed stock market exposure v3 (patched: below_200d, high_vol)
 
 > [!success] Risk: inside range
-> - Beta vs SPY: inside: 0.60 over the latest 126 days; backtest band 0.00 to 0.81, extremes -0.03 to 0.83
+> - Beta vs SPY: inside: 0.53 over the latest 126 days; backtest band 0.00 to 0.81, extremes -0.03 to 0.83
 > - CVaR 95% (1 day): inside: 1.6% over the latest 252 days; backtest band 0.5% to 1.8%, extremes 0.0% to 2.2%
 > - Max drawdown: inside: 9.1% over the latest 252 days; backtest band 1.7% to 10.1%, extremes 0.0% to 12.3%
 >
 > | replay since Dec 2025 (learning only) | |
 > |---|---|
-> | Period | 2025-12-01 to 2026-12-14 (261 days) |
-> | Volatility (log returns) | 0.61% a day · 9.7% a year |
-> | Rolling 60-day volatility, latest | 15.8% |
-> | VaR 95% (historical · parametric · Monte Carlo) | 0.95% · 0.99% · 0.94% |
-> | VaR 99% (historical · parametric · Monte Carlo) | 1.81% · 1.40% · 1.59% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 1.59% · 1.25% · 1.35% |
-> | CVaR 99% (historical · parametric · Monte Carlo) | 2.82% · 1.61% · 2.10% |
+> | Period | 2025-12-01 to 2026-12-22 (267 days) |
+> | Volatility (log returns) | 0.60% a day · 9.6% a year |
+> | Rolling 60-day volatility, latest | 15.4% |
+> | VaR 95% (historical · parametric · Monte Carlo) | 0.93% · 0.98% · 0.94% |
+> | VaR 99% (historical · parametric · Monte Carlo) | 1.78% · 1.39% · 1.58% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 1.59% · 1.23% · 1.34% |
+> | CVaR 99% (historical · parametric · Monte Carlo) | 2.82% · 1.59% · 2.08% |
 > | Max drawdown | 9.1% (peak 2026-10-06, low 2026-11-20, not recovered) |
-> | Current drawdown | 4.6% (48 days below the peak at 2026-10-06) |
-> | Beta vs SPY · alpha a year (t) | 0.51 · +0.2% (0.0) · R² 0.64 |
-> | Rolling 126-day beta, latest | 0.60 |
+> | Current drawdown | 4.8% (54 days below the peak at 2026-10-06) |
+> | Beta vs SPY · alpha a year (t) | 0.48 · -2.0% (-0.3) · R² 0.60 |
+> | Rolling 126-day beta, latest | 0.53 |
 >
 > | backtest 2007-07-03 to 2025-11-28 | |
 > |---|---|
