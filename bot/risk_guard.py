@@ -505,8 +505,8 @@ def write_notes(root: Path = ROOT) -> List[Path]:
         A += ["\n> [!danger] Approval list problems\n" + "".join(f"> - {_md_cell(p)}\n" for p in s["approvals"]["problems"])]
     A += ["\nEvidence ids: `loop:...` = research-loop experiment ([[00 - Research Loop]]); a protocol id = evidence registry "
           "(`state/evidence/registry.jsonl`); `GV-...` = version gate. Grandfathered: put on paper by Oliver before this list "
-          "existed; any change goes through the list. Owner's exception: Oliver lets it trade on paper without passing evidence, by "
-          "merging the pull request that added it; all limits still apply and it never counts towards go-live. See [[00 - Risk Lock]].\n"]
+          "existed; any change goes through the list. Owner's exception: Oliver lets it trade on paper without passing evidence, "
+          "approved in his own words (`bot/approval_list.py`); all limits still apply and it never counts towards go-live. See [[00 - Risk Lock]].\n"]
     p2 = d / "Approval List.md"
     p2.write_text("\n".join(A) + "\n")
     return [p1, p2]

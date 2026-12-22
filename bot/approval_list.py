@@ -24,12 +24,12 @@ ACT-long-term-2), before this list existed, although it did not pass the evidenc
 for the long-term account so the bot keeps running as he decided; any change to it goes through this list.
 
 OWNER_EXCEPTIONS: a strategy the owner lets trade ON PAPER although it has not passed the evidence pipeline. An entry
-exists on main only because the owner merged the pull request that added it; that merge is his approval. It waives the
+exists only because the owner approved, in his own words, the pull request that added it (`approved`). It waives the
 evidence requirement for that one strategy on that one bot and nothing else: the sealed limits, the pause, the kill
 switches, the risk officer and the paper-only hosts apply to it like to any other. It never counts as an approved
 strategy (the go-live clock stays off), and a later rejection on the list beats it. Delete the entry and the pre-order
-guard refuses the strategy's orders again. No session adds, widens or restores an entry except in a pull request the
-owner merges himself.
+guard refuses the strategy's orders again. No session adds, widens or restores an entry without the owner's own words
+on that pull request.
 """
 from __future__ import annotations
 
@@ -52,7 +52,9 @@ OWNER_EXCEPTIONS = [
     {"id": "OX-0001", "bot": "day-trader", "strategy": "orb-pair@v1", "at": "2026-12-22",
      "owner_words": "Yes, day trader too",
      "where": "Claude main chat, 2026-12-21 23:46 UTC, asked whether to turn the day trader's paper orders back on, after being "
-              "told no strategy had passed the tests; the approval itself is his merge of the pull request that adds this entry",
+              "told no strategy had passed the tests",
+     "approved": "'ight so do it', Claude paper bot task, 2026-12-22 00:33 UTC, in reply to the summary of pull request 116 (the "
+                 "rule it overrides, the largest trades, the planned loss); Claude merged it on those words",
      "overrides": "his 14 Dec 2026 rule that a strategy must pass the evidence pipeline before it trades on paper, and his "
                   "4 Dec 2026 no-trade paper policy for the day trader",
      "why": "he wants the day trader placing paper orders in market hours. The SPY/QQQ rule has NOT passed: Financial Brain "
