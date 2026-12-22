@@ -54,5 +54,45 @@ class HealthCheck(unittest.TestCase):
         self.assertEqual(H.risk_review_status(rv(stale, wrong))[0], "FAILED")
 
 
+class ResearchTiming(unittest.TestCase):
+    def test_a_rule_that_needs_its_own_close_loses_its_edge_a_day_later(self):
+        from tools.loop import backtest as B, data as D
+        days = [f"d{i:03d}" for i in range(101)]
+        px = [100.0]
+        for i in range(100):
+            px.append(px[-1] * (1.01 if i % 2 else 0.99))                  # down, up, down, up
+
+        class Bounce:                                                       # buy at the close of every down day
+            UNIVERSE = ("SPY",)
+
+            @staticmethod
+            def targets(closes, days, p, f):
+                c = closes["SPY"]
+                return [None] + [{"SPY": 0.5} if c[i] < c[i - 1] else {} for i in range(1, len(c))]
+        closes = {"SPY": px, D.CASH: [100.0] * 101}
+        same, late = (B.run(Bounce, {}, days, closes, cost_bps=0, delay=k) for k in (0, 1))
+        self.assertGreater(sum(same["returns"]), 0.2)
+        self.assertLess(sum(late["returns"]), 0)
+
+    def test_the_band_never_leaves_more_than_the_account_invested(self):
+        from tools.loop import backtest as B, data as D
+
+        class Two:                                                          # 0.75 A, then 0.70 A + 0.30 B: the band keeps A at 0.75
+            UNIVERSE = ("SPY", "TLT")
+
+            @staticmethod
+            def targets(closes, days, p, f):
+                return [{"SPY": 0.75}, {"SPY": 0.70, "TLT": 0.30}, None]
+        r = B.run(Two, {}, ["a", "b", "c"], {"SPY": [100.0] * 3, "TLT": [50.0] * 3, D.CASH: [100.0] * 3}, cost_bps=0)
+        self.assertAlmostEqual(sum(r["weights"][-1].values()), 1.0)
+
+
+class WeeklyResearch(unittest.TestCase):
+    def test_the_weekly_job_never_marks_the_rule_alive_by_itself(self):
+        from tools.orb_research import ledger_status as S
+        self.assertEqual([S(True, None), S(True, {"status": "testing"}), S(True, {"status": "dead"})], ["testing", "testing", "dead"])
+        self.assertEqual([S(True, {"status": "alive"}), S(False, {"status": "alive"})], ["alive", "dead"])   # the owner's mark stays
+
+
 if __name__ == "__main__":
     unittest.main()

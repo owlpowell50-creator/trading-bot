@@ -22,10 +22,11 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, Optional
 
 from firm import themes
+from . import config
 from .data import ROOT
 
 PAPER = "https://paper-api.alpaca.markets"
@@ -102,6 +103,31 @@ def month_end_today(api, today: str) -> bool:
     return bool(days) and days[-1] == today
 
 
+def loss_pause(st, equity: float) -> Optional[str]:
+    """Why no order may go out, or None. The same limit as the long-term bot's halt (max_drawdown_halt in "02 - Risk Limits"):
+    that far below its best value, the account sends no orders. A recovery does not lift it: only the owner resumes an account."""
+    if st.get("loss_pause"):
+        return st["loss_pause"]
+    limit = float(config.load()["max_drawdown_halt"])
+    peak = max([START_CASH, equity] + [float(h["account"]["equity"]) for h in st["history"]])
+    fall = 1 - equity / peak
+    return f"{fall:.1%} below its best value of ${peak:,.0f} (limit {limit:.0%})" if fall >= limit else None
+
+
+def last_rebalance(st) -> Optional[str]:
+    return st.get("last_rebalance") or max((h["date"] for h in st["history"] if h.get("rebalanced")), default=None)
+
+
+def missed_month_end(api, today: str, last: Optional[str]) -> bool:
+    """True when no run landed on the last trading day of the previous month (GitHub starts some days not at all), so
+    that month's rebalance is still owed. The first run of the new month then makes it up, once."""
+    if not last:
+        return False
+    end = date.fromisoformat(today[:8] + "01") - timedelta(days=1)
+    days = [c["date"] for c in api("GET", f"/v2/calendar?start={end.isoformat()[:8]}01&end={end.isoformat()}")]
+    return any(last < d <= end.isoformat() for d in days)
+
+
 def load() -> dict:
     if STATE.exists():
         return json.loads(STATE.read_text())
@@ -143,12 +169,21 @@ def run(today: Optional[str] = None, http=None) -> dict:
     px = last_closes(data, sorted(set(themes.ALL) | {"SPY", "QQQ"}))
     tw = target(set(px))
     first = st["started"] is None
-    due = first or month_end_today(data, today)
+    due = first or month_end_today(data, today) or missed_month_end(data, today, last_rebalance(st))
+    paused = None
+    if not first:
+        eq_now = float(live("GET", "/v2/account")["equity"]) if live is not None else (
+            st["sim"]["cash"] + sum(u * px.get(s, 0) for s, u in st["sim"]["units"].items()))
+        paused = loss_pause(st, eq_now)
+        if paused:
+            st["loss_pause"] = paused
+        due = due and not paused                # still owed: missed_month_end makes it up once the pause ends
     if first:
         st["started"] = today
         st["bench"] = {"SPY": px.get("SPY"), "QQQ": px.get("QQQ")}
     if due:
         rebalance_sleeves(st, px)
+        st["last_rebalance"] = today
     sent = []
     if live is not None:
         acct = check_account(live) if http is None else live("GET", "/v2/account")
@@ -184,7 +219,7 @@ def run(today: Optional[str] = None, http=None) -> dict:
     sv = sleeve_values(st, px)
     row = {"date": today, "account": account, "sleeves": {b: round(v, 2) for b, v in sv.items()},
            "spy": px.get("SPY"), "qqq": px.get("QQQ"), "rebalanced": due, "orders": len(sent),
-           "failed_orders": sum(1 for o in sent if o.get("error"))}
+           "paused": paused, "failed_orders": sum(1 for o in sent if o.get("error"))}
     st["history"] = [h for h in st["history"] if h["date"] != today] + [row]
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(st, indent=1))
@@ -198,13 +233,15 @@ def note(st) -> str:
     pct = lambda a, z: f"{a / z - 1:+.1%}" if a and z else "n/a"  # noqa: E731
     lines = ["---", "tags: [firm, themes, experimental]", "---", "# Theme baskets, live paper record (EXPERIMENTAL)", "",
              f"Owner's decision {st['owner_decision']}. Started {st['started']}. Split: {st['split']}. "
-             "Rebalanced on the last trading day of each month. These baskets failed the firm's gates; this is the honest "
+             "Rebalanced on the last trading day of each month, or on the next run if that day was missed. These baskets failed the firm's gates; this is the honest "
              "forward test.", "", f"Account: {h['account']['mode']}, equity ${h['account']['equity']:,.0f} "
              f"({pct(h['account']['equity'], START_CASH)} since start) on {h['date']}.", "",
              "| Basket | Value | Since start |", "|---|---|---|"]
     for k, v in h["sleeves"].items():
         lines.append(f"| {k} | ${v:,.0f} | {pct(v, START_CASH / len(SLEEVES))} |")
     lines += [f"| SPY | | {pct(h['spy'], b.get('SPY'))} |", f"| QQQ | | {pct(h['qqq'], b.get('QQQ'))} |", ""]
+    if h.get("paused"):
+        lines += ["", f"> [!danger] Paused: the account is {h['paused']}. No orders are sent until the owner resumes it.", ""]
     if h.get("failed_orders"):
         lines += ["", f"> [!warning] {h['failed_orders']} of {h['orders']} orders were refused on {h['date']}: "
                   + ", ".join(o["symbol"] for o in st["orders"] if o["date"] == h["date"] and o.get("error"))
@@ -215,4 +252,4 @@ def note(st) -> str:
 if __name__ == "__main__":
     _row = run()
     print(json.dumps(_row, indent=1))
-    sys.exit(1 if _row["failed_orders"] else 0)     # the record is saved; the red run opens an issue
+    sys.exit(1 if _row["failed_orders"] or _row["paused"] else 0)     # the record is saved; the red run opens an issue
