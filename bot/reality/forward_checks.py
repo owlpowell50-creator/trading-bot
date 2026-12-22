@@ -262,8 +262,10 @@ def _fc04(c, root, today):
     tol = c["criteria"]["tolerance_days"]
     for p in c["criteria"]["projections"]:
         pd = date.fromisoformat(p["date"])
+        # nominal fixed-coupon notes and bonds only, as in the projection itself (treasury.projected): a TIPS or a
+        # floating-rate reopening carries the same original term (5-Year, 2-Year) and is not the projected auction
         hits = [r for r in recs if (r.get("originalSecurityTerm") or r.get("securityTerm")) == p["term"] and r.get("auctionDate")
-                and abs((date.fromisoformat(r["auctionDate"][:10]) - pd).days) <= 10]
+                and T.kind(r) in ("Note", "Bond") and abs((date.fromisoformat(r["auctionDate"][:10]) - pd).days) <= 10]
         if hits:
             best = min(hits, key=lambda r: abs((date.fromisoformat(r["auctionDate"][:10]) - pd).days))
             delta = (date.fromisoformat(best["auctionDate"][:10]) - pd).days

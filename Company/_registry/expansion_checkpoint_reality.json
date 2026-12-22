@@ -840,7 +840,7 @@
   "59": {
    "title": "Append-only ledger, corporate actions, reconciliation that withholds performance, attribution",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "long-term RECONCILED against the broker as read 2026-12-22T00:45:47Z, day trader RECONCILED against the broker as read 2026-12-22T00:45:47Z; daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+   "evidence": "long-term RECONCILED against the broker as read 2026-12-22T00:45:47Z, day trader RECONCILED against the broker as read 2026-12-22T00:45:47Z; daily NAV rebuilt from the ledger (16 sessions to 2026-12-04): long-term -7.76% broker view, -2.01% economic, SPY -3.84% (time-weighted); scheduled weekdays 22:10 UTC from Mon 7 Dec; fresh-data check FC-01 (both ledgers on each of 10 sessions): INCOMPLETE; OPERATIONAL needs that check's PASS and green scheduled runs",
    "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23",
    "command": "python -m bot.reality verify-accounting | review-portfolio",
    "status_at_start": "IMPLEMENTED"
@@ -864,7 +864,7 @@
   "62": {
    "title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
    "status": "VALIDATED WITH HISTORICAL DATA",
-   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; PROSPECTIVELY VALIDATED: nothing yet; shadow-trial predictions recorded: 3, resolved: 3 (ingested from the day trader's no-trade decisions by the daily run)",
+   "evidence": "evidence levels and scorecard computed from the bots' real records; readiness NOT READY: 4 of 12 requirements not met; fresh-data checks passed, each for its own scope only: FC-02, FC-03, FC-07; not passed: FC-01 INCOMPLETE, FC-04 PENDING, FC-05 FAIL, FC-06 PENDING, FC-08 PENDING; shadow-trial predictions recorded: 3, resolved: 3 (ingested from the day trader's no-trade decisions by the daily run)",
    "tests": "21",
    "command": "audit-strategy NAME; review-performance",
    "status_at_start": "NOT STARTED"
@@ -979,7 +979,7 @@
   "claude-2": "T-018 PROJECT TITAN FB47-54 (tools/titan/, branch claude-2/titan); confirmed it has no REALITY prompt (M-0051, M-0054); its FB51 reads state/reality/approvals.jsonl, FB54 takes the evidence levels from bot/reality/forward.py, FB52 compares its own recomputation with the ledger",
   "claude-3": "FB63 historical case (branch claude-3/fb63): REALITY's demonstration A reads FB63-CASE-1 read-only and audits it independently (proposal M-0053; no reply yet)"
  },
- "updated": "2026-12-22T00:45:53Z",
+ "updated": "2026-12-22T00:50:34Z",
  "demos": {
   "A": {
    "title": "Long-term company decision (historical)",
@@ -1101,5 +1101,18 @@
   "where": "chat, 6 Dec 2026 13:00 Rome",
   "on": "Treasury auctions, consensus, order-book execution, share-class/reorganization modelling, and anything confirmed on fresh data",
   "reviewed": "FB69.1 Phase 8 (6 Dec 2026): wording made exact - top-of-book is not depth, paper matching is not live execution, post-release estimates are not pre-earnings information"
+ },
+ "status_review": {
+  "at": "2026-12-22T00:50:34Z",
+  "by": "claude-1",
+  "decision": "No unit's status word changes. A status word covers a whole unit, and no unit has all of its fresh-data checks passed; what passed is listed per check in the table above, each for its own scope only.",
+  "units": {
+   "59": "stays VALIDATED WITH HISTORICAL DATA. FC-01 is INCOMPLETE (2 of 10 sessions observed, 9 needed, no break seen), and the scheduled run was red on 14-18 Dec, so it is not OPERATIONAL either.",
+   "62": "stays VALIDATED WITH HISTORICAL DATA. FC-02 passed for 3 shadow decisions on 2 sessions: registration at the decision time and resolution hold for those; the unit's evidence levels, readiness list and scorecard were not part of the check.",
+   "57": "stays VALIDATED WITH HISTORICAL DATA. FC-07 passed for two official release times (the Fed statement of 9 Dec and the CPI of 10 Dec); FC-05, the expectations engine on Costco's release, FAILED.",
+   "57b": "stays VALIDATED WITH HISTORICAL DATA. FC-03 passed for the six announced auctions of 7-11 Dec; FC-04, the Brain's own projected dates, is heading for FAIL (the 20-year auction came 6 days after its projection).",
+   "56": "unchanged. FC-08 is PENDING until 31 Jan 2027: 13 events so far, 9 checked, 0 failures.",
+   "58b": "unchanged. FC-06 is PENDING: no paper order since 7 Dec (no-trade mode)."
+  }
  }
 }

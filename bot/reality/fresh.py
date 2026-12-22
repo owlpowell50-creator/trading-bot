@@ -364,9 +364,15 @@ def accounting_history(acc: dict, out=None, at: str | None = None) -> dict:
     at = at or now()
     cal = json.loads((out / "calendar.json").read_text(encoding="utf-8"))
     days = sorted(s["date"] if isinstance(s, dict) else s for s in cal.get("sessions") or [])
-    done = [d for d in days if d <= at[:10]]
-    session = done[-1] if done else None
-    close = session_close_utc(cal, session) if session else None
+    # the session a run observes is the last one that has CLOSED by the time of the run, not the last one whose date
+    # the UTC clock has reached: the 22:10 UTC job often starts after midnight UTC (00:45 on 22 Dec 2026), and a run
+    # during a session says nothing about that session yet
+    session = close = None
+    for d in reversed([d for d in days if d <= at[:10]]):
+        c = session_close_utc(cal, d)
+        if _utc(c) is not None and _utc(c) <= _utc(at):
+            session, close = d, c
+            break
     accounts, missing = {}, {}
     for k, v in acc.items():
         if not isinstance(v, dict) or v.get("status") == "BLOCKED":

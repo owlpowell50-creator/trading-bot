@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-22 00:45 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-22 00:50 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 3.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -68,7 +68,7 @@ tags:
 - **Prediction calibration**: Brier 0.534 vs climatology 0.530 (NOT better than always forecasting the base rates)
 - **Benchmark comparison**: long-term paper account 2026-11-12 to 2026-12-04 (time-weighted, from its own ledger): -7.76% broker view, -2.01% economic (with the uncredited PDBC distribution); SPY -3.84% over the same sessions; worst drawdown -8.02% / -7.35% vs SPY -8.89%. Three weeks: no conclusion about skill
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 0, 'WARN': 56, 'FAIL': 1}, stale: ['AUDUSD=X', 'BIL', 'CL=F', 'DBC', 'DX-Y.NYB', 'EFA', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'GLD', 'IEF', 'JPY=X', 'NAESX', 'PDBC', 'QQQ', 'SGOV', 'SPY', 'TLT', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VFINX', 'VFITX', 'VGENX', 'VGHCX', 'VGPMX', 'VGSIX', 'VGTSX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VNQ', 'VUSTX', 'VWEHX', '^DJI', '^GSPC', '^IRX', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-22T00:45:48Z
+- **Data freshness**: FB46 data quality {'OK': 0, 'WARN': 56, 'FAIL': 1}, stale: ['AUDUSD=X', 'BIL', 'CL=F', 'DBC', 'DX-Y.NYB', 'EFA', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'GLD', 'IEF', 'JPY=X', 'NAESX', 'PDBC', 'QQQ', 'SGOV', 'SPY', 'TLT', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VFINX', 'VFITX', 'VGENX', 'VGHCX', 'VGPMX', 'VGSIX', 'VGTSX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VNQ', 'VUSTX', 'VWEHX', '^DJI', '^GSPC', '^IRX', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-22T00:49:53Z
 - **System uptime**: 17/59 workflows healthy at 2026-12-21T01:15:02+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 

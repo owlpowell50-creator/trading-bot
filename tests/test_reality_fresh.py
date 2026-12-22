@@ -485,6 +485,38 @@ class TestForwardChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             FC.finding("FC-99", "no such check", "test", path=self.log)
 
+    def test_a_tips_reopening_does_not_hide_the_projection_of_the_note(self):
+        # SYNTHETIC: six monthly 5-year notes, then only a 5-year TIPS reopening announced for next week
+        notes = [{"auctionDate": f"2026-{m:02d}-25T00:00:00", "securityTerm": "5-Year", "securityType": "Note", "floatingRate": "No", "tips": "No"}
+                 for m in (6, 7, 8, 9, 10, 11)]
+        tips = {"auctionDate": "2026-12-23T00:00:00", "securityTerm": "4-Year 10-Month", "originalSecurityTerm": "5-Year", "securityType": "Note",
+                "floatingRate": "No", "tips": "Yes"}
+        self.assertEqual([x["term"] for x in T.projected(notes + [tips], "2026-12-17", terms=("5-Year",))], ["5-Year"])
+        real = {"auctionDate": "2026-12-28T00:00:00", "securityTerm": "5-Year", "securityType": "Note", "floatingRate": "No", "tips": "No"}
+        self.assertEqual(T.projected(notes + [tips, real], "2026-12-17", terms=("5-Year",)), [])     # the note itself is announced: no projection
+
+    def test_a_projected_note_is_not_matched_by_a_tips_or_floating_rate_reopening(self):
+        # 22 Dec 2026: the 2-year FRN and the 5-year TIPS reopenings of 23 Dec were counted as the projected 2- and 5-year notes
+        recs = [{"auctionDate": "2026-12-23T00:00:00", "securityTerm": "1-Year 10-Month", "originalSecurityTerm": "2-Year", "securityType": "Note", "floatingRate": "Yes", "tips": "No"},
+                {"auctionDate": "2026-12-23T00:00:00", "securityTerm": "4-Year 10-Month", "originalSecurityTerm": "5-Year", "securityType": "Note", "floatingRate": "No", "tips": "Yes"},
+                {"auctionDate": "2026-12-22T00:00:00", "securityTerm": "19-Year 11-Month", "originalSecurityTerm": "20-Year", "securityType": "Bond", "floatingRate": "No", "tips": "No"}]
+        (self.root / "state" / "reality" / "treasury_auctions.json").write_text(json.dumps({"auctions": recs}))
+        c = {"deadline": "2027-01-29", "criteria": {"tolerance_days": 4, "projections": [
+            {"term": "2-Year", "date": "2026-12-21"}, {"term": "5-Year", "date": "2026-12-23"}, {"term": "7-Year", "date": "2026-12-24"},
+            {"term": "20-Year", "date": "2026-12-16"}]}}
+        res, ev = FC._fc04(c, self.root, "2026-12-22")
+        self.assertEqual(res, "PENDING")
+        by = {x["term"]: x for x in ev["judged"]}
+        self.assertEqual(by["2-Year"], {"term": "2-Year", "projected": "2026-12-21", "announced": None, "ok": False})   # no 2-year note was announced
+        self.assertEqual((by["20-Year"]["announced"], by["20-Year"]["days_off"], by["20-Year"]["ok"]), ("2026-12-22", 6, False))
+        self.assertEqual([x["term"] for x in ev["open"]], ["5-Year", "7-Year"])                      # the TIPS is not the 5-year note
+        # a real 5-year note five days after the projection: judged, and outside the 4-day tolerance
+        recs.append({"auctionDate": "2026-12-28T00:00:00", "securityTerm": "5-Year", "securityType": "Note", "floatingRate": "No", "tips": "No"})
+        (self.root / "state" / "reality" / "treasury_auctions.json").write_text(json.dumps({"auctions": recs}))
+        _, ev2 = FC._fc04(c, self.root, "2026-12-22")
+        five = {x["term"]: x for x in ev2["judged"]}["5-Year"]
+        self.assertEqual((five["announced"], five["days_off"], five["ok"]), ("2026-12-28", 5, False))
+
     def test_treasury_checks_list_the_auctions(self):
         recs = [auction("2026-12-08", cusip="W1"), auction("2026-12-09", cusip="W2"), auction("2026-12-15", cusip="LATER")]
         cs = FC.treasury_checks({"auctions": recs}, "2026-12-06")
@@ -526,6 +558,18 @@ class TestBrokerReadAfterTheClose(unittest.TestCase):
         # read one minute before the 21:00 UTC close: still not an observation of that session
         early = FR.accounting_history({"day-trader (broker history)": _recon("2026-12-14T20:59:00Z")}, out=self.out, at="2026-12-14T23:10:00Z")
         self.assertEqual((early["accounts"], sorted(early["not_observed"])), ({}, ["day-trader (broker history)"]))
+
+    def test_a_run_after_midnight_utc_belongs_to_the_session_that_has_closed(self):
+        # GitHub started the 22:10 UTC run at 00:45 UTC the next day (22 Dec 2026): it observes the session that closed
+        # at 21:00 UTC, not the one whose date the UTC clock already shows
+        acc = {"long-term (broker history)": _recon("2026-12-15T00:45:47Z"), "day-trader (broker history)": _recon("2026-12-15T00:45:47Z")}
+        line = FR.accounting_history(acc, out=self.out, at="2026-12-15T00:45:48Z")
+        self.assertEqual(line["session"], "2026-12-14")
+        self.assertNotIn("not_observed", line)
+        self.assertEqual(sorted(line["accounts"]), ["day-trader (broker history)", "long-term (broker history)"])
+        # a run during a session (15:00 UTC on 14 Dec, six hours before its close) still belongs to the last closed one
+        mid = FR.accounting_history({"day-trader (broker history)": _recon("2026-12-14T15:00:00Z")}, out=self.out, at="2026-12-14T15:00:01Z")
+        self.assertEqual(mid["session"], "2026-12-11")
 
     def test_a_break_seen_on_a_fresh_read_is_still_a_break(self):
         line = FR.accounting_history({"long-term (broker history)": _recon("2026-12-11T23:17:52Z", ok=False)}, out=self.out, at="2026-12-11T23:17:52Z")

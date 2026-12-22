@@ -119,6 +119,11 @@ def command_center(cp: dict, path: Path | None = None) -> str:
             L += ["", "### Found while the checks run", "",
                   "Dated notes kept in the same log. None changes a check's statement or criteria; a result is read with them.", ""]
             L += [f"- **{cid}** ({f['at'][:10]}): {f['note']}" for cid, f in found]
+    rev = cp.get("status_review") or {}
+    if rev:
+        L += ["", "### Status review", "",
+              f"Reviewed {str(rev.get('at', ''))[:10]} by {rev.get('by', '—')}. {rev.get('decision', '')}", ""]
+        L += [f"- **Unit {u}:** {why}" for u, why in (rev.get("units") or {}).items()]
     meas = cp.get("measurements") or {}
     if meas:
         L += ["", "## Before and after (Phase 15)", "", "Measured, not estimated; where a value could not be measured the row says why.", ""]
@@ -207,6 +212,8 @@ def current_state() -> dict:
         fcs = FCK.status() if (S / "forward_checks.jsonl").exists() else []
     except Exception:                                    # noqa: BLE001
         fcs = []
+    fc_by = {x["id"]: x["result"] for x in fcs}             # check -> PASS / FAIL / INCOMPLETE / PENDING
+    fc_pass = sorted(k for k, v in fc_by.items() if v == "PASS")
     fc_counts = {}
     for x in fcs:
         fc_counts[x["result"]] = fc_counts.get(x["result"], 0) + 1
@@ -273,7 +280,8 @@ def current_state() -> dict:
                           "status": "VALIDATED WITH HISTORICAL DATA",
                           "evidence": f"long-term {lt.get('reconciliation', {}).get('status')} against the broker as read {lt.get('broker_as_of') or acc.get('checked_at')}, "
                                       f"day trader {dt.get('reconciliation', {}).get('status')} against the broker as read {dt.get('broker_as_of') or acc.get('checked_at')}"
-                                      f"{nav_txt}; scheduled weekdays 22:10 UTC from Mon 7 Dec (OPERATIONAL once those runs are green)",
+                                      f"{nav_txt}; scheduled weekdays 22:10 UTC from Mon 7 Dec; fresh-data check FC-01 (both ledgers on each of "
+                                      f"10 sessions): {fc_by.get('FC-01', 'not judged')}; OPERATIONAL needs that check's PASS and green scheduled runs",
                           "tests": "2, 3, 12, 13, 14, 15, 16, 22, 23", "command": "python -m bot.reality verify-accounting | review-portfolio"},
         "58b": {"title": "Level 4 execution: quote-aware fills on SIP NBBO quotes and trade prints (no depth)",
                 "status": l4.get("status", "TESTED WITH SYNTHETIC DATA").split(" (")[0] if l4 else "TESTED WITH SYNTHETIC DATA",
@@ -303,7 +311,9 @@ def current_state() -> dict:
         "62": {"title": "Evidence levels A-E, shadow predictions, 12-item readiness, reality scorecard",
                                "status": "VALIDATED WITH HISTORICAL DATA",
                                "evidence": f"evidence levels and scorecard computed from the bots' real records; readiness {rd['verdict']}; "
-                                           "PROSPECTIVELY VALIDATED: nothing yet" + shadow_txt,
+                                           + (f"fresh-data checks passed, each for its own scope only: {', '.join(fc_pass)}; not passed: "
+                                              f"{', '.join(f'{k} {v}' for k, v in sorted(fc_by.items()) if v != 'PASS')}" if fc_pass
+                                              else "PROSPECTIVELY VALIDATED: nothing yet") + shadow_txt,
                                "tests": "21", "command": "audit-strategy NAME; review-performance"},
     }
     meas = {
