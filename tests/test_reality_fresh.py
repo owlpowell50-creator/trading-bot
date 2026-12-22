@@ -689,5 +689,33 @@ class TestEitherPaperKeyReadsMarketData(unittest.TestCase):
             BR.ReadOnlyAlpaca("long-term", env=dt)
 
 
+# ==================================================================================================== 22 Dec 2026 repair
+class TestOneAccountDownDoesNotStopTheRun(unittest.TestCase):
+    """14-18 Dec 2026: the long-term key was refused (HTTP 401) and the daily run stopped at its first line, five
+    sessions in a row. Nothing else ran: no day-trader reconciliation, no resolutions, no judgments."""
+
+    def test_a_refused_key_blocks_that_account_only(self):
+        from unittest.mock import patch
+        calls = []
+
+        def http(method, url):                                   # SYNTHETIC broker: the first account's key is refused
+            calls.append(url)
+            if len(calls) == 1:
+                raise RuntimeError('GET /v2/account: HTTP 401 {"message": "unauthorized."}')
+            if url.endswith("/v2/account"):
+                return {"status": "ACTIVE", "currency": "USD", "cash": "100000", "equity": "100000", "created_at": "2026-11-17T00:00:00Z"}
+            return []                                            # no positions, no activities
+
+        with tempfile.TemporaryDirectory() as d, patch.object(FT, "OUT", Path(d)):
+            r = FT.accounts(http=http)
+            self.assertEqual(r["long-term"]["status"], "BLOCKED")
+            self.assertIn("HTTP 401", r["long-term"]["why"])
+            self.assertEqual(r["day-trader"]["status"], "OK")                                       # the other account is still read
+            self.assertFalse((Path(d) / "broker_long-term.json").exists())                          # nothing is written for an unread account
+            self.assertTrue((Path(d) / "broker_day-trader.json").exists())
+        self.assertEqual(FT.unread(r), ["long-term"])
+        self.assertEqual(FT.unread({"long-term": {"status": "OK"}, "day-trader": {"status": "OK"}}), [])
+
+
 if __name__ == "__main__":
     unittest.main()

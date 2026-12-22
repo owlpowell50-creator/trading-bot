@@ -39,7 +39,12 @@ def _write(name: str, obj) -> Path:
 
 
 def accounts(env=None, http=None) -> dict:
-    """Both paper accounts: summary (no account number), positions, full activity history mapped to transactions."""
+    """Both paper accounts: summary (no account number), positions, full activity history mapped to transactions.
+
+    One account that cannot be read (keys missing, keys refused with HTTP 401, the broker down) is BLOCKED with the
+    reason and the other is still read: from 14 to 18 Dec 2026 a refused long-term key stopped the whole daily run
+    here, five sessions in a row. Nothing is written for an unread account; its older file stays on disk, and the
+    accounting history does not count it for the session (fresh.accounting_history)."""
     out = {}
     for acct in BR.KEYS:
         try:
@@ -47,30 +52,39 @@ def accounts(env=None, http=None) -> dict:
         except BR.MissingKeys as e:
             out[acct] = {"status": "BLOCKED", "why": str(e)}
             continue
-        summ = api.account_summary()
-        start = (datetime.fromisoformat(summ["created_at"].replace("Z", "+00:00")) - timedelta(days=1)).date().isoformat() \
-            if summ.get("created_at") else "2026-11-01"
-        acts = api.activities(after=start)
-        txs, unmapped, counts = [], [], {}
-        for a in acts:
-            counts[a.get("activity_type")] = counts.get(a.get("activity_type"), 0) + 1
-            tx, why = BR.activity_to_tx(a)
-            if tx:
-                txs.append(tx)
-            else:
-                unmapped.append(why)
-        if summ.get("created_at"):
-            # the opening balance of a paper account is not an activity: it is the account's starting equity
-            first_cash = [t for t in txs if t["type"] == "DEPOSIT"]
-            if not first_cash:
-                txs.insert(0, {"type": "DEPOSIT", "at": summ["created_at"], "amount": 100_000.0, "source_id": "paper-opening-balance",
-                               "meta": {"evidence": "Alpaca paper accounts open with 100,000 (no deposit activity); time = created_at"}})
-        h = {"fetched_at": now(), "account": summ, "positions": api.positions(), "transactions": txs,
-             "unmapped": unmapped, "activity_counts": counts, "activities": len(acts),
-             "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)"}
-        _write(f"broker_{acct}.json", h)
-        out[acct] = {"status": "OK", "activities": len(acts), "counts": counts, "unmapped": len(unmapped)}
+        try:
+            summ = api.account_summary()
+            start = (datetime.fromisoformat(summ["created_at"].replace("Z", "+00:00")) - timedelta(days=1)).date().isoformat() \
+                if summ.get("created_at") else "2026-11-01"
+            acts = api.activities(after=start)
+            txs, unmapped, counts = [], [], {}
+            for a in acts:
+                counts[a.get("activity_type")] = counts.get(a.get("activity_type"), 0) + 1
+                tx, why = BR.activity_to_tx(a)
+                if tx:
+                    txs.append(tx)
+                else:
+                    unmapped.append(why)
+            if summ.get("created_at"):
+                # the opening balance of a paper account is not an activity: it is the account's starting equity
+                first_cash = [t for t in txs if t["type"] == "DEPOSIT"]
+                if not first_cash:
+                    txs.insert(0, {"type": "DEPOSIT", "at": summ["created_at"], "amount": 100_000.0, "source_id": "paper-opening-balance",
+                                   "meta": {"evidence": "Alpaca paper accounts open with 100,000 (no deposit activity); time = created_at"}})
+            h = {"fetched_at": now(), "account": summ, "positions": api.positions(), "transactions": txs,
+                 "unmapped": unmapped, "activity_counts": counts, "activities": len(acts),
+                 "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)"}
+            _write(f"broker_{acct}.json", h)
+            out[acct] = {"status": "OK", "activities": len(acts), "counts": counts, "unmapped": len(unmapped)}
+        except Exception as e:                            # noqa: BLE001 - reported; the other account is still read
+            out[acct] = {"status": "BLOCKED", "why": BR.scrub(f"{type(e).__name__}: {e}")[:240]}
     return out
+
+
+def unread(accounts_result: dict) -> list[str]:
+    """The paper accounts the run could not read. The daily run finishes its other steps, saves them, and then ends
+    failed when this is not empty, so a missing or refused key is seen the same day."""
+    return [a for a, v in accounts_result.items() if isinstance(v, dict) and v.get("status") != "OK"]
 
 
 def calendar(env=None, http=None, start: str = "2015-01-01", end: str = "2027-12-31") -> dict:

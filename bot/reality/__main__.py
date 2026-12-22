@@ -95,7 +95,8 @@ def main(argv=None) -> int:
     if c == "daily":
         from . import fetch as F
         from . import forward as FW
-        print(json.dumps({"accounts": F.accounts(), "calendar": F.calendar(), "corporate_actions": F.corporate_actions()}, default=str)[:3000])
+        read = F.accounts()
+        print(json.dumps({"accounts": read, "calendar": F.calendar(), "corporate_actions": F.corporate_actions()}, default=str)[:3000])
         print("shadow predictions:", FW.ingest_shadow_decisions())
         try:
             from . import brokers as BR
@@ -121,6 +122,11 @@ def main(argv=None) -> int:
         F._write("catalyst_notice.json", E.bots_notice(cal))
         print("forward checks:", json.dumps(FR.forward_checks(), default=str))
         N.refresh()
+        bad = F.unread(read)
+        if bad:                                           # every other step ran and is saved; the job still ends red
+            print("NOT READ:", "; ".join(f"{a} ({read[a].get('why', '')[:160]})" for a in bad),
+                  "- the run is marked failed so this is seen today; the steps above ran and their results are saved")
+            return 1
         return 0
     if c == "accounting-corrections":
         from . import fresh as FR
