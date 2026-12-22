@@ -13,6 +13,10 @@ tags:
 ---
 # 16 - Bot Brain
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 14 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 > [!abstract] What the bot is thinking — 2026-12-14 (prices through 2026-12-14)
 > The bot reviews itself after every daily run: it previews the next rebalance, measures how close each decision is to flipping, checks volatility, stress and the day trader, and flags anything unusual. It never trades from here.
 

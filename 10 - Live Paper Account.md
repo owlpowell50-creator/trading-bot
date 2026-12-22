@@ -16,6 +16,10 @@ tags:
 
 # 10 - Live Paper Account
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 8 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 > [!success] Real data from Alpaca (ALPACA-PAPER) — pulled 2026-12-08 16:09 UTC
 > Every number on this page comes from the broker's API: the trades really happened in Alpaca's paper-trading account, at real market prices. Paper means the $100,000 is practice money, not your savings.
 

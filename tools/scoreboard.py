@@ -9,8 +9,8 @@ scoreboard.py - is each bot doing what its research said it would? And is it rea
   2. Live verdict for the day trader under the current rules (since 30 Nov 2026): average R so far against the
      95% band around the deflated expectation -> too early / in line / worse than the backtest / better.
   3. The long-term bot against the S&P 500, Nasdaq and Dow since the trial began.
-  4. The go-live gate: the owner's rule is no real money before a full quarter of paper trading
-     (1 Dec 2026 - 26 Feb 2027, review on 1 Mar 2027). Each condition is shown as met / not met / pending.
+  4. The old go-live gate (fixed quarter 1 Dec 2026 - 26 Feb 2027), retired by the owner on 14 Dec 2026 and kept as a
+     record. Whether the real-money quarter has started comes from the go-live check (tools/golive), never from here.
 
 Writes state/scoreboard.json and "19 - Scoreboard.md". Never trades. Run: python tools/scoreboard.py
 """
@@ -32,7 +32,7 @@ NOTE = ROOT / "19 - Scoreboard.md"
 
 RULES_SINCE = "2026-11-30"                     # current day-trading rules live since
 LIVE_RULE = "Live rule now, target 3.0x range"
-QUARTER = ("2026-12-01", "2027-02-26")          # the paper quarter before any real money
+QUARTER = ("2026-12-01", "2027-02-26")          # the RETIRED fixed quarter: only the old checklist still uses it
 REVIEW_ON = "2027-03-01"
 HOLIDAYS = {"2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
             "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}   # NYSE full closures
@@ -186,6 +186,7 @@ def build(today: str | None = None) -> dict:
 
 
 def write_note(r: dict):
+    from tools.golive.dashboard import quarter_now
     d, dv, lt, g = r["deflation"], r["day_trader"], r["long_term"], r["gate"]
     pc = lambda v: "—" if v is None else f"{v:+.1%}"  # noqa: E731
     icon = {"met": "✅", "pending": "⏳", "not met": "❌", "not met so far": "❌"}
@@ -204,19 +205,20 @@ def write_note(r: dict):
          "## Long-term bot", "",
          f"- Since {lt.get('since')}: {pc(lt.get('return'))} (to {lt.get('as_of')}), worst fall {pc(lt.get('worst_fall'))}; "
          + ", ".join(f"{k} {pc(v)}" for k, v in lt.get("benchmarks", {}).items()), ""]
-    if lt.get("payouts_owed"):
-        L[-1:] = [f"- With the fund payouts the paper broker never credits (${lt['payouts_owed']:,.0f} owed, `state/distributions.json`): "
-                  f"{pc(lt.get('return_with_payouts'))}, worst fall {pc(lt.get('worst_fall_with_payouts'))}. Alpaca's paper accounts do not "
-                  "pay dividends; a real account would. Risk limits and the gate below use the broker's own figure.", ""]
+    if lt.get("payouts_owed"):          # the fair figure first, the broker's own second (owner, 22 Dec 2026)
+        L[-2:] = [f"- Since {lt.get('since')}: **{pc(lt.get('return_with_payouts'))}** with fund payouts counted (to {lt.get('as_of')}), worst fall "
+                  f"{pc(lt.get('worst_fall_with_payouts'))}; " + ", ".join(f"{k} {pc(v)}" for k, v in lt.get("benchmarks", {}).items()),
+                  f"- The broker's own figure is {pc(lt.get('return'))}, worst fall {pc(lt.get('worst_fall'))}. It leaves out ${lt['payouts_owed']:,.0f} of fund "
+                  "payouts (`state/distributions.json`): Alpaca's paper accounts do not pay dividends; a real account would. Risk limits "
+                  "and the old checklist below use this lower figure.", ""]
     L += [
          "## Real trading costs", "", f"- {r['costs'].get('verdict') or 'not measured yet'} (from the day trader's fills; `tools/costs.py`)", "",
          "## Both bots together", "",
          f"- Combined equity ${r['combined'].get('combined_equity') or 0:,.0f}, {pc(r['combined'].get('drawdown'))} from the combined peak (limit -10%). "
          f"Long-term bot in US stocks: {r['combined'].get('lt_us_stock_share', 0):.0%}" + (" - long day trades at half risk." if r['combined'].get('same_direction_halving') else "."), "",
-         f"## Go-live gate (quarter {g['quarter'][0]} to {g['quarter'][1]}, review {g['review_on']})", "",
-         "> [!warning] Replaced on 14 Dec 2026 by the owner's rule: the quarter clock starts only when an approved strategy begins "
-         "paper trading. The real-money decision follows [[00 - Go-Live Check]]; the fixed quarter below is kept for the record.", "",
-         f"**{g['verdict']}.**", ""]
+         "## Real money", "", quarter_now(), "", "The checks that decide it: [[00 - Go-Live Check]]", "",
+         "## Old checklist (retired 14 Dec 2026, kept as a record)", "",
+         "It counted a fixed quarter from a date on the calendar. You replaced that rule on 14 Dec 2026, so nothing here decides anything.", ""]
     L += [f"- {icon.get(c['status'], '•')} {c['condition']}: {c['detail']}" for c in g["conditions"]]
     L += ["", g["note"], "", "Related: [[A small sample cannot tell skill from luck]] · [[A rule picked from many tests will do worse live]] · [[PLAYBOOK]]", ""]
     NOTE.write_text("\n".join(L))

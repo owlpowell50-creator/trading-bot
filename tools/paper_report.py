@@ -9,7 +9,7 @@
 
 For each: return, excess return, worst fall, Sharpe ratio with its error band, the share of days it beat the
 benchmark, trades, what the account is set to do (a validated strategy, an experiment, or cash by policy) and whether
-its evidence quarter is running. Everything is given since the account started and since its current policy began.
+its real-money quarter is running (as the go-live check has it: state/golive/status.json). Everything is given since the account started and since its current policy began.
 
 It reads only files the bots already write. It never trades, never calls the broker and never touches a limit.
 What it cannot work out it reports as a problem; it does not fill a gap with a zero. Under 60 days of results the
@@ -20,7 +20,7 @@ from __future__ import annotations
 import json
 import math
 import sys
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -28,7 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import scoreboard as SB  # noqa: E402 - one place for the paper quarter, its holidays and the rule dates
+from tools import scoreboard as SB  # noqa: E402 - one place for the market holidays and the rule dates
+from tools.golive import core as GC, dashboard as GD  # noqa: E402 - the one place that says where the real-money quarter stands
 
 OUT = "state/paper_report.json"
 NOTE = "23 - Paper Performance.md"
@@ -111,9 +112,10 @@ def trades_summary(trades: List[dict], since: Optional[str] = None) -> dict:
     return out
 
 
-QUARTER_DAYS = 60            # trading days in an evidence quarter
-CLOCK_RULE = ("The evidence quarter runs only while a strategy that passed the evidence bar is trading on paper, "
-              "from the first trading day after it was switched on (the Founder's decision of 8 Dec 2026).")
+QUARTER_DAYS = GC.TH["quarter_days"]["value"]["trading_days"]
+GOLIVE = "state/golive/status.json"
+CLOCK_RULE = ("The real-money quarter starts with the first paper trade of a strategy that passed its tests and that the owner approved "
+              f"(his rule of 14 Dec 2026), and runs {QUARTER_DAYS} trading days.")
 BOTS = {"long_term": "long-term", "day_trader": "day-trader"}          # this report's name -> the name in the settings
 
 
@@ -133,25 +135,18 @@ def policy(cfg: Optional[dict], bot: str) -> dict:
             "active": active, "shadow": list(c.get("shadow") or [])}
 
 
-def _trading_days_after(day: str, n: int) -> List[str]:
-    out, d = [], date.fromisoformat(day)
-    while len(out) < n:
-        d += timedelta(days=1)
-        if d.weekday() < 5 and d.isoformat() not in SB.HOLIDAYS:
-            out.append(d.isoformat())
-    return out
-
-
-def clock(pol: dict, as_of: str) -> dict:
-    """The account's evidence quarter. It runs only for a validated strategy, from the first trading day after the
-    strategy was switched on, for QUARTER_DAYS trading days."""
-    if pol["state"] != "validated" or not pol["since"]:
-        why = {"cash": "the account is in cash by policy", "experimental": "the strategy on paper has not passed the evidence bar",
-               "unknown": "the strategy settings could not be read"}.get(pol["state"], "the strategy has no start date")
-        return {"running": False, "why": why, "start": None, "day": 0, "of": QUARTER_DAYS, "last_day": None}
-    days = _trading_days_after(pol["since"], QUARTER_DAYS)
-    return {"running": True, "why": None, "start": days[0], "day": sum(1 for d in days if d <= as_of), "of": QUARTER_DAYS,
-            "last_day": days[-1]}
+def clock(pol: dict, tracks: List[dict], bot: str) -> dict:
+    """The account's real-money quarter, copied from the go-live check's own clock for this bot, so the two cannot disagree.
+    It is never shown as running for cash, for an experiment or for settings that could not be read."""
+    off = {"running": False, "start": None, "day": 0, "of": QUARTER_DAYS, "last_day": None}
+    if pol["state"] != "validated":
+        why = {"cash": "the account is in cash by policy", "experimental": "the strategy on paper has not passed the evidence bar"}
+        return {**off, "why": why.get(pol["state"], "the strategy settings could not be read")}
+    t = next((t for t in tracks if t.get("bot") == bot and t.get("started") and t.get("version") in pol["active"]), None)
+    if not t:
+        return {**off, "why": "its first approved paper trade has not been counted by the go-live check"}
+    return {"running": True, "why": None, "start": t["start"], "day": min(t["days_done"], t["days_needed"]), "of": t["days_needed"],
+            "last_day": t["quarter_end"]}
 
 
 # ---------------------------------------------------------------- reading the files
@@ -193,6 +188,9 @@ def build(root: Path = ROOT, today: Optional[str] = None) -> dict:
         problems += [f"state/strategy_config.json has no usable entry for {BOTS[key]}: what that account is set to do is unknown"
                      for key in BOTS if pol[key]["state"] == "unknown"]
 
+    golive = _read(root, GOLIVE, problems) or {}
+    tracks = golive.get("tracks") or []
+
     hist = {}
     try:
         from bot import data as D
@@ -210,7 +208,7 @@ def build(root: Path = ROOT, today: Optional[str] = None) -> dict:
     lt = {"benchmark": {"name": "S&P 500 buy-and-hold", "series": "SPY", "detail": "the SPY fund with dividends reinvested (data/history.csv, adjusted close)"},
           "since_start": compare([]), "under_current_policy": compare([]), "since_start_with_payouts": None,
           "under_current_policy_with_payouts": None, "payouts_owed": 0.0, "missing_days": [], "records": 0,
-          "policy": pol["long_term"], "clock": clock(pol["long_term"], today)}
+          "policy": pol["long_term"], "clock": clock(pol["long_term"], tracks, BOTS["long_term"])}
     runs = _read(root, "state/runs.json", problems)
     if runs is not None:
         eq = {r["date"]: float(r["equity"]) for r in runs.get("runs", []) if r.get("date") and r.get("equity") and r["date"] <= today}
@@ -237,7 +235,7 @@ def build(root: Path = ROOT, today: Optional[str] = None) -> dict:
                         "detail": "index levels from state/benchmarks.json, no dividends, bought the evening before the account's first day"},
           "since_start": compare([]), "under_current_policy": compare([]), "cash_return": None, "missing_days": [], "records": 0,
           "trades": trades_summary([]), "trades_current_rules": trades_summary([], SB.RULES_SINCE),
-          "policy": pol["day_trader"], "clock": clock(pol["day_trader"], today)}
+          "policy": pol["day_trader"], "clock": clock(pol["day_trader"], tracks, BOTS["day_trader"])}
     live = _read(root, "state/daytrade_live.json", problems)
     if live is not None:
         days = {d["date"]: float(d["equity"]) for d in live.get("days", []) if d.get("date") and d.get("equity") and d["date"] <= today}
@@ -265,11 +263,11 @@ def build(root: Path = ROOT, today: Optional[str] = None) -> dict:
                 dt["cash_return"] = cash_yearly * dt["since_start"]["days"] / YEAR
 
     as_of = max([x for x in (lt["since_start"]["to"], dt["since_start"]["to"]) if x], default=None)
-    quarter = {"running": lt["clock"]["running"] or dt["clock"]["running"], "days_needed": QUARTER_DAYS, "rule": CLOCK_RULE}
+    quarter = {"running": lt["clock"]["running"] or dt["clock"]["running"], "days_needed": QUARTER_DAYS, "rule": CLOCK_RULE, "line": GD.quarter_line(golive)}
     return {"generated": today, "as_of": as_of, "quarter": quarter, "min_days_for_a_verdict": MIN_DAYS, "cash_rate_yearly": cash_yearly,
             "long_term": lt, "day_trader": dt, "problems": problems,
             "notes": ["Paper money only. Nothing here is a forecast or advice.",
-                      CLOCK_RULE + " `19 - Scoreboard.md` still counts the calendar quarter 1 Dec 2026 to 26 Feb 2027, which this decision replaces.",
+                      CLOCK_RULE,
                       "The policy day is the day of the owner's instruction; an account's own trades into cash can come a trading day later.",
                       "The long-term account is valued at its morning run (about 10:05 New York) and the benchmark at the day's close, "
                       "so on any single day the two can differ by a few tenths of a point from timing alone.",
@@ -328,11 +326,12 @@ def _policy_line(pol: dict, clk: dict) -> str:
                 f"benchmark; they say nothing about a strategy.{shadow}")
     if pol["state"] == "experimental":
         return (f"**Trading {', '.join(pol['active'])} on paper as an experiment since {since}.** It has not passed the "
-                f"evidence bar, so these days do not count towards an evidence quarter.{shadow}")
+                f"evidence bar, so these days do not count towards the real-money quarter.{shadow}")
     if pol["state"] == "validated":
-        return (f"**Trading {', '.join(pol['active'])} on paper since {since}: day {clk['day']} of {clk['of']} of its evidence "
-                f"quarter** (first day {_nice(clk['start'])}, last day {_nice(clk['last_day'])}).{shadow}")
-    return "**What this account is set to trade could not be read** (`state/strategy_config.json`), so no evidence quarter is counted."
+        return (f"**Trading {', '.join(pol['active'])} on paper since {since}: day {clk['day']} of {clk['of']} of the real-money "
+                f"quarter** (first day {_nice(clk['start'])}, last day {_nice(clk['last_day'])}).{shadow}" if clk["running"] else
+                f"**Trading {', '.join(pol['active'])} on paper since {since}.** The real-money quarter has not started: {clk['why']}.{shadow}")
+    return "**What this account is set to trade could not be read** (`state/strategy_config.json`), so no real-money quarter is counted."
 
 
 def _period_label(pol: dict) -> str:
@@ -356,35 +355,35 @@ def note(r: dict) -> str:
     lt, dt = r["long_term"], r["day_trader"]
     names = {"long_term": "the long-term account", "day_trader": "the day-trading account"}
     running = [k for k in names if r[k]["clock"]["running"]]
-    if running:
-        head = "> [!info] An evidence quarter is running for " + " and ".join(
-            f"{names[k]} (day {r[k]['clock']['day']} of {r[k]['clock']['of']})" for k in running) + "."
-    else:
-        both_cash = lt["policy"]["state"] == "cash" and dt["policy"]["state"] == "cash"
-        head = "> [!warning] " + ("Both accounts are in cash by policy. " if both_cash else "") + "The evidence quarter is not running."
-    L = ["---", "type: paper-performance", "categories:", '  - "[[Bot docs]]"', f"updated: {r['generated']}", "generated: tools/paper_report.py",
+    both_cash = lt["policy"]["state"] == "cash" and dt["policy"]["state"] == "cash"
+    head = f"> [!{'info' if running else 'warning'}] " + ("Both accounts are in cash by policy. " if both_cash else "") + r["quarter"]["line"]
+    # `updated` is the older account's last record, not today: a report made today from old records is an old page
+    ends = [r[k]["since_start"]["to"] for k in names]
+    L = ["---", "type: paper-performance", "categories:", '  - "[[Bot docs]]"', f"updated: {min(ends) if all(ends) else r['generated']}", "generated: tools/paper_report.py",
          "tags:", "  - trading-bot", "  - scoreboard", "---", "", "# 23 - Paper Performance", "",
          "Each paper account against its benchmark. Paper money only. Rewritten by `tools/paper_report.py`; the numbers are in `state/paper_report.json`.", "",
-         head, f"> {CLOCK_RULE}",
-         f"> Latest record: {_nice(r['as_of'])}. Fewer than {MIN_DAYS} days of results is too early to call, whatever the numbers say.", ""]
+         head,
+         f"> Latest records: long-term account {_nice(ends[0])}, day-trading account {_nice(ends[1])}. Fewer than {MIN_DAYS} days of results is too early to call, whatever the numbers say.", ""]
 
-    L += ["## Long-term account against S&P 500 buy-and-hold", "", _policy_line(lt["policy"], lt["clock"]), "",
-          _reading(lt["since_start"], "since it started")]
-    wp = lt["since_start_with_payouts"]
-    if wp and wp["excess_return"] is not None:
-        L += [f"Counting the {_usd(lt['payouts_owed'])} of fund payouts the paper broker has not credited: {_pct(wp['return'])}, "
-              f"**{_pts(abs(wp['excess_return'])).lstrip('+')} {'ahead of' if wp['excess_return'] > 0 else 'behind'} the benchmark**. "
-              "Both readings are in the table; the second is the like-for-like one."]
+    L += ["## Long-term account against S&P 500 buy-and-hold", "", _policy_line(lt["policy"], lt["clock"]), ""]
+    wp, raw = lt["since_start_with_payouts"], lt["since_start"]
+    if wp and wp["excess_return"] is not None:                  # the fair reading first (owner, 22 Dec 2026)
+        L += [_reading(wp, "since it started, with fund payouts counted"),
+              f"The broker's own figure is {_pct(raw['return'])}, {_pts(abs(raw['excess_return'])).lstrip('+')} "
+              f"{'ahead of' if raw['excess_return'] > 0 else 'behind'} the benchmark. It leaves out {_usd(lt['payouts_owed'])} of fund payouts "
+              "that the paper broker has not credited; a real account would have them."]
+    else:
+        L += [_reading(raw, "since it started")]
     L += [""]
     if lt["since_start"]["return"] is not None:
         L += [f"Since it started, {_span(lt['since_start'])}:", ""]
-        L += _table([("Account", lt["since_start"]), ("With payouts owed", lt["since_start_with_payouts"])], "S&P 500 fund") + [""]
+        L += _table([("With payouts counted", lt["since_start_with_payouts"]), ("Broker's figure", lt["since_start"])], "S&P 500 fund") + [""]
         if lt["under_current_policy"]["return"] is not None:
             L += [f"{_period_label(lt['policy'])}, {_span(lt['under_current_policy'])}:", ""]
-            L += _table([("Account", lt["under_current_policy"]), ("With payouts owed", lt["under_current_policy_with_payouts"])], "S&P 500 fund") + [""]
+            L += _table([("With payouts counted", lt["under_current_policy_with_payouts"]), ("Broker's figure", lt["under_current_policy"])], "S&P 500 fund") + [""]
         if lt["payouts_owed"]:
             L += [f"- **Payouts owed: {_usd(lt['payouts_owed'])}.** The paper broker does not credit fund payouts; a real account would. "
-                  "\"With payouts owed\" adds them from the day the fund's price dropped by the payout, which is the like-for-like "
+                  "\"With payouts counted\" adds them from the day the fund's price dropped by the payout, which is the like-for-like "
                   "comparison with a benchmark that reinvests dividends. The risk rules use the raw figure."]
         L += [f"- Benchmark: {lt['benchmark']['detail']}."]
         if lt["missing_days"]:

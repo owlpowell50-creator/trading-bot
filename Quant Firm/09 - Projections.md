@@ -7,7 +7,11 @@ generated: firm/projections.py
 ---
 # Projections (paper books)
 
-Updated 2026-12-10 by the nightly firm run. Quarter ends 2027-03-10.
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 10 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
+Updated 2026-12-10 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
 
 > [!warning] These are ranges, not promises
 > Every book here failed the firm's research gate. Backtests are flattered by hindsight, so the middle case
@@ -16,7 +20,7 @@ Updated 2026-12-10 by the nightly firm run. Quarter ends 2027-03-10.
 
 ## Where each book could be
 
-| Book | Value now | Live so far | Quarter end (low / middle / high) | One year (low / middle / high) | Backtest a year → used |
+| Book | Value now | Live so far | End of the review (low / middle / high) | One year (low / middle / high) | Backtest a year → used |
 |---|---|---|---|---|---|
 | Theme account (all 5) | $100,000 | started 2026-12-09, no full day yet | $91,360 / $104,546 / $119,634 | $91,285 / $119,770 / $157,145 | +32% → +20% |
 | T1-musk-ecosystem | $20,000 | started 2026-12-09, no full day yet | $18,168 / $20,979 / $24,225 | $18,172 / $24,280 / $32,442 | +35% → +21% |

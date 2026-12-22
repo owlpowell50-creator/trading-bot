@@ -147,7 +147,7 @@ class ThePolicy(unittest.TestCase):
         for mode in ("cash", "no-trade"):
             pol = R.policy({"bots": {"long-term": trading(mode=mode)}}, "long-term")
             self.assertEqual((pol["state"], pol["in_cash"]), ("cash", True), mode)
-            self.assertFalse(R.clock(pol, "2026-12-08")["running"], mode)
+            self.assertFalse(R.clock(pol, [], "long-term")["running"], mode)
 
     def test_settings_that_cannot_be_used_are_unknown_not_assumed(self):
         for cfg in (None, {}, {"bots": {}}, {"bots": {"long-term": "cash"}}, {"bots": {"long-term": {}}}):
@@ -155,29 +155,30 @@ class ThePolicy(unittest.TestCase):
             self.assertEqual((pol["state"], pol["in_cash"]), ("unknown", None), cfg)
 
 
-class TheEvidenceClock(unittest.TestCase):
-    """Founder, 8 Dec 2026: the quarter runs only while a strategy that passed the evidence bar trades on paper."""
+TRACK = {"bot": "long-term", "version": "core@v1", "started": True, "start": "2026-12-01", "days_done": 4, "days_needed": 63,
+         "quarter_end": "2027-03-03"}
 
-    def test_it_does_not_run_in_cash_for_an_experiment_or_when_unknown(self):
+
+class TheRealMoneyClock(unittest.TestCase):
+    """Owner, 14 Dec 2026: the quarter starts at an approved strategy's first paper trade. The report copies the go-live
+    check's clock and never counts days of its own (three pages showed three quarters on 21 Dec 2026)."""
+
+    def test_it_does_not_run_in_cash_for_an_experiment_or_when_unknown_whatever_the_check_says(self):
         for cfg, word in ((CASH, "cash"), ({"bots": {"long-term": trading(validated=False)}}, "evidence bar"), (None, "could not be read")):
-            c = R.clock(R.policy(cfg, "long-term"), "2026-12-08")
+            c = R.clock(R.policy(cfg, "long-term"), [TRACK], "long-term")
             self.assertEqual((c["running"], c["day"], c["start"]), (False, 0, None), cfg)
             self.assertIn(word, c["why"])
 
-    def test_it_starts_on_the_first_trading_day_after_the_strategy_was_switched_on(self):
-        c = R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-27T21:40:00Z")}}, "long-term"), "2026-12-08")
-        self.assertEqual((c["running"], c["start"], c["of"]), (True, "2026-11-30", 60))
-        self.assertEqual(c["day"], 7)                               # 30 Nov, 1, 2, 3, 4, 7 and 8 Dec
+    def test_it_is_the_go_live_checks_own_clock(self):
+        pol = R.policy({"bots": {"long-term": trading()}}, "long-term")
+        c = R.clock(pol, [TRACK], "long-term")
+        self.assertEqual((c["running"], c["start"], c["day"], c["of"], c["last_day"]), (True, "2026-12-01", 4, 63, "2027-03-03"))
+        self.assertEqual(R.clock(pol, [{**TRACK, "days_done": 80}], "long-term")["day"], 63)
 
-    def test_weekends_and_market_holidays_are_not_counted(self):
-        c = R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-25")}}, "long-term"), "2026-11-30")
-        self.assertEqual((c["start"], c["day"]), ("2026-11-27", 2))  # Thanksgiving and the weekend are skipped
-
-    def test_it_stops_counting_at_sixty_and_names_the_last_day(self):
-        c = R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-27")}}, "long-term"), "2027-12-01")
-        self.assertEqual((c["day"], c["of"]), (60, 60))
-        self.assertEqual(c["last_day"], "2027-02-25")               # the 60th trading day from 30 Nov 2026
-        self.assertEqual(R.clock(R.policy({"bots": {"long-term": trading(since="2026-11-27")}}, "long-term"), "2026-11-27")["day"], 0)
+    def test_another_bots_or_versions_clock_is_not_taken(self):
+        pol = R.policy({"bots": {"long-term": trading()}}, "long-term")
+        for t in ({**TRACK, "bot": "day-trader"}, {**TRACK, "version": "core@v2"}, {**TRACK, "started": False}):
+            self.assertFalse(R.clock(pol, [t], "long-term")["running"], t)
 
 
 class TheWholeReport(unittest.TestCase):
@@ -206,6 +207,8 @@ class TheWholeReport(unittest.TestCase):
         rows += [f"^IRX,{d},4.2,4.2,4.2" for d in days]
         (self.root / "data" / "history.csv").write_text("\n".join(rows) + "\n")
         self.write("state/strategy_config.json", CASH)
+        (self.root / "state" / "golive").mkdir()
+        self.write("state/golive/status.json", {"tracks": [{"bot": "long-term", "started": False, "days_needed": 63}]})
 
     def write(self, rel, obj):
         (self.root / rel).write_text(json.dumps(obj))
@@ -243,13 +246,14 @@ class TheWholeReport(unittest.TestCase):
 
     def test_in_cash_the_report_says_so_and_the_clock_does_not_run(self):
         r = R.build(self.root, today="2026-12-04")
-        self.assertEqual(r["quarter"], {"running": False, "days_needed": 60, "rule": R.CLOCK_RULE})
+        self.assertEqual(r["quarter"], {"running": False, "days_needed": 63, "rule": R.CLOCK_RULE, "line": r["quarter"]["line"]})
         for key in ("long_term", "day_trader"):
             self.assertEqual((r[key]["policy"]["in_cash"], r[key]["policy"]["since"]), (True, "2026-12-02"), key)
             self.assertFalse(r[key]["clock"]["running"], key)
 
     def test_a_validated_strategy_starts_the_clock_for_its_own_account_only(self):
         self.write("state/strategy_config.json", {"bots": {**CASH["bots"], "long-term": trading(since="2026-11-30T09:00:00Z")}})
+        self.write("state/golive/status.json", {"tracks": [TRACK]})
         r = R.build(self.root, today="2026-12-04")
         self.assertEqual((r["long_term"]["clock"]["running"], r["long_term"]["clock"]["start"], r["long_term"]["clock"]["day"]),
                          (True, "2026-12-01", 4))
@@ -312,17 +316,18 @@ class TheWholeReport(unittest.TestCase):
         note = R.note(R.build(self.root, today="2026-12-04"))
         self.assertIn("Both accounts are in cash by policy", note)
         self.assertEqual(note.count("in cash by policy since 2 Dec 2026"), 2)       # once under each account
-        self.assertIn("evidence quarter is not running", note)
+        self.assertIn("The real-money quarter hasn't started", note)
         self.assertIn("Since the cash policy began", note)
         self.assertNotIn("This quarter", note)
         self.assertNotIn("Day 4 of", note)
 
     def test_the_note_counts_the_days_once_a_validated_strategy_trades(self):
         self.write("state/strategy_config.json", {"bots": {**CASH["bots"], "long-term": trading(since="2026-11-30T09:00:00Z")}})
+        self.write("state/golive/status.json", {"tracks": [TRACK]})
         note = R.note(R.build(self.root, today="2026-12-04"))
-        self.assertIn("day 4 of 60", note)
-        self.assertIn("An evidence quarter is running for the long-term account (day 4 of 60).", note)
-        self.assertNotIn("evidence quarter is not running", note)
+        self.assertIn("The real-money quarter is running for core@v1 on the long-term account: day 4 of 63, from 1 Dec 2026 to 3 Mar 2027.", note)
+        self.assertIn("day 4 of 63 of the real-money quarter", note)
+        self.assertNotIn("hasn't started", note)
         self.assertIn("core@v1", note)
         self.assertNotIn("Both accounts are in cash", note)
         self.assertEqual(note.count("in cash by policy since 2 Dec 2026"), 1)       # the day trader still is
@@ -331,20 +336,25 @@ class TheWholeReport(unittest.TestCase):
         self.write("state/strategy_config.json", {"bots": {**CASH["bots"], "long-term": trading(since="2026-11-30", validated=False)}})
         note = R.note(R.build(self.root, today="2026-12-04"))
         self.assertIn("experiment", note)
-        self.assertIn("evidence quarter is not running", note)
-        self.assertIn("these days do not count towards an evidence quarter", note)
+        self.assertIn("The real-money quarter hasn't started", note)
+        self.assertIn("these days do not count towards the real-money quarter", note)
         self.assertNotIn("Both accounts are in cash", note)                         # only the day trader is
 
     def test_the_note_gives_both_long_term_readings_when_payouts_are_owed(self):
         note = R.note(R.build(self.root, today="2026-12-04"))
         self.assertIn("2.0 pts behind the benchmark", note)                          # raw: -2.0% against 0.0%
         self.assertIn("1.0 pts ahead", note)                                         # with the 3,000 owed: +1.0%
+        self.assertLess(note.index("1.0 pts ahead"), note.index("2.0 pts behind"))    # the fair figure comes first
 
     def test_the_note_writes_money_and_dates_plainly(self):
         note = R.note(R.build(self.root, today="2026-12-04"))
         self.assertIn("-$100", note)                                                 # the two trades: +200 and -300
         self.assertNotIn("$-", note)
         self.assertIn("30 Nov 2026 to 4 Dec 2026", note)                             # each table says the days it covers
+
+    def test_a_report_made_today_from_old_records_carries_the_records_date(self):
+        note = R.note(R.build(self.root, today="2026-12-18"))
+        self.assertIn("updated: 2026-12-04", note)
 
     def test_one_day_is_not_written_as_one_days(self):
         self.assertTrue(R._span({"from": "2026-12-04", "to": "2026-12-07", "days": 1}).endswith("(1 day)"))

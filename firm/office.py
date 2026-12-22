@@ -265,7 +265,7 @@ def _medallion(status: dict) -> str:
     return (f'<text x="{cx}" y="{cy - 18}" text-anchor="middle" font-size="11" font-family="Georgia, serif" fill="#f5e6b8" letter-spacing="2">TREASURY</text>'
             f'<text x="{cx}" y="{cy + 4}" text-anchor="middle" font-size="17" font-family="Georgia, serif" font-weight="bold" fill="#fff">'
             f'{"$" + format(eq, ",.0f") if eq else "—"}</text>'
-            f'<text x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="9" fill="#e0e8f5">paper · to {escape(str(q.get("end", "?")))}</text>')
+            f'<text x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="9" fill="#e0e8f5">paper · review to {escape(str(q.get("end", "?")))}</text>')
 
 
 def render(status: dict = None, msgs: List[dict] = None) -> str:

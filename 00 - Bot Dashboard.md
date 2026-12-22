@@ -15,6 +15,10 @@ tags:
 
 # Trading Bot — Dashboard
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 8 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 > [!info] 🤖 Bot is ACTIVE — last run 2026-12-08 at 16:09: **NO CHANGE**
 > Rebalance due, but holdings are already within the no-trade band.
 > Cash paper policy: no rebalances; it holds the T-bill fund and checks prices and risk every weekday. The rotation runs as a shadow portfolio without orders ([[00 - Financial Brain 40.0 Strategy Optimization]]).

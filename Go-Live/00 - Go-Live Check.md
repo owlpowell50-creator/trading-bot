@@ -2,7 +2,7 @@
 type: dashboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-19
+updated: 2026-12-22
 generated: tools/golive/dashboard.py
 tags:
   - trading-bot
@@ -14,100 +14,88 @@ tags:
 > [!important] The owner decides on real money after a full quarter of paper results.
 > No agent switches to real money, opens or connects a real-money account, or changes a risk limit. When every criterion passes and every threshold is approved, the evidence package is built and the check waits.
 
-Earliest possible decision: if an approved strategy made its first paper trade on 2026-12-21, its quarter would end 2027-03-23; the decision could come from **2027-03-24**.
+**The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months.
+
+If one started on 23 Dec 2026, the earliest you could decide on real money would be 29 Mar 2027.
 
 ## long-term: core@v1
 
 **Clock not started.** core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
 
+What the checks below show is a preview of recent days. It counts toward nothing.
+
 - ⏳ **GL-T-1 Full quarter: 63 trading days**: not yet measurable (clock not started · preview: not yet measurable)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):
-    - quarter ends 2027-03-11, owner's review from -
     - core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline
 - ⏳ **GL-T-2 Minimum trades: 50 day trades / 3 monthly rebalances**: not yet measurable (clock not started · preview: not yet measurable)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):
     - 0 month-end rebalance decisions by core@v1 since 2026-12-09, 0 with orders (state/learn/journal.jsonl)
 - ⏳ **GL-T-3 Paper not worse than the backtest: z >= -1.96**: not yet measurable (clock not started · preview: failing)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):
     - no backtest expectation for core@v1 was frozen before its quarter began on 2026-12-09 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first
 - ⏳ **GL-T-4 Drawdown inside the limits and inside the backtest's worst**: not yet measurable (clock not started · preview: not yet measurable)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):
     - worst fall from the paper peak since 2026-12-09: 0.0% (hard limit -25%, bot/risk_lock.py)
     - both bots together: 0.0% (limit -10%, bot/combined.py)
     - backtest worst: none frozen (needed to pass)
     - kill switches: never tripped in the quarter
 - ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):
-    - 8 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18
+    - 9 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21
     - runs reporting an error: none
-    - unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18 (explain with python -m tools.golive explain)
+    - unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21 (explain with python -m tools.golive explain)
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: failing)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: failing):
     - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 1 days old (max 7)
+    - latest drill 2026-12-18T01:44:06Z: passed, 4 days old (max 7)
     - weeks without a passed drill: 2026-W50
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):
     - the long-term bot does not yet record the price it decided at, so its slippage cannot be measured: it needs a decision price on each order (bot/live.py) before this criterion can pass
     - model 10 bp a side (02 - Risk Limits.md cost_bps)
 - ⏳ **GL-T-8 Every trade followed its strategy exactly**: not yet measurable (clock not started · preview: not yet measurable)
-    - core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run
     - Preview over 2026-12-09 to 2026-12-09, counted toward no quarter (would be: not yet measurable):
     - 0 of 0 trades followed core@v1 exactly since 2026-12-09
     - overrides 0, skipped steps 0, rules broken 0, unverifiable 0
 
-## day-trader: no strategy on paper
+## day-trader: orb-pair@v1
 
-**Clock not started.** the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
+**Clock not started.** orb-pair@v1 trades on paper since 2026-12-22, but it is not an approved strategy (orb-pair@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run
+
+What the checks below show is a preview of recent days. It counts toward nothing.
 
 - ⏳ **GL-T-1 Full quarter: 63 trading days**: not yet measurable (clock not started · preview: not yet measurable)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: not yet measurable):
-    - quarter ends 2027-03-03, owner's review from -
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
+    - orb-pair@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline
 - ⏳ **GL-T-2 Minimum trades: 50 day trades / 3 monthly rebalances**: not yet measurable (clock not started · preview: not yet measurable)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: not yet measurable):
-    - 5 closed paper trades by any strategy since 2026-12-01 (state/daytrade_live.json, matched to their journal decisions)
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
+    - 0 closed paper trades by orb-pair@v1 since 2026-12-22 (state/daytrade_live.json, matched to their journal decisions)
 - ⏳ **GL-T-3 Paper not worse than the backtest: z >= -1.96**: not yet measurable (clock not started · preview: failing)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):
-    - no backtest expectation for any strategy was frozen before its quarter began on 2026-12-01 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: failing):
+    - no backtest expectation for orb-pair@v1 was frozen before its quarter began on 2026-12-22 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first
 - ⏳ **GL-T-4 Drawdown inside the limits and inside the backtest's worst**: not yet measurable (clock not started · preview: not yet measurable)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: not yet measurable):
-    - worst fall from the paper peak since 2026-12-01: -0.3% (hard limit -8%, bot/risk_lock.py)
-    - both bots together: -2.4% (limit -10%, bot/combined.py)
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
+    - worst fall from the paper peak since 2026-12-22: 0.0% (hard limit -8%, bot/risk_lock.py)
     - backtest worst: none frozen (needed to pass)
     - kill switches: never tripped in the quarter
-- ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):
-    - 14 trading days due since 2026-12-01; missed: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18
+- ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: not yet measurable)
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
+    - 0 trading days due since 2026-12-22; missed: none
     - runs reporting an error: none
-    - unexplained: 2026-12-01, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18 (explain with python -m tools.golive explain)
-- ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: failing)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: failing):
-    - 1 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 1 days old (max 7)
-    - weeks without a passed drill: 2026-W49, 2026-W50
+    - unexplained: none (explain with python -m tools.golive explain)
+- ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: not yet measurable)
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
+    - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
+    - latest drill 2026-12-18T01:44:06Z: passed, 4 days old (max 7)
+    - weeks without a passed drill: none
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: not yet measurable):
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
     - model 2 bp a round trip; limit 4 bp
-    - measured 3.63 bp over 5 trades since 2026-12-01 (state/costs.json, tools/costs.py)
+    - no fills measured in the quarter yet
     - needs 20+ measured trades
 - ⏳ **GL-T-8 Every trade followed its strategy exactly**: not yet measurable (clock not started · preview: not yet measurable)
-    - the day-trader account sits in no-trade (no strategy trading on paper): the clock does not run
-    - Preview over 2026-12-01 to 2026-12-14, counted toward no quarter (would be: not yet measurable):
-    - 5 of 5 trades followed any strategy exactly since 2026-12-01
+    - Preview over 2026-12-22 to 2026-12-22, counted toward no quarter (would be: not yet measurable):
+    - 0 of 0 trades followed orb-pair@v1 exactly since 2026-12-22
     - overrides 0, skipped steps 0, rules broken 0, unverifiable 0
 
 ## Proposed thresholds
