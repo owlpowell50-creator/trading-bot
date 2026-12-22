@@ -241,6 +241,62 @@ class Starter(unittest.TestCase):
         self.assertEqual(self.slept(GITHUB_EVENT_NAME="workflow_dispatch", TIMED="no"), [])
 
 
+class Hold(unittest.TestCase):
+    """An early start is kept alive by two hold jobs in a row, then `wait` takes over."""
+    SLOTS = {"daily": ["trade"], "day_research": ["research"], "day_report": ["review"], "firm-themes": ["themes"],
+             "daytrade": ["morning", "close"], "watch": ["watch"]}
+
+    def chain(self, s, slot):
+        """When the work goes ahead for a start arriving at `s`, New York time, or None."""
+        now = utc(s)
+        for _ in range(D.HOLDS):
+            secs = D.hold(now, slot)
+            self.assertLessEqual(secs, D.MAX_WAIT * 60)
+            now += timedelta(seconds=secs)
+        wait, why = D.plan(now, slot)
+        self.assertLessEqual(wait, D.MAX_WAIT * 60)
+        return None if why else (now + timedelta(seconds=wait)).astimezone(D.NY).strftime("%d %H:%M")
+
+    def test_the_starts_of_22_december_would_all_have_been_on_time(self):
+        for s, slot, at in (("2026-12-22T06:51", "trade", "22 10:30"), ("2026-12-22T07:00", "research", "22 08:30"),
+                            ("2026-12-22T06:56", "themes", "22 10:30"), ("2026-12-22T07:01", "morning", "22 09:20"),
+                            ("2026-12-22T07:01", "close", "22 14:15"), ("2026-12-22T07:29", "watch", "22 08:30"),
+                            ("2026-12-22T14:39", "review", "22 16:30")):
+            self.assertEqual(self.chain(s, slot), at, slot)
+
+    def test_an_evening_start_holds_for_the_next_market_day(self):
+        self.assertEqual(self.chain("2026-12-22T03:23", "trade"), "22 10:30")
+        self.assertEqual(self.chain("2026-12-21T01:00", "trade"), "21 10:30")        # Sunday evening
+        self.assertIsNone(self.chain("2026-12-19T03:23", "trade"))                   # Friday evening: nothing on Saturday
+        self.assertIsNone(self.chain("2026-12-25T03:23", "trade"))                   # Christmas is shut
+
+    def test_a_start_that_wait_can_handle_is_not_held(self):
+        for s in ("2026-12-22T10:15", "2026-12-22T15:06", "2026-12-22T18:00", "2026-12-22T20:30"):
+            self.assertEqual(D.hold(utc(s), "trade"), 0)
+
+    def test_a_miss_is_reported_before_a_late_start_holds(self):
+        import unittest.mock as M
+        out = []
+        go = lambda: D.main(["hold", "trade"], MissedDay.ENV, utc("2026-12-22T03:23"), out.append)     # noqa: E731
+        with M.patch.object(D, "already_ran", return_value=False), M.patch.object(D, "failed_today", side_effect=[False, True]):
+            self.assertEqual((go(), out), (0, []))              # Monday's miss is still unsaid: `wait` turns the run red
+            self.assertEqual((go(), len(out)), (0, 1))          # said: this start holds for Tuesday
+
+    def test_every_wait_has_its_hold_and_the_button_skips_both(self):
+        import yaml
+        holder = yaml.safe_load((D.ROOT / ".github/workflows/hold.yml").read_text())["jobs"]
+        self.assertEqual(len(holder), D.HOLDS)
+        self.assertNotIn("secrets.", (D.ROOT / ".github/workflows/hold.yml").read_text())
+        for name, slots in self.SLOTS.items():
+            jobs = yaml.safe_load((D.ROOT / f".github/workflows/{name}.yml").read_text())["jobs"]
+            for slot in slots:
+                w = "wait" if len(slots) == 1 else f"wait-{slot}"
+                h = jobs[jobs[w]["needs"]]
+                self.assertEqual((h["uses"], h["with"]["slot"]), ("./.github/workflows/hold.yml", slot))
+                self.assertIn(h["if"], jobs[w]["if"])
+                self.assertIn(f"daily_start.py wait {slot}", str(jobs[w]["steps"]))
+
+
 class Workflow(unittest.TestCase):
     def test_the_trading_job_reads_the_newest_state_and_runs_alone(self):
         run = WF[WF.index("\n  run:"):]

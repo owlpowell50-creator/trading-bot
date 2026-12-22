@@ -18,8 +18,14 @@ permissions:
   contents: write
   actions: write              # to start the three research workflows
 jobs:
-  wait:
+  hold:                        # an early start waits here for its day (hold.yml)
     if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    uses: ./.github/workflows/hold.yml
+    with:
+      slot: research
+  wait:
+    needs: hold
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:

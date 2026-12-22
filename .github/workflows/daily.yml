@@ -27,8 +27,14 @@ permissions:
   actions: read                # a missed day turns one run red, not every later one
   issues: write                # trade / problem alerts arrive as Issues -> email + GitHub app push
 jobs:
-  wait:                        # its own job, so a manual run never queues behind a start that is still waiting
+  hold:                        # an early start waits here for its day (hold.yml)
     if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    uses: ./.github/workflows/hold.yml
+    with:
+      slot: trade
+  wait:                        # its own job, so a manual run never queues behind a start that is still waiting
+    needs: hold
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:

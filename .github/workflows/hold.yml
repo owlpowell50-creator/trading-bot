@@ -1,0 +1,42 @@
+# Called by the timed workflows, never started by itself. GitHub drops most hourly starts (on 22 Dec 2026 each job got one,
+# around 1 AM in Chicago, and it gave up as "too early"). This keeps an early start alive until its `wait` job can take over:
+# a job is stopped after 6 hours, so two hold in a row. They only sleep (tools/daily_start.py hold) and hold no broker keys.
+name: Hold an early start
+on:
+  workflow_call:
+    inputs:
+      slot:
+        required: true
+        type: string
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: hold-${{ inputs.slot }}   # one start holds for each part of the day; the rest queue or drop out
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Hold until the wait can take over
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT: ${{ inputs.slot }}
+        run: python3 tools/daily_start.py hold "$SLOT"
+  second:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: hold-${{ inputs.slot }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Hold until the wait can take over
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLOT: ${{ inputs.slot }}
+        run: python3 tools/daily_start.py hold "$SLOT"

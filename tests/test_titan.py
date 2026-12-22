@@ -470,7 +470,18 @@ class DataAndReality(unittest.TestCase):
         xc = res["reality_crosscheck"]
         if not xc.get("available"):
             self.skipTest("no REALITY ledger in this checkout")
-        self.assertTrue(all(r_["result"] in ("MATCH", "EXPLAINED") for r_ in xc["rows"]), xc["rows"])
+        self.assertTrue(all(r_["result"] in ("MATCH", "EXPLAINED", "NOT YET COMPARED") for r_ in xc["rows"]), xc["rows"])
+
+    def test_only_fills_newer_than_the_ledger_excuse_a_difference(self):
+        d = PF.load()
+        lt, dt = PF.long_term(d), PF.day_trader(d)
+        lt = {**lt, "reproduced": {**lt["reproduced"], "cash": lt["reproduced"]["cash"] + 5000}}
+        first = lambda fills: PF.reality_crosscheck(lt, dt, fills)["rows"][0]["result"]                    # noqa: E731
+        if not PF.reality_crosscheck(lt, dt).get("available"):
+            self.skipTest("no REALITY ledger in this checkout")
+        self.assertEqual(first([{"at": "2020-01-02T15:00:00+00:00"}]), "DISCREPANCY")
+        self.assertEqual(first([{"date": "2099-01-02"}]), "DISCREPANCY")
+        self.assertEqual(first([{"at": "2099-01-02T15:00:00+00:00"}]), "NOT YET COMPARED")
 
 
 class NeverTrades(unittest.TestCase):

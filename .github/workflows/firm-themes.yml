@@ -23,8 +23,14 @@ permissions:
   actions: read                # a missed day turns one run red, not every later one
   issues: write
 jobs:
-  wait:
+  hold:                        # an early start waits here for its day (hold.yml)
     if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    uses: ./.github/workflows/hold.yml
+    with:
+      slot: themes
+  wait:
+    needs: hold
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
