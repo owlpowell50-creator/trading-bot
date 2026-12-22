@@ -38,7 +38,7 @@ ROLES = {
                         "append": ["state/learn/technical_signals.jsonl", "state/learn/opportunities.jsonl", "state/titan/*.jsonl"],
                         "network": ["data.alpaca.markets", "efts.sec.gov", "www.sec.gov", "data.sec.gov"], "execute": ["research"]},
     "DATA INGESTION WORKER": {"read": ["*"], "write": ["data/*", "state/macro.json", "state/news/*", "state/benchmarks.json", "state/distributions.json"],
-                              "network": ["query1.finance.yahoo.com", "fred.stlouisfed.org", "api.stlouisfed.org", "data.alpaca.markets", "www.sec.gov",
+                              "network": ["query1.finance.yahoo.com", "home.treasury.gov", "api.bls.gov", "fred.stlouisfed.org", "api.stlouisfed.org", "data.alpaca.markets", "www.sec.gov",
                                           "data.sec.gov", "efts.sec.gov", "www.federalreserve.gov", "www.bls.gov"], "execute": ["ingest"]},
     "STRATEGY RESEARCHER": {"read": ["*"], "write": ["state/fb40_*", "state/evolution*", "evolution/*", "state/daytrade_kernels.json", "state/statarb_kernels.json",
                                                      "state/orb_research.json", "state/titan/*"], "append": ["state/learn/*.jsonl"], "network": ["data.alpaca.markets"],

@@ -153,8 +153,9 @@ def components(vault: Optional[Path] = None, jobs: Optional[dict] = None, data_r
         + (f"; stale: {', '.join(dr['stale_symbols'])}" if dr["stale_symbols"] else ""), "tools/fb46/dataq.py")
     m = _read(STATE / "macro.json")
     a = _age_days(m.get("generated", ""))
-    add("Macro data (FRED)", "HEALTHY" if a <= 4 and not m.get("errors") else "DEGRADED" if m else "FAILED",
-        f"generated {m.get('generated', '?')[:16]} ({a:.1f} days ago), errors {m.get('errors') or 'none'}", "state/macro.json")
+    add("Macro data (FRED)", "HEALTHY" if a <= 4 and not m.get("errors") and not m.get("paused") else "DEGRADED" if m else "FAILED",
+        f"generated {m.get('generated', '?')[:16]} ({a:.1f} days ago), errors {m.get('errors') or 'none'}"
+        + (f"; paused, no source allows an automatic download: {', '.join(m['paused'])}" if m.get("paused") else ""), "state/macro.json")
     n = _read(STATE / "news" / "status.json").get("probe", {})
     bad = [k for k, v in n.items() if isinstance(v, dict) and v.get("ok") is False]
     add("News intelligence (FB43)", "HEALTHY" if n and not bad and _age_days(n.get("checked_at", "")) <= 2 else "DEGRADED" if n else "NOT CONFIGURED",

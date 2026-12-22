@@ -31,3 +31,19 @@ else editing `Home/src`.
 4. After the files load: `FBPremarket.render(document.getElementById('pmData'), files.premarket && files.premarket.data)`.
 
 The panel never writes, never fetches on its own, and shows only what is in the file.
+
+# Performance tab: missed days filled in (owner's request, 21 Dec 2026)
+
+`estimates-panel.js` draws each paper account with its missed days filled in: real values solid white, estimates dashed
+amber, orders-off practice trades dotted amber. It reads the `chart` block of `state/estimates.json` (written by
+`python -m tools.estimates draw`, workflow *Estimated days*, weekday evenings; the live updater already copies
+`state/*.json` to the Mac).
+
+1. Copy `estimates-panel.js` to `Home/src/js/estimates.js` and include it in `Home/src/build.py` for the performance page.
+2. Load `state/estimates.json` with the page's other repo files (`FBEstimates.SOURCE`, optional: true).
+3. Put `<div id="estimates"></div>` where the account charts are and call
+   `FBEstimates.render(document.getElementById('estimates'), json)` after the files load and on every refresh.
+4. Set `FBEstimates.COLORS.real` and `.bg` to the page's own line and background colors if they differ. Keep the estimate
+   dashed and in its own color, and never join it back to the real line.
+
+An estimate must not reach any return, drawdown, Sharpe or score on the page: those stay on the real series.

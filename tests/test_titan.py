@@ -400,22 +400,11 @@ class DataAndReality(unittest.TestCase):
         self.assertEqual(RG.classify(m)["labels"]["credit"], "stressed")
 
     def test_ice_high_yield_values_are_not_saved_only_bands(self):
-        # ICE forbids reproduction without permission: macro.json keeps the light and derived bands, the plugin fetches values itself
+        # ICE forbids reproduction without permission: macro.json keeps derived bands, never a value
+        # (the light is paused since Dec 2026: tests/test_macro.py checks that its bands stay and no value is ever added)
         import tools.macro as MA
-        rows = [(f"2020-{1 + i // 4:02d}-{1 + 7 * (i % 4):02d}", 4.0 + (2.5 if i >= 15 else 0)) for i in range(16)]
-        orig = MA.fred
-        MA.fred = lambda sid, start="2000-01-01": rows if sid == "BAMLH0A0HYM2" else (_ for _ in ()).throw(RuntimeError("offline"))
-        try:
-            d = MA.build()
-        finally:
-            MA.fred = orig
-        hy = d["series"]["BAMLH0A0HYM2"]
-        self.assertEqual((hy["dates"], hy["values"]), ([], []))
-        self.assertNotIn("latest", hy)
-        self.assertTrue(hy["warn"] and hy["licensed"])
-        self.assertEqual(hy["bands"][-1][1:], ["above 6", True])
-        self.assertEqual(hy["bands"][0][1:], ["below 5", False])
-        self.assertFalse(any(isinstance(x, float) for b in hy["bands"] for x in b))
+        self.assertIn("BAMLH0A0HYM2", MA.PAUSED)
+        self.assertNotIn("BAMLH0A0HYM2", MA.SOURCES)
         p = ROOT / "state" / "macro.json"
         if p.exists():                          # the committed file, once macro.yml has run with this code
             cur = json.loads(p.read_text())["series"].get("BAMLH0A0HYM2") or {}

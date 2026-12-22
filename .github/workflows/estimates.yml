@@ -1,0 +1,38 @@
+# Estimated days: what the paper bots would have done on the days they missed (owner's request, 21 Dec 2026).
+# Read-only: GET requests to Alpaca's paper and data hosts; no order can be placed from here. Writes only its own files.
+name: Estimated days
+# Each weekday evening it adds the day's real account values, so the real line picks up again as soon as a bot runs.
+# A day already replayed is never replayed again.
+on:
+  schedule:
+    - cron: "40 22 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: estimates
+  cancel-in-progress: true
+jobs:
+  estimates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Tests (real values never changed, estimates kept apart)
+        run: python -m unittest tools.estimates.test_estimates
+      - name: Read the accounts' history and replay the missed days
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID || secrets.APCA_THEMES_KEY_ID || secrets.ALPACA_API_THEMES_KEY }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
+        run: python -m tools.estimates collect
+      - name: Draw the charts, the page and the note
+        run: python -m tools.estimates draw
+      - name: Save
+        run: bash tools/save.sh "Estimated days $(date -u +%F)" state/estimates.json "28 - Estimated Days.md" "Research Loop/Estimated Days.html"

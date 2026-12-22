@@ -1,4 +1,5 @@
-# Recession watch for the vault's home page: five FRED series -> state/macro.json, every weekday after the close.
+# Recession watch for the vault's home page: Treasury and BLS figures -> state/macro.json, every weekday after the close.
+# No key and no secret: both agencies publish these feeds for programs to read. If one of them fails, the other is saved and the run turns red.
 name: Macro data
 on:
   schedule:
@@ -18,7 +19,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Download the five series
-        run: python tools/macro.py
+      - name: Download the series
+        run: python tools/macro.py || echo "MACRO_FAILED=1" >> "$GITHUB_ENV"   # what did arrive is still saved; the last step turns the run red
       - name: Save
         run: bash tools/save.sh "Macro data $(date -u +%F)" state/macro.json
+      - name: Fail loudly if a source failed (PLAYBOOK golden rule 7)
+        if: env.MACRO_FAILED == '1'
+        run: |
+          echo "::error::a macro source failed: see the download step"
+          exit 1
