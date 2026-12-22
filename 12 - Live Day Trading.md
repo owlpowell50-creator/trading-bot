@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-14
+updated: 2026-12-22
 tags:
   - type/live-day-trading
   - department/trading
@@ -16,12 +16,8 @@ tags:
 
 # 12 - Live Day Trading
 
-<!-- old-page warning, written by tools/front_page.py -->
-> [!warning] Out of date. Last written 14 Dec 2026, so the numbers below are old.
-> Today's numbers are in [[00 - Start Here]].
-
-> [!warning] No orders since the owner's cash / no-trade paper policy (Financial Brain 40.0, decided 4 Dec 2026, first session 7 Dec)
-> No strategy met the activation standard written before the tests, so the account places no new trades. The ORB pair and the skill pack keep running every session as **experiments**: each would-be trade is logged and later scored on real prices, never sent ([[00 - Financial Brain 40.0 Strategy Optimization]]). Until 4 Dec both traded here with real bracket orders in a separate Alpaca paper account (practice money): $500 risk a trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day, flat by 15:55 New York.
+> [!success] Real orders in a separate Alpaca paper account
+> One strategy sends orders: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, under the owner's paper exception OX-0001 ([[Approval List]]): it has **not** passed the evidence tests. The skill pack ([[14 - Skill Pack Day Trader]]) only logs what it would have done. Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open). Every entry also passes the locked risk guard and the Financial Brain 46.0 risk officer first (`bot/cro_gate.py`), which refuse it during a stop, on stale data or past the size limits; the officer's decisions are in `state/fb46/gate_day-trader.jsonl`.
 
 **Entry rule (since 27 Nov 2026):** trade only when SPY **and** QQQ have both broken out of their 09:30-09:45 range the same way, and only in the direction of each one's 20-day trend. Target: 3x the opening range (stop: the far side of it). It was picked as the best of 57 variants on 2016-2026, so that history flatters it: allowing for the search it is worth about +0.027R a trade, its 2016-2020 half was flat, and Financial Brain 40.0's independent risk review failed it on 3 of 11 checks ([[19 - Scoreboard]], [[Strategy Audit (Financial Brain 40.0)]]).
 
@@ -40,7 +36,7 @@ tags:
 
 | | |
 |---|---|
-| Trial | 2026-11-17 → 2026-12-17 (day 28 of 30) |
+| Trial | 2026-11-17 → 2026-12-17 (day 30 of 30) |
 | Result so far | -1.72% |
 | Expectation | see [[13 - Day Trading Month Simulation]] — the same rules on the previous month of real data |
 
@@ -83,6 +79,22 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 
 | Date | Sym | Breakout | Stop / target | Time machine | Decision |
 |---|---|---|---|---|---|
+| 2026-12-22 | JPM | 10:40 AM @ 306.85 | 305.93 / 308.69 | target 33% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
+| 2026-12-22 | PLTR | 10:30 AM @ 206.18 | 204.46 / 209.62 | target 32% / stop 64%, avg R +0.01 | skipped: time machine: close to break-even |
+| 2026-12-22 | META | 10:30 AM @ 731.17 | 727.86 / 737.79 | target 36% / stop 64%, avg R +0.07 | skipped: time machine: close to break-even |
+| 2026-12-22 | CAT | 10:25 AM @ 572.34 | 568.51 / 580.0 | target 28% / stop 66%, avg R -0.07 | skipped: time machine: close to break-even |
+| 2026-12-22 | BA | 10:20 AM @ 161.3 | 160.7 / 162.5 | target 30% / stop 70%, avg R -0.10 | skipped: time machine: close to break-even |
+| 2026-12-22 | UBER | 10:20 AM @ 61.12 | 60.7 / 61.96 | target 23% / stop 66%, avg R -0.16 | skipped: time machine: leans toward the stop |
+| 2026-12-22 | MU | 10:20 AM @ 771.67 | 759.42 / 796.17 | target 23% / stop 62%, avg R -0.10 | skipped: time machine: leans toward the stop |
+| 2026-12-22 | ORCL | 10:20 AM @ 117.95 | 117.22 / 119.41 | target 25% / stop 75%, avg R -0.26 | skipped: time machine: leans toward the stop |
+| 2026-12-22 | TSLA | 10:20 AM @ 390.99 | 386.15 / 400.67 | target 14% / stop 49%, avg R -0.06 | skipped: time machine: leans toward the stop |
+| 2026-12-22 | GOOGL | 10:20 AM @ 288.87 | 287.58 / 291.45 | target 27% / stop 72%, avg R -0.18 | skipped: time machine: leans toward the stop |
+| 2026-12-22 | AMZN | 10:20 AM @ 271.68 | 270.72 / 273.6 | target 28% / stop 72%, avg R -0.16 | skipped: time machine: leans toward the stop |
+| 2026-12-22 | MA | 9:55 AM @ 668.3 | — | — | skipped: breakout at 9:55 AM already passed |
+| 2026-12-22 | V | 10:15 AM @ 439.12 | 437.16 / 443.04 | target 25% / stop 52%, avg R +0.07 | skipped: time machine: close to break-even |
+| 2026-12-22 | XOM | 10:10 AM @ 158.94 | — | — | skipped: breakout at 10:10 AM already passed |
+| 2026-12-22 | NVDA | 10:00 AM @ 136.36 | — | — | skipped: breakout at 10:00 AM already passed |
+| 2026-12-22 | MSFT | 10:15 AM @ 460.91 | 458.76 / 465.21 | target 24% / stop 74%, avg R -0.24 | skipped: time machine: leans toward the stop |
 | 2026-12-14 | V | 10:20 AM @ 431.43 | 430.16 / 433.97 | target 35% / stop 62%, avg R +0.09 | skipped: time machine: close to break-even |
 | 2026-12-14 | CAT | 10:10 AM @ 542.64 | 535.21 / 557.5 | target 7% / stop 46%, avg R -0.13 | skipped: time machine: strongly toward the stop |
 | 2026-12-14 | UNH | 9:55 AM @ 343.06 | 341.33 / 346.52 | target 30% / stop 69%, avg R -0.07 | skipped: time machine: close to break-even |
@@ -107,25 +119,9 @@ Every breakout the scanner found and what the pipeline decided. Source: [day-tra
 | 2026-12-11 | JPM | 10:10 AM @ 304.51 | 302.52 / 308.49 | target 14% / stop 63%, avg R -0.28 | skipped: time machine: strongly toward the stop |
 | 2026-12-11 | BA | 10:05 AM @ 160.66 | 159.56 / 162.86 | target 21% / stop 70%, avg R -0.24 | skipped: time machine: leans toward the stop |
 | 2026-12-11 | WMT | 10:00 AM @ 126.48 | 125.16 / 129.12 | target 3% / stop 27%, avg R +0.00 | skipped: time machine: strongly toward the stop |
-| 2026-12-11 | CRM | 9:55 AM @ 167.51 | 166.72 / 169.09 | target 27% / stop 73%, avg R -0.20 | skipped: time machine: leans toward the stop |
-| 2026-12-11 | INTC | 9:50 AM @ 53.93 | 53.36 / 55.07 | target 29% / stop 71%, avg R -0.13 | skipped: time machine: close to break-even |
-| 2026-12-11 | ADBE | 9:50 AM @ 204.31 | 201.3 / 210.33 | target 6% / stop 47%, avg R -0.21 | skipped: time machine: strongly toward the stop |
-| 2026-12-11 | LLY | 9:50 AM @ 1377.79 | 1369.8 / 1393.77 | target 29% / stop 68%, avg R -0.08 | skipped: time machine: close to break-even |
-| 2026-12-11 | AMD | 9:50 AM @ 409.5 | 406.12 / 416.26 | target 29% / stop 71%, avg R -0.14 | skipped: time machine: close to break-even |
-| 2026-12-10 | ADBE | 10:10 AM @ 205.85 | 201.25 / 215.05 | — | skipped: news: earnings (Adobe Inc. Reports Fiscal Fourth-Quarter 2026 Results and Provides 2027 Outlook) |
-| 2026-12-10 | AVGO | 9:50 AM @ 342.55 | 332.6 / 362.45 | — | skipped: news: earnings (Broadcom Reports Fiscal Fourth-Quarter 2026 Financial Results and Announces $20 Billion Bu) |
-| 2026-12-10 | TSLA | 9:50 AM @ 357.55 | 353.02 / 366.61 | target 20% / stop 46%, avg R +0.09 | skipped: time machine: close to break-even |
-| 2026-12-08 | AAPL | 10:25 AM @ 352.91 | 350.52 / 357.69 | target 10% / stop 53%, avg R -0.15 | skipped: time machine: strongly toward the stop |
-| 2026-12-08 | WMT | 10:10 AM @ 126.25 | 125.53 / 127.69 | — | skipped: news: earnings (Walmart Updates AI Shopping Strategy and Membership Bundling) |
-| 2026-12-08 | DIS | 9:55 AM @ 133.54 | 133.07 / 134.48 | target 33% / stop 66%, avg R +0.01 | skipped: time machine: close to break-even |
-| 2026-12-08 | UBER | 9:55 AM @ 62.95 | 62.56 / 63.73 | target 29% / stop 66%, avg R -0.06 | skipped: time machine: close to break-even |
-| 2026-12-08 | MA | 9:55 AM @ 675.94 | 673.76 / 680.3 | target 33% / stop 65%, avg R +0.01 | skipped: time machine: close to break-even |
-| 2026-12-08 | V | 9:55 AM @ 435.27 | 433.42 / 438.97 | target 31% / stop 57%, avg R +0.11 | skipped: time machine: close to break-even |
-| 2026-12-08 | PLTR | 9:50 AM @ 185.6 | 180.83 / 195.14 | target 2% / stop 29%, avg R -0.06 | skipped: time machine: strongly toward the stop |
-| 2026-12-08 | ADBE | 9:50 AM @ 220.08 | 216.99 / 226.26 | target 7% / stop 45%, avg R -0.14 | skipped: time machine: strongly toward the stop |
 
 ## Daily reviews
 
-[[Day Trade Review 2026-12-14|2026-12-14]] · [[Day Trade Review 2026-12-11|2026-12-11]] · [[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
+[[Day Trade Review 2026-12-22|2026-12-22]] · [[Day Trade Review 2026-12-14|2026-12-14]] · [[Day Trade Review 2026-12-11|2026-12-11]] · [[Day Trade Review 2026-12-10|2026-12-10]] · [[Day Trade Review 2026-12-09|2026-12-09]] · [[Day Trade Review 2026-12-08|2026-12-08]] · [[Day Trade Review 2026-12-07|2026-12-07]] · [[Day Trade Review 2026-12-04|2026-12-04]] · [[Day Trade Review 2026-12-03|2026-12-03]] · [[Day Trade Review 2026-12-02|2026-12-02]] · [[Day Trade Review 2026-11-30|2026-11-30]] · [[Day Trade Review 2026-11-25|2026-11-25]] · [[Day Trade Review 2026-11-24|2026-11-24]] · [[Day Trade Review 2026-11-23|2026-11-23]] · [[Day Trade Review 2026-11-20|2026-11-20]] · [[Day Trade Review 2026-11-19|2026-11-19]] · [[Day Trade Review 2026-11-18|2026-11-18]] · [[Day Trade Review 2026-11-17|2026-11-17]]
 
 Compare with the rule-based replay: [[11 - Day Trading Simulator#Scorecard]] · back to [[00 - Bot Dashboard]]

@@ -1,10 +1,10 @@
 {
- "journal_records": 736,
+ "journal_records": 789,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
  "challenger_evaluations": 4,
- "holdout_touches": 64,
+ "holdout_touches": 70,
  "recurring_mistakes": [
   {
    "category": "execution",
@@ -55,9 +55,9 @@
    "challengers_evaluated": 4,
    "challengers_rejected": 4,
    "challengers_recommended": 0,
-   "forecasts_registered": 147,
-   "forecasts_scored": 137,
-   "skipped_candidates_replayed": 150
+   "forecasts_registered": 160,
+   "forecasts_scored": 147,
+   "skipped_candidates_replayed": 160
   },
   "performance": {
    "day_trades": 21,
@@ -106,35 +106,35 @@
    "note": "21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
   },
   "forecasts": {
-   "registered": 147,
-   "scored": 137,
+   "registered": 160,
+   "scored": 147,
    "min_to_judge": 30,
-   "brier": 0.5344,
-   "brier_reference": 0.5301,
-   "log_loss": 0.9112,
-   "skill_score": -0.008,
+   "brier": 0.5159,
+   "brier_reference": 0.5086,
+   "log_loss": 0.8829,
+   "skill_score": -0.014,
    "base_rates": {
-    "target": 0.109,
-    "stop": 0.62,
-    "neither": 0.27
+    "target": 0.102,
+    "stop": 0.646,
+    "neither": 0.252
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 102,
-     "mean_forecast": 0.11,
-     "observed_target_first": 0.078
+     "n": 107,
+     "mean_forecast": 0.112,
+     "observed_target_first": 0.075
     },
     {
      "p_target": "0.25-0.30",
-     "n": 21,
-     "mean_forecast": 0.276,
-     "observed_target_first": 0.286
+     "n": 23,
+     "mean_forecast": 0.275,
+     "observed_target_first": 0.261
     },
     {
      "p_target": "0.30-0.35",
-     "n": 11,
-     "mean_forecast": 0.329,
+     "n": 14,
+     "mean_forecast": 0.328,
      "observed_target_first": 0.0
     },
     {
@@ -144,17 +144,17 @@
      "observed_target_first": 0.333
     }
    ],
-   "p_not_better": 0.534,
+   "p_not_better": 0.571,
    "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 150,
-   "skipped_with_outcome": 150,
+   "skipped_replayed": 160,
+   "skipped_with_outcome": 160,
    "unknown": 0,
-   "skipped_avg_r": -0.237,
+   "skipped_avg_r": -0.284,
    "skipped_ci95": [
-    -0.418,
-    -0.056
+    -0.456,
+    -0.112
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -168,8 +168,8 @@
      "avg_r": 0.349
     },
     "time machine": {
-     "n": 134,
-     "avg_r": -0.307
+     "n": 144,
+     "avg_r": -0.355
     }
    },
    "min_to_judge": 30,

@@ -27,10 +27,10 @@ tags:
 - S&P 500 is -0.5% vs its 200-day average and -6.2% from its 1-year high
 - live account -8.4% from its high (-2.3% counting the fund payouts the paper broker never credited)
 - worst stress scenario for today's holdings: credit crisis -18.4%
-- since 2026-11-12 the live account is -2.3% with US stocks -3.5%; in the 40-year backtest, 27-day stretches with a similar market move left the bot between -4.0% and +2.5% (middle -0.7%) - today's result is worse than most
+- since 2026-11-12 the live account is -2.3% with US stocks -3.5%; in the 40-year backtest, 27-day stretches with a similar market move left the bot between -4.0% and +2.6% (middle -0.6%) - today's result is worse than most
 - tracking: live -2.3% vs -4.6% for the rules' own mix over the same days (gap +2.3%)
 - tail risk of today's holdings (history since 1987): a 1-in-20 bad day loses -1.1%, a 1-in-20 bad month -4.0%; the average of the worst 1% of months is -16.2%
-- after the next rebalance the 1-in-20 bad month would be -4.1% (worst 1% of months -16.4%)
+- after the next rebalance the 1-in-20 bad month would be -4.1% (worst 1% of months -16.3%)
 - where the risk comes from: commodities 67%, real estate 33% of the portfolio's swings (last year of data)
 - unrealised P&L -44 USD: cash -42, real estate -2, commodities +0
 - day trader last 10 sessions: 21 closed trades, 11 winners, avg R -0.03
@@ -46,13 +46,13 @@ tags:
 
 | Asset | Score (avg 3/6/12-month return) | Held now | Would hold | Move that flips it |
 |---|---|---|---|---|
-| commodities | +8.4% (beats T-bills) | 31% | 31% | 5.7% fall → drop out |
-| real estate | +7.1% (beats T-bills) | 36% | 36% | 4.6% fall → drop out |
-| US stocks | +0.6% | 0% | 0% | 1.5% rise → get in |
-| 7-10y Treasuries | -0.1% | 0% | 0% | 2.3% rise → get in |
+| commodities | +8.1% (beats T-bills) | 31% | 31% | 5.5% fall → drop out |
+| real estate | +7.4% (beats T-bills) | 36% | 36% | 4.9% fall → drop out |
+| US stocks | +0.7% | 0% | 0% | 1.5% rise → get in |
+| 7-10y Treasuries | -0.2% | 0% | 0% | 2.3% rise → get in |
 | foreign stocks | -0.9% | 0% | 0% | 3.1% rise → get in |
 | 20y+ Treasuries | -1.5% | 0% | 0% | 3.7% rise → get in |
-| gold | -13.3% | 0% | 0% | 17.9% rise → get in |
+| gold | -13.6% | 0% | 0% | 18.2% rise → get in |
 | cash (T-bills) | +2.2% | 34% | 33% | — |
 
 *Flip moves assume the other assets stand still; the score is the average of the 3-, 6- and 12-month returns, and the bot holds up to three assets that beat T-bills.*

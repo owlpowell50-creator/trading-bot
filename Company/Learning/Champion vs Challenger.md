@@ -65,6 +65,8 @@ Acceptance criteria are written to `state/learn/challengers.jsonl` before each c
 | data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:gross_profit | 1 |
 | data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:asset_growth | 1 |
 | data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:pead | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:polaris_rotation | 2 (reused: no longer independent) |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:polaris_tactical | 4 (reused: no longer independent) |
 
 ## Independent risk review: orb-pair@v1
 
