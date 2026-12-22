@@ -110,7 +110,7 @@ jobs:
         run: python run.py daytrade-live --until 10:45 ${{ (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') && '--gate-hour 9,10' || '' }} ${{ github.event.inputs.check == 'yes' && '--check' || '' }}
       - name: Save the skill pack's decisions
         if: steps.dt.outputs.active == '1'
-        run: bash tools/save.sh "Day trader morning decisions $(date -u +%F)" state/daytrade_live.json state/halt.json state/risklock state/fb46/gate_day-trader.jsonl
+        run: bash tools/save.sh "Day trader morning decisions $(date -u +%F)" state/daytrade_live.json state/halt.json state/risklock state/fb46/gate_day-trader.jsonl state/lab
       - name: Tell the owner about blocked or skipped orders
         if: always() && hashFiles('state/dt_alert.md') != ''
         env:
@@ -171,7 +171,7 @@ jobs:
           python -m bot.learn verify
       - name: Save the report to the repo
         if: steps.dt.outputs.active == '1'
-        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/risklock state/fb46/gate_day-trader.jsonl state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain state/costs.json state/scoreboard.json "19 - Scoreboard.md" state/learn Company
+        run: bash tools/save.sh "Day trader report $(date -u +%F)" state/daytrade_live.json state/halt.json state/risklock state/fb46/gate_day-trader.jsonl state/benchmarks.json "12 - Live Day Trading.md" "Day Trades" state/brain.json "16 - Bot Brain.md" Brain state/costs.json state/scoreboard.json "19 - Scoreboard.md" state/learn Company state/lab "Trade Lessons/Learning Lab.md"
       - name: Tell the owner about blocked or skipped orders
         if: always() && hashFiles('state/dt_alert.md') != ''
         env:

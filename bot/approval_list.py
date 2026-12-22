@@ -27,7 +27,8 @@ OWNER_EXCEPTIONS: a strategy the owner lets trade ON PAPER although it has not p
 exists only because the owner approved, in his own words, the pull request that added it (`approved`). It waives the
 evidence requirement for that one strategy on that one bot and nothing else: the sealed limits, the pause, the kill
 switches, the risk officer and the paper-only hosts apply to it like to any other. It never counts as an approved
-strategy (the go-live clock stays off), and a later rejection on the list beats it. Delete the entry and the pre-order
+strategy (the go-live clock stays off). An entry whose `approved` is empty is only a proposal: it is not in force and
+approves nothing until his own words are in it. A later rejection on the list beats it. Delete the entry and the pre-order
 guard refuses the strategy's orders again. No session adds, widens or restores an entry without the owner's own words
 on that pull request.
 """
@@ -61,6 +62,23 @@ OWNER_EXCEPTIONS = [
             "40.0 found its deflated Sharpe below the bar, and it failed 3 of 11 risk checks. Practice money only.",
      "off": "python -m bot.strategy_config set day-trader no-trade --shadow orb-pair@v1 skill-pack@v1 --why ... --approval ... "
             "(needs no approval step), or delete this entry"},
+    {"id": "OX-0002", "bot": "day-trader", "strategy": "learning-lab@v1", "at": "2026-12-22",
+     "owner_words": "the whole point is to have them tradin gi dont care if they lose money or take risks the biggest thing is having them learn",
+     "where": "Claude main chat, 2026-12-22 21:52 UTC, in reply to a report that the day trader and the theme baskets had not traded",
+     "approved": "",
+     "overrides": "his 14 Dec 2026 rule that a strategy must pass the evidence pipeline before it trades on paper, for the learning lab's "
+                  "small trades only (bot/lab: $50 of planned risk each, at most 12 a day)",
+     "why": "he wants the bots trading so that they learn. None of the ideas has passed a test. Practice money only.",
+     "off": "python -m bot.strategy_config set day-trader paper --active orb-pair@v1 --shadow skill-pack@v1 --why ... --approval ..., "
+            "or empty `approved` in this entry"},
+    {"id": "OX-0003", "bot": "themes", "strategy": "learning-swing@v1", "at": "2026-12-22",
+     "owner_words": "the whole point is to have them tradin gi dont care if they lose money or take risks the biggest thing is having them learn",
+     "where": "Claude main chat, 2026-12-22 21:52 UTC, in reply to a report that the day trader and the theme baskets had not traded",
+     "approved": "",
+     "overrides": "the same rule, and the theme account's once-a-month trading, for up to nine buys of about $1,000 held three sessions "
+                  "(bot/lab/swing.py)",
+     "why": "as OX-0002. The account is fully invested, so these buys use up to about 9% of paper margin.",
+     "off": "empty `approved` in this entry: no new buys, and the open ones are still sold when their time is up"},
 ]
 GATE_PASSED = ("gate_passed", "shadow", "ready_for_approval", "promoted")
 
@@ -226,7 +244,7 @@ def items(path: Optional[Path] = None) -> List[dict]:
         recs = L.load()
     except Exception:  # noqa: BLE001
         return []
-    out, by_id = [{"kind": "strategy", "status": "owner-exception", **x} for x in OWNER_EXCEPTIONS], {}
+    out, by_id = [{"kind": "strategy", "status": "owner-exception", **x} for x in OWNER_EXCEPTIONS if x.get("approved")], {}
     for r in recs:
         if r["kind"] == "grandfather":
             out.append({"id": r["id"], "kind": "strategy", "status": "grandfathered", "at": r["recorded_at"], **r["data"]})

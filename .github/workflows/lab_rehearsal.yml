@@ -1,0 +1,31 @@
+# Dress rehearsal of the learning lab (bot/lab) on real past prices, by hand: does it trade on most days, and what does it
+# learn. Market data only (GET): bot/lab/rehearse.py refuses accounts and orders. Prints its result, saves nothing.
+name: Learning lab rehearsal (no orders)
+on:
+  push:
+    branches: [claude/learning-lab]
+  workflow_dispatch:
+    inputs:
+      sessions:
+        description: "How many past market days"
+        required: false
+        default: "60"
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Its own tests
+        run: python -m unittest tests.test_lab -q
+      - name: Replay
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          SESSIONS: ${{ github.event.inputs.sessions || '60' }}
+        run: python -m bot.lab rehearse "$SESSIONS"

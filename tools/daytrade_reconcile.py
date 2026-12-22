@@ -33,14 +33,17 @@ def fills(call, after):
         token = page[-1]["id"]
 
 
-def orders(call, after):
-    """Every order since `after` with its bracket legs; returns {order id: parent order id} for the legs."""
+def orders(call, after, lab=None):
+    """Every order since `after` with its bracket legs; returns {order id: parent order id} for the legs. With `lab`
+    (a set) it also collects the entry orders of the learning lab (bot/lab), which has its own record."""
     parent, seen, frm = {}, set(), f"{after}T00:00:00Z"
     while True:
         page = call("GET", f"/v2/orders?status=all&nested=true&direction=asc&limit=500&after={frm}") or []
         new = [o for o in page if o["id"] not in seen]
         for o in new:
             seen.add(o["id"])
+            if lab is not None and (o.get("client_order_id") or "").startswith("lab-"):
+                lab.add(o["id"])
             for leg in o.get("legs") or []:
                 parent[leg["id"]] = o["id"]
         if len(page) < 500 or not new:
@@ -129,12 +132,15 @@ def run(call):
     st = json.loads(STATE.read_text())
     start = st.get("start") or "2026-11-17"
     fs = fills(call, start)
+    lab = set()
     try:
-        parent = orders(call, start)
+        parent = orders(call, start, lab)
     except Exception as e:  # noqa: BLE001 - without the order links fall back to first-in-first-out
         print("orders not read:", str(e)[:120])
         parent = {}
     trips, open_lots = round_trips(fs, parent)
+    lab_pnl = round(sum(t["pnl"] for t in trips if t["entry_order"] in lab), 2)      # the learning lab's trades share the
+    trips = [t for t in trips if t["entry_order"] not in lab]                        # account, not this ledger
     trades = group(trips)
     rows, ghost = compare(trades, st["trades"])
     acct = call("GET", "/v2/account")
@@ -147,7 +153,8 @@ def run(call):
            "start_equity": s0, "equity_now": equity,
            "account_change": round(equity - s0, 2), "broker_round_trip_pnl": broker_pnl, "ledger_pnl": ledger_pnl,
            "ledger_minus_broker": round(ledger_pnl - broker_pnl, 2),
-           "account_minus_round_trips": round(equity - s0 - broker_pnl, 2),
+           "learning_lab_pnl": lab_pnl,
+           "account_minus_round_trips": round(equity - s0 - broker_pnl - lab_pnl, 2),
            "not_in_ledger": [r for r in rows if r["ledger"] is None],
            "different": [r for r in rows if r["ledger"] is not None and abs(r["diff"]) >= 0.5],
            "ledger_not_at_broker": ghost, "open_lots": open_lots, "round_trips": rows}

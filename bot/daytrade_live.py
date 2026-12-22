@@ -221,10 +221,12 @@ def orb_log(day: date, s: str, decision: str, why: str, evidence=None, plan=None
             log(f"orb decision log not written: {type(e).__name__}")
 
 
-def todays_orb_orders(api: Alpaca, day: date, both: bool = False):
+def todays_orb_orders(api: Alpaca, day: date, both: bool = False, lab: bool = False):
     after = at(day, "04:00").astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     orders = api.call("GET", f"/v2/orders?status=all&after={after}&limit=500&nested=true")
     tags = (f"orb-{day:%Y%m%d}-", f"dts-{day:%Y%m%d}-") if both else (f"orb-{day:%Y%m%d}-",)
+    if lab:
+        tags += (f"lab-{day:%Y%m%d}-",)
     return [o for o in orders if (o.get("client_order_id") or "").startswith(tags)]
 
 
@@ -461,7 +463,7 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
         log(f"OFF: {OFF.describe(off)} - no new trades" + ("; open positions are still closed at the flatten" if flatten_at else ""))
         if not flatten_at and not pos:
             return False                     # nothing to trade and nothing to close: the close job flattens if needed
-    if pos and not flatten_at and not todays_orb_orders(api, day, both=True):
+    if pos and not flatten_at and not todays_orb_orders(api, day, both=True, lab=True):
         # a day trader must start flat: anything still open was left over from an earlier session
         log("left-over positions from an earlier session: " + ", ".join(f"{p['symbol']} {p['qty']}" for p in pos) + " - closing them first")
         while not api.call("GET", "/v2/clock").get("is_open"):
@@ -494,6 +496,14 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
             skill = SkillTrader(api, day, log, shadow=not skill_live)
         except Exception as e:  # noqa: BLE001
             log(f"skill pack unavailable: {e}")
+    lab = None
+    if not off and not h and not no_trade and "learning-lab@v1" in (dt_cfg.get("active") or []):
+        try:                                                  # the learning lab (bot/lab): many small trades, its own records
+            from .lab import learn as lab_learn
+            from .lab.day import DayLab
+            lab = DayLab(api, day, log, lab_learn.logs(STATE.parent.parent))
+        except Exception as e:  # noqa: BLE001 - the lab must never stop the session
+            log(f"learning lab unavailable: {e}")
     while True:
         now = et_now()
         if flat_t and now >= flat_t:
@@ -615,6 +625,22 @@ def run(until: str, flatten_at: str | None = None, gate: bool = False, poll: int
                         skill.poll(eq2, et_now(), risk_left(api, start_eq, eq2))
                     except Exception as e:  # noqa: BLE001
                         log(f"skill poll: {e}")
+                if lab:
+                    try:
+                        eq3 = float(api.call("GET", "/v2/account")["equity"])
+                        def _lab_guard(r, _e=eq3):
+                            ok_c, _, why_c = CR.check("sell", _e)      # the combined drawdown; the halving comes in through factor
+                            return KS.guard(r, _e, start_eq, max(peak, _e)) if ok_c else (False, why_c)
+                        def _lab_cro(q, _e=eq3):
+                            ok_g, why_g, _ = cro_check(api, {
+                                "strategy": "learning-lab@v1", "symbol": q["symbol"], "side": q["side"], "qty": q["qty"], "price": q["ref"], "stop": q["stop"],
+                                "equity": _e, "held_qty": 0, "data_as_of": (at(day, q["bar"]) + timedelta(minutes=5)).astimezone(timezone.utc).isoformat()},
+                                [{"symbol": x, "side": sd, "risk": risks.get(x, TRADE_RISK_USD)} for x, sd in sides.items()]
+                                + [{"symbol": x, "side": sd, "risk": rk} for x, (sd, rk) in lab.risks.items()])
+                            return ok_g, why_g
+                        lab.poll(et_now(), eq3, risk_left(api, start_eq, eq3), lambda sd, _e=eq3: CR.check(sd, _e)[1], _lab_guard, _lab_cro)
+                    except Exception as e:  # noqa: BLE001 - a fault in the lab must never stop the SPY/QQQ rule or the flatten
+                        log(f"learning lab: {type(e).__name__}: {e}")
         time.sleep(poll)
     return True
 
@@ -707,6 +733,12 @@ def report(today: str | None = None, log=print):
                              "entry": round(ein, 4), "entry_time": entry["transaction_time"][11:16], "exit": round(xp, 4) if xp else None,
                              "exit_time": out[-1]["transaction_time"][11:16] if out else None, "pnl": round(pnl, 2),
                              "r": round(pnl / risk, 2) if risk else None, "risk": risk, "strategy": strat})
+    try:                                      # the learning lab's results, lessons and page (its own records; never these trades)
+        from .lab import day as lab_day
+        lab_day.after_close(api, day, log, STATE.parent.parent)
+    except Exception as e:  # noqa: BLE001 - the day trader's own report comes first
+        log(f"learning lab: results not written ({type(e).__name__}: {e})")
+        alert(f"learning lab results not written: {type(e).__name__}: {str(e)[:160]}")
     acct = api.call("GET", "/v2/account")
     st["days"] = [d for d in st["days"] if d["date"] != day.isoformat()] + [{"date": day.isoformat(), "equity": float(acct["equity"])}]
     st["start"] = st.get("start") or day.isoformat()
@@ -723,6 +755,15 @@ def report(today: str | None = None, log=print):
     except Exception as e:  # noqa: BLE001
         log(f"benchmarks skipped: {e}")
     log(f"report written: {len([t for t in st['trades'] if t['date'] == day.isoformat()])} trades today")
+
+
+def _lab_pnl() -> dict:
+    """{date: P&L of the learning lab's finished trades}, which share this account but not this ledger."""
+    try:
+        from .lab import day as lab_day
+        return lab_day.realised(STATE.parent.parent)
+    except Exception:  # noqa: BLE001 - colour for the notes only
+        return {}
 
 
 def write_note(st, today):
@@ -752,23 +793,28 @@ def write_note(st, today):
                  "([[14 - Skill Pack Day Trader]]) only logs what it would have done. ") +
                 "Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open). "
                 "Every entry also passes the locked risk guard and the Financial Brain 46.0 risk officer first (`bot/cro_gate.py`), which refuse it during a stop, on stale data or past the size limits; the officer's decisions are in `state/fb46/gate_day-trader.jsonl`.", ""]
+    lab_by_day = _lab_pnl()
+    if lab_by_day:
+        head += [f"> [!note] The account also carries the learning trades ([[Learning Lab]]), {sum(lab_by_day.values()):+,.2f} so far. They are small, kept in their "
+                 "own record, and are not in the ledger below.", ""]
     rec = None
     try:
         rec = json.loads((STATE.parent / "daytrade_reconcile.json").read_text())
     except Exception:  # noqa: BLE001
         pass
     pnl = sum(t["pnl"] for t in tr)
+    explained = pnl + sum(lab_by_day.values())
     acct = [f"| Started | {st.get('start')} with ${s0:,.2f} |",
             f"| **Equity** | **${eq:,.2f}** ({(eq / s0 - 1) * 100:+.2f}%, {eq - s0:+,.2f}) |" if eq else "| Equity | — |",
             f"| Trades | {len(tr)} ({len(wins)} winners), {pnl:+,.2f} in the ledger below |",
             f"| Average R | {sum(rs) / len(rs):+.2f} |" if rs else "| Average R | — |"]
     if rec and abs(rec.get("broker_round_trip_pnl", 1e9) - pnl) < 0.5:
         acct.append(f"| Checked against the broker | the ledger equals the broker's {rec['generated_from']} "
-                    f"(`tools/daytrade_reconcile.py`); the account is {(eq - s0) - pnl:+,.2f} away from the closed trades: "
+                    f"(`tools/daytrade_reconcile.py`); the account is {(eq - s0) - explained:+,.2f} away from the closed trades: "
                     "charges, not trades |" if eq else "| Checked against the broker | the ledger equals the broker's fills |")
-    elif eq and abs((eq - s0) - pnl) >= 1:
+    elif eq and abs((eq - s0) - explained) >= 1:
         acct.append(f"| Ledger vs account | the account moved {eq - s0:+,.2f}, the ledger's closed trades {pnl:+,.2f}: "
-                    f"{(eq - s0) - pnl:+,.2f} is not in the ledger; run the Day trader fill check |")
+                    f"{(eq - s0) - explained:+,.2f} is in neither the ledger nor the learning trades; run the Day trader fill check |")
     fixed = [t for t in tr if t.get("corrected")]
     if fixed:
         acct.append("| Corrected | " + "; ".join(
@@ -921,8 +967,11 @@ def write_day_review(st, today):
         notes.append("Every trade hit its stop. Losses stayed at the planned size, which is the risk rules working.")
     if worst < -1.2 * TRADE_RISK_USD:
         notes.append(f"The worst trade lost more than 1.2x its planned risk — likely a gap or slippage through the stop. Worth checking the fills.")
-    if day_chg is not None and abs(day_chg - pnl) > 50 and not any(_exit_kind(t) == "still open" for t in tr):
-        notes.append(f"The account moved ${day_chg - pnl:+,.0f} more than today's trades explain — a left-over position from an earlier day was closed or marked.")
+    lab_day_pnl = _lab_pnl().get(today, 0.0)
+    if lab_day_pnl:
+        notes.append(f"The learning trades made ${lab_day_pnl:+,.0f} of the account's move today ([[Learning Lab]]); they are not in the table above.")
+    if day_chg is not None and abs(day_chg - pnl - lab_day_pnl) > 50 and not any(_exit_kind(t) == "still open" for t in tr):
+        notes.append(f"The account moved ${day_chg - pnl - lab_day_pnl:+,.0f} more than today's trades explain — a left-over position from an earlier day was closed or marked.")
     syms = [t["symbol"] for t in tr]
     if "SPY" in syms and "QQQ" in syms:
         same = len({t["side"] for t in tr if t["symbol"] in ("SPY", "QQQ")}) == 1
