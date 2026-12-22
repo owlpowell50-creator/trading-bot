@@ -768,6 +768,78 @@
 "11:00",
 "12:00"
 ]
+},
+{
+"at": "2026-12-22T18:30:00Z",
+"accounts": {
+"long-term": {
+"change": -0.0009,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 3,
+"last_trade": "2026-12-22T15:34:53Z",
+"moves": [
+[
+"VNQ",
+0.0043
+],
+[
+"PDBC",
+0.0037
+],
+[
+"SGOV",
+0.0001
+]
+]
+},
+"day-trader": {
+"change": 0.0,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": []
+},
+"themes": {
+"change": -0.0103,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"LUNR",
+-0.0817
+],
+[
+"ASTS",
+-0.078
+],
+[
+"RKLB",
+-0.076
+]
+]
+}
+},
+"market": {
+"SPY": -0.006,
+"QQQ": -0.0164
+},
+"news": {},
+"flags": [
+"LUNR in the theme baskets moved -8% today",
+"ASTS in the theme baskets moved -8% today",
+"RKLB in the theme baskets moved -8% today",
+"RDW in the theme baskets moved -8% today",
+"VRT in the theme baskets moved -7% today"
+],
+"started_today": [
+"10:00",
+"11:00",
+"12:00"
+]
 }
 ]
 }
