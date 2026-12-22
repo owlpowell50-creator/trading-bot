@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T00:45:52Z",
+ "built": "2026-12-22T03:19:33Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -36326,6 +36326,21 @@
    "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
+   "id": "UST-projected-5-Year-2026-12-23",
+   "at": "2026-12-23T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 5-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "tentative",
+   "basis": "last 5-Year auction 2026-11-24 + median gap of the last 6 (29 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [],
+    "bots": []
+   }
+  },
+  {
    "id": "UST-projected-7-Year-2026-12-24",
    "at": "2026-12-24T18:00:00+00:00",
    "date_only": true,
@@ -36517,6 +36532,21 @@
     "instruments": [
      "TLT"
     ],
+    "bots": []
+   }
+  },
+  {
+   "id": "UST-projected-2-Year-2027-01-18",
+   "at": "2027-01-18T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 2-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "tentative",
+   "basis": "last 2-Year auction 2026-11-23 + median gap of the last 6 (28.5 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [],
     "bots": []
    }
   },
@@ -37736,7 +37766,7 @@
  "counts": {
   "historical": 1800,
   "confirmed": 75,
-  "tentative": 9,
+  "tentative": 11,
   "scheduled": 0
  },
  "sources": [
