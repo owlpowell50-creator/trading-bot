@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T00:17:19Z",
+ "fetched_at": "2026-12-22T00:45:48Z",
  "source": "Alpaca market data GET /v1/corporate-actions",
  "request": {
   "symbols": [
@@ -17,7 +17,7 @@
    "VOO"
   ],
   "start": "2024-01-01",
-  "end": "2026-12-12"
+  "end": "2026-12-22"
  },
  "actions": {
   "cash_dividends": [
@@ -1762,6 +1762,18 @@
     "symbol": "IEFA"
    },
    {
+    "cusip": "46432F842",
+    "ex_date": "2026-12-15",
+    "foreign": false,
+    "id": "4dcf4e39-a7cc-4de4-bdc3-9885eb6e35e3",
+    "payable_date": "2026-12-18",
+    "process_date": "2026-12-18",
+    "rate": 0.764176,
+    "record_date": "2026-12-15",
+    "special": false,
+    "symbol": "IEFA"
+   },
+   {
     "cusip": "46090F100",
     "ex_date": "2026-12-03",
     "foreign": false,
@@ -1770,6 +1782,18 @@
     "process_date": "2026-12-04",
     "rate": 4.48708,
     "record_date": "2026-12-03",
+    "special": false,
+    "symbol": "PDBC"
+   },
+   {
+    "cusip": "46090F100",
+    "ex_date": "2026-12-21",
+    "foreign": false,
+    "id": "902d969c-778d-4afc-8a8e-7907cdf826e5",
+    "payable_date": "2026-12-22",
+    "process_date": "2026-12-22",
+    "rate": 2.28698,
+    "record_date": "2026-12-21",
     "special": false,
     "symbol": "PDBC"
    },

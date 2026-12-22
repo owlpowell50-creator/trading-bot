@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T00:17:34Z",
+ "built": "2026-12-22T00:45:52Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -35749,34 +35749,15 @@
    }
   },
   {
-   "id": "CO-CSBR-2026-12-14",
-   "at": "2026-12-14T12:00:00+00:00",
-   "date_only": true,
-   "name": "CHAMPIONS ONCOLOGY, INC. results",
-   "publisher": "CHAMPIONS ONCOLOGY, INC.",
-   "kind": "earnings announcement",
-   "major": false,
-   "symbol": "CSBR",
-   "status": "confirmed",
-   "basis": "the company's own press release giving the date (time of day not stated)",
-   "links": {
-    "bots": [],
-    "events": [
-     "EV-20261208-CSBR-earnings-date-2eabd9"
-    ]
-   },
-   "url": "https://www.newswire.com/newsroom/en/healthcare-and-pharmaceutical/champions-oncology-to-announce-second-quarter-financial-results-on-monday-d-1550244"
-  },
-  {
    "id": "UST-2026-12-14-912797UD7",
    "at": "2026-12-14T16:30:00+00:00",
    "name": "Treasury 13-Week Bill auction (reopening)",
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797UD7",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-14T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35785,7 +35766,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261214_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.28,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.72,
+    "indirect_share": 0.5233118525080152,
+    "direct_share": 0.09303696672348895,
+    "dealer_share": 0.3836511807684959,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.09999999999999964,
+    "indirect_share_vs_baseline": -0.09267302334735628,
+    "demand": "weaker than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-14-912797XM4",
@@ -35794,9 +35792,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797XM4",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-14T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35805,7 +35803,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261214_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.435,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.76,
+    "indirect_share": 0.5677315296886666,
+    "direct_share": 0.12367389218649452,
+    "dealer_share": 0.30859457812483887,
+    "allocation_pct": null,
+    "offering_amount": 82000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.0016666666666664831,
+    "indirect_share_vs_baseline": -0.03592113854691992,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "MACRO-2026-12-15T13:30-7b55ae",
@@ -35814,7 +35829,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": true,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [
@@ -35834,9 +35849,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797VU8",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-15T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -35845,7 +35860,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261215_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.135,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.88,
+    "indirect_share": 0.6465074825090695,
+    "direct_share": 0.03825301375386532,
+    "dealer_share": 0.3152395037370652,
+    "allocation_pct": null,
+    "offering_amount": 90000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.09499999999999975,
+    "indirect_share_vs_baseline": 0.03273709179065343,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "MACRO-2026-12-16T15:00-56989a",
@@ -35854,7 +35886,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35871,7 +35903,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35882,40 +35914,41 @@
    "url": "https://www.bls.gov/schedule/"
   },
   {
-   "id": "UST-projected-20-Year-2026-12-16",
-   "at": "2026-12-16T18:00:00+00:00",
-   "date_only": true,
-   "name": "Treasury 20-Year auction (projected)",
+   "id": "UST-2026-12-16-912797XS1",
+   "at": "2026-12-16T16:30:00+00:00",
+   "name": "Treasury 17-Week Bill auction",
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
-   "major": true,
-   "status": "tentative",
-   "basis": "last 20-Year auction 2026-11-18 + median gap of the last 6 (28 days); a projection, not Treasury's schedule",
-   "links": {
-    "instruments": [
-     "TLT"
-    ],
-    "bots": []
-   }
-  },
-  {
-   "id": "CO-YB-2026-12-17",
-   "at": "2026-12-17T12:00:00+00:00",
-   "date_only": true,
-   "name": "Yuanbao Inc. results",
-   "publisher": "Yuanbao Inc.",
-   "kind": "earnings announcement",
    "major": false,
-   "symbol": "YB",
-   "status": "confirmed",
-   "basis": "the company's own press release giving the date (time of day not stated)",
+   "status": "historical",
+   "cusip": "912797XS1",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
+   "result_known_from": "2026-12-16T16:45:00+00:00",
    "links": {
+    "instruments": [],
     "bots": [],
-    "events": [
-     "EV-20261210-YB-earnings-date-27fe0b"
+    "notes": [
+     "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://quantisnow.com/insight/yuanbao-inc-to-announce-third-quarter-2026-financial-results-on-6823287"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261216_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.365,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 3.14,
+    "indirect_share": 0.6419183620349344,
+    "direct_share": 0.051284534068286675,
+    "dealer_share": 0.30679710389677894,
+    "allocation_pct": null,
+    "offering_amount": 75000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.31833333333333336,
+    "indirect_share_vs_baseline": 0.037209566826749474,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "MACRO-2026-12-17T13:30-732194",
@@ -35924,7 +35957,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35935,13 +35968,87 @@
    "url": "https://www.bls.gov/schedule/"
   },
   {
+   "id": "UST-2026-12-17-912797WQ6",
+   "at": "2026-12-17T16:30:00+00:00",
+   "name": "Treasury 4-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "historical",
+   "cusip": "912797WQ6",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
+   "result_known_from": "2026-12-17T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261217_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.135,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.94,
+    "indirect_share": 0.6577432406225866,
+    "direct_share": 0.03743817917636475,
+    "dealer_share": 0.30481858020104863,
+    "allocation_pct": null,
+    "offering_amount": 100000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.07833333333333314,
+    "indirect_share_vs_baseline": 0.043130861120433406,
+    "demand": "stronger than recent auctions"
+   }
+  },
+  {
+   "id": "UST-2026-12-17-912797WZ6",
+   "at": "2026-12-17T16:30:00+00:00",
+   "name": "Treasury 8-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "historical",
+   "cusip": "912797WZ6",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
+   "result_known_from": "2026-12-17T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261217_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.245,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.81,
+    "indirect_share": 0.619488450786412,
+    "direct_share": 0.06475389283473254,
+    "dealer_share": 0.3157576563788555,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.05166666666666675,
+    "indirect_share_vs_baseline": 0.0048760712842588205,
+    "demand": "weaker than recent auctions"
+   }
+  },
+  {
    "id": "MACRO-2026-12-18T13:30-92e80e",
    "at": "2026-12-18T13:30:00+00:00",
    "name": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
    "publisher": "U.S. Bureau of Economic Analysis",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35958,7 +36065,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35975,7 +36082,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -35992,7 +36099,7 @@
    "publisher": "U.S. Bureau of Economic Analysis",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -36003,19 +36110,143 @@
    "url": "https://www.bea.gov/news/schedule"
   },
   {
-   "id": "UST-projected-2-Year-2026-12-21",
-   "at": "2026-12-21T18:00:00+00:00",
-   "date_only": true,
-   "name": "Treasury 2-Year auction (projected)",
+   "id": "UST-2026-12-21-912797WL7",
+   "at": "2026-12-21T16:30:00+00:00",
+   "name": "Treasury 13-Week Bill auction (reopening)",
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "tentative",
-   "basis": "last 2-Year auction 2026-11-23 + median gap of the last 6 (28.5 days); a projection, not Treasury's schedule",
+   "status": "historical",
+   "cusip": "912797WL7",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
+   "result_known_from": "2026-12-21T16:45:00+00:00",
    "links": {
     "instruments": [],
-    "bots": []
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261221_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.345,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.82,
+    "indirect_share": 0.5873255409733972,
+    "direct_share": 0.07770818859406921,
+    "dealer_share": 0.3349662704325336,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.0349999999999997,
+    "indirect_share_vs_baseline": -0.0336096955416364,
+    "demand": "stronger than recent auctions"
    }
+  },
+  {
+   "id": "UST-2026-12-21-912797XN2",
+   "at": "2026-12-21T16:30:00+00:00",
+   "name": "Treasury 26-Week Bill auction",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "historical",
+   "cusip": "912797XN2",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
+   "result_known_from": "2026-12-21T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261221_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.5,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.69,
+    "indirect_share": 0.5285592580491045,
+    "direct_share": 0.10284173435570383,
+    "dealer_share": 0.36859900759519165,
+    "allocation_pct": null,
+    "offering_amount": 82000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.0950000000000002,
+    "indirect_share_vs_baseline": -0.09237597846592904,
+    "demand": "weaker than recent auctions"
+   }
+  },
+  {
+   "id": "UST-2026-12-22-912797VV6",
+   "at": "2026-12-22T16:30:00+00:00",
+   "name": "Treasury 6-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797VV6",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-22T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
+   "id": "UST-2026-12-22-912797XL6",
+   "at": "2026-12-22T16:30:00+00:00",
+   "name": "Treasury 52-Week Bill auction",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797XL6",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-22T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
+   "id": "UST-2026-12-22-912810UZ9",
+   "at": "2026-12-22T18:00:00+00:00",
+   "name": "Treasury 19-Year 11-Month Bond auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "confirmed",
+   "cusip": "912810UZ9",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-22T18:15:00+00:00",
+   "links": {
+    "instruments": [
+     "TLT"
+    ],
+    "bots": [
+     "day trader (SPY/QQQ)",
+     "long-term (core@v1 shadow)"
+    ],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
    "id": "MACRO-2026-12-23T13:30-62954d",
@@ -36055,19 +36286,44 @@
    "url": "https://www.bea.gov/news/schedule"
   },
   {
-   "id": "UST-projected-5-Year-2026-12-23",
-   "at": "2026-12-23T18:00:00+00:00",
-   "date_only": true,
-   "name": "Treasury 5-Year auction (projected)",
+   "id": "UST-2026-12-23-91282CRS2",
+   "at": "2026-12-23T16:30:00+00:00",
+   "name": "Treasury 1-Year 10-Month FRN auction (reopening)",
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "tentative",
-   "basis": "last 5-Year auction 2026-11-24 + median gap of the last 6 (29 days); a projection, not Treasury's schedule",
+   "status": "confirmed",
+   "cusip": "91282CRS2",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-23T16:45:00+00:00",
    "links": {
     "instruments": [],
-    "bots": []
-   }
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
+   "id": "UST-2026-12-23-91282CRR4",
+   "at": "2026-12-23T18:00:00+00:00",
+   "name": "Treasury 4-Year 10-Month TIPS auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "91282CRR4",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-23T18:15:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
    "id": "UST-projected-7-Year-2026-12-24",
@@ -36119,6 +36375,25 @@
    }
   },
   {
+   "id": "CO-ANGO-2027-01-05",
+   "at": "2027-01-05T12:00:00+00:00",
+   "date_only": true,
+   "name": "ANGIODYNAMICS INC results",
+   "publisher": "ANGIODYNAMICS INC",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "ANGO",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261214-ANGO-earnings-date-8356bd"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom"
+  },
+  {
    "id": "UST-projected-10-Year-2027-01-05",
    "at": "2027-01-05T18:00:00+00:00",
    "date_only": true,
@@ -36134,6 +36409,25 @@
     ],
     "bots": []
    }
+  },
+  {
+   "id": "CO-AIR-2027-01-06",
+   "at": "2027-01-06T12:00:00+00:00",
+   "date_only": true,
+   "name": "AAR CORP results",
+   "publisher": "AAR CORP",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "AIR",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261216-AIR-earnings-date-06d82c"
+    ]
+   },
+   "url": "https://news.futunn.com/en/post/1007584714/aar-to-announce-second-quarter-fiscal-year-2027-results-on"
   },
   {
    "id": "CO-CAG-2027-01-06",
@@ -36153,6 +36447,25 @@
     ]
    },
    "url": "https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027"
+  },
+  {
+   "id": "CO-UNF-2027-01-06",
+   "at": "2027-01-06T12:00:00+00:00",
+   "date_only": true,
+   "name": "UNIFIRST CORP results",
+   "publisher": "UNIFIRST CORP",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "UNF",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261216-UNF-earnings-date-afbb3e"
+    ]
+   },
+   "url": "https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html"
   },
   {
    "id": "CO-LW-2027-01-07",
@@ -36200,6 +36513,80 @@
    "major": true,
    "status": "tentative",
    "basis": "last 30-Year auction 2026-12-10 + median gap of the last 6 (28 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [
+     "TLT"
+    ],
+    "bots": []
+   }
+  },
+  {
+   "id": "CO-DHI-2027-01-19",
+   "at": "2027-01-19T12:00:00+00:00",
+   "date_only": true,
+   "name": "HORTON D R INC /DE/ results",
+   "publisher": "HORTON D R INC /DE/",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "DHI",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261214-DHI-earnings-date-78edb5"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate"
+  },
+  {
+   "id": "CO-FOR-2027-01-19",
+   "at": "2027-01-19T12:00:00+00:00",
+   "date_only": true,
+   "name": "Forestar Group Inc. results",
+   "publisher": "Forestar Group Inc.",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "FOR",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261214-FOR-earnings-date-f7f745"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate"
+  },
+  {
+   "id": "CO-RF-2027-01-22",
+   "at": "2027-01-22T12:00:00+00:00",
+   "date_only": true,
+   "name": "REGIONS FINANCIAL CORP results",
+   "publisher": "REGIONS FINANCIAL CORP",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "RF",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261218-RF-earnings-date-622d61"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom"
+  },
+  {
+   "id": "UST-projected-20-Year-2027-01-22",
+   "at": "2027-01-22T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 20-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "tentative",
+   "basis": "last 20-Year auction 2026-12-22 + median gap of the last 6 (31 days); a projection, not Treasury's schedule",
    "links": {
     "instruments": [
      "TLT"
@@ -36315,6 +36702,63 @@
     ]
    },
    "url": "https://www.bea.gov/news/schedule"
+  },
+  {
+   "id": "CO-BMY-2027-02-02",
+   "at": "2027-02-02T12:00:00+00:00",
+   "date_only": true,
+   "name": "BRISTOL MYERS SQUIBB CO results",
+   "publisher": "BRISTOL MYERS SQUIBB CO",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "BMY",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261217-BMY-earnings-date-c97566"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
+  },
+  {
+   "id": "CO-IP-2027-02-02",
+   "at": "2027-02-02T12:00:00+00:00",
+   "date_only": true,
+   "name": "INTERNATIONAL PAPER CO /NEW/ results",
+   "publisher": "INTERNATIONAL PAPER CO /NEW/",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "IP",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261215-IP-earnings-date-1b3b72"
+    ]
+   },
+   "url": "https://www.morningstar.com/news/pr-newswire/20261215cl21147/international-paper-to-release-fourth-quarter-and-full-year-2026-earnings-on-february-2-2027"
+  },
+  {
+   "id": "CO-MPC-2027-02-02",
+   "at": "2027-02-02T12:00:00+00:00",
+   "date_only": true,
+   "name": "Marathon Petroleum Corp results",
+   "publisher": "Marathon Petroleum Corp",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "MPC",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261217-MPC-earnings-date-8f2550"
+    ]
+   },
+   "url": "https://www.prnewswire.com/news-releases/energy-latest-news/oil-energy-list/"
   },
   {
    "id": "MACRO-2027-02-04T13:30-017f01",
@@ -37290,9 +37734,9 @@
   }
  ],
  "counts": {
-  "historical": 1784,
-  "confirmed": 74,
-  "tentative": 11,
+  "historical": 1800,
+  "confirmed": 75,
+  "tentative": 9,
   "scheduled": 0
  },
  "sources": [

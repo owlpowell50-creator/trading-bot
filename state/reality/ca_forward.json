@@ -1,16 +1,17 @@
 {
- "fetched_at": "2026-12-12T00:17:33Z",
+ "fetched_at": "2026-12-22T00:45:52Z",
  "window": [
   "2026-12-07",
-  "2026-12-12"
+  "2026-12-22"
  ],
- "events": 6,
- "checked": 3,
+ "events": 13,
+ "checked": 9,
  "failures": [],
- "share_class_changes": 0,
+ "share_class_changes": 1,
  "refused_multi_leg": 0,
  "kinds": {
-  "stock_mergers": 6
+  "stock_and_cash_mergers": 2,
+  "stock_mergers": 11
  },
  "problems": [],
  "source": "Alpaca market data GET /v1/corporate-actions (all symbols)"
