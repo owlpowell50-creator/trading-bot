@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
   - "[[Bot docs]]"
 type: risk-scorecard
-updated: 2026-12-19
+updated: 2026-12-22
 tags:
   - risk
   - research-loop
@@ -12,7 +12,7 @@ generated: tools/risk (python -m tools.risk run; never edit by hand)
 
 # Risk Scorecard
 
-> [!info] Measurement only. Generated 2026-12-19T04:25:30Z from `state/risk/scorecard.json`; market data through 2026-12-14. It never changes a limit and never trades.
+> [!info] Measurement only. Generated 2026-12-22T02:55:39Z from `state/risk/scorecard.json`; market data through 2026-12-14. It never changes a limit and never trades.
 
 Five measures for every strategy, both paper bots and the two accounts together: volatility of log returns (daily and ×√252, with a rolling 60-day line), one-day VaR at 95% and 99% three ways (historical, parametric normal, Monte Carlo Student-t), CVaR beyond each VaR, max drawdown with its dates, recovery and the current drawdown, and beta against SPY from R = α + βRm + ε with a rolling 126-day beta.
 
@@ -1002,7 +1002,7 @@ For beta, CVaR 95% and drawdown, the current value is measured on the latest 126
 > | Rolling 60-day volatility, latest | 4.8% |
 > | VaR 95% (historical · parametric · Monte Carlo) | 0.37% · 0.39% · 0.36% |
 > | VaR 99% (historical · parametric · Monte Carlo) | 0.69% · 0.55% · 0.63% |
-> | CVaR 95% (historical · parametric · Monte Carlo) | 0.62% · 0.49% · 0.54% |
+> | CVaR 95% (historical · parametric · Monte Carlo) | 0.61% · 0.49% · 0.54% |
 > | CVaR 99% (historical · parametric · Monte Carlo) | 1.07% · 0.64% · 0.87% |
 > | Max drawdown | 8.9% (peak 2020-02-20, low 2020-03-19, recovered 2021-02-08 after 224 trading days) |
 > | Current drawdown | 0.0% |
