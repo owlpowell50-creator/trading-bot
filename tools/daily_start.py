@@ -13,11 +13,12 @@ The owner's day (21 Dec 2026), in New York time (Chicago is an hour earlier):
 GitHub starts scheduled jobs hours late (Wiki: Scheduled cloud jobs can start an hour late), so each workflow has many
 start times and this file turns whichever of them arrives in time into one run:
 
+    python tools/daily_start.py hold SLOT    a start that is many hours early: sleep until `wait` can take over (hold.yml)
     python tools/daily_start.py wait SLOT    sleep until the slot's time
     python tools/daily_start.py gate SLOT    just before the work: still in time, not done yet today, and for `trade`
                                              no order sent today
 
-Both write skip=1 to GITHUB_OUTPUT when this start has nothing to do. A start that comes too late on a day whose trading
+`wait` and `gate` write skip=1 to GITHUB_OUTPUT when this start has nothing to do. A start that comes too late on a day whose trading
 check never happened turns red instead (exit 1), once per job and day: a missed day must not look like a good one. Neither can place an order: the broker is read
 through bot/reality/brokers.py, which only sends GET requests.
 """
@@ -48,6 +49,8 @@ LAST_DAY = {"themes": lambda d: d["history"][-1]["date"], "morning": lambda d: d
 MUST = ("trade", "themes", "morning", "close")            # a market day without one of these is a missed day
 SETTLED = 60              # minutes after the latest start before a day is called missed: a late run saves its record at its end
 JOBS = {"trade": ("wait", "run"), "themes": ("wait", "themes"), "morning": ("wait-morning", "morning"), "close": ("wait-close", "close")}
+HOLDS = 2                  # hold jobs in a row before `wait` (hold.yml)
+HANDOVER = 20              # minutes: `wait` takes over this much inside its own limit
 MAX_WAIT = 340             # minutes: a GitHub job is stopped after 6 hours, so an earlier start leaves it to a later one
 
 
@@ -100,6 +103,23 @@ def plan(now: datetime, slot: str = "trade", root: Path = None, grace: int = 0) 
     if wait > MAX_WAIT * 60:
         return 0, f"New York time {ny:%H:%M}: too early for today's {slot} at {go:%H:%M}, a later start takes it"
     return wait, None
+
+
+def hold(now: datetime, slot: str, root: Path = None) -> int:
+    """Seconds this hold job sleeps, so that `wait` starts within its own limit of the slot's next time. That is today's,
+    or the next market day's once today's is too late. 0 when `wait` can take over now, or when no chain of jobs gets
+    there (Friday evening): `wait` then says why it skips."""
+    ny = now.astimezone(NY)
+    for ahead in (0, 1):
+        close = close_time((ny.date() + timedelta(days=ahead)).isoformat(), root)
+        if close is None:
+            continue
+        go, latest = slot_times(slot, close)
+        if go > latest or ny > latest:
+            continue
+        early = (go - ny).total_seconds() - (MAX_WAIT - HANDOVER) * 60
+        return 0 if early <= 0 or early > HOLDS * MAX_WAIT * 60 else int(min(early, MAX_WAIT * 60))
+    return 0
 
 
 def already_ran(day: str, root: Path = None, slot: str = "trade") -> bool:
@@ -178,6 +198,15 @@ def main(argv, env=None, now=None, sleep=time.sleep) -> int:
     now = now or datetime.now(NY)
     why = None
     slot = argv[1] if len(argv) == 2 else None
+    if slot in RECORD and argv[0] == "hold":
+        ny = now.astimezone(NY)
+        if missed(now, slot, plan(now, slot)[1]) and not failed_today(ny.date().isoformat(), slot, env):
+            print("Not holding: today's miss is still to be reported, and `wait` does that.")
+            return 0
+        secs = hold(now, slot)
+        print(f"New York time {ny:%H:%M}: holding {secs // 60} min for the next {slot}.", flush=True)
+        sleep(secs)
+        return 0
     if slot in RECORD and argv[0] == "wait":
         if not manual:
             secs, why = plan(now, slot)

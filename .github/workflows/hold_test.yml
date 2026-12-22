@@ -1,0 +1,23 @@
+name: Hold test (no orders)
+on:
+  push:
+    branches: [claude/overnight-hold]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hold:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/hold.yml
+    with:
+      slot: trade
+  wait:
+    needs: hold
+    if: ${{ !cancelled() && (github.event_name == 'push') }}
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.clock.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: clock
+        run: python3 tools/daily_start.py wait trade

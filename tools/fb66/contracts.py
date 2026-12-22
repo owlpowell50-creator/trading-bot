@@ -387,7 +387,7 @@ def check_risk(x: dict) -> List[str]:
 
 # ------------------------------------------------------------------------------------------------ 7. audit result (AR-1)
 AUDIT_MAP = {"PASS": "PASS", "FAIL": "FAIL", "WARN": "WARN", "NOT APPLICABLE": "NOT APPLICABLE", "MATCH": "PASS",
-             "IMMATERIAL DIFFERENCE": "WARN", "EXPLAINED": "WARN", "DISCREPANCY": "FAIL", "NOT REPRODUCIBLE": "FAIL"}
+             "IMMATERIAL DIFFERENCE": "WARN", "EXPLAINED": "WARN", "NOT YET COMPARED": "WARN", "DISCREPANCY": "FAIL", "NOT REPRODUCIBLE": "FAIL"}
 
 
 def audit(subject: str, checks: List[dict], auditor: str, source: str) -> dict:

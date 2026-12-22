@@ -34,8 +34,14 @@ permissions:
   actions: read                # a missed day turns one run red, not every later one
   issues: write              # blocked or skipped orders are sent to the owner as an Issue (email / GitHub app)
 jobs:
-  wait-morning:
+  hold-morning:                        # an early start waits here for its day (hold.yml)
     if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    uses: ./.github/workflows/hold.yml
+    with:
+      slot: morning
+  wait-morning:
+    needs: hold-morning
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
@@ -52,8 +58,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/daily_start.py wait morning
-  wait-close:
+  hold-close:                        # an early start waits here for its day (hold.yml)
     if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    uses: ./.github/workflows/hold.yml
+    with:
+      slot: close
+  wait-close:
+    needs: hold-close
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event.inputs.timed == 'yes') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
