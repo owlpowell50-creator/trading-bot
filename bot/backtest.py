@@ -468,7 +468,7 @@ def block_bootstrap_beat(a: Result, b: Result, n_sims: int = 2000, block: int = 
         ga = gb = 1.0
         k = 0
         while k < n:
-            st = rng.randrange(0, n - block)
+            st = rng.randrange(0, n - block + 1)   # + 1: the last block may end on the last month
             for j in range(st, st + block):
                 if k >= n:
                     break
@@ -496,7 +496,7 @@ def bootstrap_drawdowns(a: Result, n_sims: int = 2000, block: int = 12, seed: in
         mdd = 0.0
         k = 0
         while k < horizon_months:
-            st = rng.randrange(0, n - block)
+            st = rng.randrange(0, n - block + 1)   # + 1: the last block may end on the last month
             for j in range(st, st + block):
                 if k >= horizon_months:
                     break

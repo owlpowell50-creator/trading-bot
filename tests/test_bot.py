@@ -666,6 +666,9 @@ class NextSteps(unittest.TestCase):
         self.assertEqual(C.check("buy", 100000.0, lt_us, hist)[:2], (True, 0.5))     # same bet: half risk
         self.assertEqual(C.check("sell", 100000.0, lt_us, hist)[:2], (True, 1.0))    # a short hedges it
         self.assertEqual(C.check("buy", 100000.0, lt_none, hist)[:2], (True, 1.0))
+        ok, _, why = C.check("sell", 100000.0, C.long_term(Path("/nonexistent/snapshot.json")), hist)
+        self.assertFalse(ok)                                                          # no snapshot: the limit is unknown
+        self.assertIn("cannot be read", why)
         ok, _, why = C.check("sell", 79000.0, lt_none, hist)                          # 179k vs 200k peak = -10.5%
         self.assertFalse(ok); self.assertIn("combined peak", why)
 

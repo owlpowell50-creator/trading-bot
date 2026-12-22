@@ -69,6 +69,9 @@ def status(dt_equity: float, lt: dict | None = None, hist: list | None = None) -
 def check(side: str, dt_equity: float, lt: dict | None = None, hist: list | None = None):
     """Before a day-trading order: (ok, risk_factor, why). side is 'buy' or 'sell'."""
     st = status(dt_equity, lt, hist)
+    if not st["combined_equity"]:             # fail closed: the shared limit cannot be checked, so no new risk
+        return False, 0.0, ("the long-term account's value cannot be read (state/alpaca_snapshot.json), so the limit on both "
+                            "bots together cannot be checked - no new day trades")
     if st["combined_equity"] and st["drawdown"] <= -COMBINED_MAX_DRAWDOWN:
         return False, 0.0, (f"both bots together are {st['drawdown']:.1%} below their combined peak "
                             f"(limit -{COMBINED_MAX_DRAWDOWN:.0%}) - no new day trades")

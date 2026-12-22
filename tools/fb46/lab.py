@@ -208,7 +208,7 @@ def validate_example(register: bool = True) -> dict:
     for _ in range(1000):                                    # 12-month block bootstrap of the Sharpe difference
         idx = []
         while len(idx) < n:
-            s0 = rng.randrange(0, n - 12)
+            s0 = rng.randrange(0, n - 12 + 1)               # + 1: the last block may end on the last month
             idx += list(range(s0, s0 + 12))
         idx = idx[:n]
         a = [ex_c[i] for i in idx]

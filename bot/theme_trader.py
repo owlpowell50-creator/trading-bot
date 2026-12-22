@@ -19,9 +19,10 @@ from __future__ import annotations
 import calendar
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Dict, Optional
 
 from firm import themes
@@ -101,6 +102,20 @@ def month_end_today(api, today: str) -> bool:
     return bool(days) and days[-1] == today
 
 
+def last_rebalance(st) -> Optional[str]:
+    return st.get("last_rebalance") or max((h["date"] for h in st["history"] if h.get("rebalanced")), default=None)
+
+
+def missed_month_end(api, today: str, last: Optional[str]) -> bool:
+    """True when no run landed on the last trading day of the previous month (GitHub starts some days not at all), so
+    that month's rebalance is still owed. The first run of the new month then makes it up, once."""
+    if not last:
+        return False
+    end = date.fromisoformat(today[:8] + "01") - timedelta(days=1)
+    days = [c["date"] for c in api("GET", f"/v2/calendar?start={end.isoformat()[:8]}01&end={end.isoformat()}")]
+    return any(last < d <= end.isoformat() for d in days)
+
+
 def load() -> dict:
     if STATE.exists():
         return json.loads(STATE.read_text())
@@ -142,12 +157,13 @@ def run(today: Optional[str] = None, http=None) -> dict:
     px = last_closes(data, sorted(set(themes.ALL) | {"SPY", "QQQ"}))
     tw = target(set(px))
     first = st["started"] is None
-    due = first or month_end_today(data, today)
+    due = first or month_end_today(data, today) or missed_month_end(data, today, last_rebalance(st))
     if first:
         st["started"] = today
         st["bench"] = {"SPY": px.get("SPY"), "QQQ": px.get("QQQ")}
     if due:
         rebalance_sleeves(st, px)
+        st["last_rebalance"] = today
     sent = []
     if live is not None:
         acct = check_account(live) if http is None else live("GET", "/v2/account")
@@ -182,7 +198,8 @@ def run(today: Optional[str] = None, http=None) -> dict:
     st["orders"] += sent
     sv = sleeve_values(st, px)
     row = {"date": today, "account": account, "sleeves": {b: round(v, 2) for b, v in sv.items()},
-           "spy": px.get("SPY"), "qqq": px.get("QQQ"), "rebalanced": due, "orders": len(sent)}
+           "spy": px.get("SPY"), "qqq": px.get("QQQ"), "rebalanced": due, "orders": len(sent),
+           "failed_orders": sum(1 for o in sent if o.get("error"))}
     st["history"] = [h for h in st["history"] if h["date"] != today] + [row]
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(st, indent=1))
@@ -203,8 +220,14 @@ def note(st) -> str:
     for k, v in h["sleeves"].items():
         lines.append(f"| {k} | ${v:,.0f} | {pct(v, START_CASH / len(SLEEVES))} |")
     lines += [f"| SPY | | {pct(h['spy'], b.get('SPY'))} |", f"| QQQ | | {pct(h['qqq'], b.get('QQQ'))} |", ""]
+    if h.get("failed_orders"):
+        lines += ["", f"> [!warning] {h['failed_orders']} of {h['orders']} orders were refused on {h['date']}: "
+                  + ", ".join(o["symbol"] for o in st["orders"] if o["date"] == h["date"] and o.get("error"))
+                  + ". Those holdings are off target until the next rebalance.", ""]
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=1))
+    _row = run()
+    print(json.dumps(_row, indent=1))
+    sys.exit(1 if _row["failed_orders"] else 0)     # the record is saved; the red run opens an issue

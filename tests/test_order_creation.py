@@ -1,9 +1,7 @@
 """What each bot actually sends to the paper broker when it creates an order, and what it does when the order fails.
 
-Tests only: no trading code is changed here. The first two classes hold the behaviour we rely on today. The last
-class, KnownGaps, states three things the long-term bot should do and does not; each is marked as an expected
-failure, so the suite stays green and the gap stays written down until someone fixes it (then the test reports an
-"unexpected success" and the mark comes off).
+Tests only. LongTermOrderFailures holds what were three known gaps until 22 Dec 2026: fills kept when a later order
+fails, and an order id the broker refuses to take twice.
 
 SYNTHETIC TEST DATA ONLY: a stand-in for the broker's API, invented prices and accounts, temporary folders. No request
 leaves the machine and no real order, halt file or off switch is read or written.
@@ -65,12 +63,14 @@ class LongTermOrders(unittest.TestCase):
         b, sent = long_term_broker()
         b.execute([{"asset": "US", "side": "BUY", "value": 5000.0}], "2026-12-08")
         self.assertEqual(sent, [{"symbol": config.US_INSTRUMENTS["US"]["symbol"], "notional": "4975.00", "side": "buy",
-                                 "type": "market", "time_in_force": "day"}])
+                                 "type": "market", "time_in_force": "day",
+                                 "client_order_id": f"lt-20261208-{config.US_INSTRUMENTS['US']['symbol']}-buy"}])
 
     def test_a_partial_sell_is_sized_in_shares_from_the_position(self):
         b, sent = long_term_broker({"VOO": (10.0, 1000.0)})
         b.execute([{"asset": "US", "side": "SELL", "value": 250.0}], "2026-12-08")
-        self.assertEqual(sent, [{"symbol": "VOO", "qty": "2.5", "side": "sell", "type": "market", "time_in_force": "day"}])
+        self.assertEqual(sent, [{"symbol": "VOO", "qty": "2.5", "side": "sell", "type": "market", "time_in_force": "day",
+                                 "client_order_id": "lt-20261208-VOO-sell"}])
 
     def test_a_sell_of_nearly_everything_closes_the_position_exactly(self):
         b, sent = long_term_broker({"VOO": (10.0, 1000.0)})
@@ -182,37 +182,122 @@ class DayTraderOrders(unittest.TestCase):
         self.assertTrue(any("SPY: order rejected" in line for line in log))
 
 
-class KnownGaps(unittest.TestCase):
-    """NOT FIXED HERE: three things the long-term bot's order code should do and does not (bot/broker.py execute and
-    its caller in run.py). Each test states the behaviour we want."""
+class LongTermOrderFailures(unittest.TestCase):
+    """What the long-term bot keeps when an order fails (bot/broker.py execute and its caller in run.py). Written down as
+    known gaps on 8 Dec 2026, fixed 22 Dec 2026."""
 
     @staticmethod
     def fills_kept(broker, error):
         """Wherever a fix would put them: on the error it raises, or on the broker."""
         return getattr(error, "fills", None) or getattr(broker, "fills", None) or []
 
-    @unittest.expectedFailure
     def test_a_fill_made_before_a_later_order_fails_still_reaches_the_record(self):
-        # Today: execute raises, run.py never gets the list, and the first order's real fill is in no file.
         b, _ = long_term_broker({"VOO": (10.0, 1000.0)}, outcomes={2: {"status": "rejected", "filled_qty": "0"}})
         with self.assertRaises(RuntimeError) as cm:
             b.execute([{"asset": "US", "side": "SELL", "value": 500.0}, {"asset": "INTL", "side": "BUY", "value": 500.0}], "2026-12-08")
         self.assertEqual([f["asset"] for f in self.fills_kept(b, cm.exception)][:1], ["US"])
 
-    @unittest.expectedFailure
     def test_a_fill_made_before_the_connection_drops_still_reaches_the_record(self):
         b, _ = long_term_broker({"VOO": (10.0, 1000.0)}, post_fails_on=2)
         with self.assertRaises(Exception) as cm:
             b.execute([{"asset": "US", "side": "SELL", "value": 500.0}, {"asset": "INTL", "side": "BUY", "value": 500.0}], "2026-12-08")
         self.assertEqual([f["asset"] for f in self.fills_kept(b, cm.exception)][:1], ["US"])
 
-    @unittest.expectedFailure
     def test_a_long_term_order_carries_an_id_so_the_broker_refuses_a_repeat(self):
         # The day trader's orders have one (see DayTraderOrders). Without it, a run that is started twice on the same
         # day, or a request that timed out after the broker accepted it, cannot be told apart from a new order.
         b, sent = long_term_broker()
         b.execute([{"asset": "US", "side": "BUY", "value": 5000.0}], "2026-12-08")
         self.assertIn("client_order_id", sent[0])
+
+    def test_an_order_the_broker_took_before_the_connection_dropped_is_found_not_sent_again(self):
+        b, _ = long_term_broker()
+        real, posts = b.http, []
+
+        def http(method, path, body=None):
+            if method == "POST":
+                posts.append(body)
+                raise TimeoutError("SYNTHETIC: the answer was lost")
+            if path == "/v2/orders:by_client_order_id?client_order_id=" + (posts[0]["client_order_id"] if posts else ""):
+                return {"id": "o1"}
+            return real(method, path, body)
+
+        b.http = http
+        fills = b.execute([{"asset": "US", "side": "BUY", "value": 5000.0}], "2026-12-08")
+        self.assertEqual((len(posts), [f["order_id"] for f in fills]), (1, ["o1"]))
+
+    def test_too_little_buying_power_is_not_reported_as_refused_keys(self):
+        import io
+        import urllib.error
+        from unittest import mock
+        b, _ = long_term_broker()
+
+        def refuse(req, timeout=0):
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b"insufficient buying power"))
+
+        with mock.patch.object(B.urllib.request, "urlopen", refuse):
+            with self.assertRaises(RuntimeError) as cm:
+                b._http("POST", "/v2/orders", {"symbol": "VOO"})
+            self.assertNotIsInstance(cm.exception, B.BrokerKeysRefused)
+            self.assertIn("insufficient buying power", str(cm.exception))
+            with self.assertRaises(B.BrokerKeysRefused):                # anywhere else a 403 still means the keys
+                b._http("GET", "/v2/account")
+
+
+class DailyRunAfterAFailedOrder(unittest.TestCase):
+    """run.py cmd_daily with a broker whose second order fails: the first fill is on file and the rebalance stays due."""
+
+    def daily(self, fail):
+        import json
+        import tempfile
+        from contextlib import ExitStack
+        from types import SimpleNamespace
+        from unittest import mock
+        import run as R
+        from bot import brain, offswitch, shadow, strategy_config as SC
+        fill = {"date": "2026-12-22", "asset": "CASH", "side": "SELL", "units": 5.0, "price": 100.0, "value": 500.0}
+
+        class Fake:
+            def __init__(self, *a):
+                self.fills, self.blocked = [], []
+
+            def values(self):
+                return {"CASH": 100_000.0}
+
+            def execute(self, orders, today, gate=None):
+                self.fills.append(fill)
+                if fail:
+                    raise RuntimeError("SYNTHETIC: the second order was rejected")
+                return self.fills
+
+            def close(self):
+                pass
+
+        d = Path(tempfile.mkdtemp())
+        journal, cfg = [], dict(config.load(), mode="alpaca-paper")
+        with ExitStack() as st:
+            for target, name, new in (
+                    (R, "STATE", d), (R, "RUNS", d / "runs.json"), (R, "EQUITY", d / "equity.csv"), (R, "TRIAL", d / "trial.json"),
+                    (R.cfgmod, "load", lambda: cfg), (B, "AlpacaBroker", Fake), (R.data, "sanity_check", lambda *a: []),
+                    (R.vault, "write_journal", lambda run: journal.append(run) or d / "j.md"),
+                    (R.vault, "write_dashboard", lambda *a: None), (R, "refresh_extras", lambda *a: None),
+                    (R, "live_notes", lambda *a: None), (R, "long_term_gate", lambda *a: None), (brain, "think", lambda *a: None),
+                    (shadow, "update_long_term", lambda *a: None), (offswitch, "status", lambda *a: None),
+                    (SC, "get", lambda *a: {"mode": "paper", "active": ["core@v1"], "shadow": []})):
+                st.enter_context(mock.patch.object(target, name, new))
+            code = R.cmd_daily(SimpleNamespace(today="2026-12-22", dry_run=False, no_download=True))
+        return code, journal[0], json.loads((d / "runs.json").read_text()), json.loads((d / "broker_fills.json").read_text())
+
+    def test_the_fill_is_recorded_and_the_rebalance_is_retried(self):
+        code, run, state, fills = self.daily(fail=True)
+        self.assertEqual((code, run["status"], len(fills)), (1, "INCOMPLETE", 1))
+        self.assertIsNone(state["last_signal"])                         # still due: the next run finishes it
+        self.assertTrue(any("second order was rejected" in p for p in run["problems"]))
+
+    def test_a_clean_rebalance_is_marked_done(self):
+        code, run, state, fills = self.daily(fail=False)
+        self.assertEqual((code, run["status"], len(fills)), (0, "TRADED", 1))
+        self.assertEqual(state["last_signal"], run["signal"]["date"])
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ def _j(p: Path):
 
 def gather(vault_metrics: Optional[dict]) -> dict:
     jobs = H.job_registry()
-    dr = Q.run()
+    dr = Q.run(H.ny_today())
     comps = H.components(None, jobs, dr)
     if vault_metrics:
         vm = vault_metrics

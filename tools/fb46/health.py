@@ -13,6 +13,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
+from zoneinfo import ZoneInfo
 
 from .common import ROOT, STATE, now
 from . import cro, dataq as Q
@@ -139,13 +140,28 @@ def job_registry(at: Optional[datetime] = None) -> dict:
 
 # ---------------------------------------------------------------- components
 
+def ny_today(at: Optional[datetime] = None):
+    """The date in New York: this job runs after midnight UTC, when the market's day is still the one before."""
+    return (at or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York")).date()
+
+
+def risk_review_status(rv: dict) -> tuple:
+    """(status, what the FB42 review found). Old prices are a data problem, and the price-file line reports them, so the
+    agent itself is only DEGRADED; a calculation that does not reconcile is a real failure. Failed checks are named."""
+    bad = [r for r in rv["rows"] if r["result"] == "FAIL"]
+    stale_only = all(r["check"] in ("Market data is fresh", "Volatility input is recent") for r in bad)
+    named = "; ".join(f"{r['check']} ({r['detail']})" for r in bad)
+    return ("HEALTHY" if not bad else "DEGRADED" if stale_only else "FAILED",
+            f"review {rv['fails']} failed / {rv['warnings']} warnings" + (f": {named}" if named else ""))
+
+
 def components(vault: Optional[Path] = None, jobs: Optional[dict] = None, data_report: Optional[dict] = None) -> List[dict]:
     out = []
 
     def add(name, status, detail, evidence=""):
         out.append({"component": name, "status": status, "detail": detail, "evidence": evidence})
 
-    dr = data_report or Q.run()
+    dr = data_report or Q.run(ny_today())
     fails = [s for s in dr["series"] if s["status"] == "FAIL"]
     add("Market data (price files)", "DEGRADED" if fails or dr["stale_symbols"] else "HEALTHY",
         f"{dr['counts']['OK']} series OK, {dr['counts']['WARN']} to investigate, {dr['counts']['FAIL']} failing"
@@ -200,8 +216,8 @@ def components(vault: Optional[Path] = None, jobs: Optional[dict] = None, data_r
         from tools.risk42 import data as RD, engine as RE, review as RR, scenarios as RS
         mdl = RE.Model(RD.from_alpaca_snapshot())
         rv = RR.review(mdl, RS.scenario_set(mdl, analogs=False), None, None)
-        add("Portfolio risk agent (FB42)", "HEALTHY" if rv["fails"] == 0 else "FAILED",
-            f"ran on the long-term paper snapshot: vol {mdl.port_vol:.1%}, review {rv['fails']} failed / {rv['warnings']} warnings", "tools/risk42")
+        status, why = risk_review_status(rv)
+        add("Portfolio risk agent (FB42)", status, f"ran on the long-term paper snapshot: vol {mdl.port_vol:.1%}, {why}", "tools/risk42")
     except ImportError as e:
         add("Portfolio risk agent (FB42)", "UNKNOWN", f"needs numpy/pandas here: {e}")
     except Exception as e:  # noqa: BLE001
@@ -226,7 +242,8 @@ def components(vault: Optional[Path] = None, jobs: Optional[dict] = None, data_r
     add("Strategy testing (FB40 protocol)", "HEALTHY" if fb40 else "NOT CONFIGURED",
         f"pre-registered competition record {fb40.get('record', fb40.get('generated', '?'))}" if fb40 else "no record", "state/fb40_*.json")
     add("Paper-trading infrastructure", "HEALTHY" if n.get("alpaca_bars", {}).get("ok") else "DEGRADED",
-        f"Alpaca data reachable from GitHub ({n.get('alpaca_bars', {}).get('newest', '?')}); both bots on no-trade / cash policy", "news probe")
+        f"Alpaca data reachable from GitHub ({n.get('alpaca_bars', {}).get('newest', '?')}); "
+        + ("; ".join(f"{b} on {v.get('mode', '?')}" for b, v in cfg.get("bots", {}).items()) or "no strategy configuration"), "news probe")
     if vault:
         out.extend(vault_checks(vault))
     else:
