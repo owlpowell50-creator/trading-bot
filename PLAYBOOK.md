@@ -655,3 +655,17 @@ The free eBook *Quantitative Finance From Scratch* (QuantFinanceToGo) used as a 
 ---
 
 See also: [[CLAUDE]] · [[00 - Bot Dashboard]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]]
+
+## 48. Learning lab (owner request, 22 Dec 2026)
+
+`bot/lab` ([[Learning Lab]]). Oliver, 22 Dec 2026: "the whole point is to have them tradin gi dont care if they lose money or take risks the biggest thing is having them learn". Many small paper trades, kept apart from the long-term bot, the SPY/QQQ rule and the theme baskets. **Day book** (`day.py`, inside the day trader's session): up to 9 entries on a normal day and never more than 12, in 30 large stocks, $50 of planned risk each, flat at 15:55. **Swing book** (`swing.py`, after the baskets' run): up to three $1,000 buys a day in names the baskets hold, sold within three sessions. Every idea uses the same stop, target and size, and one is a coin flip, so only the choice of trade is tested.
+
+Each trade stores why it was made, what was expected and the conditions, before the order; the result comes from the broker's fills. After the close `learn.py` compares every idea with the coin flip: a lesson changes the size or number of that idea's next trades, or mostly skips a condition, and is dropped when later trades stop supporting it. No idea is switched off, because it would stop teaching. About two false lessons a quarter come from luck alone, and small edges stay hidden (figures in `learn.py`).
+
+It overrides the 14 Dec 2026 tests-first rule for these paper trades only, by the owner's exceptions OX-0002 and OX-0003 (`bot/approval_list.py`), which are in force only while `approved` holds his own words. All limits, stops and guards of section 30 apply to the day book as to any order. The lab adds its own: it opens nothing once the day's loss plus open risk reaches $1,200. The runaway check in `tools/fb46/cro.py` (six trades a day) reads the day trader's own ledger, which these trades are not in, so the cap of 12 is the lab's guard against a fault. **To switch it off:** empty `approved` in both entries, and `python -m bot.strategy_config set day-trader paper --active orb-pair@v1 --shadow skill-pack@v1 --why "..." --approval "..."`.
+
+- [ ] `auto: tests` `tests/test_lab.py` passes: a full synthetic day through the real guard and risk officer, nothing sent without his words, no look-ahead, the baskets' shares untouched, the rehearsal cannot reach an account
+- [ ] `python -m bot.lab verify`: the three hash chains hold; records are never edited
+- [ ] An idea is never added, changed or dropped after looking at the lab's results without a new name, so its record stays honest
+- [ ] An idea with 100 or more trades that still beats the coin flip goes to the evidence pipeline (sections 2 and 29); the lab's record alone changes no other bot and never counts towards real money
+

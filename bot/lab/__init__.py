@@ -36,7 +36,11 @@ MAX_NOTIONAL = 12_000.0    # one position
 MAX_ENTRIES = 12           # a day, counted at the broker: more than this is a fault, not a busy day
 DAY_USED_MAX = 1_200.0     # no new lab trade once the account's loss today plus every open stop reaches this. With the
                            # SPY/QQQ rule's $750 on top it stays inside the 2% day limit that would pause the account.
-STOP_ATR, TARGET_X = 0.4, 1.5   # stop at 0.4 of the stock's usual daily range, target 1.5 times as far
+# How a trade ends: (stop as a share of the stock's usual daily range, target as a multiple of the stop). All ideas always
+# share one of these. Every finished trade is also worked out with the other four, on the prices that really followed, and
+# a clear winner among them becomes the way all later trades end (learn.py). That learns much faster than comparing ideas,
+# because it sets the same trade against itself.
+EXITS = {"normal": (0.4, 1.5), "nearer target": (0.4, 0.75), "farther target": (0.4, 3.0), "tighter stop": (0.25, 1.5), "wider stop": (0.6, 1.5)}
 MORNING, AFTERNOON = ("10:00", "10:45"), ("14:20", "15:00")
 
 # ---- the swing book

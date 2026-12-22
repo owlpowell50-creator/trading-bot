@@ -44,7 +44,7 @@ def choose(day: str, session: str, looks: dict, spy: dict, taken: set, tried: di
                 tried[idea] = tried.get(idea, 0) + 1
                 passed.append({"idea": idea, "symbol": c["symbol"], "side": c["side"], "lessons": d["used"], "why": d["text"]})
                 continue
-            p = I.plan(c, x, RISK_USD * d["size"] * factor(c["side"]))
+            p = I.plan(c, x, RISK_USD * d["size"] * factor(c["side"]), LN.exit_rule(lessons))
             if not p:
                 continue
             taken.add(c["symbol"])
@@ -201,7 +201,7 @@ def entry_record(p: dict, day: str, now, order_id, cid) -> dict:
     usd = abs(p["target"] - p["ref"]) * p["qty"]
     return {"book": "day", "date": day, "at": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "session": p["session"], "idea": p["idea"], "symbol": p["symbol"],
             "side": p["side"], "qty": p["qty"], "ref": p["ref"], "stop": p["stop"], "target": p["target"], "risk": p["risk"], "bar": p["bar"],
-            "why": p["why"] + ".", "expect": {**p["expect"], "win_usd": round(usd, 2), "lose_usd": p["risk"]}, "tags": p["tags"], "size": p["size"],
+            "atr": p["atr"], "exit_rule": p["exit_rule"], "why": p["why"] + ".", "expect": {**p["expect"], "win_usd": round(usd, 2), "lose_usd": p["risk"]}, "tags": p["tags"], "size": p["size"],
             "lessons": p["lessons"], "lesson_text": p["lesson_text"], "order_id": order_id, "client_order_id": cid, "strategy": DAY_STRATEGY}
 
 
@@ -224,7 +224,7 @@ def settle(api, day, log=print, trade_log=None) -> int:
     """Write the outcome of every finished lab trade from the broker's own fills. Returns how many were written."""
     from tools.daytrade_reconcile import fills as all_fills
     from ..skill_trader import fetch_bars
-    from ..daytrade_live import at
+    from ..daytrade_live import NY, at
     L = trade_log or LN.logs()["day"]
     done = {r["ref"] for r in L.load() if r["kind"] == "outcome"}
     todo = [r for r in L.load() if r["kind"] == "entry" and r["id"] not in done]
@@ -261,7 +261,11 @@ def settle(api, day, log=print, trade_log=None) -> int:
              "slip_r": round((px - e["ref"]) * sg / per, 3)}
         try:
             a, b = (datetime.fromisoformat(x.replace("Z", "+00:00")) for x in (t0, t1))
-            bs = [x for x in fetch_bars(api, [e["symbol"]], a - timedelta(minutes=5), b, "iex").get(e["symbol"], [])]
+            rest = fetch_bars(api, [e["symbol"]], a - timedelta(minutes=5), at(a.astimezone(NY).date(), "15:50"), "iex").get(e["symbol"], [])
+            bs = [x for x in rest if x["t"] <= t1]
+            after = [x for x in rest if x["t"] > t0]                      # whole bars after the entry, to the flatten
+            if after and e.get("atr"):
+                o["what_if"] = I.what_if(e["side"], px, e["atr"], after)
             hi, lo = max(x["h"] for x in bs), min(x["l"] for x in bs)
             best, worst = (hi, lo) if sg > 0 else (lo, hi)
             o.update(best_r=round(max(0, (best - px) * sg / per), 2), worst_r=round(min(0, (worst - px) * sg / per), 2), minutes=round((b - a).total_seconds() / 60))

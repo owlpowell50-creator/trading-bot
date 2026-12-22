@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import random
 
-from . import MAX_NOTIONAL, STOP_ATR, TARGET_X
+from . import EXITS, MAX_NOTIONAL
 
 NAMES = {"gap-fade": "Bet against the opening gap", "gap-go": "Follow the opening gap", "range-break": "Follow a break of the opening range",
          "leader": "Follow the strongest mover against the market", "snapback": "Bet on a stretched price coming back",
@@ -116,15 +116,35 @@ def tags(side: str, x: dict, spy: dict) -> dict:
             "stock": "with the stock's own 20-day trend" if (x["last"] > x["sma"]) == up else "against the stock's own 20-day trend"}
 
 
-def plan(c: dict, x: dict, risk_usd: float) -> dict | None:
+def plan(c: dict, x: dict, risk_usd: float, exit_: str = "normal") -> dict | None:
     """Stop, target and whole-share size; the same rule for every idea."""
-    ref, per = x["last"], STOP_ATR * x["atr"] * x["last"]
+    stop_atr, target_x = EXITS[exit_]
+    ref, per = x["last"], stop_atr * x["atr"] * x["last"]
     sg = 1 if c["side"] == "buy" else -1
-    stop, target = round(ref - sg * per, 2), round(ref + sg * TARGET_X * per, 2)
+    stop, target = round(ref - sg * per, 2), round(ref + sg * target_x * per, 2)
     per = abs(ref - stop)
     if per < 0.02 or stop <= 0:
         return None
     qty = min(math.floor(risk_usd / per), math.floor(MAX_NOTIONAL / ref))
     if qty < 1:
         return None
-    return {**c, "qty": qty, "ref": ref, "stop": stop, "target": target, "risk": round(per * qty, 2), "bar": x["bar"]}
+    return {**c, "qty": qty, "ref": ref, "stop": stop, "target": target, "risk": round(per * qty, 2), "bar": x["bar"], "atr": round(x["atr"], 5), "exit_rule": exit_}
+
+
+def what_if(side: str, px: float, atr: float, after: list, cost: float = 0.0002) -> dict:
+    """{exit rule: result in R} of one entry at `px`, had it ended by each rule, on the bars that followed it that day.
+    A stop is counted before a target inside one bar; `cost` is charged on each side."""
+    out, sg = {}, 1 if side == "buy" else -1
+    for name, (stop_atr, target_x) in EXITS.items():
+        per = stop_atr * atr * px
+        stop, target, end = px - sg * per, px + sg * target_x * per, after[-1]["c"]
+        for b in after:
+            bad, good = (b["l"], b["h"]) if sg > 0 else (b["h"], b["l"])
+            if (bad - stop) * sg <= 0:
+                end = stop if (b["o"] - stop) * sg > 0 else b["o"]
+                break
+            if (good - target) * sg >= 0:
+                end = target
+                break
+        out[name] = round(((end - px) * sg - 2 * cost * px) / per, 3)
+    return out

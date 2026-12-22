@@ -1,9 +1,10 @@
 """From results to lessons, and from lessons to the next trades. Pure functions plus one log. Never trades.
 
-A result is measured in R: +1.0R means the trade made what it had planned to risk. Two kinds of lesson:
+A result is measured in R: +1.0R means the trade made what it had planned to risk. Three kinds of lesson:
 
   idea        an idea does better or worse than the coin flip      -> bigger and more often, or half size
   condition   an idea loses (or wins) in one condition, for example "when shorting" -> mostly skipped there, or a bit bigger
+  exit        all trades together would have done better with another stop or target      -> every later trade uses it
 
 Small numbers fool people, so: averages are pulled towards zero (PRIOR trades of nothing are mixed in), nothing changes
 before MIN_IDEA or MIN_COND trades, every lesson says how many trades it rests on, and a lesson is dropped once later
@@ -17,12 +18,12 @@ import math
 import random
 from pathlib import Path
 
-from . import DIR
+from . import DIR, EXITS
 from .ideas import CONTROL, NAMES
 
 LESSONS = DIR / "lessons.jsonl"
 PRIOR = 20                         # trades of 0R mixed into every average
-MIN_IDEA, MIN_COND = 20, 25
+MIN_IDEA, MIN_COND, MIN_EXIT = 20, 25, 60
 LEARN, LEARN_COND, DROP = 0.95, 0.99, 0.85   # how sure before an idea's, and a condition's, lesson is learned; below what it is dropped
 SKIP_SHARE = 0.75                  # of the trades a "mostly skip" lesson covers
 FLOOR_SD = 0.5
@@ -79,6 +80,22 @@ def derive(trades: list, active: dict | None = None) -> dict:
             if n >= least and p >= (DROP if was else learn):
                 out[key] = {"key": key, "way": way, "n": n, "sure": round(p, 3), "strength": strength(n), **make(way)}
 
+    whole = [t["what_if"] for t in trades if t.get("what_if")]
+    if len(whole) >= MIN_EXIT:
+        best = None
+        for name in (n for n in EXITS if n != "normal"):               # the same trades against themselves: only the ending differs
+            d = [w[name] - w["normal"] for w in whole]
+            m = sum(d) / len(d)
+            se = math.sqrt(sum((x - m) ** 2 for x in d) / (len(d) - 1) / len(d)) or 1e-9
+            p = _phi(m / se)
+            was = (active.get("exit") or {}).get("rule") == name
+            if p >= (DROP if was else LEARN_COND) and (best is None or was or (m > best[1] and not best[3])):
+                best = (name, m, p, was)
+        if best:
+            a, b = (sum(w[n] for w in whole) / len(whole) for n in (best[0], "normal"))
+            out["exit"] = {"key": "exit", "way": "good", "idea": None, "tag": None, "rule": best[0], "n": len(whole), "sure": round(best[2], 3), "strength": strength(len(whole)),
+                           "does": {}, "text": f"All {len(whole)} finished trades would have made {a:+.2f} times their risk on average with a {best[0]}, against {b:+.2f} the normal "
+                           f"way. It now uses a {best[0]} for every trade"}
     for idea, ts in sorted(by.items()):
         if idea == CONTROL:
             continue
@@ -121,10 +138,10 @@ def update(book: str, trades: list, day: str, log) -> list:
         new.append(log.append(kind, f"LL-{n:04d}", {"book": book, "day": day, **data}, "bot/lab/learn.py")[0])
 
     for k, v in mine.items():
-        if k not in now or now[k]["way"] != v["way"]:
+        if k not in now or (now[k]["way"], now[k].get("rule")) != (v["way"], v.get("rule")):
             add("dropped", {"key": k, "way": v["way"], "learned_as": v["id"], "text": f"No longer holds after more trades: {v['text'].split('. It now')[0]}"})
     for k, v in now.items():
-        if k not in mine or mine[k]["way"] != v["way"]:
+        if k not in mine or (mine[k]["way"], mine[k].get("rule")) != (v["way"], v.get("rule")):
             add("learned", v)
     return new
 
@@ -142,6 +159,10 @@ def decide(idea: str, tag: dict, lessons: dict, seed: str) -> dict:
         if v["does"].get("skip") and random.Random(f"{seed}|{v['key']}").random() < v["does"]["skip"]:
             skip = True
     return {"size": max(0.25, min(2.0, size)), "skip": skip, "used": [v.get("id") or v["key"] for v in used], "text": "; ".join(v["text"] for v in used)}
+
+
+def exit_rule(lessons: dict) -> str:
+    return (lessons.get("exit") or {}).get("rule", "normal")
 
 
 def tries(idea: str, lessons: dict) -> int:
