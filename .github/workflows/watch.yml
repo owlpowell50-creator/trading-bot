@@ -1,0 +1,69 @@
+# The bots' working day between the fixed jobs: 7:30 AM to 5 PM Chicago on market days (owner's hours, 21 Dec 2026).
+# Every 15 minutes it reads the three paper accounts, SPY and QQQ, news on what the bots hold and the bots' own stops,
+# and between checks it starts the news reader and the idea scan (tools/watch.py). It reads the broker with GET requests
+# only: it cannot trade, and it changes no rule, limit or stop.
+# One GitHub job lasts at most 6 hours, and GitHub starts jobs hours late. So there is a start every hour: the first to
+# arrive waits for 7:30, the next one waits its turn and takes over the moment the first has used up its time.
+name: Watch the accounts
+on:
+  schedule:
+    - cron: "13 20-23 * * 0-4"   # the evening before, because starts come up to 14 hours late
+    - cron: "13 0-22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      timed:
+        description: "yes = behave like a scheduled start: wait for 7:30 AM Chicago (for a starter outside GitHub)"
+        required: false
+        default: "no"
+env:
+  TIMED: ${{ github.event.inputs.timed || 'no' }}
+permissions:
+  contents: write
+  actions: write               # to start the news reader and the idea scan
+jobs:
+  wait:
+    if: github.event_name == 'schedule' || github.event.inputs.timed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: watch-wait        # one start waits; the rest queue or drop out
+      cancel-in-progress: false
+    outputs:
+      skip: ${{ steps.clock.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the time
+        id: clock
+        run: python3 tools/daily_start.py wait watch
+  run:
+    needs: wait
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && github.event.inputs.timed != 'yes') || (needs.wait.result == 'success' && needs.wait.outputs.skip != '1')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: watch             # one watch at a time; the next start takes over when it ends
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Still within the day
+        id: gate
+        run: python tools/daily_start.py gate watch
+      - name: Self-tests
+        if: steps.gate.outputs.skip != '1'
+        run: python -m unittest tests.test_watch -q
+      - name: Watch until 5 PM Chicago, or until this job's time is up (saved after every check through tools/save.sh)
+        if: steps.gate.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID || secrets.APCA_THEMES_KEY_ID || secrets.ALPACA_API_THEMES_KEY }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
+        run: python -m tools.watch

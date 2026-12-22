@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 NY = ZoneInfo("America/New_York")
 SELF = "Heartbeat"
-LIMIT = 300                                              # workflow runs fetched; a busy day has had 124
+LIMIT = 500                                              # workflow runs fetched; hourly starts bring a busy day to about 290
 FAILED = ("failure", "timed_out", "startup_failure")     # cancelled is not here: Checks and the day trader cancel by design
 MISSING, UNREADABLE = "missing", "unreadable"
 

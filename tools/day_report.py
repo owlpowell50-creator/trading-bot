@@ -187,6 +187,8 @@ def build(day: str, acc: dict, spx, problems: list, failed: list | None = None, 
     L = [head, ""]
     res = researched(day, root)
     L += ["**Researched**"] + [f"- {x}." for x in res or ["Nothing: no research job ran today"]] + [""]
+    from tools import watch as W
+    L += ["**Watched**"] + [f"- {x}." for x in W.summary(day, root)] + [""]
     L += ["**Traded, and why**"]
     for n, a in acc.items():
         by = {}
