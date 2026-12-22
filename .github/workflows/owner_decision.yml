@@ -2,6 +2,9 @@
 # workflow (CLAUDE.md). From the GitHub app or website: Actions -> "Owner decision" -> Run workflow (on main).
 #
 #   resume-day-trader, resume-long-term: resume an account that its loss limit paused (also clears the bot's halt)
+#   approve all eight pass marks           the go-live pass marks SA-0001 to SA-0008 in one run (owner, 22 Dec 2026); only a
+#                                          reason to type. All of them or none, one record each; it approves no strategy,
+#                                          changes no limit and turns on no real money
 #   approve / reject                       decide an item on the approval list (target = its ID, e.g. SA-0001)
 #   set-limit                              change one locked limit (target = its name, value = the new value); the code
 #                                          change is a separate reviewed commit, and until both agree no order that adds
@@ -18,7 +21,7 @@ on:
         description: "What to do"
         required: true
         type: choice
-        options: ["resume-day-trader", "resume-long-term", "approve", "reject", "set-limit"]
+        options: ["approve all eight pass marks", "resume-day-trader", "resume-long-term", "approve", "reject", "set-limit"]
       target:
         description: "approve/reject: the approval-list ID (SA-0001). set-limit: the limit's name. Resume: leave empty."
         required: false
@@ -53,7 +56,10 @@ jobs:
           VALUE: ${{ github.event.inputs.value }}
           REASON: ${{ github.event.inputs.reason }}
         run: |
-          if [ -n "$VALUE" ]; then
+          if [ "$ACTION" = "approve all eight pass marks" ]; then
+            left="$(python -m tools.golive pass-marks)"      # stops here if a mark is not what the owner was shown
+            for id in $left; do python -m bot.risk_guard owner approve --target "$id" --reason "$REASON"; done
+          elif [ -n "$VALUE" ]; then
             python -m bot.risk_guard owner "$ACTION" --target "$TARGET" --value "$VALUE" --reason "$REASON"
           else
             python -m bot.risk_guard owner "$ACTION" --target "$TARGET" --reason "$REASON"
@@ -63,3 +69,8 @@ jobs:
           ACTION: ${{ github.event.inputs.action }}
         run: |
           bash tools/save.sh "Owner decision: $ACTION (owner, GitHub Actions run $GITHUB_RUN_ID)" state/risklock state/halt.json state/runs.json "Risk Lock"
+      - name: Show it on the go-live page
+        if: github.event.inputs.action == 'approve all eight pass marks'
+        run: |
+          python -m tools.golive check | tee -a "$GITHUB_STEP_SUMMARY"
+          bash tools/save.sh "Go-live check after the owner's decision" state/golive Go-Live

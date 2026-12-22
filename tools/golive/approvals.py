@@ -88,6 +88,27 @@ def threshold_status(t: dict, props: dict | None = None, AL=None) -> dict:
             .get(s, "waiting for the owner's decision")}
 
 
+# The eight pass marks the owner was asked about in one question on 22 Dec 2026: list item -> the value he was shown.
+# The one-run approval in the Owner decision workflow covers exactly these. A mark whose value changes, or is filed
+# again under a new number, is not covered and needs its own approval.
+PASS_MARKS = {"SA-0001": "ba189d3b6f916e43", "SA-0002": "b63383a26c6dc116", "SA-0003": "a6633577e8ab1cb9", "SA-0004": "b6ca51ef688da226",
+              "SA-0005": "8f2677175827d78f", "SA-0006": "cf0a1627345e8f9c", "SA-0007": "ae8ebead3b23e166", "SA-0008": "3e0f8a9eb9e53447"}
+
+
+def pass_marks_left(props: dict | None = None, AL=None) -> list:
+    """The pass marks still waiting, [] when all eight are approved. Raises when any of them is not what the owner was
+    shown, so that a run approves all of them or none. Reads only; the decision is recorded by the owner's own run."""
+    props = proposals() if props is None else props
+    now = {(props.get(t["id"]) or {}).get("approval_id"): C.fingerprint(t) for t in C.THRESHOLDS}
+    if now != PASS_MARKS:
+        raise ValueError("the pass marks are not the eight the owner was asked about (22 Dec 2026): nothing is approved")
+    st = {s["approval_id"]: s["state"] for s in (threshold_status(t, props, AL) for t in C.THRESHOLDS)}
+    odd = {k: v for k, v in st.items() if v not in ("pending", "approved")}
+    if odd:
+        raise ValueError(f"not waiting for a decision: {odd}: nothing is approved")
+    return [k for k in sorted(st) if st[k] == "pending"]
+
+
 def strategy_approved(bot: str, version: str, AL=None) -> dict:
     """{'approved': bool, 'why': str, 'at': date|None}. Strict: only the owner's approval list can say yes."""
     AL = _list() if AL is None else AL

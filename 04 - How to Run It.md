@@ -49,7 +49,7 @@ They're on GitHub, under the project's **Actions** tab. Pick the name on the lef
 | Button | What it does |
 |---|---|
 | **Off switch** | Stops both bots from opening or changing a trade until you turn them back on |
-| **Owner decision** | Approves or rejects an item on [[Approval List]], or restarts an account that its loss limit paused |
+| **Owner decision** | Approves or rejects an item on [[Approval List]], approves the eight pass marks for real money in one go, or restarts an account that its loss limit paused |
 | **Trading bot daily run** | Runs the long-term bot now. It won't trade twice: it checks today's orders with the broker first |
 
 To change a setting, edit the block at the top of [[02 - Risk Limits]].
