@@ -466,6 +466,7 @@ FB71.1 (8 Dec 2026) added: a lessons registry harvested from every failure and r
 - [ ] Every missed run and error gets a written explanation (`explain`); an explanation never turns a rule violation into a pass
 - [ ] The Friday report's numbers come from the bots' own records, with their dates
 - [ ] A threshold changed after approval is put back on the approval list (`propose`); the old approval no longer counts
+- [ ] *Owner decision* → *approve all eight pass marks* covers only SA-0001 to SA-0008 with the values the owner was shown on 22 Dec 2026 (`approvals.PASS_MARKS`): all of them or none, one record each. No strategy or limit is ever added to a one-run approval
 - [ ] When a package is built, the owner is told and nothing else happens
 
 |---|---|---|---|---|---|

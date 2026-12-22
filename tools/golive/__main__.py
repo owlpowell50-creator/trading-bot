@@ -1,4 +1,4 @@
-"""python -m tools.golive status | check | drill | weekly [YYYY-MM-DD] | package | propose | dashboard | verify
+"""python -m tools.golive status | check | drill | weekly [YYYY-MM-DD] | package | propose | dashboard | verify | pass-marks
                          | explain BOT YYYY-MM-DD "what happened" --by NAME
                          | expect BOT VERSION --unit U --mean X --sd Y --worst-dd Z --cost-bp C --source "..." --by NAME
 """
@@ -28,7 +28,7 @@ def _check(today=None) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.golive")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("status", "check", "drill", "package", "propose", "dashboard", "verify"):
+    for c in ("status", "check", "drill", "package", "propose", "dashboard", "verify", "pass-marks"):
         sub.add_parser(c)
     w = sub.add_parser("weekly"); w.add_argument("day", nargs="?")
     e = sub.add_parser("explain"); e.add_argument("bot"); e.add_argument("day"); e.add_argument("what"); e.add_argument("--by", required=True)
@@ -63,6 +63,9 @@ def main(argv=None) -> int:
         for r in A.propose():
             print(r)
         _check()
+        return 0
+    if a.cmd == "pass-marks":                 # read-only: the marks the owner's one-run approval still has to record
+        print("\n".join(A.pass_marks_left()))
         return 0
     if a.cmd == "verify":
         v = RC.verify()
