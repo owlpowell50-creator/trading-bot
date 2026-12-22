@@ -8,7 +8,7 @@
   "line": "**The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months."
  },
  "min_days_for_a_verdict": 60,
- "cash_rate_yearly": 0.040904833333333335,
+ "cash_rate_yearly": 0.04090483333333334,
  "long_term": {
   "benchmark": {
    "name": "S&P 500 buy-and-hold",
@@ -24,9 +24,9 @@
    "excess_return": -0.03865719948644197,
    "max_drawdown": -0.08261935909082219,
    "benchmark_max_drawdown": -0.08890268385460698,
-   "sharpe": -4.538560882998263,
+   "sharpe": -4.538560882998265,
    "sharpe_error": 3.928023507210278,
-   "benchmark_sharpe": -2.3333681264800603,
+   "benchmark_sharpe": -2.3333681264800594,
    "days_ahead": 7,
    "hit_rate": 0.4117647058823529,
    "too_early": true
@@ -58,7 +58,7 @@
    "benchmark_max_drawdown": -0.08890268385460698,
    "sharpe": -2.1186935971518612,
    "sharpe_error": 3.8672412364805555,
-   "benchmark_sharpe": -2.3333681264800603,
+   "benchmark_sharpe": -2.3333681264800594,
    "days_ahead": 8,
    "hit_rate": 0.47058823529411764,
    "too_early": true
@@ -118,9 +118,9 @@
    "excess_return": 0.03430493632088505,
    "max_drawdown": -0.03176684603665447,
    "benchmark_max_drawdown": -0.072723676628482,
-   "sharpe": -3.608290883960441,
-   "sharpe_error": 3.8995465916801755,
-   "benchmark_sharpe": -2.1147562694589532,
+   "sharpe": -3.608290883960439,
+   "sharpe_error": 3.899546591680175,
+   "benchmark_sharpe": -2.114756269458953,
    "days_ahead": 8,
    "hit_rate": 0.47058823529411764,
    "too_early": true
@@ -141,7 +141,7 @@
    "hit_rate": null,
    "too_early": true
   },
-  "cash_return": 0.0027594530423280424,
+  "cash_return": 0.0027594530423280432,
   "missing_days": [
    "2026-11-27",
    "2026-12-01"
@@ -152,8 +152,8 @@
    "wins": 11,
    "win_rate": 0.5238095238095238,
    "pnl": -1700.8700000000001,
-   "avg_r": -0.027619047619047616,
-   "total_r": -0.58,
+   "avg_r": -0.027619047619047644,
+   "total_r": -0.5800000000000005,
    "since": null,
    "by_strategy": {
     "ORB": {
@@ -161,8 +161,8 @@
      "wins": 10,
      "win_rate": 0.5263157894736842,
      "pnl": -1955.1100000000001,
-     "avg_r": -0.07263157894736842,
-     "total_r": -1.3800000000000001
+     "avg_r": -0.07263157894736846,
+     "total_r": -1.3800000000000008
     },
     "Skill pack": {
      "trades": 2,
@@ -179,8 +179,8 @@
    "wins": 4,
    "win_rate": 0.5714285714285714,
    "pnl": 58.20999999999998,
-   "avg_r": -0.0028571428571428636,
-   "total_r": -0.020000000000000046,
+   "avg_r": -0.0028571428571428597,
+   "total_r": -0.020000000000000018,
    "since": "2026-11-30",
    "by_strategy": {
     "ORB": {
@@ -188,8 +188,8 @@
      "wins": 3,
      "win_rate": 0.6,
      "pnl": -196.02999999999997,
-     "avg_r": -0.164,
-     "total_r": -0.8200000000000001
+     "avg_r": -0.16400000000000003,
+     "total_r": -0.8200000000000002
     },
     "Skill pack": {
      "trades": 2,
