@@ -2,7 +2,7 @@
 type: paper-performance
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-08
+updated: 2026-12-14
 generated: tools/paper_report.py
 tags:
   - trading-bot
@@ -14,43 +14,53 @@ tags:
 Each paper account against its benchmark. Paper money only. Rewritten by `tools/paper_report.py`; the numbers are in `state/paper_report.json`.
 
 > [!warning] **The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months.
-> Latest records: long-term account 8 Dec 2026, day-trading account 14 Dec 2026. Fewer than 60 days of results is too early to call, whatever the numbers say.
+> Latest records: long-term account 22 Dec 2026, day-trading account 14 Dec 2026. Fewer than 60 days of results is too early to call, whatever the numbers say.
 
 ## Long-term account against S&P 500 buy-and-hold
 
 **Trading core@v1 on paper as an experiment since 9 Dec 2026.** It has not passed the evidence bar, so these days do not count towards the real-money quarter.
 
-Since it started, with fund payouts counted: -2.4% against -4.3%, **1.9 pts ahead of the benchmark** over 17 days. **Too early to call**: 17 days of results, and a verdict needs about 60.
-The broker's own figure is -8.2%, 3.9 pts behind the benchmark. It leaves out $5,747 of fund payouts that the paper broker has not credited; a real account would have them.
+Since it started, with fund payouts counted: -2.3% against -3.5%, **1.2 pts ahead of the benchmark** over 18 days. **Too early to call**: 18 days of results, and a verdict needs about 60.
+The broker's own figure is -8.4%, 4.9 pts behind the benchmark. It leaves out $6,048 of fund payouts that the paper broker has not credited; a real account would have them.
 
-Since it started, 12 Nov 2026 to 8 Dec 2026 (17 days):
+Since it started, 12 Nov 2026 to 22 Dec 2026 (18 days):
 
 | | With payouts counted | Broker's figure | S&P 500 fund |
 |---|---|---|---|
-| Return | -2.4% | -8.2% | -4.3% |
-| Excess return | +1.9 pts | -3.9 pts | |
-| Worst fall | -7.0% | -8.3% | -8.9% |
-| Sharpe ratio (yearly) | -2.12 ± 3.87 | -4.54 ± 3.93 | -2.33 |
-| Days it beat the benchmark | 8 of 17 | 7 of 17 | |
+| Return | -2.3% | -8.4% | -3.5% |
+| Excess return | +1.2 pts | -4.9 pts | |
+| Worst fall | -7.0% | -8.4% | -8.9% |
+| Sharpe ratio (yearly) | -1.97 ± 3.76 | -4.52 ± 3.82 | -1.81 |
+| Days it beat the benchmark | 8 of 18 | 7 of 18 | |
 
-- **Payouts owed: $5,747.** The paper broker does not credit fund payouts; a real account would. "With payouts counted" adds them from the day the fund's price dropped by the payout, which is the like-for-like comparison with a benchmark that reinvests dividends. The risk rules use the raw figure.
+Under the current strategy, 8 Dec 2026 to 22 Dec 2026 (1 day):
+
+| | With payouts counted | Broker's figure | S&P 500 fund |
+|---|---|---|---|
+| Return | +0.1% | -0.2% | +0.9% |
+| Excess return | -0.7 pts | -1.1 pts | |
+| Worst fall | +0.0% | -0.2% | +0.0% |
+| Sharpe ratio (yearly) | n/a | n/a | n/a |
+| Days it beat the benchmark | 0 of 1 | 0 of 1 | |
+
+- **Payouts owed: $6,048.** The paper broker does not credit fund payouts; a real account would. "With payouts counted" adds them from the day the fund's price dropped by the payout, which is the like-for-like comparison with a benchmark that reinvests dividends. The risk rules use the raw figure.
 - Benchmark: the SPY fund with dividends reinvested (data/history.csv, adjusted close).
-- Trading days with no record: 2026-12-02.
+- Trading days with no record: 2026-12-02, 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21.
 
 ## Day-trading account against half S&P 500, half Nasdaq
 
 **Trading orb-pair@v1 on paper as an experiment since 22 Dec 2026.** It has not passed the evidence bar, so these days do not count towards the real-money quarter. Shadow trials without orders: skill-pack@v1.
 
-Since it started: -1.7% against -5.1%, **3.4 pts ahead of the benchmark** over 17 days. **Too early to call**: 17 days of results, and a verdict needs about 60.
+Since it started: -1.7% against -5.4%, **3.6 pts ahead of the benchmark** over 17 days. **Too early to call**: 17 days of results, and a verdict needs about 60.
 
 Since it started, 16 Nov 2026 to 14 Dec 2026 (17 days):
 
 | | Account | Benchmark |
 |---|---|---|
-| Return | -1.7% | -5.1% |
-| Excess return | +3.4 pts | |
+| Return | -1.7% | -5.4% |
+| Excess return | +3.6 pts | |
 | Worst fall | -3.2% | -7.3% |
-| Sharpe ratio (yearly) | -3.61 ± 3.90 | -2.11 |
+| Sharpe ratio (yearly) | -3.61 ± 3.90 | -2.20 |
 | Days it beat the benchmark | 8 of 17 | |
 
 - All closed trades: 21, 11 winners (52%), -$1,701, average -0.03R; by strategy: ORB 19 trades, -$1,955; Skill pack 2 trades, $254.

@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 22 Dec 2026 at 12:52 AM Chicago time. Paper money only.
+The one page to open first. Written 22 Dec 2026 at 9:35 AM Chicago time. Paper money only.
 
 ## The latest day: 21 Dec 2026
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,375** | **-2.6%** | 21 Dec 2026 |
+| Long-term bot | **$97,676** | **-2.3%** | 21 Dec 2026 |
 | Day trader | **$98,281** | **-1.7%** | 21 Dec 2026 |
 | Theme baskets | **$108,239** | **+8.2%** | 21 Dec 2026 |
 
-The long-term bot's figure counts $5,747 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,628, or -8.4%. The loss limits use that lower figure. Payouts after 8 Dec 2026 are added the next time the bot runs.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,628, or -8.4%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
@@ -42,17 +42,17 @@ The details: [[00 - Go-Live Check]]
 
 ## Which pages are up to date
 
-2 of 12 daily pages are up to date. The old ones carry a warning at the top.
+6 of 12 daily pages are up to date. The old ones carry a warning at the top.
 
 | Page | What it's for | Last written |
 |---|---|---|
-| [[00 - Bot Dashboard]] | The long-term bot: what it holds and its last run | ⚠️ 8 Dec 2026 |
-| [[10 - Live Paper Account]] | The long-term account as the broker shows it | ⚠️ 8 Dec 2026 |
-| [[07 - Trade Log]] | Every trade of the long-term bot | ⚠️ 8 Dec 2026 |
+| [[00 - Bot Dashboard]] | The long-term bot: what it holds and its last run | 22 Dec 2026 |
+| [[10 - Live Paper Account]] | The long-term account as the broker shows it | 22 Dec 2026 |
+| [[07 - Trade Log]] | Every trade of the long-term bot | 22 Dec 2026 |
 | [[12 - Live Day Trading]] | The day trader's trades | ⚠️ 14 Dec 2026 |
-| [[23 - Paper Performance]] | Each account against the stock market | ⚠️ 8 Dec 2026 |
+| [[23 - Paper Performance]] | Each account against the stock market | ⚠️ 14 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | ⚠️ 14 Dec 2026 |
-| [[16 - Bot Brain]] | What the day trader has learned | ⚠️ 14 Dec 2026 |
+| [[16 - Bot Brain]] | What the day trader has learned | 22 Dec 2026 |
 | [[28 - Estimated Days]] | The days the bots missed, estimated | 22 Dec 2026 |
 | [[00 - Go-Live Check]] | The checks before any real money | 22 Dec 2026 |
 | [[00 - Firm Dashboard]] | The research firm's daily page | ⚠️ 11 Dec 2026 |
