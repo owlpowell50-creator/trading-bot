@@ -97,7 +97,7 @@ def curve(first_year: int, last_year: int):
     out = {}
     for year in range(first_year, last_year + 1):
         root = ET.fromstring(http(TREASURY_URL.format(year=year)))
-        for p in root.iter("{http://schemas.microsoft.com/ado/2007/08/dataservices/metadata}properties"):
+        for p in root.findall(".//{*}properties"):
             v = {c.tag.rsplit("}", 1)[-1]: c.text for c in p}
             a, b = _num(v.get("BC_10YEAR")), _num(v.get("BC_3MONTH"))
             if a is not None and b is not None:
