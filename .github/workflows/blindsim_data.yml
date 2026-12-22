@@ -1,0 +1,29 @@
+# Price data for the blind 2019-2024 training simulation (tools/blindsim). Research only, never trades.
+# Real bars are exchange data: they are never committed. They go to a draft release, which only people with write access
+# can see, and that draft is deleted once the simulation has picked them up.
+name: Blind simulation data
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [claude/project-thread-2uqddt]
+    paths: [tools/blindsim/fetch.py, data/blindsim/missing_request.json]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Fetch bars (GET only, no orders)
+        env:
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+        run: python -m tools.blindsim.fetch /tmp/blindsim
+      - name: Hand over through a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "blindsim-data-${{ github.run_id }}" /tmp/blindsim/*.gz --draft --title "blindsim data (temporary)" --notes "Temporary hand-over, deleted after use."
