@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [research-loop, quant-foundations]
-generated: 2026-12-19T04:29:26Z
+generated: 2026-12-22T13:18:46Z
 ---
 
 # Quant foundations: error bars, autocorrelation, drag and Kelly
@@ -27,7 +27,7 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | halloween v1 | 0.43 | 0.04 to 0.90 | no | +5.7% | +0.9% to +10.7% | 0.000 | 0.47 (autocorrelated) | 0.77 |
 | high52 v1 | 0.55 | 0.15 to 0.96 | no | +9.1% | +2.3% to +16.1% | 0.000 | 0.63 (autocorrelated) | 0.76 |
 | ibs v1 | 0.73 | 0.31 to 1.13 | no | +8.9% | +4.0% to +14.0% | 0.000 | 0.78 (autocorrelated) | 0.85 |
-| industry_lead v2 | 0.70 | 0.29 to 1.13 | no | +5.0% | +2.7% to +7.4% | 0.000 | 0.76 (autocorrelated) | 0.84 |
+| industry_lead v2 | 0.71 | 0.29 to 1.15 | no | +5.0% | +2.7% to +7.4% | 0.000 | 0.76 (autocorrelated) | 0.85 |
 | intermediate_mom v1 | 0.27 | -0.10 to 0.69 | yes | +4.9% | -3.5% to +13.4% | 0.000 | 0.33 (autocorrelated) | 0.80 |
 | low_beta_sectors v1 | 0.56 | 0.15 to 0.99 | no | +8.7% | +2.5% to +14.7% | 0.000 | 0.66 (autocorrelated) | 0.73 |
 | min_var v3 | 0.49 | 0.04 to 0.95 | no | +3.1% | +1.4% to +4.9% | 0.000 | 0.51 (autocorrelated) | 0.90 |
@@ -95,7 +95,7 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | halloween v1 | 24.9 | 1.67% | 2.18% | 1.91% | 3.51% | 95 (46) |
 | high52 v1 | 12.1 | 2.31% | 2.93% | 2.65% | 4.19% | 93 (46) |
 | ibs v1 | 45.9 | 1.52% | 2.01% | 1.75% | 2.91% | 81 (46) |
-| industry_lead v2 | 10.9 | 0.76% | 1.25% | 0.87% | 1.63% | 113 (46) |
+| industry_lead v2 | 11.2 | 0.75% | 1.25% | 0.86% | 1.63% | 110 (46) |
 | intermediate_mom v1 | 17.0 | 3.04% | 4.30% | 3.48% | 6.09% | 87 (46) |
 | low_beta_sectors v1 | 16.2 | 2.09% | 2.64% | 2.40% | 3.88% | 81 (46) |
 | min_var v3 | 5.7 | 0.56% | 0.75% | 0.64% | 1.00% | 110 (46) |
@@ -131,7 +131,7 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | halloween v1 | 3.74 | 0.35 to 8.83 | 1.87 | 0.93 | 0.93 | +5.3% | 56% |
 | high52 v1 | 3.41 | 0.83 to 6.58 | 1.71 | 0.85 | 0.85 | +7.8% | 56% |
 | ibs v1 | 6.88 | 2.97 to 11.34 | 3.44 | 1.72 | 1.00 | +8.5% | 56% |
-| industry_lead v2 | 13.15 | 5.26 to 21.82 | 6.57 | 3.29 | 1.00 | +4.8% | 56% |
+| industry_lead v2 | 13.46 | 5.42 to 22.79 | 6.73 | 3.37 | 1.00 | +4.9% | 56% |
 | intermediate_mom v1 | 1.32 | -0.43 to 3.73 | 0.66 | 0.33 | 0.33 | +2.9% | 56% |
 | low_beta_sectors v1 | 3.85 | 0.96 to 7.63 | 1.92 | 0.96 | 0.96 | +8.1% | 56% |
 | min_var v3 | 12.49 | 0.97 to 24.46 | 6.24 | 3.12 | 1.00 | +3.1% | 56% |

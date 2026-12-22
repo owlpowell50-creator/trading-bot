@@ -12,7 +12,7 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-21T13:11:33Z. Agents online: **6/6**.
+Updated 2026-12-22T12:48:51Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
@@ -25,12 +25,12 @@ Updated 2026-12-21T13:11:33Z. Agents online: **6/6**.
 
 ## Experiment memory
 
-Loop experiments: tested 41, dead 36, survivors 0, inconclusive 5, promoted 0. Whole memory: 366 experiments and ideas from every registry, 258 failure records, 36 post-mortems.
+Loop experiments: tested 41, dead 36, survivors 0, inconclusive 5, promoted 0. Whole memory: 367 experiments and ideas from every registry, 258 failure records, 36 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
 | loop | 41 | 1311 |
-| ledger | 98 | 88462 |
+| ledger | 99 | 88464 |
 | evidence | 49 | 1531 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
@@ -85,7 +85,7 @@ Loop experiments: tested 41, dead 36, survivors 0, inconclusive 5, promoted 0. W
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 | pairs:cointegration | 1 | rejected | 2.3% | 0.40 | 0.54 | -8.9% | 0.068 at 840 | 0.049 at 1502 | 0.49 | None | - |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 247643 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 247645 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
