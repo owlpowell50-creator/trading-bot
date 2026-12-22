@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-14
+updated: 2026-12-22
 tags:
   - financial-brain-40
   - strategy
@@ -18,9 +18,9 @@ Paper money only. This page answers one question for each bot: is its strategy t
 
 | | |
 |---|---|
-| Active paper policy | **CASH / NO-TRADE paper policy; experimental shadow trials (no orders): orb-pair@v1, skill-pack@v1** |
-| Since | 2026-12-04T21:31:54Z (ACT-day-trader-1) |
-| Why | Financial Brain 40.0: no day-trading candidate met the pre-registered standard (FB40-PROTOCOL). Best out-of-sample deflated Sharpe 0.26 against the 0.95 bar; the live ORB pair rule failed the independent risk review (3 of 11 checks) and its walk-forward family track loses at double costs; the skill pack core loses on history. The ORB pair and the skill pack continue every session as experimental shadow trials (decisions journaled, no orders). |
+| Active paper policy | **PAPER: orb-pair@v1 (experimental: not validated); experimental shadow trials (no orders): skill-pack@v1** |
+| Since | 2026-12-22T00:34:12Z (ACT-day-trader-2) |
+| Why | Owner wants the day trader placing paper orders in market hours. This reverses the 4 Dec 2026 no-trade paper policy for the SPY/QQQ opening-range rule only, under his exception OX-0001 (bot/approval_list.py). The rule has NOT passed the evidence tests: Financial Brain 40.0 found its deflated Sharpe below the bar and it failed 3 of 11 risk checks. The skill pack stays shadow only. |
 | Risk limits | unchanged: kill switch 2% day / 8% drawdown / 1% per order (bot/killswitch.py), $500 a trade, $5,000 a day, combined limit 10% below both bots' peak, flat by 15:55, fresh-data rule, owner's off switch |
 | Research status | 21 tracks compared on 2017-2026 (5-minute kernels, 29 trials for the luck adjustment); eligible: none; 5 Dec addendum: 3 pairs (statistical arbitrage) tracks, N = 32, eligible: none |
 | Paper record (orders actually filled) | 21 closed trades since 17 Nov 2026, -$1,701, average -0.03R: too few to judge |
@@ -83,9 +83,9 @@ Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 comb
 | Why | Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE does not meet the FB40 standard (deflated Sharpe 0.855 for its family vs 0.95). Account was 8.19% below its peak when switched; its halt stays at 25%. |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
 | Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none; 5 Dec addendum: 3 stock-factor tracks on 2017-01 to 2026-11, N = 40, eligible: none |
-| Paper record | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.20% on 2026-12-08 (since 12 Nov 2026; S&P 500 price index -4.42% to 2026-12-08) |
+| Paper record | **-2.32% counting the fund payouts the paper account never credited**; broker equity -8.37% on 2026-12-22 (since 12 Nov 2026; S&P 500 price index -4.42% to 2026-12-08) |
 | Experimental shadow NAV | core@v1: -0.14% since 2026-12-07 (1 days; simulated from closing prices) |
-| Investment theses | judged at each month-end from the account's own fills (2 judged so far) |
+| Investment theses | judged at each month-end from the account's own fills (3 judged so far) |
 
 ### Benchmark comparison (out of sample, 1999-2026, monthly)
 
@@ -141,6 +141,7 @@ Limits of this test:
 | 2026-12-04 21:31 | day-trader | activation | no-trade  | Financial Brain 40.0: no day-trading candidate met the pre-registered standard (FB40-PROTOCOL). Best out-of-sample deflated Sharpe 0.26 agai |
 | 2026-12-04 21:31 | long-term | activation | cash  | Financial Brain 40.0: no long-term candidate met the pre-registered standard. Best out-of-sample deflated Sharpe 0.870 (technology family) a |
 | 2026-12-09 03:37 | long-term | activation | paper core@v1 | Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE do |
+| 2026-12-22 00:34 | day-trader | activation | paper orb-pair@v1 | Owner wants the day trader placing paper orders in market hours. This reverses the 4 Dec 2026 no-trade paper policy for the SPY/QQQ opening- |
 
 Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "..."` restores the previous policy and records that too.
 

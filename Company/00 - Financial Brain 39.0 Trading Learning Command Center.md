@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-14
+updated: 2026-12-22
 tags:
   - financial-brain-39
   - learning
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 730 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 736 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (CORE) | 2026-11-12 | **-2.46% counting the fund payouts the paper account never credited**; broker equity -8.20% on 2026-12-08 | -7.0% counting payouts; -8.3% broker (to 2026-12-08) | S&P 500 -4.42% to 2026-12-08 (price index) |
+| Long-term (CORE) | 2026-11-12 | **-2.32% counting the fund payouts the paper account never credited**; broker equity -8.37% on 2026-12-22 | -7.0% counting payouts; -8.3% broker (to 2026-12-08) | S&P 500 -4.42% to 2026-12-08 (price index) |
 | Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.69 to +0.64) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers
@@ -57,7 +57,7 @@ Challengers evaluated: 4 (4 rejected, 0 recommended to the owner). See [[Champio
 
 ## Open positions
 
-- Long-term: SGOV 902.43 (from the last snapshot; theses are judged at the next month-end, not daily)
+- Long-term: PDBC 2,572.71, SGOV 293.37, VNQ 341.20 (from the last snapshot; theses are judged at the next month-end, not daily)
 - Day trader: flat every night by rule (open trades during the session are closed at 15:55)
 
 ## Mistakes identified (from real records)

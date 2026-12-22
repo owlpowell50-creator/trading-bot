@@ -2,7 +2,7 @@
 type: evaluation
 categories:
   - "[[Research]]"
-updated: 2026-12-14
+updated: 2026-12-22
 tags:
   - financial-brain-39
   - learning
@@ -56,6 +56,15 @@ Acceptance criteria are written to `state/learn/challengers.jsonl` before each c
 | data/mergerarb/tracks.json (derived daily returns) | 2023-01-01 to 2025-11-28 | loop:merger_arb_hedged | 1 |
 | data/loop/prices.csv (^GSPC, ^VIX, ^VIX3M, SPY, BIL) | 2023-01-01 to 2025-11-28 | volpremium | 1 |
 | data/loop/prices.csv (daily ETF OHLC) | 2023-01-01 to 2025-11-28 | candles:patterns | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:three_ma | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:vix_reversal | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:ibs | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:vix_ts | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:credit_lead | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:user_e_956e9d7d | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:gross_profit | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:asset_growth | 1 |
+| data/history.csv (daily ETF closes) | 2023-01-01 to 2025-11-28 | loop:pead | 1 |
 
 ## Independent risk review: orb-pair@v1
 
