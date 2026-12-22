@@ -83,9 +83,19 @@ jobs:
           THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID || secrets.APCA_THEMES_KEY_ID || secrets.ALPACA_API_THEMES_KEY }}
           THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
         run: python -m bot.theme_trader
+      - name: Learning trades (paper; off until the owner's exception for them is in force)
+        if: steps.gate.outputs.skip != '1'
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID || secrets.APCA_THEMES_KEY_ID || secrets.ALPACA_API_THEMES_KEY }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
+        run: python -m bot.lab swing
       - name: Save
         if: always() && steps.gate.outputs.skip != '1'
-        run: bash tools/save.sh "Theme baskets $(date -u +%F)" state/firm/themes_live.json "Quant Firm/08 - Theme Baskets Live.md"
+        run: bash tools/save.sh "Theme baskets $(date -u +%F)" state/firm/themes_live.json "Quant Firm/08 - Theme Baskets Live.md" state/lab/swing_trades.jsonl
       - name: Alert on failure
         if: failure()
         env:

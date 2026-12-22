@@ -189,6 +189,9 @@ def run(today: Optional[str] = None, http=None) -> dict:
         acct = check_account(live) if http is None else live("GET", "/v2/account")
         eq = float(acct["equity"])
         held = {p["symbol"]: float(p["market_value"]) for p in live("GET", "/v2/positions")}
+        from .lab import swing                      # the learning trades share this account: the baskets leave their shares alone
+        for s, q in swing.open_units(STATE.parents[2]).items():
+            held[s] = max(0.0, held.get(s, 0.0) - q * px.get(s, 0.0))
         if due:
             orders = []
             for s in sorted(set(tw) | set(held)):
@@ -227,6 +230,12 @@ def run(today: Optional[str] = None, http=None) -> dict:
     return row
 
 
+def _lab_line() -> str:
+    from .lab import swing
+    v = swing.pnl(root=STATE.parents[2])
+    return f" Of that, ${v:+,.0f} came from the small learning trades ([[Learning Lab]]), not from the baskets; the baskets' own values are below." if v else ""
+
+
 def note(st) -> str:
     h = st["history"][-1]
     b = st["bench"]
@@ -235,7 +244,7 @@ def note(st) -> str:
              f"Owner's decision {st['owner_decision']}. Started {st['started']}. Split: {st['split']}. "
              "Rebalanced on the last trading day of each month, or on the next run if that day was missed. These baskets failed the firm's gates; this is the honest "
              "forward test.", "", f"Account: {h['account']['mode']}, equity ${h['account']['equity']:,.0f} "
-             f"({pct(h['account']['equity'], START_CASH)} since start) on {h['date']}.", "",
+             f"({pct(h['account']['equity'], START_CASH)} since start) on {h['date']}." + _lab_line(), "",
              "| Basket | Value | Since start |", "|---|---|---|"]
     for k, v in h["sleeves"].items():
         lines.append(f"| {k} | ${v:,.0f} | {pct(v, START_CASH / len(SLEEVES))} |")

@@ -402,7 +402,8 @@ class ApprovalCannotBeBypassed(Sandbox):
                             approval_list_path=self.P["approvals"])
 
     def test_the_owners_exception_covers_one_strategy_on_one_paper_bot(self):
-        self.assertEqual([(x["bot"], x["strategy"]) for x in AL.OWNER_EXCEPTIONS], [("day-trader", "orb-pair@v1")])
+        self.assertEqual([(x["bot"], x["strategy"]) for x in AL.OWNER_EXCEPTIONS],
+                         [("day-trader", "orb-pair@v1"), ("day-trader", "learning-lab@v1"), ("themes", "learning-swing@v1")])
         ok = lambda bot, s: AL.approved(bot, s, self.P["approvals"], self.root)                      # noqa: E731
         self.assertEqual(ok("day-trader", "orb-pair@v1")["status"], "owner-exception")
         for bot, s in (("day-trader", "skill-pack@v1"), ("day-trader", "orb-pair@v2"), ("long-term", "orb-pair@v1")):
@@ -410,6 +411,12 @@ class ApprovalCannotBeBypassed(Sandbox):
         from tools.golive import approvals as GA
         view = types.SimpleNamespace(is_approved=lambda b, v: ok(b, v))
         self.assertFalse(GA.strategy_approved("day-trader", "orb-pair@v1", AL=view)["approved"])        # never counts towards go-live
+
+    def test_an_exception_without_the_owners_words_is_not_in_force(self):
+        x = dict(AL.OWNER_EXCEPTIONS[0], id="OX-T", strategy="new-idea@v1")
+        for words, want in (("", False), ("yes, go", True)):
+            with unittest.mock.patch.object(AL, "OWNER_EXCEPTIONS", [dict(x, approved=words)]):
+                self.assertEqual(bool(AL.approved("day-trader", "new-idea@v1", self.P["approvals"], self.root)), want)
 
     def test_the_exception_waives_the_evidence_and_no_limit(self):
         self.set_config("day-trader", "paper", ["orb-pair@v1"])

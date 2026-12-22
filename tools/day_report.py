@@ -156,6 +156,11 @@ def learned(day: str, acc: dict, spx, root: Path) -> list:
     out = []
     new = [r for r in _lines("state/learn/lessons.jsonl", root) if ny_day(r.get("recorded_at")) == day]
     rec = [r for r in _lines("state/tradelearn/trades.jsonl", root) if ny_day(r.get("recorded_at")) == day]
+    try:
+        from bot.lab.note import report_lines
+        out += report_lines(day, root)
+    except Exception as e:  # noqa: BLE001 - said, not hidden; the rest of the report still goes out
+        out.append(f"The learning trades' record could not be read ({type(e).__name__})")
     if new:
         out.append(f"{len(new)} new entries in the lessons record")
     if rec:

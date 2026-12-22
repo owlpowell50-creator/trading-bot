@@ -62,7 +62,12 @@ def load():
     return {"snapshot": jread(ROOT / "state" / "alpaca_snapshot.json"), "fills": jread(ROOT / "state" / "broker_fills.json", []),
             "equity": eq, "runs": jread(ROOT / "state" / "runs.json"), "scoreboard": jread(ROOT / "state" / "scoreboard.json"),
             "trial": jread(ROOT / "state" / "trial.json"), "day": jread(ROOT / "state" / "daytrade_live.json"),
-            "reconcile": jread(ROOT / "state" / "daytrade_reconcile.json")}
+            "reconcile": jread(ROOT / "state" / "daytrade_reconcile.json"), "lab": _lab()}
+
+
+def _lab():
+    from bot.lab.day import realised
+    return realised(ROOT)
 
 
 def _check(name, claimed, reproduced, tol, unit="", source="", material=None, note=""):
@@ -226,13 +231,15 @@ def day_trader(d):
     by_day = defaultdict(float)
     for t in trades:
         by_day[t.get("exit_date") or t["date"]] += t["pnl"]
-    resid = []
+    resid, lab = [], d.get("lab") or {}                  # the learning lab trades in this account and keeps its own record
     for x in eqd:
         chg = x["equity"] - prev
-        resid.append({"date": x["date"], "equity_change": r(chg, 2), "trades_pnl_closed_that_day": r(by_day.get(x["date"], 0.0), 2)})
+        resid.append({"date": x["date"], "equity_change": r(chg, 2), "trades_pnl_closed_that_day": r(by_day.get(x["date"], 0.0), 2),
+                      **({"learning_lab_pnl": lab[x["date"]]} if x["date"] in lab else {})})
         prev = x["equity"]
-    unexplained = sum(a["equity_change"] - a["trades_pnl_closed_that_day"] for a in resid)
-    gaps = [a for a in resid if abs(a["equity_change"] - a["trades_pnl_closed_that_day"]) > 5]
+    left = lambda a: a["equity_change"] - a["trades_pnl_closed_that_day"] - a.get("learning_lab_pnl", 0.0)  # noqa: E731
+    unexplained = sum(left(a) for a in resid)
+    gaps = [a for a in resid if abs(left(a)) > 5]
     if gaps:
         notes.append(f"{len(gaps)} day(s) where the equity change differs from that day's closed trades by more than $5 (a trade recorded on another "
                      f"day, or a day missing from the equity list): {', '.join(a['date'] for a in gaps[:6])}")
@@ -348,10 +355,12 @@ def reality_crosscheck(lt, dt, fills=()):
                                "the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells", "source": "state/reality/accounting.json"})
     rec_dt = acc.get("day-trader (broker history)") or acc.get("day-trader")
     if rec_dt:
+        dt_lab = {a["date"]: a["learning_lab_pnl"] for a in dt["reproduced"].get("daily") or [] if a.get("learning_lab_pnl")}
         chg = rec_dt["performance"].get("account_change")
         rows.append({"item": "day trader: account change, REALITY ledger vs Titan's trade P&L", "claimed": r(chg, 2), "reproduced": dt["reproduced"]["ledger_pnl"],
                      "difference": r(dt["reproduced"]["ledger_pnl"] - chg, 2) if chg is not None else None, "result": "EXPLAINED",
-                     "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them",
+                     "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them"
+                               + (f"; {r(sum(dt_lab.values()), 2)} USD is the learning lab's, kept in its own record" if dt_lab else ""),
                      "source": "state/reality/accounting.json"})
     return {"available": True, "checked_at": checked_at, "rows": rows,
             "reality_status": {k: v.get("performance", {}).get("status") for k, v in acc.items()}}

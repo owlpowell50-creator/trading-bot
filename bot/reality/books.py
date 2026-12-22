@@ -136,14 +136,16 @@ def broker_history(account: str, root: Path | None = None) -> dict | None:
 def explained_by_broker(account: str, root: Path | None = None) -> dict:
     """Differences the bots' records cannot show but the broker's history itemises: regulatory and CAT fees.
     Each is documented with its activity count and total, so 'explained' is evidence, not a plug."""
+    lab = float((_load((root or ROOT) / "state" / "daytrade_reconcile.json", {}) or {}).get("learning_lab_pnl") or 0) if account == "day-trader" else 0.0
+    own = {"the learning lab's trades (their own record: state/lab/day_trades.jsonl)": lab} if lab else {}
     h = broker_history(account, root)
     if not h:
-        return {}
+        return own
     fees = [t for t in h["transactions"] if t["type"] == "FEE"]
     if not fees:
-        return {}
+        return own
     kinds = sorted({(t.get("meta") or {}).get("description", "fee").split(" for ")[0] for t in fees})
-    return {f"{len(fees)} broker fee activities ({', '.join(kinds)}) not itemised in the bots' fill records": -round(sum(t["amount"] for t in fees), 2)}
+    return {f"{len(fees)} broker fee activities ({', '.join(kinds)}) not itemised in the bots' fill records": -round(sum(t["amount"] for t in fees), 2), **own}
 
 
 def build(account: str, root: Path | None = None, path: Path | None = None, source: str = "records") -> dict:
@@ -212,6 +214,11 @@ def annotate(account: str, txs: list[dict], root: Path | None = None) -> list[di
     else:
         live = _load((root or ROOT) / "state" / "daytrade_live.json", {}) or {}
         m = {(t.get("symbol"), t.get("date")): t.get("strategy") for t in live.get("trades") or []}
+        from ..lab import DAY_STRATEGY
+        from ..lab.learn import logs
+        for r in logs(root)["day"].load():
+            if r["kind"] == "entry":
+                m.setdefault((r["data"]["symbol"], r["data"]["date"]), DAY_STRATEGY)
         strat = lambda t: m.get((t["symbol"], t["at"][:10]))
     out = []
     for t in txs:
