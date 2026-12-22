@@ -3,15 +3,18 @@ traded and why, the result against the S&P 500, what was learned and what needs 
 
     python -m tools.day_report [YYYY-MM-DD]
 
+It opens with three plain lines (his request, 22 Dec 2026): did it run, what changed, what needs you. The rest is detail.
+
 Reads the repo's records and the paper accounts (GET requests only, bot/reality/brokers.py). Never trades and never
 changes a rule, a limit or a stop: a lesson here is a record, and an idea still goes through the evidence pipeline
-(PLAYBOOK sections 29 and 36). Writes state/day_report.json (`date`, `text`: the message for the owner) and the note
-Daily Reports/Report <date>.md.
+(PLAYBOOK sections 29 and 36). Writes state/day_report.json (`date`, `text`: the message for the owner, `short`: its three
+opening lines, which "00 - Start Here" repeats) and the note Daily Reports/Report <date>.md.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -110,7 +113,7 @@ def researched(day: str, root: Path) -> list:
         n = sum(int((r["data"].get("counts") or {}).get("screened") or 0) for r in scans)
         setups = [r["data"]["setup"] for r in rows if r.get("kind") == "setup" and ny_day(r.get("recorded_at")) == day and r["data"].get("setup")]
         names = list(dict.fromkeys(f"{s['symbol']} ({s['direction']})" for s in setups))
-        out.append(f"{len(scans)} scans of {n:,} prices for ideas: " + (f"{len(names)} worth following, {', '.join(names[:5])}" if names else "none met the rules"))
+        out.append(f"{len(scans)} scan{'s' * (len(scans) != 1)} of {n:,} prices for ideas: " + (f"{len(names)} worth following, {', '.join(names[:5])}" if names else "none met the rules"))
     ev = _load("state/news/events.json", root)
     ev = ev.get("events", []) if isinstance(ev, dict) else ev
     ev = list(ev.values()) if isinstance(ev, dict) else ev
@@ -178,37 +181,102 @@ def needs_owner(problems: list, root: Path, failed: list) -> list:
     return out
 
 
+def did_it_run(day: str, root: Path) -> str:
+    """Which bots did their job today, from their own records."""
+    from tools import daily_start as DS
+    ran = {slot: DS.already_ran(day, root, slot) for slot in ("trade", "morning", "close", "themes")}
+    yes, no = [], []
+    (yes if ran["trade"] else no).append(SOURCES["long-term"])
+    if ran["morning"] == ran["close"]:
+        (yes if ran["morning"] else no).append(SOURCES["day-trader"])
+    else:
+        half = {"morning": "the day trader's morning session", "close": "the day trader's afternoon session"}
+        yes.append(half["morning" if ran["morning"] else "close"])
+        no.append(half["close" if ran["morning"] else "morning"])
+    (yes if ran["themes"] else no).append(SOURCES["themes"])
+    if not no:
+        return "Yes, all three bots ran."
+    if not yes:
+        return "No, none of the bots ran."
+    return f"Partly. {_cap(_and(yes))} ran. {_cap(_and(no))} didn't."
+
+
+def _cap(x: str) -> str:
+    return x[:1].upper() + x[1:]
+
+
+def _bought(f: dict) -> str:
+    return f"{'bought' if f['side'] == 'buy' else 'sold'} ${f['value']:,.0f} of {f['symbol']}"
+
+
+def what_changed(acc: dict, spx) -> str:
+    if not acc:
+        return "I couldn't read the paper accounts, so I don't know."
+    fills = sorted((f for a in acc.values() for f in a["fills"]), key=lambda f: -f["value"])
+    if not fills:
+        out = "No trades."
+    elif len(fills) == 1:
+        out = f"One paper trade: {_bought(fills[0])}."
+    else:
+        out = f"{len(fills)} paper trades. The biggest: {_bought(fills[0])}."
+    moves = [f"{SOURCES[n]} {a['change']:+.1%}".replace("-0.0%", "+0.0%") for n, a in acc.items() if a.get("change") is not None]
+    if moves:
+        out += f" {_cap(_and(moves))}."
+    return out + (f" The S&P 500 did {spx:+.1%}." if spx is not None else "")
+
+
+def for_him(problems: list, root: Path) -> list:
+    """Only what nobody else can do: a stop that only the owner clears, or a key that only he can replace."""
+    keys = [p for p in problems if "no working keys" in p or re.search(r"HTTP 40[13]", p)]
+    return needs_owner(keys, root, [])
+
+
 def build(day: str, acc: dict, spx, problems: list, failed: list | None = None, root: Path = ROOT) -> dict:
+    from bot import distributions as DIST
     why, lt = long_term(day, root)
     pct = lambda v: "unknown" if v is None else f"{v:+.2%}"  # noqa: E731
     fills = [(n, f) for n, a in acc.items() for f in a["fills"]]
-    head = (f"The bots made {len(fills)} paper trade{'s' * (len(fills) != 1)} today." if fills else "The bots made no paper trades today.") if acc else \
-        "I couldn't read the paper accounts today, so I don't know what traded."
-    L = [head, ""]
-    res = researched(day, root)
-    L += ["**Researched**"] + [f"- {x}." for x in res or ["Nothing: no research job ran today"]] + [""]
-    from tools import watch as W
-    L += ["**Watched**"] + [f"- {x}." for x in W.summary(day, root)] + [""]
-    L += ["**Traded, and why**"]
+    him, fix = for_him(problems, root), [x for x in needs_owner(lt + problems, root, [])]
+    fix = [x for x in fix if x not in him and x != "The long-term bot did not run today"]          # that one is in the first line
+    if failed:
+        fix.append(f"Jobs that failed today: {', '.join(failed)}")
+    ask = " ".join(f"{x.rstrip('.')}." for x in him) if him else "Nothing."
+    if fix:
+        ask += f" {'One problem' if len(fix) == 1 else f'{len(fix)} problems'} for Claude to look at, listed below."
+    short = [f"**Did it run?** {did_it_run(day, root)}", f"**What changed?** {what_changed(acc, spx)}", f"**What needs you?** {ask}"]
+
+    L = [f"- {x}" for x in short] + [""]
+    owed = DIST.owed(day, led=DIST.load(root / "state" / "distributions.json"))
+    L += ["**The accounts**"]
+    for n, a in acc.items():
+        paid = owed if n == "long-term" else 0.0                       # the fair figure first, the broker's own second
+        v = a["equity"] + paid
+        L.append(f"- {_cap(SOURCES[n])}: {pct(a['change'])} today, now ${v:,.0f} ({v / 100_000 - 1:+.1%} since it started)"
+                 + (f". That counts ${paid:,.0f} of fund payouts the paper broker doesn't pay; the broker shows ${a['equity']:,.0f}." if paid else "."))
+    L += [f"- S&P 500 (SPY): {pct(spx)} today.", ""]
+    traded = []
     for n, a in acc.items():
         by = {}
         for f in a["fills"]:
             by[(f["side"], f["symbol"])] = by.get((f["side"], f["symbol"]), 0) + f["value"]
         top = sorted(by.items(), key=lambda x: -x[1])
         if top:
-            L.append(f"- {SOURCES[n][0].upper() + SOURCES[n][1:]}: " + ", ".join(f"{'bought' if s == 'buy' else 'sold'} ${v:,.0f} of {sym}" for (s, sym), v in top[:6])
-                     + (f" and {len(top) - 6} more" if len(top) > 6 else "") + ".")
+            traded.append(f"- {_cap(SOURCES[n])}: " + ", ".join(_bought({"side": s, "symbol": sym, "value": v}) for (s, sym), v in top[:6])
+                          + (f" and {len(top) - 6} more" if len(top) > 6 else "") + ".")
     if why:
-        L.append(f"- {why}")
-    if not fills and not why:
-        L.append("- Nothing traded.")
-    L += ["", "**Result today**", f"- S&P 500 (SPY): {pct(spx)}."]
-    L += [f"- {SOURCES[n][0].upper() + SOURCES[n][1:]}: {pct(a['change'])}, now ${a['equity']:,.0f}." for n, a in acc.items()]
-    L += ["", "**Learned**"] + [f"- {x}." for x in learned(day, acc, spx, root)]
-    need = needs_owner(lt + problems, root, failed or [])
-    L += ["", "**Needs you**"] + ([f"- {x.rstrip('.')}." for x in need] or ["- Nothing."])
-    return {"date": day, "generated": datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"), "text": "\n".join(L), "trades": len(fills),
-            "spy": spx, "accounts": {n: {"equity": a["equity"], "change": a["change"], "trades": len(a["fills"])} for n, a in acc.items()}, "needs_owner": need}
+        traded.append(f"- {why}")
+    if traded:
+        L += ["**Trades, and why**"] + traded + [""]
+    if fix:
+        L += ["**Problems for Claude**"] + [f"- {x.rstrip('.')}." for x in fix] + [""]
+    from tools import watch as W
+    L += ["**Researched**"] + [f"- {x}." for x in researched(day, root) or ["Nothing: no research job ran today"]] + [""]
+    L += ["**Watched**"] + [f"- {x}." for x in W.summary(day, root)] + [""]
+    L += ["**Learned**"] + [f"- {x}." for x in learned(day, acc, spx, root)]
+    return {"date": day, "generated": datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"), "short": short, "text": "\n".join(L),
+            "trades": len(fills), "spy": spx,
+            "accounts": {n: {"equity": a["equity"], "change": a["change"], "trades": len(a["fills"])} for n, a in acc.items()},
+            "needs_owner": him, "problems": fix}
 
 
 def write(rep: dict, root: Path = ROOT) -> Path:
@@ -223,7 +291,10 @@ def write(rep: dict, root: Path = ROOT) -> Path:
 def failed_today(day: str) -> list:
     from tools import heartbeat as HB
     runs, problem = HB.listed_runs()
-    return ["the list of jobs could not be read"] if problem else HB.failed_runs(runs, day)[0]
+    if problem:
+        return ["the list of jobs could not be read"]
+    # a job that only existed on a temporary branch goes by its file's path, and that file is not here: nothing to fix
+    return [n for n in HB.failed_runs(runs, day)[0] if not n.startswith(".github/") or (ROOT / n).exists()]
 
 
 def main(argv) -> int:

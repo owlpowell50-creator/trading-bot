@@ -16,6 +16,10 @@ tags:
 
 # 12 - Live Day Trading
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 14 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 > [!warning] No orders since the owner's cash / no-trade paper policy (Financial Brain 40.0, decided 4 Dec 2026, first session 7 Dec)
 > No strategy met the activation standard written before the tests, so the account places no new trades. The ORB pair and the skill pack keep running every session as **experiments**: each would-be trade is logged and later scored on real prices, never sent ([[00 - Financial Brain 40.0 Strategy Optimization]]). Until 4 Dec both traded here with real bracket orders in a separate Alpaca paper account (practice money): $500 risk a trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day, flat by 15:55 New York.
 

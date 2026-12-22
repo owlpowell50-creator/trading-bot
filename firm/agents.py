@@ -244,7 +244,7 @@ def dashboard(state, res, rev, mistakes) -> str:
     a = state["risk"]["account"]
     lines = ["---", "categories:", '  - "[[Bot docs]]"', f"date: {state['date']}", "tags: [firm, dashboard]", "---",
              "# Quant Firm dashboard (paper only)", "",
-             f"Updated {state['date']}. Quarter {q['start']} to {q['end']}, benchmark {q['benchmark']}.", "",
+             f"Updated {state['date']}. Benchmark {q['benchmark']}.", "", report.review_line(q), "",
              "## Needs Oliver", ""] + ([f"- {x}" for x in state["needs_owner"]] or ["- Nothing today."])
     lines += ["", "## Accounts", "",
               f"- Long-term paper account: ${a.get('end', 0):,.0f}, {a.get('return', 0):+.2%} since {a.get('from')}, "
@@ -259,6 +259,6 @@ def dashboard(state, res, rev, mistakes) -> str:
     b = res["results"]["SPY-buy-hold"]
     lines += [f"| S&P 500 buy and hold | | | {b['oos_sharpe_ann']:.2f} | {b['max_drawdown']:.1%} | benchmark |", "",
               f"## Post-trade review: {rev['breaks']} playbook breaks in {len(rev['fills'])} fills; {len(mistakes)} records in the mistake log", "",
-              "## Links", "", "- [[01 - Agents and Protocol]]", "- [[02 - Firm Playbook]]", "- [[03 - Quarter Scorecard]]", "- [[04 - Firm Office]] (live picture)",
+              "## Links", "", "- [[01 - Agents and Protocol]]", "- [[02 - Firm Playbook]]", "- [[03 - Quarter Scorecard]] (the 13-week review)", "- [[04 - Firm Office]] (live picture)",
               "- Weekly reports: `Quant Firm/Weekly/`", "- Raw: `state/firm/status.json`, `state/firm/bus.jsonl`, `state/firm/mistakes.jsonl`", ""]
     return "\n".join(lines)

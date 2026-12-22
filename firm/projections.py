@@ -114,13 +114,14 @@ def note(b: dict) -> str:
     yq = max(0.0, (date.fromisoformat(qend) - date.fromisoformat(today)).days / 365.25)
     lines = ["---", "categories:", '  - "[[Bot docs]]"', f"date: {today}", "tags: [firm, projections, experimental]",
              "generated: firm/projections.py", "---", "# Projections (paper books)", "",
-             f"Updated {today} by the nightly firm run. Quarter ends {qend}.", "",
+             f"Updated {today} by the nightly firm run. The firm's 13-week review ends {qend}. That isn't the real-money quarter: "
+             "[[00 - Go-Live Check]] says where that stands.", "",
              "> [!warning] These are ranges, not promises",
              "> Every book here failed the firm's research gate. Backtests are flattered by hindsight, so the middle case",
              f"> takes each backtest's yearly return halfway toward the stock market's long-run {LONG_RUN:.0%}.",
              "> The low and high cases are one standard deviation: about 2 years in 3 land between them, 1 in 3 does not.", "",
              "## Where each book could be", "",
-             "| Book | Value now | Live so far | Quarter end (low / middle / high) | One year (low / middle / high) | Backtest a year → used |",
+             "| Book | Value now | Live so far | End of the review (low / middle / high) | One year (low / middle / high) | Backtest a year → used |",
              "|---|---|---|---|---|---|"]
     chart_rows = []
     for bk in b["books"]:

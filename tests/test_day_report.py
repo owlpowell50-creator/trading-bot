@@ -26,15 +26,15 @@ class Report(unittest.TestCase):
     def test_trades_reasons_result_and_what_needs_him(self):
         self.put("state/last_run.json", RUN)
         r = D.build(DAY, ACC, 0.006, [], [], self.root)
-        for x in ("made 1 paper trade today", "bought $32,700 of VNQ", "month-end ranking of 2026-11-30", "S&P 500 (SPY): +0.60%",
-                  "-0.40%, now $91,900", "1.0% behind the S&P 500", "The risk check refused to buy commodities"):
+        for x in ("One paper trade: bought $32,700 of VNQ", "month-end ranking of 2026-11-30", "S&P 500 (SPY): +0.60%",
+                  "-0.40% today, now $91,900 (-8.1% since it started)", "1.0% behind the S&P 500", "The risk check refused to buy commodities"):
             self.assertIn(x, r["text"])
         self.assertEqual(r["trades"], 1)
 
     def test_a_missed_run_an_unread_account_and_an_unknown_market_are_said(self):
         self.put("state/last_run.json", {**RUN, "date": "2026-12-21"})
         r = D.build(DAY, {}, None, ["I couldn't read the day trader's account (HTTP 401)"], ["Titan"], self.root)
-        for x in ("I couldn't read the paper accounts", "The long-term bot did not run today", "Nothing: no research job ran today",
+        for x in ("I couldn't read the paper accounts", "No, none of the bots ran", "Nothing: no research job ran today",
                   "S&P 500 (SPY): unknown", "Jobs that failed today: Titan", "HTTP 401"):
             self.assertIn(x, r["text"])
         self.assertNotIn("Rebalanced", r["text"])
@@ -67,6 +67,44 @@ class Report(unittest.TestCase):
         p = D.write(r, self.root)
         self.assertIn(r["text"], p.read_text())
         self.assertEqual(json.loads((self.root / "state/day_report.json").read_text())["date"], DAY)
+
+
+class TheThreeLines(unittest.TestCase):
+    """His request, 22 Dec 2026: open with did it run, what changed, what needs you."""
+    setUp, put = Report.setUp, Report.put
+
+    def ran(self, trade=DAY, morning=DAY, close=DAY, themes=DAY):
+        self.put("state/last_run.json", {**RUN, "date": trade})
+        self.put("state/daytrade_live.json", {"last_morning": morning, "last_close": close})
+        self.put("state/firm/themes_live.json", {"history": [{"date": themes}]})
+
+    def test_they_come_first_in_his_order(self):
+        self.ran()
+        r = D.build(DAY, ACC, 0.006, [], [], self.root)
+        self.assertEqual(r["text"].splitlines()[:3], [f"- {x}" for x in r["short"]])
+        for line, start in zip(r["short"], ("**Did it run?** Yes, all three bots ran.", "**What changed?** One paper trade: bought $32,700 of VNQ.",
+                                            "**What needs you?** Nothing.")):
+            self.assertTrue(line.startswith(start), line)
+
+    def test_a_bot_that_missed_its_session_is_named(self):
+        self.ran(morning="2026-12-21", themes="2026-12-11")
+        self.assertEqual(D.did_it_run(DAY, self.root), "Partly. The long-term bot and the day trader's afternoon session ran. "
+                                                       "The day trader's morning session and the theme baskets didn't.")
+
+    def test_only_what_he_alone_can_do_is_asked_of_him(self):
+        self.ran()
+        r = D.build(DAY, ACC, 0.0, ["I couldn't read the day trader's account (URLError)"], ["Titan"], self.root)
+        self.assertEqual((r["needs_owner"], len(r["problems"])), ([], 3))          # with the refused order of RUN
+        self.assertIn("Nothing. 3 problems for Claude to look at", r["short"][2])
+        self.put("state/halt.json", {"halted": True})
+        r = D.build(DAY, ACC, 0.0, ["I have no working keys for the theme baskets"], [], self.root)
+        self.assertIn("I have no working keys for the theme baskets. The day trader's kill switch is on.", r["short"][2])
+
+    def test_the_fair_figure_comes_before_the_brokers(self):
+        self.put("state/distributions.json", {"entries": [{"symbol": "PDBC", "ex_date": "2026-12-03", "amount": 5746.87}]})
+        t = D.build(DAY, ACC, 0.0, [], [], self.root)["text"]
+        self.assertIn("now $97,647 (-2.4% since it started)", t)
+        self.assertLess(t.index("$97,647"), t.index("the broker shows $91,900"))
 
 
 if __name__ == "__main__":

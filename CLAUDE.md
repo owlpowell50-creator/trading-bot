@@ -13,7 +13,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 - Mark a hypothesis *alive* or adopt a rule. Only the owner does that. The same goes for an APPROVED lesson or a champion strategy version in `state/learn/`.
 - Edit or delete lines in `state/learn/*.jsonl`: they are hash-chained; corrections are amendments (`python -m bot.learn amend`).
 - Change which strategy a bot runs except with `python -m bot.strategy_config set|rollback`, citing the owner's written approval (PLAYBOOK section 13).
-- Run `install_schedule.sh` on the Mac while the GitHub schedule is active (the bots would run twice).
+- Start the bots on a Mac or anywhere else outside GitHub (they would trade the same paper accounts twice). `install_schedule.sh` can only remove an old Mac schedule.
 
 ## Map
 
@@ -54,6 +54,7 @@ Two **paper-trading** bots plus the notes that explain them. Read [[PLAYBOOK]] (
 | `tools/volsurface/`, `Vol Surface/` | Implied volatility surface for SPY and QQQ (owner request, ticket 16, 14 Dec 2026): GET-only Alpaca option chains, Black-Scholes inversion with bad-quote checks, surface, skew and term structure daily (Actions -> Vol surface); the volatility-premium findings (VIX vs realised vol since 1990, crash tests of defined-risk put spreads on modelled prices, one registered evaluation); the paper accounts' options level, read only; research only, never trades (PLAYBOOK section 45) |
 | `tools/evidence/foundations.py`, `errorbars.py`, `kelly.py`, `tools/pricing/` | Quant foundations (owner request 14 Dec 2026, from the free eBook *Quantitative Finance From Scratch*): the book's formulas once, tested against its worked examples; bootstrap error bars, autocorrelation and Lo's Sharpe, volatility drag in every evaluation; Kelly research (a recommendation only, capped at the locked limits); bonds, forwards, yield-curve shape, binomial tree and Black-Scholes; study library in the vault `Learning/Quant Foundations/` (PLAYBOOK section 46) |
 | `tools/candles/` | Candlestick patterns and machine learning (owner request, ticket 17, 14 Dec 2026): candles as numbers, 17 rule labels, numpy logistic regression and neural network, forward returns vs random same-year, same-regime candles after costs, 102 counted trials, one holdout look; note `Research Loop/Candlestick Patterns.md`; research only (PLAYBOOK section 47) |
+| `tools/front_page.py`, `00 - Start Here.md` | The page the owner opens first (owner request 22 Dec 2026): the last report's three lines, the three paper accounts with fund payouts counted, where the real-money quarter stands, and which pages are out of date; at night it also puts a warning on the old ones. Runs after the bots' jobs (Actions -> Front page); reads only, never trades. Any page that mentions the real-money quarter prints `tools/golive/dashboard.quarter_line()`, never dates of its own |
 | `tools/daily_start.py`, `tools/watch.py`, `tools/day_report.py`, `Daily Reports/` | The bots' working day (owner's hours, 21 Dec 2026: 7:30 AM to 5 PM Chicago): one run a day out of many late GitHub starts, checks of the accounts, prices, news and limits every 15 minutes (`state/watch/`, `state/last_worked.json`), the report after the close; the watch and the report only read, never trade |
 | `tools/` | Research and maintenance scripts; `check_done.py` = the playbook checks; `save.sh` = safe commit and push for workflows |
 | `tools/fb46/` | Financial Brain 46.0 integration: risk officer gate + paper kill switch (`cro.py`, called by the bots through `bot/cro_gate.py`), daily health check (`daily.py`, workflow `fb46_health.yml`), data quality, CIO, strategy lab, leaderboard; `python -m tools.fb46 daily --no-trip | verify | kill status` |
@@ -110,6 +111,7 @@ python -m tools.mergerarb sec | prices | evaluate | status | verify   # merger a
 python -m tools.volsurface surface | demo | levels | premium | note | verify   # IV surface and vol premium (PLAYBOOK section 45; surface runs in GitHub: Actions -> Vol surface)
 python -m tools.evidence audit-foundations # before-and-after numbers of the 14 Dec 2026 formula fixes, yield-curve test
 python -m tools.candles run | status | note | verify   # candlestick patterns and ML (PLAYBOOK section 47; needs tools.regime labels)
+python -m tools.front_page --print         # the owner's front page (scheduled: Actions -> Front page)
 python -m bot.ledger export                # rewrite Hypotheses/ from state/hypotheses.json
 python run.py off "why" / python run.py on # OWNER ONLY: the off switch for both bots (also Actions -> "Off switch")
 python -c "from bot import ledger; print(ledger.check('<idea>'))"       # before testing an idea

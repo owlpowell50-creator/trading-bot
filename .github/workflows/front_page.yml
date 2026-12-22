@@ -1,0 +1,39 @@
+# The owner's front page, "00 - Start Here.md", and the out-of-date warnings on old pages (tools/front_page.py; owner
+# request, 22 Dec 2026). It runs after the jobs that change the numbers, and every evening on its own, so it still says so
+# when a bot has stopped. It reads files the bots already wrote: no keys, no broker, no orders, no rule or limit.
+# During market hours it writes only its own two pages; the warnings on other jobs' pages wait for the evening.
+name: Front page
+on:
+  schedule:
+    - cron: "47 23 * * 1-5"       # 5:47 PM Chicago in winter; often starts hours late, which is fine
+    - cron: "47 11 * * 1-6"       # again before the next day
+  workflow_run:
+    workflows: ["Daily report", "Trading bot daily run", "Go-live check", "Estimated days"]
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: front-page
+  cancel-in-progress: false
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main                # the newest numbers, not those of the job that started this
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Self-tests
+        run: python -m unittest tests.test_front_page tests.test_paper_report -q
+      - name: Each account against the market
+        run: python tools/paper_report.py
+      - name: Front page and warnings
+        run: python -m tools.front_page | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save
+        run: |
+          mapfile -t changed < <(git -c core.quotePath=false diff --name-only -- '*.md')
+          bash tools/save.sh "Front page $(TZ=America/Chicago date '+%F %H:%M') Chicago" "00 - Start Here.md" state/paper_report.json "23 - Paper Performance.md" "${changed[@]}"

@@ -135,9 +135,9 @@ It prints a ✅/❌ list to paste into the report, and fails (exit code 1) if an
 
 ## 10. Go-live gate: real money (owner's rule, 2 Dec 2026; replaced 14 Dec 2026)
 
-> [!warning] Replaced by section 31 (owner, 14 Dec 2026): the quarter clock now starts only when an **approved** strategy begins paper trading, not on a fixed date. The fixed quarter below is kept for the record; `tools/scoreboard.py` still shows it, the decision follows [[00 - Go-Live Check]].
+> [!warning] Replaced by section 31 (owner, 14 Dec 2026): the quarter clock now starts only when an **approved** strategy begins paper trading, not on a fixed date. The fixed quarter below is kept for the record only; [[19 - Scoreboard]] lists its old conditions as retired. Every page takes where the quarter stands from the go-live check (`tools/golive/dashboard.py` `quarter_line`) and prints no dates of its own.
 
-No real money before a **full quarter of paper trading: 1 Dec 2026 to 26 Feb 2027, reviewed on 1 Mar 2027**. `tools/scoreboard.py` tracks each condition every trading day in [[19 - Scoreboard]].
+The old rule, retired: no real money before a full quarter of paper trading from 1 Dec 2026 to 26 Feb 2027, reviewed on 1 Mar 2027.
 
 - [ ] `auto: scoreboard` The full quarter has passed
 - [ ] `auto: scoreboard` Both bots ran every trading day (at most 2 missed days, each explained)

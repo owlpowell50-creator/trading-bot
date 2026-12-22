@@ -15,6 +15,10 @@ tags:
 
 # 07 - Trade Log
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 8 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 Every order the bot has filled in this account, newest first. Written automatically after each run.
 
 > [!success] 10 fills · bought 224,829 · sold 125,947 · costs paid 0.00

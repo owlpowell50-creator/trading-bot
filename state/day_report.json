@@ -24,5 +24,10 @@
  "needs_owner": [
   "The long-term bot did not run today",
   "Jobs that failed today: .github/workflows/key_check.yml, .github/workflows/rehearsal.yml"
+ ],
+ "short": [
+  "**Did it run?** No, none of the bots ran.",
+  "**What changed?** No trades. The long-term bot +0.0%, the day trader +0.0% and the theme baskets +3.3%. The S&P 500 did +0.6%.",
+  "**What needs you?** Nothing."
  ]
 }

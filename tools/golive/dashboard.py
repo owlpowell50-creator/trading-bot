@@ -5,6 +5,7 @@ measurable, with its evidence. Self-contained HTML (no scripts, no network, no a
 from __future__ import annotations
 
 import html
+from datetime import date
 
 from . import core as C
 
@@ -17,6 +18,31 @@ NOTE_OUT = C.NOTES / "00 - Go-Live Check.md"
 
 def _e(x) -> str:
     return html.escape(str(x))
+
+
+def _nice(d: str) -> str:
+    x = date.fromisoformat(d)
+    return f"{x.day} {x:%b %Y}"
+
+
+def quarter_line(st: dict) -> str:
+    """Where the real-money quarter stands, in one or two plain sentences. Every page that mentions the quarter prints
+    this line and no dates of its own, so the pages cannot disagree (they showed three different quarters on 21 Dec 2026)."""
+    tracks = (st or {}).get("tracks") or []
+    if not tracks:
+        return "Whether the real-money quarter has started could not be read (`state/golive/status.json`)."
+    n = tracks[0].get("days_needed") or C.TH["quarter_days"]["value"]["trading_days"]
+    on = [t for t in tracks if t.get("started")]
+    if on:
+        return " ".join(f"The real-money quarter is running for {t['version']} on the {t['bot']} account: day {min(t['days_done'], n)} of {n}, "
+                        f"from {_nice(t['start'])} to {_nice(t['quarter_end'])}." for t in on)
+    return (f"**The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has "
+            f"passed its tests and that you've approved. Then it runs for {n} trading days, about three months.")
+
+
+def quarter_now() -> str:
+    """quarter_line() from the last saved go-live check."""
+    return quarter_line(C.j(C.STATUS))
 
 
 def _bar(done: int, need: int) -> str:
@@ -112,12 +138,16 @@ def note(st: dict) -> str:
          "> [!important] The owner decides on real money after a full quarter of paper results.",
          "> No agent switches to real money, opens or connects a real-money account, or changes a risk limit. "
          "When every criterion passes and every threshold is approved, the evidence package is built and the check waits.", "",
-         f"Earliest possible decision: if an approved strategy made its first paper trade on {er.get('if_first_trade_on')}, "
-         f"its quarter would end {er.get('quarter_end')}; the decision could come from **{er.get('review_on')}**.", ""]
+         quarter_line(st), "",
+         f"If one started on {_nice(er['if_first_trade_on'])}, the earliest you could decide on real money would be {_nice(er['review_on'])}." if er else "", ""]
     for tr in st["tracks"]:
         L += [f"## {tr['bot']}: {tr.get('version') or 'no strategy on paper'}", "", f"**{tr['verdict']}.** {tr['why']}", ""]
+        if not tr.get("started"):
+            L += ["What the checks below show is a preview of recent days. It counts toward nothing.", ""]
+        # before the clock starts, the reason (already above) and the end date of a quarter that does not exist are left out
+        hide = () if tr.get("started") else (tr["why"], "quarter ends ")
         L += [f"- {ICON[c['status']]} **{c['id']} {c['name']}**: {c['status']}" + (f" ({c['progress']})" if c["progress"] else "")
-              + "".join(f"\n    - {e}" for e in c["evidence"]) for c in tr["criteria"]]
+              + "".join(f"\n    - {e}" for e in c["evidence"] if not (hide and str(e).startswith(hide))) for c in tr["criteria"]]
         L += [""]
     L += ["## Proposed thresholds", "", "| Id | Threshold | Value | Owner's approval |", "|---|---|---|---|"]
     L += [f"| {t['id']} | {t['title']} | `{t['value']}` | {t['approval']['state']}"

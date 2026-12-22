@@ -1,7 +1,8 @@
 """Weekly report and quarter scorecard (benchmark: the S&P 500 through SPY's adjusted close in data/history.csv).
 
-The quarter is the evidence period the owner asked for before real money is even considered:
-13 weeks from the firm's first run, recorded once in state/firm/quarter.json and never moved.
+The "quarter" in this file is the firm's own 13-week review: 13 weeks from its first run, recorded once in
+state/firm/quarter.json and never moved. It is NOT the real-money quarter, which starts only with an approved strategy's
+first paper trade (owner's rule, 14 Dec 2026; tools/golive). Pages call it "the firm's 13-week review" so the two cannot be mixed up.
 
 What a quarter can and cannot show: about 60 trading days cannot prove an edge (a yearly Sharpe would need to be
 above about 3.4 to be significant at one trial; Claude Code log, 8 Dec 2026). It CAN show the firm operates safely:
@@ -18,6 +19,11 @@ from .paths import FIRM_STATE, NOTES, STATE
 
 QUARTER = FIRM_STATE / "quarter.json"
 RUNS = FIRM_STATE / "runs.jsonl"
+
+
+def review_line(q: dict) -> str:
+    """The firm's review period, said so that nobody reads it as the real-money quarter."""
+    return f"The firm's own 13-week review runs {q['start']} to {q['end']}. It isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands."
 
 
 def quarter(today: Optional[str] = None) -> dict:
@@ -86,9 +92,9 @@ def scorecard(hist, today: str, mistakes: List[dict], guard_stops: int) -> dict:
     eq = [(d, e) for d, e in review.load_equity() if d >= q["start"]]
     ops = {
         "Paper guard never stopped the firm": guard_stops == 0,
-        "Long-term account stayed inside the 8% drawdown limit (from quarter start)": (_dd(eq) > -0.08) if eq else True,
+        "Long-term account stayed inside the 8% drawdown limit (since the review began)": (_dd(eq) > -0.08) if eq else True,
         "Firm ran on at least 95% of trading days": (len({r['date'] for r in rs}) >= 0.95 * len(days)) if days else True,
-        "No new playbook breaks this quarter": not [m for m in mistakes if m["kind"] == "MISTAKE" and m["date"] >= q["start"]],
+        "No new playbook breaks in this review": not [m for m in mistakes if m["kind"] == "MISTAKE" and m["date"] >= q["start"]],
         "Every mistake has a written lesson": all(m.get("lesson") for m in mistakes),
     }
     return {"quarter": q, "operations": ops, "ops_pass": all(ops.values()), "trading_days": len(days),
@@ -103,8 +109,8 @@ def weekly_note(hist, today: str, sc: dict, state: dict) -> str:
     iso = d0.isocalendar()
     lines = ["---", "categories:", '  - "[[Bot docs]]"', f"date: {today}", "tags: [firm, weekly-report]", "---",
              f"# Firm weekly report {iso[0]}-W{iso[1]:02d}", "",
-             f"Quarter {q['start']} to {q['end']}: trading day {sc['trading_days']}, firm ran on {sc['firm_runs']} of them.", "",
-             "## This week", ""] + table(bk, wk_start, today) + ["", "## Quarter to date", ""] + table(bk, q["start"], today)
+             review_line(q), f"Trading day {sc['trading_days']} of the review; the firm ran on {sc['firm_runs']} of them.", "",
+             "## This week", ""] + table(bk, wk_start, today) + ["", "## Since the review began", ""] + table(bk, q["start"], today)
     lines += ["", "## Operations", ""] + [f"- {'✅' if v else '❌'} {k}" for k, v in sc["operations"].items()]
     lines += ["", "## Needs Oliver", ""] + ([f"- {x}" for x in state.get("needs_owner", [])] or ["- Nothing this week."])
     lines += ["", "## What the agents said", ""] + [f"- **{m['from']} → {m['to']} ({m['type']})**: {m['subject']}"
@@ -117,13 +123,13 @@ def scorecard_note(hist, today: str, sc: dict) -> str:
     q = sc["quarter"]
     bk = books(hist, q["start"])
     lines = ["---", "categories:", '  - "[[Bot docs]]"', f"date: {today}", "tags: [firm, scorecard]", "---",
-             "# Quarter scorecard", "",
-             f"Quarter {q['start']} to {q['end']} ({'FINISHED' if sc['finished'] else 'in progress'}). Benchmark: {q['benchmark']}.", "",
+             "# Quant Firm 13-week review", "",
+             f"{review_line(q)} ({'Finished' if sc['finished'] else 'In progress'}.) Benchmark: {q['benchmark']}.", "",
              "## Part 1: Operations (pass / fail)", ""] + [f"- {'✅' if v else '❌'} {k}" for k, v in sc["operations"].items()]
     lines += ["", f"**Operations: {'PASS' if sc['ops_pass'] else 'NOT YET'}**", "",
               "## Part 2: Performance against the benchmark (reported, not a gate)", ""] + table(bk, q["start"], today)
     lines += ["", "> [!warning] What this cannot show",
-              "> One quarter is too short to prove an edge. Passing Part 1 means the firm runs safely on paper.",
+              "> Thirteen weeks is too short to prove an edge. Passing Part 1 means the firm runs safely on paper.",
               "> Real money also needs: a strategy that passes the research gate at the trial count of record, the owner's",
               "> written decision, and review by a US securities lawyer and an Italian tax adviser (see the roadmap).", ""]
     return "\n".join(lines)

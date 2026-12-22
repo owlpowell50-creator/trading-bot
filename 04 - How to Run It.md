@@ -11,85 +11,62 @@ tags:
 ---
 # 04 - How to Run It
 
-Everything lives in `Desktop/Trading bot/trading bot/Bot/`. It needs only the Python 3 that already ran your old engine. No extra packages are needed for paper trading.
+**You don't have to run anything.** The bots run by themselves on GitHub every market day, on paper money. Your Mac can be off.
 
-## First run (5 minutes)
+To see how they're doing, open [[00 - Start Here]].
+
+> [!danger] Don't start the bots on your Mac
+> GitHub already runs them. A second copy on your Mac trades the same paper accounts, so every order could go out twice.
+> Don't type `python3 run.py daily`, and don't put your Alpaca keys on the Mac.
+
+## Check your Mac once
+
+An older version of this page told you to install a daily schedule on the Mac. If you ever did, this removes it. If you didn't, it does nothing.
 
 Open **Terminal** and paste:
 
 ```bash
-cd ~/Desktop/"Trading bot"/"trading bot"/Bot
-python3 run.py test            # 16 self-tests, should end in OK
-python3 run.py update-data     # fresh prices from Yahoo
-python3 run.py signal          # what it wants to hold right now
-python3 run.py daily           # first paper trade + journal note
+launchctl unload ~/Library/LaunchAgents/com.tradingbot.daily.plist 2>/dev/null; rm -f ~/Library/LaunchAgents/com.tradingbot.daily.plist; echo "No Mac schedule"
 ```
 
-Then open [[00 - Bot Dashboard]] in Obsidian.
+## The bots' day (Chicago time)
 
-## The one-month trial (running now)
+| When | What happens |
+|---|---|
+| 7:30 AM | Research: the market briefing and a scan for ideas |
+| 7:30 AM to 5 PM | A check every 15 minutes: accounts, prices, news and loss limits |
+| 8:20 AM | The day trader's morning session |
+| 9:30 AM | The long-term bot and the theme baskets. A late start can still trade until 2 PM |
+| 1:15 PM | The day trader's afternoon session. It ends the day holding nothing |
+| 3:30 PM | The day's report |
 
-A fresh 10,000 paper account started on **2026-11-12** with the riskier settings. Every run adds a line to [[06 - One-Month Trial]], comparing the bot with simply buying the S&P 500 on the same day. Start a new one any time with `python3 run.py start-trial`.
+GitHub sometimes starts jobs hours late. Each job runs once a day however many starts arrive, and one that comes too late skips the day. The times are set in `tools/daily_start.py`.
 
-## Commands
+## Your three buttons
+
+They're on GitHub, under the project's **Actions** tab. Pick the name on the left, then **Run workflow**. Only you press these.
+
+| Button | What it does |
+|---|---|
+| **Off switch** | Stops both bots from opening or changing a trade until you turn them back on |
+| **Owner decision** | Approves or rejects an item on [[Approval List]], or restarts an account that its loss limit paused |
+| **Trading bot daily run** | Runs the long-term bot now. It won't trade twice: it checks today's orders with the broker first |
+
+To change a setting, edit the block at the top of [[02 - Risk Limits]].
+
+## Safe to run on your Mac
+
+If you keep a copy of the code on your Mac, these only read or calculate. They never send an order.
 
 | Command | What it does |
 |---|---|
-| `python3 run.py daily` | The scheduled job: download → check → rebalance if a new month-end signal exists → write notes |
-| `python3 run.py daily --dry-run` | Same, but sends nothing |
-| `python3 run.py signal` | Shows today's target. Changes nothing |
-| `python3 run.py status` | Account, holdings, drawdown |
-| `python3 run.py backtest` | Re-runs 1997–today with your current settings and rewrites [[03 - Backtest Report]] |
-| `python3 run.py resume` | Clears a drawdown halt after you've looked at what happened |
-| `python3 run.py test` | Self-tests: no look-ahead, costs charged, tax rules, risk blocks, paper accounting |
+| `python3 run.py signal` | Shows what the long-term bot would like to hold |
+| `python3 run.py test` | Runs the self-tests. It takes a few minutes |
+| `python3 run.py backtest` | Works through 1997 to today again and rewrites [[03 - Backtest Report]] on your Mac |
 
-## Run it automatically every weekday
+## Real money
 
-```bash
-bash install_schedule.sh
-```
-
-This installs a macOS LaunchAgent that runs `daily` every weekday at **10:05 New York time** (35 minutes after the US open), converted to your Mac's clock. For example, that's 16:05 in Rome or 07:05 in California. Running after the open matters for real brokers: sells fill before the buys they pay for. If the Mac was asleep, it runs when it wakes. Logs go to `Bot/logs/`. To remove it: `bash install_schedule.sh --remove`.
-
-> [!warning] macOS privacy blocks background jobs on the Desktop
-> The vault is on your Desktop, which macOS protects. If `logs/daily.err` says *Operation not permitted*: open System Settings → Privacy & Security → **Full Disk Access**, click +, press Cmd+Shift+G, and paste the Python path the installer printed. Alternatively, move the vault out of Desktop and run the installer again.
-
-On most days the bot just checks data and writes "HOLD". It trades in the first days of each month.
-
-## Paper → broker paper → real money (in the US)
-
-1. **Paper**: what's running now.
-2. **Alpaca paper account** (free, US):
-   - Sign up at alpaca.markets and create **paper** API keys.
-   - Save them on your Mac (not in the vault): `mkdir -p ~/.config/tradingbot` and put `{"key_id": "PK...", "secret": "..."}` in `~/.config/tradingbot/alpaca.json`.
-   - Set `mode: alpaca-paper` and run `python3 run.py daily --dry-run`.
-3. **Real money**: `mode: alpaca-live` with live keys and `live_trading_confirmed: true`.
-   - **Use an IRA or Roth IRA if you can.** In the backtest the bot keeps 9.8%/yr there, vs 7.0%/yr in a taxable account (short-term gains and bond interest are taxed every year).
-   - A Roth IRA needs US earned income to contribute.
-
-Interactive Brokers works too, as below (with `region: us`, it looks up ETFs by symbol).
-
-## Paper → IBKR paper → real money
-
-Do these in order. Don't skip ahead.
-
-1. **Paper (now).** Leave `mode: paper` for at least **2–3 month-ends**. Check that the journal entries make sense and the dashboard equity moves the way the markets moved.
-2. **Interactive Brokers paper account.**
-   - Open an IBKR account (it works for Italian residents) and enable its free paper account.
-   - Install **IB Gateway** or TWS. Log into the *paper* account, then go to Settings → API → enable "ActiveX and Socket Clients" with port **7497** (TWS) or **4002** (Gateway).
-   - `pip3 install ib_async`
-   - In [[02 - Risk Limits]] set `mode: ibkr-paper` and the matching `broker_port`.
-   - `python3 run.py daily --dry-run` — confirm it finds all 8 ETFs by ISIN and plans sensible orders.
-   - Then let it run for at least one month-end.
-3. **Real money.** Only when steps 1–2 have run cleanly:
-   - Start with an amount you can afford to see fall by a third.
-   - Log Gateway/TWS into the *live* account on port 7496/4001.
-   - Set `mode: ibkr-live`, `broker_port: 7496` and `live_trading_confirmed: true`.
-   - The bot refuses live trading if any of these don't match.
-   - Read each journal note for the first few months.
-
-> [!important] What the bot can't protect you from
-> A flash crash in the middle of a month. A broker outage. A wrong ISIN (checked, but not by a human). Prices from Yahoo being wrong (checked for staleness and jumps, but it's still an unofficial feed). Your Mac being off on the first trading day of the month (it catches up on the next run).
+The bots can't use real money, and nothing on this page turns it on. The checks that have to pass first are in [[00 - Go-Live Check]], and the decision is yours.
 
 ## Taxes in the US — read before going live
 
@@ -106,9 +83,9 @@ Do these in order. Don't skip ahead.
 
 ## If something breaks
 
-| Symptom | Fix |
+| What you see | What to do |
 |---|---|
-| Journal says **BLOCKED** — data problems | Run `python3 run.py update-data`. If Yahoo is down, wait a day: the bot retries every run and acts on the same month-end signal once data is fresh. |
-| **HALTED** | The account fell more than `max_drawdown_halt` from its peak. Read the last journals, decide, then `python3 run.py resume`. |
-| IBKR "could not find … by ISIN" | Search that ISIN in TWS. If the listing changed, update `INSTRUMENTS` in `bot/config.py`. |
-| You change settings | Run `python3 run.py backtest` so [[03 - Backtest Report]] reflects them. |
+| A page says **Out of date** | That bot hasn't run since the date shown. Open [[00 - Start Here]] for today's numbers, and ask Claude why it stopped |
+| **BLOCKED** (data problems) | Nothing. The prices were missing or looked wrong, so the bot refused to trade. It tries again on the next run |
+| **HALTED** | The account fell past its loss limit. Read the last journal page, decide, then use **Owner decision** → `resume-long-term` or `resume-day-trader` |
+| GitHub emails you that a run failed | Send it to Claude |

@@ -11,6 +11,10 @@ tags:
 
 # 19 - Scoreboard
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 14 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 Is each bot doing what its research said it would, and is it ready for real money? Rewritten after every trading day.
 
 ## Day trader (rules since 30 Nov 2026)
@@ -23,8 +27,8 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Long-term bot
 
-- Since 2026-11-12: -8.2% (to 2026-12-08), worst fall -8.3%; S&P 500 -4.4%, Nasdaq -5.3%, Dow -3.0%
-- With the fund payouts the paper broker never credits ($5,747 owed, `state/distributions.json`): -2.5%, worst fall -7.0%. Alpaca's paper accounts do not pay dividends; a real account would. Risk limits and the gate below use the broker's own figure.
+- Since 2026-11-12: **-2.5%** with fund payouts counted (to 2026-12-08), worst fall -7.0%; S&P 500 -4.4%, Nasdaq -5.3%, Dow -3.0%
+- The broker's own figure is -8.2%, worst fall -8.3%. It leaves out $5,747 of fund payouts (`state/distributions.json`): Alpaca's paper accounts do not pay dividends; a real account would. Risk limits and the old checklist below use this lower figure.
 
 ## Real trading costs
 
@@ -34,11 +38,15 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 - Combined equity $190,079, -3.7% from the combined peak (limit -10%). Long-term bot in US stocks: 0%.
 
-## Go-live gate (quarter 2026-12-01 to 2027-02-26, review 2027-03-01)
+## Real money
 
-> [!warning] Replaced on 14 Dec 2026 by the owner's rule: the quarter clock starts only when an approved strategy begins paper trading. The real-money decision follows [[00 - Go-Live Check]]; the fixed quarter below is kept for the record.
+**The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months.
 
-**Not ready: see the conditions not met.**
+The checks that decide it: [[00 - Go-Live Check]]
+
+## Old checklist (retired 14 Dec 2026, kept as a record)
+
+It counted a fixed quarter from a date on the calendar. You replaced that rule on 14 Dec 2026, so nothing here decides anything.
 
 - ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 9 trading days so far
 - ❌ Both bots ran every trading day (2 missed days at most): day trader missed 1 (2026-12-01); long-term bot missed 4 (2026-12-02, 2026-12-09, 2026-12-10, 2026-12-11)
