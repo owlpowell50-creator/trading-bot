@@ -108,7 +108,7 @@ def master(g: dict) -> str:
             vals = v.get("values") or v.get("value") or []
             if v.get("dates") and vals:
                 last.append(f"{v.get('name', k)} {vals[-1]}{' ' + v.get('unit', '') if v.get('unit') else ''} ({v['dates'][-1]})")
-        L_ += [f"**Macro regime (FRED, {m.get('generated', '')[:10]}):** {m.get('lights_on', '?')} of {m.get('lights', '?')} recession lights on. "
+        L_ += [f"**Macro regime (state/macro.json, {m.get('generated', '')[:10]}):** {m.get('lights_on', '?')} of {m.get('lights', '?')} recession lights on. "
                + "; ".join(last) + ".", ""]
     rf = g["risk_feed"].get("entries", [])
     if rf:
