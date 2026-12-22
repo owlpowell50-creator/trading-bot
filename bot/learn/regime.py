@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+from datetime import date
 from statistics import pstdev
 
 from ..data import ROOT
@@ -41,7 +42,8 @@ def _hy_spread(before: str):
         s = m["series"]["BAMLH0A0HYM2"]
         rows = [b for b in (s.get("bands") or []) if b[0] < before]
         if rows:
-            return rows[-1][0], rows[-1][1]
+            old = (date.fromisoformat(before) - date.fromisoformat(rows[-1][0])).days > 35     # no longer refreshed: unknown, not "calm"
+            return None if old else (rows[-1][0], rows[-1][1])
         vals = [(d, v) for d, v in zip(s.get("dates") or [], s.get("values") or []) if d < before and v is not None]   # older files
         return (vals[-1][0], "above 6" if vals[-1][1] > 6 else "5 to 6" if vals[-1][1] > 5 else "below 5") if vals else None
     except Exception:  # noqa: BLE001

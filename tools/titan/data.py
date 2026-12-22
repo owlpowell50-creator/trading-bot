@@ -2,9 +2,9 @@
 data.py - the data PROJECT TITAN was missing, fetched in GitHub (where the keys and the network are) and saved as DERIVED
 figures only.
 
-  credit_history()  Moody's Baa and Aaa corporate yields over the 10-year Treasury (FRED BAA10Y, AAA10Y; daily since 1986),
-                    saved as monthly averages. The ICE high-yield spread in state/macro.json covers only the last three years
-                    (FRED keeps three years of ICE BofA history), so regime.py uses these for the long history.
+  credit_history()  PAUSED since 18 Dec 2026: per-month credit labels from Moody's Baa and Aaa yields over the 10-year Treasury
+                    (1986 to Nov 2026). FRED was the only source and does not allow automatic downloads, so the saved labels stay
+                    as they are and nothing is fetched.
   stock_stats()     single-stock daily bars from Alpaca (SIP, adjusted) for the S&P 500 and the network's documented companies,
                     used INSIDE the run: only derived statistics are saved (returns over set windows, drawdown from the 252-day
                     high, 63-day volatility, beta to SPY, the window around a traced shock) plus a hash of the bars. Raw prices
@@ -20,34 +20,12 @@ import hashlib
 import json
 import math
 import time
-import urllib.request
 from datetime import datetime, timedelta, timezone
 
 from .common import ROOT, STATE, jread, now, r, write_json
 
-UA = "trading-bot research (github.com/owlpowell50-creator/trading-bot)"
 DOCUMENTED_TICKERS = ["NVDA", "AMD", "INTC", "MU", "AVGO", "QCOM", "AAPL", "FN", "TSM", "ASML"]
 SHOCK_WINDOW = ("2026-10-06", "2026-12-04")      # NVIDIA's swing high to the latest FB45 record (the traced development)
-
-
-def fred_csv(sid, start="1986-01-01", tries=3):
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/csv"})
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                rows = resp.read().decode().strip().splitlines()[1:]
-            out = []
-            for line in rows:
-                d, v = line.split(",")[:2]
-                if v not in (".", ""):
-                    out.append((d, float(v)))
-            return out
-        except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(3 * (i + 1))
-    raise RuntimeError(f"FRED {sid}: {last}")
 
 
 def monthly_avg(rows):
@@ -62,19 +40,16 @@ CREDIT_LICENSE = ("Moody's data via FRED: Moody's forbids copying, redistributin
                   "monthly series stays inside the run; the repo keeps derived credit labels only, never a value")
 
 
+CREDIT_PAUSED = ("the St. Louis Fed's website refuses automatic downloads since 18 Dec 2026 and its terms rule them out; Moody's has no other "
+                 "free outlet. The labels stop at the last month that was read; after that tools/titan/regime.py uses its fund proxy")
+
+
 def credit_history(save=True):
-    out = {"generated": now(), "source": "FRED, Federal Reserve Bank of St. Louis: Moody's Seasoned Baa / Aaa Corporate Bond Yield relative to the "
-                                        "10-Year Treasury Constant Maturity (BAA10Y, AAA10Y); monthly averages of daily values",
-           "series": {}, "errors": []}
-    for sid in ("BAA10Y", "AAA10Y"):
-        try:
-            rows = fred_csv(sid)
-            out["series"][sid] = {"monthly": monthly_avg(rows), "first": rows[0][0], "last": rows[-1][0], "days": len(rows)}
-        except Exception as e:  # noqa: BLE001
-            out["errors"].append(f"{type(e).__name__}: {e}")
+    """Paused: nothing is downloaded. The saved labels are kept as they are, with the date of their data. (On 18 Dec 2026 a refusal
+    overwrote 492 months of labels with an empty file; the labels were restored from the commit before it.)"""
+    out = dict(jread(STATE / "credit_history.json") or {}, paused=CREDIT_PAUSED, errors=[])
     if save:
-        write_json(CREDIT_RUN_ONLY, out)
-        write_json(STATE / "credit_history.json", credit_public(out))
+        write_json(STATE / "credit_history.json", out)
     return out
 
 
@@ -236,7 +211,7 @@ def run_all():
     for name, fn in (("credit_history", credit_history), ("stock_stats", _stock_stats), ("valuation", lambda: valuation(stats=mem.get("stats")))):
         try:
             res = fn()
-            out["parts"][name] = {"ok": not res.get("errors") and res.get("available", True), "summary": {k: res.get(k) for k in ("companies", "symbols_requested", "errors")
+            out["parts"][name] = {"ok": not res.get("errors") and res.get("available", True), "summary": {k: res.get(k) for k in ("companies", "symbols_requested", "paused", "errors")
                                                                                                          if k in res}}
         except Exception as e:  # noqa: BLE001
             out["parts"][name] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}

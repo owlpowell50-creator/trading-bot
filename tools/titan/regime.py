@@ -33,6 +33,7 @@ from .common import ROOT, jread, now, r
 
 SECTORS = ["FSPTX", "FSELX", "VGENX", "VGHCX", "FSRBX", "FSUTX", "FSCPX", "FDFAX", "FSDPX", "VGSIX"]
 LAG = {"BAMLH0A0HYM2": 7, "NFCI": 7, "T10Y3M": 2, "SAHM": 35, "ICSA": 7}
+MAX_AGE = {"SAHM": 130}     # days; 35 for the weekly series. An older last value means the source stopped: unknown, not "unchanged"
 
 
 def daily(symbols):
@@ -85,12 +86,12 @@ class Data:
         from datetime import date, timedelta
         cut = (date.fromisoformat(d) - timedelta(days=LAG["BAMLH0A0HYM2"])).isoformat()
         rows = [b for b in (getattr(self, "hy_bands", None) or []) if b[0] <= cut]
-        return tuple(rows[-1]) if rows else None
+        return tuple(rows[-1]) if rows and not _too_old(rows[-1][0], d, 35) else None
 
     def credit_label_at(self, d):
         """The derived Baa label of the last complete month before d's month (point in time, like credit_at)."""
         ms = [m for m in sorted(getattr(self, "credit_labels", {}) or {}) if m < d[:7]]
-        return (ms[-1], self.credit_labels[ms[-1]]) if ms else None
+        return (ms[-1], self.credit_labels[ms[-1]]) if ms and not _too_old(ms[-1] + "-28", d, 40) else None
 
     def upto(self, sym, d, n=None):
         s = self.px.get(sym, {})
@@ -108,7 +109,12 @@ class Data:
         from datetime import date, timedelta
         cut = (date.fromisoformat(d) - timedelta(days=LAG.get(key, 7))).isoformat()
         vals = [(x, v) for x, v in self.fred.get(key, []) if x <= cut and v is not None]
-        return vals[-1] if vals else None
+        return vals[-1] if vals and not _too_old(vals[-1][0], d, MAX_AGE.get(key, 35)) else None
+
+
+def _too_old(seen, d, days):
+    from datetime import date
+    return (date.fromisoformat(d) - date.fromisoformat(seen)).days > days
 
 
 def _vol(c, n=20):
@@ -208,7 +214,7 @@ def classify(m):
     elif cr.get("hy_minus_treasuries_63d") is not None:                 # the FRED spread in the repo starts Dec 2023: long-history proxy
         x = cr["hy_minus_treasuries_63d"]
         L["credit"] = ("stressed" if x < -0.08 else "widening" if x < -0.03 else "calm",
-                       "proxy before Dec 2023: high-yield fund minus Treasuries over 63 sessions below -3% (widening) or -8% (stressed)")
+                       "proxy without a credit series (before Dec 2023, or while they are paused): high-yield fund minus Treasuries over 63 sessions below -3% (widening) or -8% (stressed)")
     if lq.get("nfci") is not None:
         L["liquidity"] = ("tight" if lq["nfci"] > 0 else "loose", "NFCI above 0 = tighter than average")
     c = m["correlation"]["avg_pairwise_63d"]
@@ -355,6 +361,8 @@ def assess(d=None, with_sensitivity=False, D=None):
     if m.get("data_through") and m["data_through"] < d:
         unc.append(f"SPY data ends {m['data_through']}")
     lbl = cl["labels"]
+    if "liquidity" not in lbl:
+        unc.append("liquidity is not classified: the Chicago Fed index is not being refreshed (tools/macro.py)")
     if lbl.get("trend") == "sideways / transition":
         unc.append("trend is between thresholds: a small move changes the label")
     if m["volatility"]["percentile_252d"] and 0.7 < m["volatility"]["percentile_252d"] <= 0.8:
@@ -373,8 +381,8 @@ def assess(d=None, with_sensitivity=False, D=None):
     res = {"timestamp": now(), "as_of": d, "measurements": m, "classification": cl, "change_points": cp, "analogues": an, "uncertainty": unc,
            "portfolio_vulnerabilities": vuln or ["none flagged by the documented rules"], "what_would_change_it": change,
            "sources": ["data/history.csv (SPY, Yahoo)", "data/universe.csv (VIX, ^TNX, ^IRX, sector funds, VWEHX, VFITX, DBC)",
-                       "state/macro.json (FRED: NFCI, T10Y3M, SAHM values; BAMLH0A0HYM2 as derived bands only) with publication lags",
-                       "FRED BAA10Y / AAA10Y monthly averages (Moody's; used once the month has ended; the series stays inside the GitHub run, state/titan/credit_history.json keeps derived labels)"],
+                       "state/macro.json (SAHM from BLS; NFCI and the BAMLH0A0HYM2 bands paused since Dec 2026 and unused once 5 weeks old) with publication lags",
+                       "state/titan/credit_history.json: derived labels of Moody's Baa minus 10-year monthly averages (paused after Nov 2026; then the fund proxy)"],
            "method": "documented thresholds per dimension; change points by binary segmentation; analogues by nearest month-ends; no fitted switching model"}
     if with_sensitivity:
         res["strategy_sensitivity"] = sensitivity(D)
