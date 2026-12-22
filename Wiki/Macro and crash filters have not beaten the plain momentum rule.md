@@ -2,8 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: "state/hypotheses.json H-009 to H-019, H-038 (research desk 2026-12-04), H-092 (research desk 2026-12-16), H-093 (research desk 2026-12-17), H-094 (research desk 2026-12-18)"
-updated: 2026-12-18
+source: "state/hypotheses.json H-009 to H-019, H-038 (research desk 2026-12-04), H-092 (research desk 2026-12-16), H-093 (research desk 2026-12-17), H-094 (research desk 2026-12-18), H-102 (research desk 2026-12-22)"
+updated: 2026-12-22
 tags:
   - evergreen
 ---
@@ -39,7 +39,17 @@ The worst fall barely changed (-17.6% against -17.2%), so the cost bought almost
 
 A fifteenth, a stock-bond correlation filter ([[H-094]], tested 18 Dec 2026), moved a Treasury pick to T-bills whenever the 63-day correlation of daily SPY and IEF returns was positive at the month-end, the idea being that bonds stop hedging in inflation regimes like 2022. It is another duplicate: it changed only 16 of 356 month-ends (4.5%) and last acted in October 2016. CORE already left bonds out in 2022, because a bond fund that falls with stocks fails the must-beat-T-bills test, so 2008, 2020 and 2022 came out identical. Sharpe over T-bills was 0.749 against CORE's 0.747 over the full period, but 0.791 against 0.818 in the first half, and the 126-day version was 0.721. On 14 Dec 2026 the 63-day correlation was -0.25: even in a hiking cycle, stocks and Treasuries were not moving together on a 3-month view.
 
-**How to spot a duplicate before testing:** count the month-ends where the add-on would change the rule's weights. If it is under about 15%, the add-on repeats a signal the rule already has. A full test then mostly adds another trial to the luck haircut.
+A sixteenth, breadth crash protection ([[H-102]], tested 22 Dec 2026), is the opposite failure: it binds far too often. It follows Keller and Keuning's Protective Asset Allocation (2016). It counts how many of the 7 assets close above their 13-month average and moves a share of the whole book to T-bills that grows as that count falls. With only 7 assets (PAA used 12), a few weak ones are enough to empty the book. The overlay changed 279 of 356 month-ends (78%) and held 55% in T-bills on average. It cut the worst fall from -17.6% to -13.1%, but CAGR fell from 9.9% to 6.2%. In 2008 and 2020 it pulled CORE out of the Treasuries that carried it: 2008 returned +4.6% against +20.3%.
+
+| Sharpe over T-bills (May 1997 to 22 Dec 2026, 10 bp) | CORE | PAA2 (a=2) | PAA1 (a=1) |
+|---|---|---|---|
+| First half (to March 2012) | 0.821 | 0.741 | 0.780 |
+| Second half | 0.677 | 0.533 | 0.637 |
+| Last 30% (from February 2018) | 0.682 | 0.685 | 0.782 |
+
+Breadth is a signal about the whole market, but CORE's risk sits in its three picks. Cutting good picks because unrelated assets are weak costs more than it saves.
+
+**How to spot a duplicate before testing:** count the month-ends where the add-on would change the rule's weights. If it is under about 15%, the add-on repeats a signal the rule already has. A full test then mostly adds another trial to the luck haircut. If it is far above half, check that the add-on is not simply a cash weight in disguise: a blunt cut that binds most months has also lost.
 
 ## Why it matters
 

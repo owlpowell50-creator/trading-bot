@@ -112,6 +112,13 @@
    "why": "Seasonal effect in the news every December; the desk's own pick on 21 Dec 2026 because both queued ideas need intraday data (added by the research desk 2026-12-21)",
    "kill_if": "per-day net <= buy-and-hold in either half, at double costs, or (V2) either half; 2 of 3 worst-year windows negative; excess t < 2.0; no excess left after dropping the turn-of-month days",
    "status": "H-099"
+  },
+  {
+   "idea": "Breadth crash protection for CORE (Keller-Keuning 2016 Protective Asset Allocation): move a share of CORE to T-bills that grows as fewer of the 7 assets close above their 13-month average",
+   "data": "daily",
+   "why": "Published crash-protection overlay that is not one of the 15 CORE add-ons already killed; the desk's own pick on 22 Dec 2026 because both queued ideas need intraday data (added by the research desk 2026-12-22)",
+   "kill_if": "changes under 15% of month-ends; Sharpe over T-bills not above CORE in either half, the last 30%, or at 20 bp; worse than CORE in 2 of 2008/2020/2022; worst fall not smaller; V2 (a=1) fails either half",
+   "status": "H-102"
   }
  ]
 }

@@ -1288,6 +1288,19 @@
    "evidence": "2007-07-03 to 2025-11-28, protocol 9568c90db3ef60e9: CAGR 6.2%, worst fall -11.4%, Sharpe 0.66 vs SPY 0.54; deflated Sharpe (global count) 0.038; grid 6 per version",
    "updated": "2026-12-22",
    "variants": 24
+  },
+  {
+   "id": "H-102",
+   "idea": "Breadth crash protection for CORE (Keller-Keuning 2016 Protective Asset Allocation): move a share BF=(N-n_good)/(N-a*N/4) of CORE to T-bills, n_good = how many of the 7 assets close above their 13-month average",
+   "key": "13 2016 4 7 above allocation asset assets average bf bills breadth close core crash for good how keller keuning many month move n protection protective share t their to",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-22",
+   "status": "dead",
+   "why": "Research desk 2026-12-22. It cuts drawdowns but gives up far more return: with only 7 assets the overlay changed 279 of 356 month-ends (78%) and held 55% T-bills on average, and in 2008 and 2020 it pulled CORE out of the Treasuries that carried it. Sharpe over T-bills below CORE in both halves (V1 a=2: 0.741 vs 0.821; 0.533 vs 0.677). Kill tests failed: K1, K3, K4, K6.",
+   "evidence": "1997-05-30..2026-12-22, live config (vol cap 22.3%, max 80%, 10% band, 10 bp). Sharpe over T-bills CORE / V1 PAA2 / V2 PAA1: full 0.749 / 0.644 / 0.710; first half (to 2012-03-09) 0.821 / 0.741 / 0.780; second half 0.677 / 0.533 / 0.637; last 30% (from 2018-02-06) 0.682 / 0.685 / 0.782; at 20 bp full 0.705 / 0.566 / 0.649. CAGR 9.9% / 6.2% / 7.3%; worst fall -17.6% / -13.1% / -15.1%; 2008 +20.3% / +4.6% / +6.1%; 2020 +10.1% / +2.4% / +5.7%; 2022 -6.9% / +0.0% / +0.0%; turnover 2.29 / 2.44 / 2.25 a year; mean share moved to T-bills (V1) 55%; V1 share on 22 Dec 2026 if it were a month-end: 100% (V2: 76%).",
+   "updated": "2026-12-22",
+   "variants": 2
   }
  ]
 }
