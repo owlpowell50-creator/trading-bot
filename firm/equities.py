@@ -24,6 +24,7 @@ import json
 from pathlib import Path
 import math
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
@@ -32,8 +33,14 @@ from typing import Callable, Dict, List, Optional, Tuple
 from . import research
 from .paths import FIRM_STATE, NOTES
 
-MEMBERS_URL = ("https://raw.githubusercontent.com/fja05680/sp500/master/"
-               "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv")
+MEMBERS_REPO = "https://raw.githubusercontent.com/fja05680/sp500/"
+MEMBERS_URL = MEMBERS_REPO + "master/S%26P%20500%20Historical%20Components.csv"
+# On 20 Dec 2026 the list's author renamed the file above and re-filed 2016-2018 under the tickers of the time (PCLN, not
+# BKNG), for which Alpaca has few prices. The years before MEMBERS_SEAM therefore stay on the version the family was
+# tested on (7 Sep 2026, the one tools/statarb uses); from 2019 the two agree, and the live file carries on.
+MEMBERS_SEAM = "2019-01-15"
+MEMBERS_OLD_URL = (MEMBERS_REPO + "a2430f2af0c79ddf0748e91de11bdeb1616ab5a7/"
+                   "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv")
 DATA_HOST = "https://data.alpaca.markets"
 START = "2016-01-01"
 TOP_N = 50
@@ -70,6 +77,22 @@ def members_on(rows: List[Tuple[str, set]], day: str) -> set:
             break
         cur = s
     return cur
+
+
+def _text(url: str) -> str:
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            return r.read().decode()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"the S&P 500 member list is not at {url} (HTTP {e.code}): see whether github.com/fja05680/sp500 "
+                           "renamed or moved it, and check its tickers before pointing here at another file") from e
+
+
+def load_members(text: Callable[[str], str] = _text) -> List[Tuple[str, set]]:
+    """Members by date: the tested version before MEMBERS_SEAM, the author's live list from then on."""
+    old, live = parse_members(text(MEMBERS_OLD_URL)), parse_members(text(MEMBERS_URL))
+    return ([r for r in old if r[0] < MEMBERS_SEAM] + [(MEMBERS_SEAM, members_on(live, MEMBERS_SEAM))]
+            + [r for r in live if r[0] > MEMBERS_SEAM])
 
 
 def _get(url: str, headers: dict) -> dict:
@@ -441,8 +464,7 @@ def note(res: dict) -> str:
 
 
 def main() -> int:
-    with urllib.request.urlopen(MEMBERS_URL, timeout=60) as r:
-        rows = parse_members(r.read().decode())
+    rows = load_members()
     syms = set()
     for d, s in rows:
         if d >= START:
