@@ -49,7 +49,7 @@ def simulate(p: dict, bars: list, i: int) -> dict | None:
             how, out, at = "target", p["target"], b["hm"]
             break
     pnl = (out * (1 - sg * COST) - px) * p["qty"] * sg
-    o = {"entry": round(px, 4), "exit": round(out, 4), "exit_hm": at, "how": how, "pnl": round(pnl, 2), "r": round(pnl / p["risk"], 3), "best_r": round(best, 2)}
+    o = {"entry": round(px, 4), "exit": round(out, 4), "exit_hm": at, "how": how, "what_if": I.what_if(p["side"], px, p["atr"], after), "pnl": round(pnl, 2), "r": round(pnl / p["risk"], 3), "best_r": round(best, 2)}
     return o
 
 
@@ -82,7 +82,7 @@ def replay(sessions: list, bars: dict, daily: dict, logs: dict, log=print) -> di
                     results.append((p, o))
         for p, o in results:
             rid = f"LD-{d}-{p['idea']}-{p['symbol']}"
-            e = {**{k: p[k] for k in ("idea", "symbol", "side", "qty", "ref", "stop", "target", "risk", "tags", "size", "lessons", "session", "bar", "why")}, "expect": p["expect"], "date": d}
+            e = {**{k: p[k] for k in ("idea", "symbol", "side", "qty", "ref", "stop", "target", "risk", "tags", "size", "lessons", "atr", "exit_rule", "session", "bar", "why")}, "expect": p["expect"], "date": d}
             logs["day"].append("entry", rid, e, "rehearsal")
             logs["day"].append("outcome", f"{rid}~OUT", {**o, "text": D.outcome_text(e, o)}, "rehearsal", ref=rid)
         eq += sum(o["pnl"] for _, o in results)
@@ -98,7 +98,9 @@ def summary(per_day: dict, logs: dict) -> dict:
     worst = min((x["pnl"] for x in per_day.values()), default=0)
     ideas = {i: LN.stats([t["r"] for t in ts if t["idea"] == i]) for i in dict.fromkeys(I.MORNING + I.AFTERNOON)}
     ls = logs["lessons"].load()
-    return {"sessions": len(per_day), "days_with_trades": sum(1 for x in n if x), "trades": len(ts), "trades_a_day": round(sum(n) / max(1, len(n)), 1), "most_in_a_day": max(n, default=0),
+    from . import EXITS
+    w = [t["what_if"] for t in ts]
+    return {"what_if": {n: round(sum(x[n] for x in w) / len(w), 3) for n in EXITS} if w else {}, "sessions": len(per_day), "days_with_trades": sum(1 for x in n if x), "trades": len(ts), "trades_a_day": round(sum(n) / max(1, len(n)), 1), "most_in_a_day": max(n, default=0),
             "pnl": round(sum(t["pnl"] for t in ts), 2), "worst_day": worst, "ideas": ideas, "learned": sum(1 for r in ls if r["kind"] == "learned"),
             "dropped": sum(1 for r in ls if r["kind"] == "dropped"),
             "ways": {h: sum(1 for t in ts if t["how"] == h) for h in ("target", "stop", "close")}}
@@ -156,7 +158,7 @@ def orb_days(days: list, bars: dict, daily: dict) -> int:
 def main(argv) -> int:
     import os
     from ..learn.core import Log
-    k = int(argv[0]) if argv else 60
+    k = int(argv[0]) if argv else 120
     api = GetOnly(os.environ.get("APCA_DT_KEY_ID"), os.environ.get("APCA_DT_SECRET_KEY"))
     days, bars, daily = fetch(api, k)
     with tempfile.TemporaryDirectory() as t:

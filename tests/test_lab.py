@@ -169,6 +169,7 @@ class Session(unittest.TestCase):
         self.assertEqual(len(ts), len(labs))
         for t in ts:
             self.assertTrue(t["why"] and t["expect"]["text"] and t["text"], t)           # why, expected, happened
+            self.assertEqual(set(t["what_if"]), set(lab.EXITS), t)
             self.assertAlmostEqual(t["pnl"], (t["exit"] - t["entry"]) * t["qty"] * (1 if t["side"] == "buy" else -1), delta=0.02)
         page = (self.root / "Trade Lessons" / "Learning Lab.md").read_text()
         self.assertIn("Coin flip", page)
@@ -291,6 +292,27 @@ class Lessons(unittest.TestCase):
         self.assertTrue(0.65 < sum(skips) / 400 < 0.85)                                   # one in four still trades: it keeps learning
         self.assertFalse(LN.decide("leader", {"side": "buying"}, now, "d")["skip"])
         self.assertEqual(LN.decide("coin-flip", {"side": "shorting"}, now, "d")["used"], [])    # the yardstick stays untouched
+
+    def test_the_exit_lesson_compares_each_trade_with_itself(self):
+        rnd = random.Random(3)
+
+        def one(gain):
+            r = rnd.gauss(0, 1)
+            return trade("leader", r) | {"what_if": {"normal": r, "nearer target": r + rnd.gauss(gain, 0.5), "farther target": r - 0.1, "tighter stop": r + rnd.gauss(0, 0.5), "wider stop": r}}
+        ts = [one(0.3) for _ in range(80)]
+        self.assertNotIn("exit", LN.derive(ts[:LN.MIN_EXIT - 1]))
+        LN.update("day", ts, "2031-01-05", self.log)
+        now = LN.in_force(self.log)
+        self.assertEqual(LN.exit_rule(now), "nearer target")
+        x = {"last": 100.0, "atr": 0.02, "bar": "09:55"}
+        self.assertEqual(I.plan({"symbol": "A", "side": "buy"}, x, 50.0, LN.exit_rule(now))["target"], 100.6)
+        LN.update("day", ts + [one(-0.6) for _ in range(120)], "2031-03-05", self.log)
+        self.assertEqual(LN.exit_rule(LN.in_force(self.log)), "normal")
+
+    def test_what_if_matches_a_hand_worked_trade(self):
+        up = [{"o": 100, "h": 100.5, "l": 99.9, "c": 100.4}, {"o": 100.4, "h": 101.0, "l": 100.3, "c": 100.9}, {"o": 100.9, "h": 100.9, "l": 99.0, "c": 99.1}]
+        w = I.what_if("buy", 100.0, 0.02, up, cost=0.0)                                    # stop 99.20, target 101.20 the normal way
+        self.assertEqual(w, {"normal": -1.0, "nearer target": 0.75, "farther target": -1.0, "tighter stop": 1.5, "wider stop": -0.75})
 
     def test_expectations_are_written_from_earlier_trades(self):
         self.assertIn("coin flip", LN.expected([], "leader")["text"])

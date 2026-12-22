@@ -21,6 +21,7 @@ def table(book: str, trades: list, lessons: dict) -> list:
         ts = [t for t in trades if t["idea"] == i]
         s = LN.stats([t["r"] for t in ts])
         own = lessons.get(i)
+        own = own if own and own.get("idea") else None
         now = ("Stays the same, to compare with" if i == CONTROL else "Trades more" if own and own["way"] == "good" else "Trades at half size" if own else
                f"Still being measured ({s['n']} of {LN.MIN_IDEA})" if s["n"] < LN.MIN_IDEA else "No clear difference from luck")
         rows.append(f"| {NAMES[i]} | {s['n']} | {s['wins']} | {s['avg']:+.2f}x risk | ${sum(t['pnl'] for t in ts):+,.0f} | {now} |" if ts else f"| {NAMES[i]} | 0 | | | | {now} |")

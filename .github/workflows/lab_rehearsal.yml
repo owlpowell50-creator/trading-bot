@@ -9,7 +9,7 @@ on:
       sessions:
         description: "How many past market days"
         required: false
-        default: "60"
+        default: "120"
 permissions:
   contents: read
 jobs:
@@ -27,5 +27,5 @@ jobs:
         env:
           APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
           APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
-          SESSIONS: ${{ github.event.inputs.sessions || '60' }}
+          SESSIONS: ${{ github.event.inputs.sessions || '120' }}
         run: python -m bot.lab rehearse "$SESSIONS"
