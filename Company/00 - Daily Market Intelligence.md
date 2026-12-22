@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-21 · **Last successful refresh:** 2026-12-21 22:06 UTC (17:06 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-21 · **Last successful refresh:** 2026-12-22 02:44 UTC (21:44 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 15 | 2026-12-21 22:01 UTC (17:01 New York) |
+| alpaca_news | working | 189 | 2026-12-22 01:02 UTC (20:02 New York) |
 | fed_press | working | 1 | 2026-12-21 21:00 UTC (16:00 New York) |
-| sec_8k | working | 100 | 2026-12-21 22:05 UTC (17:05 New York) |
+| sec_8k | working | 100 | 2026-12-21 22:30 UTC (17:30 New York) |
 
-Last run: 116 items processed, 50 new events, 1 duplicate copies linked instead of re-reported, 2 follow-ups linked.
+Last run: 290 items processed, 107 new events, 1 duplicate copies linked instead of re-reported, 6 follow-ups linked.
 
 ## Most important developments
 
@@ -33,6 +33,13 @@ Last run: 116 items processed, 50 new events, 1 duplicate copies linked instead 
 - **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
 - **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
 - **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
+- **MEDIUM** [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura®) in Patien]] (clinical trial result; INSUFFICIENT EVIDENCE; 2026-12-21 23:01 UTC)
+- **MEDIUM** [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
+- **MEDIUM** [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
+- **MEDIUM** [[EV-20261221-BRBR-enforcement-or-litigation-6dd662|BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-21 23:02 UTC)
+- **MEDIUM** [[EV-20261221-IRTC-enforcement-or-litigation-a80f8e|iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-21 23:02 UTC)
+- **MEDIUM** [[EV-20261221-CRWD-merger-or-acquisition-a55bcb|CrowdStrike CEO George Kurtz Files to Sell 74,700 Shares]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 00:01 UTC)
+- **MEDIUM** [[EV-20261221-ANT-index-change-9a703a|Anthropic Joins Nasdaq 100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 01:01 UTC)
 
 ## Equities
 
@@ -41,6 +48,9 @@ Last run: 116 items processed, 50 new events, 1 duplicate copies linked instead 
 - **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
 - **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
 - **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
+- **MEDIUM** [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura®) in Patien]] (clinical trial result; INSUFFICIENT EVIDENCE; 2026-12-21 23:01 UTC)
+- **MEDIUM** [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
+- **MEDIUM** [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
 
 ## Fixed income
 
@@ -64,10 +74,13 @@ Last run: 116 items processed, 50 new events, 1 duplicate copies linked instead 
 
 ## Sector implications
 
-- Consumer Staples: MO
-- Financials: MRX
-- Health Care: BBIO, BMY
+- Consumer Staples: BRBR, MO
+- Financials: MRX, SF
+- Health Care: BBIO, BMY, IRTC
+- Information Technology: ANT, CRWD
 - Materials: DD
+- unmapped (SIC 7990): DKNG
+- unmapped (SIC 8731): INCY
 
 ## Trading implications
 
@@ -76,6 +89,11 @@ Last run: 116 items processed, 50 new events, 1 duplicate copies linked instead 
 - [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacc]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb']]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitin]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261221-BRBR-enforcement-or-litigation-6dd662|BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261221-IRTC-enforcement-or-litigation-a80f8e|iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 

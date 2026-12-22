@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-21
+updated: 2026-12-22
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-21 22:06 UTC (17:06 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-22 02:44 UTC (21:44 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -45,7 +45,10 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-21 22
 - TSLA: Tesla Receives Swiss Regulatory Approval for Assisted Driving System (LOW)
 - AMZN: Amazon Reaches $8.25 Million Settlement in D.C. Prime Delivery Lawsuit (LOW)
 - META: Stifel Maintains Buy Rating and $765 Price Target for Meta Platforms (LOW)
-- UNH: UnitedHealth Group Announces Earnings Release Date for Fourth Quarter and Full Year 2026 (pending)
+- UNH: UnitedHealth Group Announces Earnings Release Date for Fourth Quarter and Full Year 2026 (LOW)
+- UBER: Rosenblatt Securities Maintains Bullish Rating on Uber Technologies (pending)
+- NVDA: NVIDIA Faces Ongoing Securities Litigation and Investigations Regarding Payment Terms (pending)
+- AAPL: Apple Siri Settlement Claims Open for iPhone Owners (pending)
 
 ## Results dates announced by companies (12)
 
