@@ -1,17 +1,13 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2026-12-10
+date: 2026-12-22
 tags: [firm, projections, experimental]
 generated: firm/projections.py
 ---
 # Projections (paper books)
 
-<!-- old-page warning, written by tools/front_page.py -->
-> [!warning] Out of date. Last written 10 Dec 2026, so the numbers below are old.
-> Today's numbers are in [[00 - Start Here]].
-
-Updated 2026-12-10 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
+Updated 2026-12-22 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
 
 > [!warning] These are ranges, not promises
 > Every book here failed the firm's research gate. Backtests are flattered by hindsight, so the middle case
@@ -22,13 +18,13 @@ Updated 2026-12-10 by the nightly firm run. The firm's 13-week review ends 2027-
 
 | Book | Value now | Live so far | End of the review (low / middle / high) | One year (low / middle / high) | Backtest a year → used |
 |---|---|---|---|---|---|
-| Theme account (all 5) | $100,000 | started 2026-12-09, no full day yet | $91,360 / $104,546 / $119,634 | $91,285 / $119,770 / $157,145 | +32% → +20% |
-| T1-musk-ecosystem | $20,000 | started 2026-12-09, no full day yet | $18,168 / $20,979 / $24,225 | $18,172 / $24,280 / $32,442 | +35% → +21% |
-| T2-ai-compute-power | $20,000 | started 2026-12-09, no full day yet | $18,469 / $21,036 / $23,961 | $18,888 / $24,552 / $31,914 | +38% → +23% |
-| T3-musk-plus-ai | $20,000 | started 2026-12-09, no full day yet | $18,471 / $20,997 / $23,869 | $18,819 / $24,365 / $31,544 | +36% → +22% |
-| T4-us-grid | $20,000 | started 2026-12-09, no full day yet | $18,510 / $20,800 / $23,373 | $18,541 / $23,451 / $29,661 | +27% → +17% |
-| T5-space | $20,000 | started 2026-12-09, no full day yet | $17,420 / $20,728 / $24,664 | $16,291 / $23,123 / $32,821 | +23% → +16% |
-| Long-term account (CORE) | | no CORE run since 9 Dec yet | | | +10% → +9% |
+| Theme account (all 5) | $106,250 | +6.2% in 4 days (too early for a pace) | $97,399 / $110,423 / $125,190 | $96,990 / $127,256 / $166,967 | +32% → +20% |
+| T1-musk-ecosystem | $21,050 | +5.2% in 4 days (too early for a pace) | $19,190 / $21,940 / $25,084 | $19,126 / $25,555 / $34,145 | +35% → +21% |
+| T2-ai-compute-power | $21,740 | +8.7% in 4 days (too early for a pace) | $20,121 / $22,714 / $25,640 | $20,531 / $26,688 / $34,691 | +38% → +23% |
+| T3-musk-plus-ai | $21,438 | +7.2% in 4 days (too early for a pace) | $19,845 / $22,361 / $25,195 | $20,172 / $26,116 / $33,811 | +36% → +22% |
+| T4-us-grid | $20,673 | +3.4% in 4 days (too early for a pace) | $19,187 / $21,387 / $23,840 | $19,164 / $24,239 / $30,658 | +27% → +17% |
+| T5-space | $21,537 | +7.7% in 4 days (too early for a pace) | $18,895 / $22,215 / $26,118 | $17,543 / $24,900 / $35,343 | +23% → +16% |
+| Long-term account (CORE) | $91,629 | started 2026-12-22, no full day yet | $89,155 / $93,326 / $97,692 | $90,445 / $99,851 / $110,236 | +10% → +9% |
 
 For comparison, $100,000 in the S&P 500 on the same method: $95,928 / $111,467 / $129,522 in a year (backtest +15% a year → +11% used).
 
@@ -36,16 +32,16 @@ For comparison, $100,000 in the S&P 500 on the same method: $95,928 / $111,467 /
 
 ```chart
 type: line
-labels: ['2026-12-09', '+1m', '+2m', '+3m', '+4m', '+5m', '+6m']
+labels: ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-22', '+1m', '+2m', '+3m', '+4m', '+5m', '+6m']
 series:
   - title: Actual
-    data: [100000, null, null, null, null, null, null]
+    data: [100000, 97608, 96984, 106250, null, null, null, null, null, null]
   - title: Middle case
-    data: [100000, 101515, 103052, 104613, 106198, 107807, 109440]
+    data: [null, null, null, 106250, 107859, 109493, 111152, 112835, 114544, 116280]
   - title: Low case
-    data: [100000, 93860, 92237, 91330, 90786, 90471, 90317]
+    data: [null, null, null, 106250, 99726, 98002, 97038, 96460, 96125, 95962]
   - title: High case
-    data: [100000, 109794, 115136, 119829, 124227, 128464, 132611]
+    data: [null, null, null, 106250, 116656, 122332, 127319, 131991, 136494, 140899]
 tension: 0.2
 width: 100%
 labelColors: true
