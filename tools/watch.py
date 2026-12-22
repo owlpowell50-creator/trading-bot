@@ -159,7 +159,7 @@ def last_worked(row: dict, root: Path = ROOT) -> dict:
     old = R._load("state/last_worked.json", root)
     bots = dict(old.get("bots") or {})
     for name, a in row["accounts"].items():
-        what = f"Checked its {a['holdings']} holdings" if a["holdings"] else "Checked its account: nothing held"
+        what = f"Checked its {a['holdings']} holding{'s' * (a['holdings'] != 1)}" if a["holdings"] else "Checked its account: nothing held"
         bots[name] = {"name": NAMES[name], "last_worked": row["at"], "what": what, "last_trade": a["last_trade"] or (bots.get(name) or {}).get("last_trade")}
     news, scans = R._load("state/news/status.json", root), R._lines("state/learn/opportunities.jsonl", root, 400)
     seen = {"news": ("News reader", news.get("last_refresh"), "Read the news"),
