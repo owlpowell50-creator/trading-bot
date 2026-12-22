@@ -156,6 +156,23 @@ def cross_identity(ids: List[dict], ticker_file: Optional[Path] = None, file_day
     return e
 
 
+FUNDS = {"VOO", "IEFA", "IEF", "TLT", "VNQ", "GLDM", "PDBC", "SGOV", "SPY", "QQQ"}     # what the bots' own rules trade
+SET_ASIDE_MAX = 5        # more tickers than this at once is not a few companies moving: the data or the file is wrong
+
+
+def set_aside(errors: List[str], funds=FUNDS, most: int = SET_ASIDE_MAX) -> tuple:
+    """(errors that stay errors, {ticker: what was seen}). A company that moves to a new SEC number makes the bots and
+    the ticker file disagree about ONE stock until tools/cik_changes.tsv has a row for it. That stock is set aside with
+    a warning instead of failing the check, which gates the daily trading run (it stopped the long-term bot on 10 and
+    11 Dec 2026). A fund the bots trade, or many tickers at once, stays an error."""
+    out = {}
+    for m in errors:
+        out.setdefault(m.split(" on ", 1)[0], []).append(m)
+    if len(out) > most:
+        return errors, {}
+    return [m for t, ms in out.items() if t in funds for m in ms], {t: ms[0] for t, ms in out.items() if t not in funds}
+
+
 def cross_identity_coverage(ids: List[dict], file_day: str = "2026-11-30", window_days: int = 31) -> dict:
     keys = {}
     for x in ids:
@@ -521,8 +538,9 @@ def check_all(save: bool = True, per_source: int = 200) -> dict:
             if x:
                 allid.append(x)
     cov = cross_identity_coverage(allid)
+    hard, aside = set_aside(cross_identity(allid))
     add("CI-1", "cross-producer agreement: one CIK per ticker per day, across BOT 1, BOT 2 and BOT 3, and with the SEC ticker file",
-        [allid], cross_identity, f"{cov['identities']} identities; {cov['same_day_pairs']} ticker-days seen by two producers; "
+        [allid], lambda x: hard, f"{cov['identities']} identities; {cov['same_day_pairs']} ticker-days seen by two producers; "
         f"{cov['compared_with_sec_ticker_file']} compared with tools/ciks.tsv (file of 2026-11-30, +-31 days)")
     # FS-1
     for p in sorted((ROOT / "state" / "reality" / "pit").glob("*.json")):
@@ -587,7 +605,7 @@ def check_all(save: bool = True, per_source: int = 200) -> dict:
     cps = sorted((ROOT / "Company" / "_registry").glob("expansion_checkpoint_*.json"))
     for p in cps:
         add("CM-1", f"Company/_registry/{p.name}", [json.loads(p.read_text())], check_checkpoint)
-    out = {"version": VERSION, "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "contracts": res,
+    out = {"version": VERSION, "set_aside": aside, "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "contracts": res,
            "summary": {c: ("PASS" if all(s["ok"] for s in r["sources"]) and r["sources"] else "FAIL" if r["sources"] else "NO DATA")
                        for c, r in res.items()}}
     if save:

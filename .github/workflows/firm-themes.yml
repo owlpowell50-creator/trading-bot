@@ -20,6 +20,7 @@ env:
   TIMED: ${{ github.event.inputs.timed || 'no' }}
 permissions:
   contents: write
+  actions: read                # a missed day turns one run red, not every later one
   issues: write
 jobs:
   wait:
@@ -33,8 +34,12 @@ jobs:
       skip: ${{ steps.clock.outputs.skip }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main            # today's records, not those from when this start was queued
       - name: Wait for the time
         id: clock
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 tools/daily_start.py wait themes
   themes:
     needs: wait

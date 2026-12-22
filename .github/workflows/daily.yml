@@ -24,6 +24,7 @@ env:
   TIMED: ${{ github.event.inputs.timed || 'no' }}
 permissions:
   contents: write              # lets the run save the updated notes back to the repo
+  actions: read                # a missed day turns one run red, not every later one
   issues: write                # trade / problem alerts arrive as Issues -> email + GitHub app push
 jobs:
   wait:                        # its own job, so a manual run never queues behind a start that is still waiting
@@ -37,8 +38,12 @@ jobs:
       skip: ${{ steps.clock.outputs.skip }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main            # today's records, not those from when this start was queued
       - name: Wait for the trading time
         id: clock
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 tools/daily_start.py wait trade
   run:
     needs: wait

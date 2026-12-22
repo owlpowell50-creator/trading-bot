@@ -679,6 +679,8 @@ def check_validation(r: Report):
         bad = [c for c, v in d["summary"].items() if v != "PASS"]
         r.ok(not bad and age <= 7, f"Shared contracts pass on the bots' real outputs (checked {age} days ago)" + (f" (failing: {bad})" if bad else ""),
              "run: python -m tools.fb66 contracts")
+        for t, why in (d.get("set_aside") or {}).items():
+            r.warn(f"{t} is set aside: it looks like the company moved to a new SEC number ({why}). Add a row to tools/cik_changes.tsv once confirmed")
     else:
         r.ok(False, "Shared contracts checked", "run: python -m tools.fb66 contracts")
     from bot.learn.core import Log

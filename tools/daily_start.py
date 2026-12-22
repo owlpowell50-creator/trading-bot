@@ -17,7 +17,8 @@ start times and this file turns whichever of them arrives in time into one run:
     python tools/daily_start.py gate SLOT    just before the work: still in time, not done yet today, and for `trade`
                                              no order sent today
 
-Both write skip=1 to GITHUB_OUTPUT when this start has nothing to do. Neither can place an order: the broker is read
+Both write skip=1 to GITHUB_OUTPUT when this start has nothing to do. A start that comes too late on a day whose trading
+check never happened turns red instead (exit 1), once per job and day: a missed day must not look like a good one. Neither can place an order: the broker is read
 through bot/reality/brokers.py, which only sends GET requests.
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta
@@ -39,8 +41,13 @@ GATE_GRACE = 8             # minutes past the latest time for the last check: th
 RECORD = {"trade": "state/last_run.json", "research": "state/day_research.json", "review": "state/day_report.json",
           "themes": "state/firm/themes_live.json", "morning": "state/daytrade_live.json", "close": "state/daytrade_live.json",
           "watch": "state/last_worked.json"}
+NAMES = {"trade": "trading run of the long-term bot", "themes": "run of the theme baskets",
+         "morning": "morning session of the day trader", "close": "afternoon session of the day trader"}
 LAST_DAY = {"themes": lambda d: d["history"][-1]["date"], "morning": lambda d: d.get("last_morning"),
             "close": lambda d: d.get("last_close"), "watch": lambda d: None}          # where the record keeps its last day; else its "date"
+MUST = ("trade", "themes", "morning", "close")            # a market day without one of these is a missed day
+SETTLED = 60              # minutes after the latest start before a day is called missed: a late run saves its record at its end
+JOBS = {"trade": ("wait", "run"), "themes": ("wait", "themes"), "morning": ("wait-morning", "morning"), "close": ("wait-close", "close")}
 MAX_WAIT = 340             # minutes: a GitHub job is stopped after 6 hours, so an earlier start leaves it to a later one
 
 
@@ -103,6 +110,36 @@ def already_ran(day: str, root: Path = None, slot: str = "trade") -> bool:
         return False
 
 
+def failed_today(day: str, slot: str, env, ask=None) -> bool:
+    """Has this slot's work already turned a run red today? Then the owner has been told. Unknown counts as no."""
+    def gh(path):
+        return json.loads(subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60, check=True).stdout)
+    try:
+        ask, repo = ask or gh, env["GITHUB_REPOSITORY"]
+        wf = env["GITHUB_WORKFLOW_REF"].split("@")[0].rsplit("/", 1)[1]
+        for r in ask(f"repos/{repo}/actions/workflows/{wf}/runs?status=failure&per_page=20")["workflow_runs"]:
+            at = datetime.fromisoformat(r["run_started_at"].replace("Z", "+00:00")).astimezone(NY)
+            if at.date().isoformat() == day and any(j["name"] in JOBS[slot] and j["conclusion"] == "failure"
+                                                    for j in ask(f"repos/{repo}/actions/runs/{r['id']}/jobs")["jobs"]):
+                return True
+    except Exception as e:  # noqa: BLE001
+        print(f"(could not read today's earlier runs: {type(e).__name__})")
+    return False
+
+
+def missed(now: datetime, slot: str, why, root: Path = None) -> bool:
+    """True when this start is too late and today's trading check never happened. The day trader sits out half days, and
+    nothing is missed while the owner's off switch is on."""
+    ny = now.astimezone(NY)
+    if slot not in MUST or not why or already_ran(ny.date().isoformat(), root, slot):
+        return False
+    if "too late" not in (plan(now, slot, root, SETTLED)[1] or ""):
+        return False
+    if slot == "morning" and close_time(ny.date().isoformat(), root).hour < 16:
+        return False
+    return not ((root or ROOT) / "state/off_switch.json").exists()
+
+
 def orders_today(now: datetime, api) -> int:
     start = now.astimezone(NY).replace(hour=0, minute=0, second=0, microsecond=0)
     from bot.reality import brokers as BR
@@ -156,6 +193,12 @@ def main(argv, env=None, now=None, sleep=time.sleep) -> int:
     if why and env.get("GITHUB_OUTPUT"):
         with open(env["GITHUB_OUTPUT"], "a") as f:
             f.write("skip=1\n")
+    if not manual and missed(now, slot, why):
+        ny = now.astimezone(NY)
+        if not failed_today(ny.date().isoformat(), slot, env):
+            print(f"::error title=Missed trading day::No {NAMES[slot]} today ({ny:%a %d %b}): GitHub started no run in time.")
+            return 1
+        print("Today's miss was already reported by an earlier run.")
     return 0
 
 

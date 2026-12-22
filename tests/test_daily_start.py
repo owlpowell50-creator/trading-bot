@@ -173,6 +173,62 @@ class OnlyOnce(unittest.TestCase):
         self.assertEqual([m for m, _ in seen], ["GET"])
 
 
+class MissedDay(unittest.TestCase):
+    """A market day without its trading check turns one run red; a normal day never does."""
+    ENV = {"GITHUB_EVENT_NAME": "schedule", "GITHUB_REPOSITORY": "o/r", "GITHUB_WORKFLOW_REF": "o/r/.github/workflows/daily.yml@refs/heads/main"}
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        self.root = Path(t.name); (self.root / "state/firm").mkdir(parents=True)
+
+    def missed(self, at, slot="trade"):
+        now = utc(at)
+        return D.missed(now, slot, D.plan(now, slot, self.root)[1], self.root)
+
+    def test_red_only_when_the_window_is_over_and_there_is_no_record(self):
+        for slot, late in (("trade", "2026-12-22T21:05"), ("themes", "2026-12-22T21:05"), ("morning", "2026-12-22T16:35"), ("close", "2026-12-22T22:00")):
+            self.assertTrue(self.missed(late, slot), slot)
+            f = self.root / D.RECORD[slot]
+            f.write_text(json.dumps({"date": "2026-12-22", "history": [{"date": "2026-12-22"}], "last_morning": "2026-12-22", "last_close": "2026-12-22"}))
+            self.assertFalse(self.missed(late, slot), slot)
+            f.unlink()
+
+    def test_a_run_that_is_still_working_is_not_called_a_miss(self):
+        for slot, at in (("morning", "2026-12-22T15:50"), ("close", "2026-12-22T21:10"), ("trade", "2026-12-22T20:20")):
+            self.assertIsNotNone(D.plan(utc(at), slot, self.root)[1])
+            self.assertFalse(self.missed(at, slot), slot)
+
+    def test_holidays_early_starts_research_half_days_and_the_off_switch_are_no_miss(self):
+        self.assertFalse(D.missed(utc("2026-12-25T21:30"), "trade", D.plan(utc("2026-12-25T21:30"), "trade")[1]))
+        self.assertFalse(self.missed("2026-12-22T08:00"))
+        self.assertFalse(self.missed("2026-12-22T19:00", "research"))
+        self.assertFalse(D.missed(utc("2026-12-24T17:30"), "morning", D.plan(utc("2026-12-24T17:30"), "morning")[1]))
+        (self.root / "state/off_switch.json").write_text("{}")
+        self.assertFalse(self.missed("2026-12-22T21:05"))
+
+    def ask(self, *jobs, at="2026-12-22T21:00:00Z"):
+        return lambda path: {"jobs": [{"name": n, "conclusion": c} for n, c in jobs]} if path.endswith("/jobs") else \
+            {"workflow_runs": [{"id": 1, "run_started_at": at}]}
+
+    def test_it_is_said_once_a_day(self):
+        f = lambda ask, slot="trade": D.failed_today("2026-12-22", slot, self.ENV, ask)                # noqa: E731
+        self.assertTrue(f(self.ask(("wait", "failure"))))
+        self.assertTrue(f(self.ask(("wait", "success"), ("run", "failure"))))                           # a crash was red already
+        self.assertFalse(f(self.ask(("wait", "failure"), at="2026-12-21T21:00:00Z")))
+        self.assertFalse(f(self.ask(("wait-morning", "failure")), "close"))                             # the other session still counts
+        self.assertFalse(D.failed_today("2026-12-22", "trade", {}))                                     # unknown: say it
+
+    def test_exit_codes(self):
+        import unittest.mock as M
+        go = lambda now, env: D.main(["wait", "trade"], env, utc(now), lambda s: None)                 # noqa: E731
+        with M.patch.object(D, "already_ran", return_value=False), M.patch.object(D, "failed_today", side_effect=[False, True]):
+            self.assertEqual(go("2026-12-22T21:05", self.ENV), 1)
+            self.assertEqual(go("2026-12-22T22:05", self.ENV), 0)
+        with M.patch.object(D, "already_ran", return_value=True):
+            self.assertEqual(go("2026-12-22T21:05", self.ENV), 0)
+        self.assertEqual(go("2026-12-22T21:05", {"GITHUB_EVENT_NAME": "workflow_dispatch"}), 0)
+
+
 class Starter(unittest.TestCase):
     def slept(self, **env):
         out = []

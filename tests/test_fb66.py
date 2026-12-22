@@ -25,6 +25,19 @@ class Contracts(unittest.TestCase):
         self.assertEqual({c: v for c, v in bad.items() if v}, {})
         self.assertTrue(all(r["sources"] for r in self.report["contracts"].values()), "a contract with no real data proves nothing")
 
+        for t, why in self.report["set_aside"].items():                 # one stock on a new SEC number: said, not fatal
+            print(f"::warning title=Ticker set aside::{why}. Add a row to tools/cik_changes.tsv once the move is confirmed.")
+
+    def test_one_moved_ticker_is_set_aside_but_a_traded_fund_or_many_at_once_is_an_error(self):
+        moved = lambda *ts: [f"{t} on 2026-12-21: CIK 2 (bot 1) but the SEC ticker file says [1]" for t in ts]  # noqa: E731
+        self.assertEqual(K.set_aside([]), ([], {}))
+        hard, aside = K.set_aside(moved("SYY", "SYY", "CDLR"))
+        self.assertEqual((hard, sorted(aside)), ([], ["CDLR", "SYY"]))
+        hard, aside = K.set_aside(moved("VNQ", "SYY"))
+        self.assertEqual((len(hard), list(aside)), (1, ["SYY"]))
+        many = moved(*[f"T{i}" for i in range(K.SET_ASIDE_MAX + 1)])
+        self.assertEqual(K.set_aside(many), (many, {}))
+
     def test_identity_rejects_a_ticker_without_a_date_and_a_wrong_issuer_id(self):
         x = K.identity(1045810, "NVDA", "2026-12-04", "NVIDIA", "test")
         self.assertEqual(K.check_identity(x), [])

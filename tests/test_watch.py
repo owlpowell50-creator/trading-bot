@@ -113,7 +113,8 @@ class Day(Sandbox):
         t = [utc(begin)]
         started = []
         W.run(self.three(), lambda: t[0], lambda s: t.__setitem__(0, t[0] + timedelta(seconds=s)), self.root,
-              lambda: None, lambda now, day: True, lambda wf, arg: started.append((t[0].strftime("%H:%M"), wf)) or True)
+              lambda: None, lambda now, day: True, lambda wf, arg: started.append((t[0].strftime("%H:%M"), wf)) or True,
+              lambda: ["SYY looks like it moved"])
         return t[0], started
 
     def test_two_jobs_cover_the_whole_day_and_start_each_research_job_once(self):
@@ -123,6 +124,7 @@ class Day(Sandbox):
         self.assertEqual((c[0]["at"][11:16], c[-1]["at"][11:16]), ("13:30", "23:00"))            # 7:30 AM to 5 PM in Chicago
         at = [datetime.fromisoformat(x["at"].replace("Z", "+00:00")) for x in c]
         self.assertLessEqual(max(b - a for a, b in zip(at, at[1:])), timedelta(minutes=15))
+        self.assertEqual([i for i, x in enumerate(c) if x["flags"]][0], 0)                        # said once per job
         self.assertEqual([x for x, _ in s1 + s2], ["16:00", "17:00", "18:00", "19:00", "20:00", "22:00"])
         self.assertIn("from 7:30 AM to 5:00 PM", W.summary(DAY, self.root)[0])
         lw = json.loads((self.root / "state/last_worked.json").read_text())

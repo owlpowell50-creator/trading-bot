@@ -115,6 +115,16 @@ def late_jobs(now: datetime, root: Path) -> list:
     return out
 
 
+def moved_tickers() -> list:
+    """Companies whose SEC number changed under the bots (tools/fb66/contracts.py): set aside, nothing stops."""
+    try:
+        from tools.fb66 import contracts
+        return [f"{t} looks like it moved to a new company number, so the research sets it aside until that is confirmed"
+                for t in contracts.check_all(save=False, per_source=60)["set_aside"]]
+    except Exception as e:  # noqa: BLE001 - a problem here belongs to the Checks run, not to the watch
+        return [f"The company-number check could not run ({type(e).__name__})"]
+
+
 def check(now: datetime, clients: dict, root: Path = ROOT, since: datetime | None = None) -> dict:
     from bot.reality import brokers as BR
     row, flags, held = {"at": _iso(now), "accounts": {}, "market": {}}, [], set()
@@ -204,7 +214,7 @@ def save(now: datetime, day: str) -> bool:
                            "state/last_worked.json"], cwd=ROOT, timeout=300).returncode == 0
 
 
-def run(clients=None, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep, root: Path = ROOT, pull=newest, push=save, starter=start_job) -> int:
+def run(clients=None, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep, root: Path = ROOT, pull=newest, push=save, starter=start_job, once=moved_tickers) -> int:
     begin, clients = clock(), R.clients() if clients is None else clients
     day = begin.astimezone(NY).date().isoformat()
     if DS.close_time(day, root) is None or not clients:
@@ -215,9 +225,11 @@ def run(clients=None, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep
     prev = (R._load(f"state/watch/{day}.json", root).get("checks") or [{}])[-1]
     done, saved = set(prev.get("started_today") or []), True
     since = datetime.fromisoformat(prev["at"].replace("Z", "+00:00")) if prev.get("at") else None
+    extra = once()
     while True:
         now = clock()
         row = check(now, clients, root, since)
+        row["flags"], extra = row["flags"] + extra, []
         for hm, wf, arg in due(now, done):
             if starter(wf, arg):
                 done.add(hm)

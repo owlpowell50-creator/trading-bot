@@ -24,6 +24,8 @@ The fix is to keep the two kinds of test apart.
 - **Code tests** (fixed fixtures) gate the trading run.
 - **Data-quality checks** on live outputs run in *Checks* or their own job. They turn red and open an issue, but they do not stop an unrelated bot from trading.
 
+**Changed on 21 Dec 2026** (owner's request; `tools/fb66/contracts.py` `set_aside`). When a company moves to a new SEC number, that one stock is set aside with a warning in *Checks* and in the watch's log, and the daily run carries on. A fund the bots trade, or more than 5 tickers at once, still fails the check. Before this, Sysco's move (17 Dec) would have stopped the 22 Dec run.
+
 ## Why it matters
 
 A missed day costs the go-live gate more than a bad data row costs the research. The gate allows at most 2 missed days in the paper quarter. By 11 Dec 2026 the long-term bot had missed four (2, 9, 10 and 11 Dec), two of them to this one ticker row.
