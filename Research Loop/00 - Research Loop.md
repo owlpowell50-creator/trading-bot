@@ -12,26 +12,26 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-22T12:48:51Z. Agents online: **6/6**.
+Updated 2026-12-22T19:31:49Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
-| Library | yes | 60 entries, 20 coded |
-| Coder | yes | 27 modules import |
-| Backtester | yes | prices to 2026-12-14; 0 errors this cycle |
-| Critic | yes | 0 post-mortems this cycle |
-| Memory | yes | log chain intact, 93 records |
+| Library | yes | 62 entries, 22 coded |
+| Coder | yes | 29 modules import |
+| Backtester | yes | prices to 2026-12-22; 0 errors this cycle |
+| Critic | yes | 5 post-mortems this cycle |
+| Memory | yes | log chain intact, 108 records |
 | Risk lock | yes | limits as approved; no stop active |
 
 ## Experiment memory
 
-Loop experiments: tested 41, dead 36, survivors 0, inconclusive 5, promoted 0. Whole memory: 367 experiments and ideas from every registry, 258 failure records, 36 post-mortems.
+Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. Whole memory: 381 experiments and ideas from every registry, 258 failure records, 41 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
-| loop | 41 | 1311 |
-| ledger | 99 | 88464 |
-| evidence | 49 | 1531 |
+| loop | 47 | 1351 |
+| ledger | 101 | 88504 |
+| evidence | 55 | 1575 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
 | tradelearn | 0 | 0 |
@@ -71,6 +71,8 @@ Loop experiments: tested 41, dead 36, survivors 0, inconclusive 5, promoted 0. W
 | loop:min_var | 3 | rejected | 3.1% | 0.49 | 0.54 | -6.9% | 0.476 at 36 | 0.153 at 613 | 0.79 | broad plateau | -0.06 |
 | loop:oil_signal | 1 | rejected | 9.2% | 0.56 | 0.54 | -40.6% | 0.761 at 12 | 0.223 at 661 | 0.42 | broad plateau | 1.12 |
 | loop:pead | 1 | rejected | 7.4% | 0.53 | 0.54 | -34.8% | 0.761 at 9 | 0.009 at 247506 | 0.57 | broad plateau | 0.81 |
+| loop:polaris_rotation | 2 | rejected | 5.7% | 0.49 | 0.54 | -15.5% | 0.609 at 17 | 0.007 at 247670 | 0.60 | broad plateau | 0.52 |
+| loop:polaris_tactical | 4 | rejected | 6.2% | 0.66 | 0.54 | -11.4% | 0.782 at 27 | 0.038 at 247723 | 0.91 | broad plateau | 0.63 |
 | loop:risk_parity | 1 | rejected | 5.5% | 0.57 | 0.54 | -17.7% | 0.828 at 8 | 0.278 at 414 | 0.75 | broad plateau | 0.77 |
 | loop:seasonality | 2 | rejected | 7.5% | 0.50 | 0.54 | -32.1% | 0.560 at 24 | 0.171 at 548 | 0.22 | broad plateau | 0.58 |
 | loop:sector_mom_ma | 1 | rejected | 9.0% | 0.63 | 0.54 | -22.6% | 0.844 at 12 | 0.327 at 635 | 0.62 | broad plateau | 0.46 |
@@ -85,7 +87,7 @@ Loop experiments: tested 41, dead 36, survivors 0, inconclusive 5, promoted 0. W
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 | pairs:cointegration | 1 | rejected | 2.3% | 0.40 | 0.54 | -8.9% | 0.068 at 840 | 0.049 at 1502 | 0.49 | None | - |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 247645 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 247729 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
@@ -105,6 +107,8 @@ Repository-wide trial count used for the deflated Sharpe ratio: 247645 (complete
 ![min_var v3](charts/min_var-v3-surface.svg)
 ![oil_signal v1](charts/oil_signal-v1-surface.svg)
 ![pead v1](charts/pead-v1-surface.svg)
+![polaris_rotation v2](charts/polaris_rotation-v2-surface.svg)
+![polaris_tactical v4](charts/polaris_tactical-v4-surface.svg)
 ![risk_parity v1](charts/risk_parity-v1-surface.svg)
 ![seasonality v2](charts/seasonality-v2-surface.svg)
 ![sector_mom_ma v1](charts/sector_mom_ma-v1-surface.svg)
@@ -124,35 +128,37 @@ Benchmarks over the same window: SPY CAGR 10.6%, Sharpe 0.60, worst fall -55.2%;
 
 Correlation of daily returns, every tested idea (information only):
 
-| | asset_growth | bll_ma | country_mom | country_reversal | credit_lead | donchian | gross_profit | halloween | high52 | ibs | industry_lead | intermediate_mom | low_beta_sectors | min_var | oil_signal | pead | risk_parity | seasonality | sector_mom_ma | term_spread | three_ma | trend_broad | tsmom | user_e_956e9d7d | vix_reversal | vix_ts | volmanaged |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| asset_growth | 1.00 | 0.61 | 0.40 | 0.74 | 0.42 | 0.26 | 0.85 | 0.58 | 0.84 | 0.43 | 0.38 | 0.63 | 0.75 | 0.15 | 0.71 | 0.90 | 0.56 | 0.88 | 0.59 | -0.08 | 0.52 | 0.63 | 0.27 | 0.49 | 0.52 | 0.62 | 0.39 |
-| bll_ma | 0.61 | 1.00 | 0.63 | 0.54 | 0.61 | 0.38 | 0.64 | 0.40 | 0.69 | 0.36 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.59 | 0.43 | 0.57 | 0.84 | -0.17 | 0.85 | 0.65 | 0.45 | 0.17 | 0.27 | 0.70 | 0.71 |
-| country_mom | 0.40 | 0.63 | 1.00 | 0.52 | 0.45 | 0.36 | 0.40 | 0.29 | 0.46 | 0.27 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.36 | 0.38 | 0.36 | 0.61 | -0.16 | 0.60 | 0.56 | 0.44 | 0.06 | 0.15 | 0.50 | 0.59 |
-| country_reversal | 0.74 | 0.54 | 0.52 | 1.00 | 0.35 | 0.30 | 0.63 | 0.43 | 0.61 | 0.31 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.67 | 0.52 | 0.67 | 0.46 | -0.03 | 0.46 | 0.54 | 0.31 | 0.35 | 0.35 | 0.50 | 0.36 |
-| credit_lead | 0.42 | 0.61 | 0.45 | 0.35 | 1.00 | 0.51 | 0.44 | 0.28 | 0.48 | 0.26 | 0.35 | 0.33 | 0.37 | 0.30 | 0.44 | 0.41 | 0.45 | 0.43 | 0.58 | -0.04 | 0.60 | 0.55 | 0.52 | 0.02 | 0.17 | 0.57 | 0.49 |
-| donchian | 0.26 | 0.38 | 0.36 | 0.30 | 0.51 | 1.00 | 0.25 | 0.20 | 0.30 | 0.12 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.26 | 0.73 | 0.23 | 0.35 | 0.22 | 0.36 | 0.53 | 0.72 | -0.06 | -0.00 | 0.40 | 0.33 |
-| gross_profit | 0.85 | 0.64 | 0.40 | 0.63 | 0.44 | 0.25 | 1.00 | 0.59 | 0.86 | 0.47 | 0.37 | 0.68 | 0.76 | 0.15 | 0.78 | 0.88 | 0.57 | 0.82 | 0.62 | -0.06 | 0.55 | 0.66 | 0.22 | 0.45 | 0.56 | 0.71 | 0.42 |
-| halloween | 0.58 | 0.40 | 0.29 | 0.43 | 0.28 | 0.20 | 0.59 | 1.00 | 0.57 | 0.45 | 0.21 | 0.64 | 0.52 | 0.08 | 0.73 | 0.59 | 0.43 | 0.60 | 0.37 | -0.12 | 0.35 | 0.44 | 0.14 | 0.43 | 0.57 | 0.56 | 0.31 |
-| high52 | 0.84 | 0.69 | 0.46 | 0.61 | 0.48 | 0.30 | 0.86 | 0.57 | 1.00 | 0.49 | 0.39 | 0.71 | 0.87 | 0.20 | 0.78 | 0.81 | 0.58 | 0.80 | 0.72 | -0.13 | 0.60 | 0.74 | 0.32 | 0.44 | 0.55 | 0.71 | 0.49 |
-| ibs | 0.43 | 0.36 | 0.27 | 0.31 | 0.26 | 0.12 | 0.47 | 0.45 | 0.49 | 1.00 | 0.19 | 0.58 | 0.43 | 0.07 | 0.67 | 0.42 | 0.34 | 0.42 | 0.39 | -0.12 | 0.34 | 0.38 | 0.15 | 0.17 | 0.60 | 0.54 | 0.32 |
-| industry_lead | 0.38 | 0.55 | 0.38 | 0.37 | 0.35 | 0.25 | 0.37 | 0.21 | 0.39 | 0.19 | 1.00 | 0.28 | 0.31 | 0.40 | 0.33 | 0.37 | 0.24 | 0.35 | 0.50 | -0.08 | 0.53 | 0.35 | 0.31 | 0.05 | 0.08 | 0.40 | 0.68 |
-| intermediate_mom | 0.63 | 0.51 | 0.42 | 0.55 | 0.33 | 0.25 | 0.68 | 0.64 | 0.71 | 0.58 | 0.28 | 1.00 | 0.63 | 0.14 | 0.86 | 0.62 | 0.57 | 0.59 | 0.53 | -0.16 | 0.43 | 0.58 | 0.21 | 0.35 | 0.73 | 0.66 | 0.38 |
-| low_beta_sectors | 0.75 | 0.54 | 0.35 | 0.54 | 0.37 | 0.27 | 0.76 | 0.52 | 0.87 | 0.43 | 0.31 | 0.63 | 1.00 | 0.17 | 0.68 | 0.74 | 0.56 | 0.74 | 0.56 | -0.05 | 0.47 | 0.65 | 0.23 | 0.46 | 0.51 | 0.59 | 0.38 |
-| min_var | 0.15 | 0.33 | 0.25 | 0.16 | 0.30 | 0.46 | 0.15 | 0.08 | 0.20 | 0.07 | 0.40 | 0.14 | 0.17 | 1.00 | 0.13 | 0.15 | 0.36 | 0.16 | 0.28 | 0.14 | 0.37 | 0.35 | 0.54 | 0.02 | -0.03 | 0.20 | 0.45 |
-| oil_signal | 0.71 | 0.59 | 0.42 | 0.54 | 0.44 | 0.24 | 0.78 | 0.73 | 0.78 | 0.67 | 0.33 | 0.86 | 0.68 | 0.13 | 1.00 | 0.70 | 0.56 | 0.69 | 0.58 | -0.20 | 0.52 | 0.59 | 0.21 | 0.36 | 0.77 | 0.80 | 0.49 |
-| pead | 0.90 | 0.59 | 0.36 | 0.67 | 0.41 | 0.26 | 0.88 | 0.59 | 0.81 | 0.42 | 0.37 | 0.62 | 0.74 | 0.15 | 0.70 | 1.00 | 0.55 | 0.86 | 0.54 | -0.04 | 0.50 | 0.60 | 0.23 | 0.50 | 0.51 | 0.62 | 0.39 |
-| risk_parity | 0.56 | 0.43 | 0.38 | 0.52 | 0.45 | 0.73 | 0.57 | 0.43 | 0.58 | 0.34 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 0.55 | 1.00 | 0.52 | 0.42 | 0.23 | 0.37 | 0.73 | 0.61 | 0.28 | 0.39 | 0.47 | 0.32 |
-| seasonality | 0.88 | 0.57 | 0.36 | 0.67 | 0.43 | 0.23 | 0.82 | 0.60 | 0.80 | 0.42 | 0.35 | 0.59 | 0.74 | 0.16 | 0.69 | 0.86 | 0.52 | 1.00 | 0.53 | -0.04 | 0.51 | 0.61 | 0.25 | 0.50 | 0.52 | 0.59 | 0.35 |
-| sector_mom_ma | 0.59 | 0.84 | 0.61 | 0.46 | 0.58 | 0.35 | 0.62 | 0.37 | 0.72 | 0.39 | 0.50 | 0.53 | 0.56 | 0.28 | 0.58 | 0.54 | 0.42 | 0.53 | 1.00 | -0.19 | 0.76 | 0.71 | 0.43 | 0.09 | 0.29 | 0.68 | 0.66 |
-| term_spread | -0.08 | -0.17 | -0.16 | -0.03 | -0.04 | 0.22 | -0.06 | -0.12 | -0.13 | -0.12 | -0.08 | -0.16 | -0.05 | 0.14 | -0.20 | -0.04 | 0.23 | -0.04 | -0.19 | 1.00 | -0.14 | 0.01 | 0.07 | -0.02 | -0.12 | -0.19 | -0.21 |
-| three_ma | 0.52 | 0.85 | 0.60 | 0.46 | 0.60 | 0.36 | 0.55 | 0.35 | 0.60 | 0.34 | 0.53 | 0.43 | 0.47 | 0.37 | 0.52 | 0.50 | 0.37 | 0.51 | 0.76 | -0.14 | 1.00 | 0.62 | 0.45 | 0.10 | 0.21 | 0.60 | 0.64 |
-| trend_broad | 0.63 | 0.65 | 0.56 | 0.54 | 0.55 | 0.53 | 0.66 | 0.44 | 0.74 | 0.38 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.60 | 0.73 | 0.61 | 0.71 | 0.01 | 0.62 | 1.00 | 0.56 | 0.28 | 0.38 | 0.57 | 0.47 |
-| tsmom | 0.27 | 0.45 | 0.44 | 0.31 | 0.52 | 0.72 | 0.22 | 0.14 | 0.32 | 0.15 | 0.31 | 0.21 | 0.23 | 0.54 | 0.21 | 0.23 | 0.61 | 0.25 | 0.43 | 0.07 | 0.45 | 0.56 | 1.00 | -0.03 | -0.01 | 0.33 | 0.43 |
-| user_e_956e9d7d | 0.49 | 0.17 | 0.06 | 0.35 | 0.02 | -0.06 | 0.45 | 0.43 | 0.44 | 0.17 | 0.05 | 0.35 | 0.46 | 0.02 | 0.36 | 0.50 | 0.28 | 0.50 | 0.09 | -0.02 | 0.10 | 0.28 | -0.03 | 1.00 | 0.42 | 0.07 | 0.07 |
-| vix_reversal | 0.52 | 0.27 | 0.15 | 0.35 | 0.17 | -0.00 | 0.56 | 0.57 | 0.55 | 0.60 | 0.08 | 0.73 | 0.51 | -0.03 | 0.77 | 0.51 | 0.39 | 0.52 | 0.29 | -0.12 | 0.21 | 0.38 | -0.01 | 0.42 | 1.00 | 0.46 | 0.13 |
-| vix_ts | 0.62 | 0.70 | 0.50 | 0.50 | 0.57 | 0.40 | 0.71 | 0.56 | 0.71 | 0.54 | 0.40 | 0.66 | 0.59 | 0.20 | 0.80 | 0.62 | 0.47 | 0.59 | 0.68 | -0.19 | 0.60 | 0.57 | 0.33 | 0.07 | 0.46 | 1.00 | 0.59 |
-| volmanaged | 0.39 | 0.71 | 0.59 | 0.36 | 0.49 | 0.33 | 0.42 | 0.31 | 0.49 | 0.32 | 0.68 | 0.38 | 0.38 | 0.45 | 0.49 | 0.39 | 0.32 | 0.35 | 0.66 | -0.21 | 0.64 | 0.47 | 0.43 | 0.07 | 0.13 | 0.59 | 1.00 |
+| | asset_growth | bll_ma | country_mom | country_reversal | credit_lead | donchian | gross_profit | halloween | high52 | ibs | industry_lead | intermediate_mom | low_beta_sectors | min_var | oil_signal | pead | polaris_rotation | polaris_tactical | risk_parity | seasonality | sector_mom_ma | term_spread | three_ma | trend_broad | tsmom | user_e_956e9d7d | vix_reversal | vix_ts | volmanaged |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| asset_growth | 1.00 | 0.61 | 0.40 | 0.74 | 0.42 | 0.26 | 0.85 | 0.58 | 0.84 | 0.43 | 0.38 | 0.63 | 0.75 | 0.15 | 0.71 | 0.90 | 0.52 | 0.41 | 0.56 | 0.88 | 0.59 | -0.08 | 0.52 | 0.63 | 0.27 | 0.49 | 0.52 | 0.62 | 0.39 |
+| bll_ma | 0.61 | 1.00 | 0.63 | 0.54 | 0.61 | 0.38 | 0.64 | 0.40 | 0.69 | 0.36 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.59 | 0.70 | 0.75 | 0.43 | 0.57 | 0.84 | -0.17 | 0.85 | 0.65 | 0.45 | 0.17 | 0.27 | 0.70 | 0.71 |
+| country_mom | 0.40 | 0.63 | 1.00 | 0.52 | 0.45 | 0.36 | 0.40 | 0.29 | 0.46 | 0.27 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.36 | 0.59 | 0.59 | 0.38 | 0.36 | 0.61 | -0.16 | 0.60 | 0.56 | 0.44 | 0.06 | 0.15 | 0.50 | 0.59 |
+| country_reversal | 0.74 | 0.54 | 0.52 | 1.00 | 0.35 | 0.30 | 0.63 | 0.43 | 0.61 | 0.31 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.67 | 0.48 | 0.37 | 0.52 | 0.67 | 0.46 | -0.03 | 0.46 | 0.54 | 0.31 | 0.35 | 0.35 | 0.50 | 0.36 |
+| credit_lead | 0.42 | 0.61 | 0.45 | 0.35 | 1.00 | 0.51 | 0.44 | 0.28 | 0.48 | 0.26 | 0.35 | 0.33 | 0.37 | 0.30 | 0.44 | 0.41 | 0.67 | 0.54 | 0.45 | 0.43 | 0.58 | -0.04 | 0.60 | 0.55 | 0.52 | 0.02 | 0.17 | 0.57 | 0.49 |
+| donchian | 0.26 | 0.38 | 0.36 | 0.30 | 0.51 | 1.00 | 0.25 | 0.20 | 0.30 | 0.12 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.26 | 0.54 | 0.36 | 0.73 | 0.23 | 0.35 | 0.22 | 0.36 | 0.53 | 0.72 | -0.06 | -0.00 | 0.40 | 0.33 |
+| gross_profit | 0.85 | 0.64 | 0.40 | 0.63 | 0.44 | 0.25 | 1.00 | 0.59 | 0.86 | 0.47 | 0.37 | 0.68 | 0.76 | 0.15 | 0.78 | 0.88 | 0.55 | 0.44 | 0.57 | 0.82 | 0.62 | -0.06 | 0.55 | 0.66 | 0.22 | 0.45 | 0.56 | 0.71 | 0.42 |
+| halloween | 0.58 | 0.40 | 0.29 | 0.43 | 0.28 | 0.20 | 0.59 | 1.00 | 0.57 | 0.45 | 0.21 | 0.64 | 0.52 | 0.08 | 0.73 | 0.59 | 0.36 | 0.27 | 0.43 | 0.60 | 0.37 | -0.12 | 0.35 | 0.44 | 0.14 | 0.43 | 0.57 | 0.56 | 0.31 |
+| high52 | 0.84 | 0.69 | 0.46 | 0.61 | 0.48 | 0.30 | 0.86 | 0.57 | 1.00 | 0.49 | 0.39 | 0.71 | 0.87 | 0.20 | 0.78 | 0.81 | 0.61 | 0.53 | 0.58 | 0.80 | 0.72 | -0.13 | 0.60 | 0.74 | 0.32 | 0.44 | 0.55 | 0.71 | 0.49 |
+| ibs | 0.43 | 0.36 | 0.27 | 0.31 | 0.26 | 0.12 | 0.47 | 0.45 | 0.49 | 1.00 | 0.19 | 0.58 | 0.43 | 0.07 | 0.67 | 0.42 | 0.32 | 0.29 | 0.34 | 0.42 | 0.39 | -0.12 | 0.34 | 0.38 | 0.15 | 0.17 | 0.60 | 0.54 | 0.32 |
+| industry_lead | 0.38 | 0.55 | 0.38 | 0.37 | 0.35 | 0.25 | 0.37 | 0.21 | 0.39 | 0.19 | 1.00 | 0.28 | 0.31 | 0.40 | 0.33 | 0.37 | 0.41 | 0.66 | 0.24 | 0.35 | 0.50 | -0.08 | 0.53 | 0.35 | 0.31 | 0.05 | 0.08 | 0.40 | 0.68 |
+| intermediate_mom | 0.63 | 0.51 | 0.42 | 0.55 | 0.33 | 0.25 | 0.68 | 0.64 | 0.71 | 0.58 | 0.28 | 1.00 | 0.63 | 0.14 | 0.86 | 0.62 | 0.44 | 0.40 | 0.57 | 0.59 | 0.53 | -0.16 | 0.43 | 0.58 | 0.21 | 0.35 | 0.73 | 0.66 | 0.38 |
+| low_beta_sectors | 0.75 | 0.54 | 0.35 | 0.54 | 0.37 | 0.27 | 0.76 | 0.52 | 0.87 | 0.43 | 0.31 | 0.63 | 1.00 | 0.17 | 0.68 | 0.74 | 0.51 | 0.39 | 0.56 | 0.74 | 0.56 | -0.05 | 0.47 | 0.65 | 0.23 | 0.46 | 0.51 | 0.59 | 0.38 |
+| min_var | 0.15 | 0.33 | 0.25 | 0.16 | 0.30 | 0.46 | 0.15 | 0.08 | 0.20 | 0.07 | 0.40 | 0.14 | 0.17 | 1.00 | 0.13 | 0.15 | 0.38 | 0.51 | 0.36 | 0.16 | 0.28 | 0.14 | 0.37 | 0.35 | 0.54 | 0.02 | -0.03 | 0.20 | 0.45 |
+| oil_signal | 0.71 | 0.59 | 0.42 | 0.54 | 0.44 | 0.24 | 0.78 | 0.73 | 0.78 | 0.67 | 0.33 | 0.86 | 0.68 | 0.13 | 1.00 | 0.70 | 0.50 | 0.46 | 0.56 | 0.69 | 0.58 | -0.20 | 0.52 | 0.59 | 0.21 | 0.36 | 0.77 | 0.80 | 0.49 |
+| pead | 0.90 | 0.59 | 0.36 | 0.67 | 0.41 | 0.26 | 0.88 | 0.59 | 0.81 | 0.42 | 0.37 | 0.62 | 0.74 | 0.15 | 0.70 | 1.00 | 0.47 | 0.41 | 0.55 | 0.86 | 0.54 | -0.04 | 0.50 | 0.60 | 0.23 | 0.50 | 0.51 | 0.62 | 0.39 |
+| polaris_rotation | 0.52 | 0.70 | 0.59 | 0.48 | 0.67 | 0.54 | 0.55 | 0.36 | 0.61 | 0.32 | 0.41 | 0.44 | 0.51 | 0.38 | 0.50 | 0.47 | 1.00 | 0.61 | 0.61 | 0.51 | 0.73 | -0.04 | 0.64 | 0.79 | 0.61 | 0.15 | 0.26 | 0.54 | 0.57 |
+| polaris_tactical | 0.41 | 0.75 | 0.59 | 0.37 | 0.54 | 0.36 | 0.44 | 0.27 | 0.53 | 0.29 | 0.66 | 0.40 | 0.39 | 0.51 | 0.46 | 0.41 | 0.61 | 1.00 | 0.34 | 0.38 | 0.70 | -0.17 | 0.70 | 0.51 | 0.47 | 0.07 | 0.14 | 0.57 | 0.91 |
+| risk_parity | 0.56 | 0.43 | 0.38 | 0.52 | 0.45 | 0.73 | 0.57 | 0.43 | 0.58 | 0.34 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 0.55 | 0.61 | 0.34 | 1.00 | 0.52 | 0.42 | 0.23 | 0.37 | 0.73 | 0.61 | 0.28 | 0.39 | 0.47 | 0.32 |
+| seasonality | 0.88 | 0.57 | 0.36 | 0.67 | 0.43 | 0.23 | 0.82 | 0.60 | 0.80 | 0.42 | 0.35 | 0.59 | 0.74 | 0.16 | 0.69 | 0.86 | 0.51 | 0.38 | 0.52 | 1.00 | 0.53 | -0.04 | 0.51 | 0.61 | 0.25 | 0.50 | 0.52 | 0.59 | 0.35 |
+| sector_mom_ma | 0.59 | 0.84 | 0.61 | 0.46 | 0.58 | 0.35 | 0.62 | 0.37 | 0.72 | 0.39 | 0.50 | 0.53 | 0.56 | 0.28 | 0.58 | 0.54 | 0.73 | 0.70 | 0.42 | 0.53 | 1.00 | -0.19 | 0.76 | 0.71 | 0.43 | 0.09 | 0.29 | 0.68 | 0.66 |
+| term_spread | -0.08 | -0.17 | -0.16 | -0.03 | -0.04 | 0.22 | -0.06 | -0.12 | -0.13 | -0.12 | -0.08 | -0.16 | -0.05 | 0.14 | -0.20 | -0.04 | -0.04 | -0.17 | 0.23 | -0.04 | -0.19 | 1.00 | -0.14 | 0.01 | 0.07 | -0.02 | -0.12 | -0.19 | -0.21 |
+| three_ma | 0.52 | 0.85 | 0.60 | 0.46 | 0.60 | 0.36 | 0.55 | 0.35 | 0.60 | 0.34 | 0.53 | 0.43 | 0.47 | 0.37 | 0.52 | 0.50 | 0.64 | 0.70 | 0.37 | 0.51 | 0.76 | -0.14 | 1.00 | 0.62 | 0.45 | 0.10 | 0.21 | 0.60 | 0.64 |
+| trend_broad | 0.63 | 0.65 | 0.56 | 0.54 | 0.55 | 0.53 | 0.66 | 0.44 | 0.74 | 0.38 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.60 | 0.79 | 0.51 | 0.73 | 0.61 | 0.71 | 0.01 | 0.62 | 1.00 | 0.56 | 0.28 | 0.38 | 0.57 | 0.47 |
+| tsmom | 0.27 | 0.45 | 0.44 | 0.31 | 0.52 | 0.72 | 0.22 | 0.14 | 0.32 | 0.15 | 0.31 | 0.21 | 0.23 | 0.54 | 0.21 | 0.23 | 0.61 | 0.47 | 0.61 | 0.25 | 0.43 | 0.07 | 0.45 | 0.56 | 1.00 | -0.03 | -0.01 | 0.33 | 0.43 |
+| user_e_956e9d7d | 0.49 | 0.17 | 0.06 | 0.35 | 0.02 | -0.06 | 0.45 | 0.43 | 0.44 | 0.17 | 0.05 | 0.35 | 0.46 | 0.02 | 0.36 | 0.50 | 0.15 | 0.07 | 0.28 | 0.50 | 0.09 | -0.02 | 0.10 | 0.28 | -0.03 | 1.00 | 0.42 | 0.07 | 0.07 |
+| vix_reversal | 0.52 | 0.27 | 0.15 | 0.35 | 0.17 | -0.00 | 0.56 | 0.57 | 0.55 | 0.60 | 0.08 | 0.73 | 0.51 | -0.03 | 0.77 | 0.51 | 0.26 | 0.14 | 0.39 | 0.52 | 0.29 | -0.12 | 0.21 | 0.38 | -0.01 | 0.42 | 1.00 | 0.46 | 0.13 |
+| vix_ts | 0.62 | 0.70 | 0.50 | 0.50 | 0.57 | 0.40 | 0.71 | 0.56 | 0.71 | 0.54 | 0.40 | 0.66 | 0.59 | 0.20 | 0.80 | 0.62 | 0.54 | 0.57 | 0.47 | 0.59 | 0.68 | -0.19 | 0.60 | 0.57 | 0.33 | 0.07 | 0.46 | 1.00 | 0.59 |
+| volmanaged | 0.39 | 0.71 | 0.59 | 0.36 | 0.49 | 0.33 | 0.42 | 0.31 | 0.49 | 0.32 | 0.68 | 0.38 | 0.38 | 0.45 | 0.49 | 0.39 | 0.57 | 0.91 | 0.32 | 0.35 | 0.66 | -0.21 | 0.64 | 0.47 | 0.43 | 0.07 | 0.13 | 0.59 | 1.00 |
 
 ## Latest post-mortems
 
@@ -275,13 +281,13 @@ Correlation of daily returns, every tested idea (information only):
 
 ## What the failures teach (across strategies)
 
-- patch `high_vol`: tried 3, improved the validation years 3, survived 0
+- patch `high_vol`: tried 4, improved the validation years 4, survived 0
+- patch `below_200d`: tried 2, improved the validation years 2, survived 0
+- patch `market_below_200d`: tried 2, improved the validation years 0, survived 0
 - patch `stretched`: tried 2, improved the validation years 2, survived 0
-- patch `below_200d`: tried 1, improved the validation years 1, survived 0
-- patch `market_below_200d`: tried 1, improved the validation years 0, survived 0
-- patch `falling_knife`: tried 1, improved the validation years 1, survived 0
+- patch `falling_knife`: tried 2, improved the validation years 2, survived 0
 - patch `down_month`: tried 1, improved the validation years 1, survived 0
-- regimes in which strategies lost money: bear (6 strategies); high volatility (4 strategies); window 2020-02 to 2020-03 (5 strategies); sideways (7 strategies); window 2022-01 to 2022-10 (3 strategies)
+- regimes in which strategies lost money: bear (9 strategies); high volatility (4 strategies); window 2020-02 to 2020-03 (5 strategies); sideways (7 strategies); window 2022-01 to 2022-10 (5 strategies)
 
 ## Memory map
 
@@ -328,6 +334,12 @@ graph LR
   loop_gross_profit_v1["loop:gross_profit@v1 rejected"]
   loop_asset_growth_v1["loop:asset_growth@v1 rejected"]
   loop_pead_v1["loop:pead@v1 rejected"]
+  loop_polaris_rotation_v1["loop:polaris_rotation@v1 rejected"]
+  loop_polaris_rotation_v2["loop:polaris_rotation@v2 rejected"]
+  loop_polaris_tactical_v1["loop:polaris_tactical@v1 rejected"]
+  loop_polaris_tactical_v2["loop:polaris_tactical@v2 rejected"]
+  loop_polaris_tactical_v3["loop:polaris_tactical@v3 rejected"]
+  loop_polaris_tactical_v4["loop:polaris_tactical@v4 rejected"]
   loop_volmanaged_v1 --> loop_volmanaged_v2
   loop_volmanaged_v2 --> loop_volmanaged_v3
   loop_country_mom_v1 --> loop_country_mom_v2
@@ -337,6 +349,10 @@ graph LR
   loop_industry_lead_v1 --> loop_industry_lead_v2
   loop_min_var_v1 --> loop_min_var_v2
   loop_min_var_v2 --> loop_min_var_v3
+  loop_polaris_rotation_v1 --> loop_polaris_rotation_v2
+  loop_polaris_tactical_v1 --> loop_polaris_tactical_v2
+  loop_polaris_tactical_v2 --> loop_polaris_tactical_v3
+  loop_polaris_tactical_v3 --> loop_polaris_tactical_v4
 ```
 
 ## Library
@@ -361,5 +377,7 @@ graph LR
 | AHXZ2006-LOWVOL | Low-volatility anomaly | A. Ang, R. J. Hodrick, Y. Xing, X. Zhang (2006), whole paper | already tested: H-042 dead |
 | KS2018-7.2-VIXBASIS | VIX futures basis | Z. Kakushadze, J. A. Serur (2018), 7.2 VIX futures basis trading | out of scope: futures |
 | KS2018-2-OPTIONS | Option strategies (chapter 2: spreads, straddles, condors...) | Z. Kakushadze, J. A. Serur (2018), 2 Options | out of scope: options |
+| ERICKSON2017-ROTATION | Polaris Greystone manager's four-fund rotation | M. Erickson (Polaris Greystone Financial Group) (2017), model rules | implemented |
+| POLARIS-13F-TACTICAL | Polaris-style tactical stock and bond mix | Polaris Wealth Advisory Group (SEC filer 1582968) (2023), holdings by type of fund | implemented |
 
 How it works: PLAYBOOK section 29 and `tools/loop/__init__.py`. Cycles: `Research Loop/Cycles/`.

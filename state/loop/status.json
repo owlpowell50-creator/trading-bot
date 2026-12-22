@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-22T12:48:51Z",
+ "generated": "2026-12-22T19:31:49Z",
  "cycle": {
-  "started": "2026-12-22T12:48:40Z",
-  "finished": "2026-12-22T12:48:51Z",
-  "tested": 0,
-  "killed": 0,
-  "patched": 0,
+  "started": "2026-12-22T19:30:39Z",
+  "finished": "2026-12-22T19:31:49Z",
+  "tested": 2,
+  "killed": 2,
+  "patched": 4,
   "survivors": 0,
   "skipped": 0,
   "errors": 0,
@@ -17,35 +17,35 @@
    "name": "Library",
    "role": "strategies from published research",
    "online": true,
-   "detail": "60 entries, 20 coded"
+   "detail": "62 entries, 22 coded"
   },
   {
    "id": "coder",
    "name": "Coder",
    "role": "rules to strategy modules (library and plain English)",
    "online": true,
-   "detail": "27 modules import"
+   "detail": "29 modules import"
   },
   {
    "id": "backtester",
    "name": "Backtester",
    "role": "walk-forward, costs, holdout, regimes",
    "online": true,
-   "detail": "prices to 2026-12-14; 0 errors this cycle"
+   "detail": "prices to 2026-12-22; 0 errors this cycle"
   },
   {
    "id": "critic",
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "0 post-mortems this cycle"
+   "detail": "5 post-mortems this cycle"
   },
   {
    "id": "memory",
    "name": "Memory",
    "role": "every experiment ever run",
    "online": true,
-   "detail": "log chain intact, 93 records"
+   "detail": "log chain intact, 108 records"
   },
   {
    "id": "risk",
@@ -58,9 +58,9 @@
  "online": 6,
  "of": 6,
  "current": {
-  "experiment": "idle",
-  "stage": "idle",
-  "next": null
+  "experiment": "Polaris-style tactical stock and bond mix v1",
+  "stage": "cycle finished",
+  "next": "polaris_rotation"
  },
  "accounts": {
   "long-term": [
@@ -135,6 +135,10 @@
    [
     "2026-12-08",
     91797.4
+   ],
+   [
+    "2026-12-22",
+    91629.39
    ]
   ],
   "day-trader": [
@@ -295,7 +299,31 @@
     ],
     [
      "2026-12-14",
-     48572.83
+     48499.55
+    ],
+    [
+     "2026-12-15",
+     47713.51
+    ],
+    [
+     "2026-12-16",
+     47916.42
+    ],
+    [
+     "2026-12-17",
+     48973.79
+    ],
+    [
+     "2026-12-18",
+     49574.63
+    ],
+    [
+     "2026-12-21",
+     49799.83
+    ],
+    [
+     "2026-12-22",
+     49805.13
     ]
    ],
    "^GSPC": [
@@ -385,7 +413,31 @@
     ],
     [
      "2026-12-14",
-     6998.96
+     6984.58
+    ],
+    [
+     "2026-12-15",
+     6893.46
+    ],
+    [
+     "2026-12-16",
+     6974.08
+    ],
+    [
+     "2026-12-17",
+     7196.6
+    ],
+    [
+     "2026-12-18",
+     7301.33
+    ],
+    [
+     "2026-12-21",
+     7349.16
+    ],
+    [
+     "2026-12-22",
+     7310.89
     ]
    ],
    "^IXIC": [
@@ -475,7 +527,31 @@
     ],
     [
      "2026-12-14",
-     23365.83
+     23308.75
+    ],
+    [
+     "2026-12-15",
+     23106.43
+    ],
+    [
+     "2026-12-16",
+     23448.5
+    ],
+    [
+     "2026-12-17",
+     24420.18
+    ],
+    [
+     "2026-12-18",
+     24888.18
+    ],
+    [
+     "2026-12-21",
+     25017.28
+    ],
+    [
+     "2026-12-22",
+     24735.72
     ]
    ]
   },
@@ -484,12 +560,12 @@
    "day-trader": "state/daytrade_live.json",
    "benchmarks": "state/benchmarks.json"
   },
-  "long-term return": -0.08192638901320792,
+  "long-term return": -0.08360667132383859,
   "day-trader return": -0.019496466325337525,
   "benchmarks_return": {
-   "^DJI": -0.07121352258796798,
-   "^GSPC": -0.0781623728992149,
-   "^IXIC": -0.0788556691236213
+   "^DJI": -0.04765007001345578,
+   "^GSPC": -0.03707786734102514,
+   "^IXIC": -0.024850893456579204
   }
  },
  "postmortems": [
@@ -957,6 +1033,71 @@
     "verdict": "rejected",
     "patches": [],
     "protocol_id": "30e6c1a8d4035f4a"
+   },
+   {
+    "id": "loop:polaris_rotation@v1",
+    "family": "loop:polaris_rotation",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "eadab06aa3a24f5a"
+   },
+   {
+    "id": "loop:polaris_rotation@v2",
+    "family": "loop:polaris_rotation",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "falling_knife"
+    ],
+    "protocol_id": "7cbb3f7a49757d75"
+   },
+   {
+    "id": "loop:polaris_tactical@v1",
+    "family": "loop:polaris_tactical",
+    "version": 1,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [],
+    "protocol_id": "8a57cd9521931079"
+   },
+   {
+    "id": "loop:polaris_tactical@v2",
+    "family": "loop:polaris_tactical",
+    "version": 2,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "below_200d"
+    ],
+    "protocol_id": "c73b2d46c8cf25c6"
+   },
+   {
+    "id": "loop:polaris_tactical@v3",
+    "family": "loop:polaris_tactical",
+    "version": 3,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "below_200d",
+     "high_vol"
+    ],
+    "protocol_id": "41ffb173cc040a67"
+   },
+   {
+    "id": "loop:polaris_tactical@v4",
+    "family": "loop:polaris_tactical",
+    "version": 4,
+    "status": "dead",
+    "verdict": "rejected",
+    "patches": [
+     "below_200d",
+     "high_vol",
+     "market_below_200d"
+    ],
+    "protocol_id": "9568c90db3ef60e9"
    }
   ],
   "edges": [
@@ -995,13 +1136,29 @@
    [
     "loop:min_var@v2",
     "loop:min_var@v3"
+   ],
+   [
+    "loop:polaris_rotation@v1",
+    "loop:polaris_rotation@v2"
+   ],
+   [
+    "loop:polaris_tactical@v1",
+    "loop:polaris_tactical@v2"
+   ],
+   [
+    "loop:polaris_tactical@v2",
+    "loop:polaris_tactical@v3"
+   ],
+   [
+    "loop:polaris_tactical@v3",
+    "loop:polaris_tactical@v4"
    ]
   ]
  },
  "memory": {
-  "rows": 367,
+  "rows": 381,
   "by_status": {
-   "dead": 213,
+   "dead": 227,
    "idea": 62,
    "inconclusive": 61,
    "lesson": 10,
@@ -1009,20 +1166,20 @@
    "testing": 19
   },
   "loop": {
-   "dead": 36,
+   "dead": 42,
    "inconclusive": 5
   },
   "failures": 258,
-  "postmortems": 36,
+  "postmortems": 41,
   "problems": []
  },
  "trials": {
   "global": {
-   "total": 247645,
-   "research_index": 246114,
-   "evidence_registry": 1531,
+   "total": 247729,
+   "research_index": 246154,
+   "evidence_registry": 1575,
    "by_unit": {
-    "variant": 2516,
+    "variant": 2556,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1377,6 +1534,44 @@
     "reason": "dsr_family_min: deflated Sharpe at 9 family trial(s) >= threshold (value 0.761231989098522, threshold 0.95); dsr_global_min: deflated Sharpe at 247506 global trial(s) >= threshold (value 0.009311139122396728, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.007042562138614206, threshold 0.1)"
    },
    {
+    "family": "loop:polaris_rotation",
+    "version": 2,
+    "verdict": "rejected",
+    "trials_family": 17,
+    "dsr_family": 0.6086651040430231,
+    "trials_global": 247670,
+    "dsr_global": 0.006564337475151394,
+    "pbo": 0.5952380952380952,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.5221751364094811,
+    "holdout_bench_sharpe": 1.126868980578517,
+    "sharpe": 0.4942769057562522,
+    "cagr": 0.05693896425206546,
+    "worst_fall": -0.1548364976142914,
+    "bench_sharpe": 0.5375332009443933,
+    "params": "lookback_months=6,top_k=3",
+    "reason": "dsr_family_min: deflated Sharpe at 17 family trial(s) >= threshold (value 0.6086651040430231, threshold 0.95); dsr_global_min: deflated Sharpe at 247670 global trial(s) >= threshold (value 0.006564337475151394, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.04325629518814106, threshold 0.1)"
+   },
+   {
+    "family": "loop:polaris_tactical",
+    "version": 4,
+    "verdict": "rejected",
+    "trials_family": 27,
+    "dsr_family": 0.7815993429375623,
+    "trials_global": 247723,
+    "dsr_global": 0.037781406683727814,
+    "pbo": 0.9087301587301587,
+    "surface": "broad plateau",
+    "holdout_sharpe": 0.6252527160707596,
+    "holdout_bench_sharpe": 1.126868980578517,
+    "sharpe": 0.6643226982335132,
+    "cagr": 0.061598125786938684,
+    "worst_fall": -0.11423879632853162,
+    "bench_sharpe": 0.5375332009443933,
+    "params": "ma_days=150,weak_stocks_pct=30",
+    "reason": "dsr_family_min: deflated Sharpe at 27 family trial(s) >= threshold (value 0.7815993429375623, threshold 0.95); dsr_global_min: deflated Sharpe at 247723 global trial(s) >= threshold (value 0.037781406683727814, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.3422493728650673, threshold 0.0)"
+   },
+   {
     "family": "loop:risk_parity",
     "version": 1,
     "verdict": "rejected",
@@ -1632,14 +1827,14 @@
  },
  "benchmarks_backtest": {
   "SPY": {
-   "cagr": 0.10560051577134755,
-   "sharpe": 0.6027487964523764,
-   "worst_fall": -0.5518944168458519
+   "cagr": 0.10560052917865881,
+   "sharpe": 0.602748731452314,
+   "worst_fall": -0.5518946060199212
   },
   "60/40 SPY/IEF": {
-   "cagr": 0.08087206331687002,
-   "sharpe": 0.7528799501487988,
-   "worst_fall": -0.32584936221721683
+   "cagr": 0.08087207260367557,
+   "sharpe": 0.7528801992920473,
+   "worst_fall": -0.32584962633437375
   },
   "first": "2007-07-03",
   "last": "2025-11-28"
@@ -1647,18 +1842,18 @@
  "rule": "research only: the loop proposes; nothing here trades or changes a bot",
  "hunt": {
   "counts": {
-   "sources_checked": 23,
-   "ideas_found": 131,
-   "catalogued": 60,
+   "sources_checked": 24,
+   "ideas_found": 132,
+   "catalogued": 62,
    "shortlisted": 20,
-   "tested": 26,
+   "tested": 28,
    "survivors": 0,
    "promoted": 0,
    "by_family_grade": {
     "momentum": {
      "A": 3,
      "B": 5,
-     "C": 1,
+     "C": 2,
      "D": 0
     },
     "mean reversion": {
@@ -1671,7 +1866,7 @@
      "A": 2,
      "B": 1,
      "C": 3,
-     "D": 1
+     "D": 2
     },
     "carry": {
      "A": 2,
@@ -1716,7 +1911,7 @@
      "D": 0
     }
    },
-   "arxiv_seen": 215
+   "arxiv_seen": 222
   },
   "table": [
    {
@@ -2292,6 +2487,19 @@
     "grade_why": "practitioner book"
    },
    {
+    "id": "ERICKSON2017-ROTATION",
+    "name": "Polaris Greystone manager's four-fund rotation",
+    "family": "momentum",
+    "grade": "C",
+    "account": "long-term",
+    "stage": "tested: dead (v2)",
+    "rank": null,
+    "score": 8,
+    "module": "polaris_rotation",
+    "status": "implemented",
+    "grade_why": "practitioner article, one back-test sample; the author calls it an illustration, not a recommended strategy"
+   },
+   {
     "id": "F2007-GTAA",
     "name": "Tactical asset allocation with a 10-month average",
     "family": "trend",
@@ -2487,6 +2695,19 @@
     "grade_why": "forum and TradingView scripts; back-tests shown are simulated pre-inception leveraged returns"
    },
    {
+    "id": "POLARIS-13F-TACTICAL",
+    "name": "Polaris-style tactical stock and bond mix",
+    "family": "trend",
+    "grade": "D",
+    "account": "long-term",
+    "stage": "tested: dead (v4)",
+    "rank": null,
+    "score": 3,
+    "module": "polaris_tactical",
+    "status": "implemented",
+    "grade_why": "our reconstruction from holdings, not a published rule; no reported record"
+   },
+   {
     "id": "WHEEL-0DTE",
     "name": "The wheel and 0DTE iron condors",
     "family": "volatility",
@@ -2503,142 +2724,17 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-22T13:14:35Z",
-  "tries": 247666,
+  "generated": "2026-12-22T19:33:21Z",
+  "tries": 247750,
   "verdicts": {
-   "loop:asset_growth": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:bll_ma": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:country_mom": {
-    "version": 3,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:country_reversal": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:credit_lead": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:donchian": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:gross_profit": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:halloween": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:high52": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:ibs": {
-    "version": 1,
-    "verdict": "not significant after 247666 tries",
-    "passed": false
-   },
-   "loop:industry_lead": {
+   "loop:polaris_rotation": {
     "version": 2,
     "verdict": "looks like noise",
     "passed": false
    },
-   "loop:intermediate_mom": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:low_beta_sectors": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:min_var": {
-    "version": 3,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:oil_signal": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:pead": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:risk_parity": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:seasonality": {
-    "version": 2,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:sector_mom_ma": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:term_spread": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:three_ma": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:trend_broad": {
-    "version": 2,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:tsmom": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:user_e_956e9d7d": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:vix_reversal": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:vix_ts": {
-    "version": 1,
-    "verdict": "looks like noise",
-    "passed": false
-   },
-   "loop:volmanaged": {
-    "version": 3,
-    "verdict": "looks like noise",
+   "loop:polaris_tactical": {
+    "version": 4,
+    "verdict": "not significant after 247750 tries",
     "passed": false
    }
   }

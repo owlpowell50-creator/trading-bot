@@ -1262,6 +1262,32 @@
    "evidence": "SPY adjclose, data/history.csv, 33 windows Dec 1993..Dec 2025 (7 daily returns each), 4 bp round trip, 8 bp double cost. V1 net bp/day vs B&H: full 10.9 vs 4.6 (excess +0.44%/window, t=1.01, 19/33 positive); h1 1993-2008 16.9 vs 3.2 (t=1.16); h2 2009-2025 5.4 vs 5.9 (t=-0.12); last 30% 2016-2025 7.2 vs 6.2 (t=0.22). 8 bp: h2 4.8 vs 5.9. Worst-year windows excess: Dec 2008 +8.74%, Dec 2020 +0.38%, Dec 2022 +1.25%. V2 last 5 Dec days only: full t=0.02, h2 2.6 vs 5.9. V1 without the 3 turn-of-month days: excess +0.33%, t=1.25. VFINX 1980-1992: -3.8 vs 5.5 bp/day, t=-0.64. Script: research desk scratch, header pre-registered.",
    "updated": "2026-12-21",
    "variants": 2
+  },
+  {
+   "id": "H-100",
+   "idea": "Research loop: Polaris Greystone manager's four-fund rotation (ERICKSON2017-ROTATION)",
+   "key": "erickson2017 four fund greystone loop manager polaris research rotation s",
+   "area": "long-term",
+   "rewrites": 1,
+   "created": "2026-12-22",
+   "status": "dead",
+   "why": "v2 rejected after patch falling_knife: dsr_family_min: deflated Sharpe at 17 family trial(s) >= threshold (value 0.6086651040430231, threshold 0.95); dsr_global_min: deflated Sharpe at 247670 global trial(s) >= threshold (value 0.006564337475151394, threshold 0.95); sharpe_gain_vs_benchmark_min: Sharpe minus the benchmark's Sharpe >= threshold (value -0.04325629518814106, threshold 0.1)",
+   "evidence": "2007-07-03 to 2025-11-28, protocol 7cbb3f7a49757d75: CAGR 5.7%, worst fall -15.5%, Sharpe 0.49 vs SPY 0.54; deflated Sharpe (global count) 0.007; grid 8 per version",
+   "updated": "2026-12-22",
+   "variants": 16
+  },
+  {
+   "id": "H-101",
+   "idea": "Research loop: Polaris-style tactical stock and bond mix (POLARIS-13F-TACTICAL)",
+   "key": "13f bond loop mix polaris research stock style tactical",
+   "area": "long-term",
+   "rewrites": 3,
+   "created": "2026-12-22",
+   "status": "dead",
+   "why": "v4 rejected after patch market_below_200d: dsr_family_min: deflated Sharpe at 27 family trial(s) >= threshold (value 0.7815993429375623, threshold 0.95); dsr_global_min: deflated Sharpe at 247723 global trial(s) >= threshold (value 0.037781406683727814, threshold 0.95); sharpe_diff_ci_level: lower end of the 95% block-bootstrap interval of the Sharpe difference > 0 (value -0.3422493728650673, thre",
+   "evidence": "2007-07-03 to 2025-11-28, protocol 9568c90db3ef60e9: CAGR 6.2%, worst fall -11.4%, Sharpe 0.66 vs SPY 0.54; deflated Sharpe (global count) 0.038; grid 6 per version",
+   "updated": "2026-12-22",
+   "variants": 24
   }
  ]
 }
