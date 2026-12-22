@@ -1,5 +1,6 @@
 """
 fetch.py - price data for the blind 2019-2024 training simulation (runs in GitHub, where the data keys live).
+It ran once, on 22 Dec 2026, through a workflow on the research branch that was then removed.
 
 Writes to OUT (never committed: exchange data):
   bars5.json.gz    real 5-minute bars, regular session, 2018-2024, SIP feed, split-adjusted, 15 symbols chosen by a

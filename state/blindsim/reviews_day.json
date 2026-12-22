@@ -1,0 +1,286 @@
+[
+ {
+  "date": "2019-02-01",
+  "text": "Month 1: +1.0%. My simulator reproduces live results exactly, so backtests can be trusted for execution. The breakout sleeve made about +3%, mostly 11:00 and midday, while the opening gap-fade sleeve lost ~2% in its first month out of sample - the first warning that its study-period strength was partly luck. Last hour, which was the best time in the study year, was negative. Shorts lost, longs won: a rising month. I keep both sleeves, holding the morning position until 11:00 (better on all data, but a small, possibly noisy gain), and I will cut the morning sleeve if it is still negative in total after about 3 months."
+ },
+ {
+  "date": "2019-03-05",
+  "text": "Month 2: -6.8%, a serious wound (room 4.65%). No single disaster: 15 of 21 days lost a little. The index moved only 0.5% open-to-close a day, about half the study-year norm, so breakouts of a narrow noise band died and costs ate another 1.75%. Both sleeves lost. Checks on all data: lagged volatility does not reliably predict bad months, but requiring a wider breakout and above-normal volume keeps the profit with a much smaller drawdown. I change to wide bands and halve size on low volume. My mistake was betting full size from day one with no cushion. The room-based governor now holds risk to about half until I earn room back."
+ },
+ {
+  "date": "2019-04-03",
+  "text": "Month 3: +1.9%. The wider bands did their job: the breakout sleeve made about +4.7% from 09:55 on, but the morning gap-fade sleeve lost 2.8%, its third straight loss (-5.8% in total since I went live). I set myself a rule to cut it after three months of losses, and looking at it in 42-day blocks shows that its study-year strength came mainly from two episodes. I cut it by two thirds and split the rest with a milder signal (large 15-minute move). Longs made money, shorts lost, as in month 1; I will not add a long bias on such little evidence."
+ },
+ {
+  "date": "2019-05-03",
+  "text": "Month 4: -2.1%, now -6.1% for the year, room 4.4%. Again a very quiet index (0.43% a day). The gross result was about -1%, costs were the other 1.2%: we are paying to trade noise. I tested whether volatility known beforehand separates good from bad days. A 10- or 20-day look-back does not, but the last three days' realised volatility does, nearly monotonically (about 2-4 bp a day in the two calmest fifths, 40 in the wildest). So from now on the book shrinks strongly when the last three days were quiet. It hardly changes the study-year profit, and roughly saves 1.5% over the last four months. The priority is to survive the year with small losses until volatility returns."
+ },
+ {
+  "date": "2019-06-04",
+  "text": "Month 5: -0.9%; the gross result was slightly positive (+0.3%) but trading costs took 1.26%. Volatility picked up a bit (0.86%) and still no profit, with the last hour losing 2.4%, the opposite of the study year. I tried a ridge model on 15 features, trained only on earlier days: clearly worse than my plain breakout, so I drop that until I have much more data. What survives every slice of data is the breakout with a wide band, checked hourly. The morning sleeve has not earned anything since I went live; I switch it off completely. Expected trading cost halves. Room 3.4%, so the risk governor keeps bets to a third of normal. The year-1 goal is now simply to stay alive with as little damage as possible."
+ },
+ {
+  "date": "2019-07-03",
+  "text": "Month 6: +0.35% with costs down to 0.44%, from 1.26%. Few trades, small bets (gross 0.29). First and last day of note earned everything; the middle was flat. I looked for a separate last-hour sleeve: joining moves above 1.5 normal daily moves is the only version that survives, and the breakout already catches those. Ordinary-size moves held into the close lose after costs, and same-time-of-day persistence does not pay at all. So nothing new is added. I now believe the edge exists only in unusual days, and the job in quiet times is to not pay for noise. No changes; keep building room."
+ },
+ {
+  "date": "2019-08-02",
+  "text": "Month 7: -1.0%, of which 0.9% came on the last day alone; otherwise almost flat with a gross exposure of 0.21. Room is down to 2.75%, equity 138.7k. I studied all 2,060 single breakout trades so far instead of only totals. The average trade nets 9 bp, but trades in the direction of an overnight gap earn about 20 bp, and trades without or against a gap earn nothing. It makes sense: a gap means there is news, and a follow-through is real demand. Direction, time of entry, and market agreement matter little. I shrink non-gap breakouts to 0.3 size. I found this by searching about ten splits, so I discount it: the test is whether gap trades beat the others from here on."
+ },
+ {
+  "date": "2019-09-03",
+  "text": "Month 8: -0.7%, year -8.2%, room 2.0%. My replay at normal rules gave -0.2%; the extra loss live came from a fixed 0.03 rebalancing threshold that dropped small positions once the governor had shrunk bets. A flaw of mine; the threshold now scales with the risk budget. ST05 lost 0.9% alone (two failed breakouts), ST09 made 0.6%. The index moved more (1.09% a day) but reversed intraday, so volatility is necessary, not sufficient. With 83 days left and 2% room, bets are now about a fifth of normal; the death line cannot realistically be reached unless I override the governor, which I will not."
+ },
+ {
+  "date": "2019-10-02",
+  "text": "Month 9: -0.6%, room 1.4%. Costs were 0.5% again: the gross result is about zero. Opening-hour breakouts (10:00-11:00) lost 1.8%, midday gave it back. I checked a tempting idea: every momentum variant has weakened in the last 100 days, so perhaps gate or flip the strategy by its own recent record. The data say no: trailing 10 to 90 day performance has a correlation of about -0.05 with the next day, so gating would be noise-chasing. The average intraday continuation per month is still slightly positive but about a third of the study year, which means it hardly covers costs. No change; preserve the account until the line resets in year 2."
+ },
+ {
+  "date": "2019-10-31",
+  "text": "Month 10: +0.1%, essentially parked, as the governor holds bets tiny with 1.5% room. I used the quiet time for research: a systematic scan of about 20 features at 13 decision times, keeping only what had the same sign and t above 1.5 in both halves of 440 days. That is a lot of tries, so I expect false positives, but two of the survivors fit known market behaviour: 'gap and go' (large move versus yesterday's close after 10 minutes tends to continue until early afternoon) and the index opening-range move. They earned money at different times from my breakout, which is what I lacked: one single idea carried everything. v6 combines the three. Expected true Sharpe is about 1, half the in-sample figure."
+ },
+ {
+  "date": "2019-12-02",
+  "text": "Month 11: -0.5%. The quietest month so far (index 0.31% a day). Gap-and-go lost 0.8% and breakout 1.1% at normal size in its replay, the index opening move gained 0.4%; the first month out of sample for the two new sleeves is neutral to negative. No surprise given the market, and no reason to change after 21 days. The year resets during the coming month: I lower the risk fraction from 0.20 to 0.15 of the room to death, so a new year starts at about 80% of full size and does not repeat last January's mistake, when a bad second month used up most of the year's allowance at once."
+ },
+ {
+  "date": "2020-01-02",
+  "text": "Month 12 and end of year 1: 136,428, -9.05% for the year, about 1% from the death line at the low. Honest account: seven points of the loss came in one month when I traded full size on a backtest that was partly luck. After that the governor kept me alive but parked. Trading costs ate roughly what the signals made in a very quiet market. New year, new line at about 122.8k. On 503 days I repeated the scan: gap-and-go holds up in both halves, and a new one appears, namely first bar closing at its extreme and continuing until noon. I now run four simple sleeves with equal weights rather than one, starting at about 80% risk. I will judge every sleeve on what it does from today on."
+ },
+ {
+  "date": "2020-02-03",
+  "text": "Year 2 month 1: +3.9%, my best month so far, with the worst day only -0.8%. All four sleeves were positive, index opening move the most (+3.0%), breakout +1.4%. ST03 and ST09, the most volatile names, made most of the money, as expected with the tilt to volatile stocks. The profit came from spread-out sources, not one day (12 of 21 winners). One month proves little, but it's the first real out-of-sample support for the combination. Room is now 15%; bets are at normal size. No changes."
+ },
+ {
+  "date": "2020-03-04",
+  "text": "Year 2 month 2: +12.2%. The index moved 1.8% a day, more than twice what I had last year, and everything that follows moves paid: index opening move +8.8, first bar +5.0, gap-and-go +3.9, breakout +1.4 at sleeve level. Longs and shorts both earned, so it's not market direction. Swings were large too: -2.7% after +4.7%. I am above the start-of-project value for the first time (159k). Lesson: this book earns its year in a few volatile weeks, so it must be at full size when they come. With 29% room I raise the cap on total risk from 2% to 3%; tests show that this adds a little return with one more point of drawdown. The governor still reduces it if room falls below 20%."
+ },
+ {
+  "date": "2020-04-02",
+  "text": "Year 2 month 3: -17.4%, 159k to 131.4k, four daily stops hit. This is my worst mistake. I raised the risk cap right after a great month, just as index moves exploded to 2.5% a day. My sizing used a 20-day volatility that lags, and simply added up positions, so when the index-move sleeve sent all 15 names one way I held one giant index bet; the market then reversed in the afternoon again and again (index sleeve -17% alone, shorts -12%). At the old 2% cap the same month would have lost far less. Fix: portfolio volatility targeting which counts correlation and uses the higher of 5- and 20-day volatility, at most 1.2% a day and 10% of the room. On all data this raises Sharpe from 2.0 to 2.4 and cuts the drawdown by two thirds; the logic is standard, not a fitted trick. I keep all sleeves: the fault was size, not signal."
+ },
+ {
+  "date": "2020-05-04",
+  "text": "Year 2 month 4: +0.5% in a month where the index still moved 1.65% a day. The new sizing kept every day between -1.2% and +1.2%, exactly what it was built for, against -4% to +1.5% the month before. Index fund trades and gap-and-go paid; first-bar sleeve lost 2.3%, and ST03 alone cost 2.5% through repeated reversals. I retried the learned model with 587 days: still loses money out of sample at any setting, so I am done with it. Year 2 stands at -3.2%, room 7.6%. No change to rules; the sizing deserves several months of testing."
+ },
+ {
+  "date": "2020-06-03",
+  "text": "Year 2 month 5: +2.6%, equity 135.5k, room above 10% again. The first-bar sleeve made most (+3.3) one month after being the worst (-2.3): I'm glad I did not punish it. One day hit the -2.2% daily stop, after which the day recovered in part: my replay without the stop made 3.6%, so the stop cost about 1%. That is one instance, not evidence against stops, and the stop's job is to bound disasters like month 3. The book now makes money on longs mostly. Nothing changes."
+ },
+ {
+  "date": "2020-07-02",
+  "text": "Year 2 month 6: +4.4%, 14 of 21 days won, equity 141.5k, now +3.7% on the year after having been -3.7%. Market-direction moves (+3.4) and breakouts (+3.3) paid, gap-and-go lost 2.2 - again different sleeves take turns, which is the reason to hold them all at equal weight. I varied 20 settings one at a time over all data: Sharpe stays between 1.8 and 2.5, so the result does not hang on one exact number. The daily stop triggered once more and the day recovered afterwards; I am testing on all days whether the stop is too close to normal noise (1.2% daily target, stop at 2.2%) before touching it."
+ },
+ {
+  "date": "2020-08-03",
+  "text": "Year 2 month 7: +1.5%, third gain in a row plus one, equity 143.6k (+5.3% this year). Breakouts +2.1, gap-and-go negative a second month (-1.5; its last six months are around zero, I watch it). ST03 made more than the total. Tested the daily stop across 650 days: every level between 1% and 2.2% lowers returns and even deepens drawdowns, since intraday losses are partly recovered, so I move it to a 3% emergency brake; volatility sizing is my real protection. The risk target becomes 10% of the room, at most 1.5% a day. That raises size now from 1.2% to 1.5%, justified by 17% room and by proper sizing, unlike the blunder in month 3."
+ },
+ {
+  "date": "2020-09-01",
+  "text": "Year 2 month 8: +5.1%, above the original 150k for the first time since month 2 of this year. All four sleeves positive, breakout best (+3.9). Only 8 of 21 days won, but the winners are big: one day +3.6%, and the median day is slightly negative. That's the real profile of this book - many small losses, few trend days - and I should expect losing streaks without concluding it's broken. Longs +8.7, shorts -2.7 in a rising market. ST03 again the biggest earner (+3.1). No changes."
+ },
+ {
+  "date": "2020-10-01",
+  "text": "Year 2 month 9: +0.7%, with two -3% days that hit the emergency brake and two +2 to +3% days. ST03, my best stock last month, lost 2.6%: the tilt towards the most volatile names makes results depend on it. Because positions are already sized to portfolio volatility, that tilt adds concentration rather than return; across all days half the tilt gives a slightly better Sharpe (2.5 versus 2.3 when I checked in month 5), so I halve it. The brake worked in my favour this month (live +0.95 versus replay without it -0.35), the opposite of before, a reminder that single months say little about stops."
+ },
+ {
+  "date": "2020-10-30",
+  "text": "Year 2 month 10: -1.4%. Gap-and-go +4.2 and first-bar +3.5 on their own, yet the book lost, because the index opening-move sleeve lost 4.6 and, when active, points all 15 names one way and drowns the others. I tested giving each sleeve its own risk budget; Sharpe is unchanged (2.2 both) and the drawdown is no better, so I leave it: the sleeve pays its way over time (+6.9 in six months). Year 2 is at +9.9% with about 40 days to go and 22% room. In the new year the line resets to 10% below the then-current value, so profits made now are no longer a cushion; the risk formula takes care of that automatically."
+ },
+ {
+  "date": "2020-12-01",
+  "text": "Year 2 month 11: +3.2%, equity 154.7k, a record close to it. All four sleeves positive; gap-and-go leads for the second month (+3.5). Nothing depended on one stock (ST03 +1.3 the largest). Fewer than half of the days won, same profile as ever. I considered using the big 26% room to bet harder during the last weeks before the line resets, but my worst month was precisely the time I sized up on fresh gains; the tests show equal Sharpe with deeper drawdowns above 1.5% daily risk, so the target stays."
+ },
+ {
+  "date": "2020-12-31",
+  "text": "Year 2 month 12: +2.35%, with the calmest daily range of the year. Year 2 ends around +16% despite the -17% of month 3, and the last nine months have been +20%. Big research review on 755 days: the strongest pattern in the scan is one I had noted at day 440 as too weak for costs - stocks that beat the others over the last 5 days lag them intraday - and it became stronger afterwards, which is true out-of-sample evidence. Also new: a large open-to-close move yesterday tends to be partly undone this afternoon. Both are uncorrelated with my momentum sleeves, so they are worth more than another momentum idea. I add both at half risk. I distrust the prevoc one more, as most of its profit is from the wild months of year 2."
+ },
+ {
+  "date": "2021-02-02",
+  "text": "Year 3 month 1: -1.3%. Before costs the book was slightly positive (+0.2%) but the added sleeves raised turnover: 1.4% cost for the month, twice the old level, in a calm market. The two reversal sleeves netted roughly zero in their first live month (+0.9 and -0.7). First hour lost 3.1%, the first-bar sleeve being the culprit. A sensible refinement is applying the same quiet-market scaling to the reversal sleeves as to momentum; I test it, and adopt only if the whole history agrees. Room 10.4%, a normal start to a year."
+ },
+ {
+  "date": "2021-03-04",
+  "text": "Year 3 month 2: +0.7%, equity 157.4k. The best sleeve was the 5-day relative reversal (+2.8), gap-and-go +2.3; the index opening move lost 4.7 and is now at -4.0 over six months, the first-bar sleeve -1.2. I looked at each sleeve in 63-day blocks: none has been steadily good, each has 2-4 bad blocks of 12, so I cut none now, but give momentum 0.8 rather than 0.9 weight. The reversal sleeve paid 8% a year in costs because it held tiny positions in names with no clear signal; I now trade only names whose 5-day relative move is at least 0.8 of normal. Same Sharpe, fewer trades."
+ },
+ {
+  "date": "2021-04-05",
+  "text": "Year 3 month 3: -3.9%, room 6.8%. 12 of 21 days won, but -1.5 and -2.7 in the first three days made the month. The culprit is again the index opening-move sleeve: -5.2 this month, -12.5 over six months. Counting only what happened after I found it (day 461 on) it has earned nothing, and it causes my largest one-way losses, in the crash of year 2 as well. I kept it out of patience; the evidence is now a year long and its weight goes from 0.5 to 0.2. The reversal and gap-and-go sleeves are holding up. The risk governor already lowers size to about half."
+ },
+ {
+  "date": "2021-05-04",
+  "text": "Year 3 month 4: +2.8% with no day worse than -0.6%: the smoothest month yet, thanks to less one-way exposure and more market-neutral reversal trades. All six sleeves were positive; the 5-day reversal leads (+1.8, +12.9 over six months at its own size). Shorts earned more than longs. ST09 made most of the money (+2.7), so there is luck of one name in it. Cost 1.2% remains my largest single 'loser'. Year to date -1.2%. I leave the rules alone for now, to see how the reduced index sleeve behaves."
+ },
+ {
+  "date": "2021-06-03",
+  "text": "Year 3 month 5: +0.45% after 1.14% costs. Five of six sleeves were positive before being combined, only the 5-day reversal lost (-1.1) after two strong months. The index sleeve I cut made +2.6, of course right after the cut; at lower weight it still helped. I tried 14 single changes on the entire history: Sharpe stays in 2.4 to 2.7 for all of them, so there's nothing to gain from more tuning and I stop doing it unless something new appears. Around 1.2 Sharpe in the last six months is my honest estimate of the real edge."
+ },
+ {
+  "date": "2021-07-02",
+  "text": "Year 3 month 6: +2.6%, equity 160.2k, a new high. Worst day only -0.5%. In a calm market (0.6% a day) the book is limited by capital, not by risk: exposure 0.81 yet daily swings below 1%. The interesting part is that the sleeves show small profits separately (+2.0 total) but +2.6 together, because opposing signals net out and save costs. ST03 and ST05 led; funds lost slightly. Year 3 is now +1.8% after the bad third month. No changes."
+ },
+ {
+  "date": "2021-08-03",
+  "text": "Year 3 month 7: -0.5%: two thirds of the days won, but costs of 1.3% exceeded a +0.8% gross result. Index ranges are small again (0.6%). I scanned a second family of ideas (volume surges, yesterday's closing position, weekdays, relative trends, same-hour history). Weekday and volume effects fail in at least one third of history. What persists in all three thirds is once more reversal of the last five days' relative intraday moves, which I already trade in a similar form; replacing one by the other changes nothing. So the information in these bars that I can reach with simple rules seems used up. I carry on unchanged."
+ },
+ {
+  "date": "2021-09-01",
+  "text": "Year 3 month 8: -1.1%, the second small loss in a row. The index moves 0.54% a day, and my costs were 1.2% against about zero gross. First-bar -2.3, yesterday-reversal -1.6, gap-and-go +2.3. This is the same quiet regime which hurt me in year 1, but now I lose 1% a month instead of 7%. I'm checking whether, with all sleeves together, expected profit in the calmest sixth of days is below cost; if so the right thing would be to stand aside there instead of only shrinking."
+ },
+ {
+  "date": "2021-10-01",
+  "text": "Year 3 month 9: -0.3%, gross +0.9%, cost 1.2%. Third flat-to-negative month in a dead market. Answer to last month's question: even the calmest sixth of days has positive expected profit (about 5 bp after costs), so standing aside would not help. But in calm markets I'm limited by capital, not risk, and a dollar in a stock that moves 3% a day costs the same to trade as one in a stock that moves 1%. Tilting all sleeves more to volatile names improves return monotonically, both in calm and wild days and in both halves of history. This is arithmetic rather than a pattern, so I trust it. Earlier I halved the tilt due to concentration; portfolio volatility targeting now limits that."
+ },
+ {
+  "date": "2021-11-01",
+  "text": "Year 3 month 10: -0.3%. Momentum sleeves made money again (+3.3 gap-and-go) while both reversal sleeves lost (-1.6, -1.8) and are now around -2 over six months, after leading the first half of the year. They were added after their best stretch in year 2, so some decay should be expected. I ask myself whether to cut: at half risk they're uncorrelated and over the whole period in the green, and nine months of life is less evidence than I took for the index sleeve (12+ months). I set a rule in advance: if they are both negative over the 12 months ending at mid-year 4, I halve them. Year to date about -0.4%: flat, but alive."
+ },
+ {
+  "date": "2021-12-01",
+  "text": "Year 3 month 11: -1.05%, fifth small negative month in a row; only +0.2 gross against 1.27 cost. I've gone from 160k to 155k in five months, all of it equal to trading costs, i.e. the signals broke even in this calm and choppy half-year. I dissected trades by how many sleeves agree: where two or more agree, the edge is about three times larger than for lone signals, in both halves of history. Dropping weak ones entirely is worse (they diversify), so I make size grow faster than strength (power 1.5). Expect a modest effect. The larger truth is that this strategy needs movement and I cannot create it."
+ },
+ {
+  "date": "2021-12-31",
+  "text": "Year 3 month 12, end of year 3: -0.5%; the year is -2%, 154.3k. Honest verdict: I survived and lost little, but did not earn; costs of about 14% of the account per year ate a similar gross profit, and the 5-day reversal as I built it lost 5.6 in the last six months. The review of 1,000 days gives a more precise version: only the open-to-close part of the last five days' relative moves reverses (t about -3 in each of the three thirds, including the latest), and mostly in the afternoon. So v10 gives mornings to momentum and afternoons to reversal, which also reuses the same capital twice. The recent six months look better in the backtest because of this choice, so I will not count that as evidence; year 4 decides."
+ },
+ {
+  "date": "2022-02-01",
+  "text": "Year 4 month 1: -4.3%, the worst month since the year-2 blunder, room 6.7%. Unlike last year the market moved a lot (1.8% a day), so quiet cannot be the excuse: moves reversed around midday. Index sleeve -4.2, breakout -2.0, first bar -1.8; gap-and-go +2.3 and the new reversal version +1.8 were right. ST09 alone lost 2.5%. The worst day was -1.7%, so sizing did its work and nothing exceptional happened: this is a two-sigma month for a book with 12% annual volatility. A change now would be a reaction to noise; the governor cuts size with the room by itself."
+ },
+ {
+  "date": "2022-03-03",
+  "text": "Year 4 month 2: +0.8% live, while the same rules at full size made +4.6%: the price of the governor, since room was below 7% after last month. I checked that price against theory: with an honest Sharpe of 1 to 1.2, the best growth above a fixed floor is to target a daily volatility of about 7% of the room; my 10% target yields about 5-6% realised, so it is already near the optimum and I won't loosen it. The relative reversal was the best sleeve again (+2.6), its third good month since the redesign, now really out of sample. Funds and ST03 lost a bit, ST02 made most."
+ },
+ {
+  "date": "2022-04-01",
+  "text": "Year 4 month 3: +3.3%, back to break-even on the year (153.7k, room 11%). Index sleeve +3.3 and gap-and-go +2.4 led; both longs and shorts earned. The yesterday-fade sleeve lost again (-1.7, -4.2 in six months). Counting only days since I adopted it (755), it is negative over 315 days, exactly what the pre-set test asks, only three months earlier than scheduled; I halve it now instead of waiting, as I had doubts from the start since most of its past profit came from a single wild stretch. The relative reversal sleeve keeps its size."
+ },
+ {
+  "date": "2022-05-03",
+  "text": "Year 4 month 4: +2.2%. Short trades made +7.2, longs -3.2: a falling market with violent moves (1.9% a day). A stretch of +2.1/-2.4/+2.1 days in the middle is what 1.4% daily risk looks like in such markets; no single stock was behind it. The sleeves apart show almost nothing, together +3.0: agreement between signals is where the money was, which supports the strength-weighted sizing I introduced 100 days ago. YTD +1.9%, room 13.5%. I leave everything as is; volatile markets are when this book has earned in the past, and I'm at the size that I want."
+ },
+ {
+  "date": "2022-06-02",
+  "text": "Year 4 month 5: -0.7%, 8 winning days of 21. The market moved 1.9% a day, but gap-and-go, first bar and reversal all lost 1 to 1.5; the index sleeve (+2.3) nearly saved it. The replay at base risk was +0.6; the difference is smaller size on good days late in the month, not a fault. First bar is at -3.6 for six months. It had made money in the first year after I found it, so I keep it but note it as next in line for a cut if the 12-month number is negative. YTD +1.2%, room 12.8%."
+ },
+ {
+  "date": "2022-07-05",
+  "text": "Year 4 month 6: +7.3%, 17 of 21 days positive, 167.4k, a new record. The first-bar sleeve, the one I had put 'next in line for a cut' a month ago, made +8.8, and gap-and-go +3.1; nearly all profit came in the first hour (+9.8). A useful lesson: six-month sleeve results are mostly noise, and only long evidence justifies cutting. Tempting now to raise the risk with 21% room. I did that in year 2 month 3 and lost 17%. The formula says stay at 1.5% a day, and I stay."
+ },
+ {
+  "date": "2022-08-03",
+  "text": "Year 4 month 7: -2.5%, more than all of it from day 1 (-2.8%). Otherwise a flat month. Shorts lost 6.4 while longs made 4.8, so the market turned upward and gap-downs were bought: gap-and-go -2.8. This is the kind of giveback I expected after a +7% month with four of six sleeves being momentum. I looked if shorts are generally worse for me: month 4 this year shorts +7.2, month 6 +5.3, so no, it goes with the market. YTD +5.8%, room 18%. Nothing changed."
+ },
+ {
+  "date": "2022-09-01",
+  "text": "Year 4 month 8: +0.2%. Gap-and-go +4.2 was cancelled by first-bar -4.1 and reversal -2.4. Median day zero, one +2.5% day. The relative reversal has now lost four months running (-5.1 over six months), after having been the best sleeve in my redesign. Following my own lesson, I do nothing after six months of data. With 1,175 days of history I try the learned model a last time, now with relative and market parts separated and the sleeves' scores as inputs; if walk-forward results do not add to the rules, it stays out."
+ },
+ {
+  "date": "2022-10-03",
+  "text": "Year 4 month 9: +3.3%, record equity 168.8k, 14 of 21 days won. First half hour +2.7 and mid-morning +1.8; the afternoon added 2.3. The learned model is now profitable on its own for the first time (Sharpe up to 1.3), but mixing it with my rules lowers the result, so it stays out. The reversal sleeve is at -6.9 over six months at own size, a fifth losing month; it entered in this form at day 1007, so I give it until day 1260 (12 months), and halve it then if the sum since entry is negative. Year to date +9.4%."
+ },
+ {
+  "date": "2022-11-01",
+  "text": "Year 4 month 10: +0.55% with one -3.2% day that hit the emergency stop (it saved about 1% this time against the replay). Gap-and-go lost 6.0, its worst month on record, while first bar made 4.2. The two are morning sleeves with opposite taste (one follows overnight news, the other the first five minutes), and their offset is the reason I'm in the green in a month with 2% index days. Equity 169.7k, YTD +10%, room 22.7%. With 42 days left in the year I keep going at normal size; no protective cut, as the coming reset makes the present cushion worthless to hoard."
+ },
+ {
+  "date": "2022-12-01",
+  "text": "Year 4 month 11: -5.45%, only 6 winning days, 11 of 12 stocks and all three funds lost: a slow bleed without one disaster (worst day -1.7%). First bar -3.1, reversal -2.2, the others about zero; moves in either direction simply did not follow through, although the index moved 1.7% a day. For scale: 12-14% annual volatility means 3.5-4% a month, so this is a 1.5 sigma month. Counting from its entry, the reversal sleeve is now -4.3 in eleven months; the check due on day 1260 will most probably halve it. YTD +4%."
+ },
+ {
+  "date": "2023-01-03",
+  "text": "Year 4 month 12 / start of year 5: -0.1%. Year 4 ends +3.9% at 160.3k after having been at 169.7k. The reversal sleeve is negative in the 12 months since it entered, so it's halved as I had committed to, although the full backtest would keep it: that backtest includes the period it was chosen on. A table of simple effects by year is sobering: gap-and-go is the only signal positive in all five years; the first bar worked in years 1 to 3. One effect grows: stocks that lead or lag the others during the day partly reverse in the last hour (t of -4.6 this past year). In the full system it hurt in earlier years, so I only watch it. New line is 144.3k."
+ },
+ {
+  "date": "2023-02-02",
+  "text": "Year 5 month 1: -2.6% (159.3k at the end of the first day to 156.1k), room 8.2%. First an own goal: while testing the late-day reversal I added decision bars to the live loop but not to the target table, and the program crashed at 14:30 on the first day; positions were simply held to the close, cost negligible, now fixed by deriving the decision times from the parameters. Then a -2.5% day (day 3) set the tone: gap-and-go -2.8, shorts -8.5 against longs +7.5 in a rising market. The reversal sleeve lost again (-1.8), at halved weight. Three of the last four months negative: I'm in the longest drawdown since year 3 (-8% from the peak), still within what a Sharpe of 1 gives every couple of years."
+ },
+ {
+  "date": "2023-03-06",
+  "text": "Year 5 month 2: +0.3% at about 80% size. Best contributions gap-and-go +1.7 and first bar +1.2; index opening move -1.2. No sleeve or stock out of line, worst day -1.2%. The month is mostly costs (0.9%) against a similar gross profit. I consider whether to stop paying for the weakest component: the index sleeve at 0.2 weight costs little and breakout is +3 over six months, so there's no obvious saving. YTD -2.3%, room 8.5%. No changes; keep going."
+ },
+ {
+  "date": "2023-04-04",
+  "text": "Year 5 month 3: -0.8%, fifth weak month out of six. Decision: I retire both reversal sleeves. The relative one lost again (-2.4) and is about -11 at its own size in the 15 months since I adopted it; the yesterday fade is negative since day 755. In the full backtest they still look good, but only thanks to the days on which I discovered them, which is a clean demonstration of selection bias at my own expense. Without them the last 300 days would have been about 4 points better. I also re-tested the late relative reversal: still about 5 bp gross in the last 60 days, equal to costs, so useless. Back to four momentum sleeves with less trading."
+ },
+ {
+  "date": "2023-05-04",
+  "text": "Year 5 month 4: -0.4%, a quiet month (index 0.85% a day), costs down to 0.7%, so retiring two sleeves saved about 0.3% a month. ST03 cost 2.0 alone. I took apart gap-and-go because it's my one signal that holds in each of the five years: 1,300-plus trades average +12 bp when the move against yesterday's close is 0.9 to 2 daily volatilities; bigger gaps are erratic, smaller ones barely pay for costs, and it does not matter much if volume is high. Holding it longer looks better on its own but not within the book. So nothing to change there. YTD -3.5%, room 7.2%, betting about 70% of normal."
+ },
+ {
+  "date": "2023-06-05",
+  "text": "Year 5 month 5: -1.9%, YTD -5.3%, room 5.2%; the drawdown from the day-1217 peak is 10.6%. First bar -3.7 is the cause; gap-and-go +1.8. I now have 860 days of first-bar data since adoption, its net is about zero after costs (year table: +9, -3, +3, -4), well beyond my 12-month requirement, so I halve it and shift a little to gap-and-go, positive in every year. In the last four years the book without first bar did as well with less turnover. The governor has me at half size; the first aim until year end is not to sink towards 144k."
+ },
+ {
+  "date": "2023-07-06",
+  "text": "Year 5 month 6: -1.6% with bets at half size or less; seven of the last nine months were negative, room 3.5%. No sleeve worked: gap-and-go -1.3, index -1.0. I refreshed the table of single effects by year with the last 170 days apart: continuation from the first 30-60 minutes until noon is near +2-4 bp, below costs; gap continuation is +8 to 10 bp, still alive but weaker; first bar is negative (-10 bp). So the momentum edge is currently thin, not reversed. No effect in the table is strong now that was not strong before. I continue small; the governor needs the room for the second half of the year more than I need a new idea."
+ },
+ {
+  "date": "2023-08-04",
+  "text": "Year 5 month 7: -1.0% live while the replay at normal size gave -0.1%. I investigated, as smaller bets should not lose more. Reason: at small risk the volatility cap always binds, so every new signal rescales all positions, and calm days (where full-size book is capital-limited) weigh relatively more. That's churn. Raising the rebalancing threshold from 3% to 5.5% (scaled with risk) keeps the gross profit and removes a quarter of the cost at every risk level I tried. Room 2.4%, 103 days left in the year; bets are tiny from here and the likely year result is around -8%."
+ },
+ {
+  "date": "2023-09-05",
+  "text": "Year 5 month 8: +2.0% at a third of normal size (+5.1% at full size), the first good month since year 4 month 9, with no day below -0.23%. Seven stocks and all the momentum sleeves contributed: first bar +2.8 straight after I halved it (of course), index +2.0. Shorts +4.2, volatility 1.2%. Room is up to 4.5% and the governor is raising the size gradually. This is the cost of the floor: after a drawdown I take part only partly in the recovery. But without it I could well have been dead by now: at full size I'd have been near the line in month 7. YTD -5.9%."
+ },
+ {
+  "date": "2023-10-04",
+  "text": "Year 5 month 9: +0.2%, a flat month at 40% size in a calm market (0.76%). One +0.8% day pays for thirteen small losers. Costs only 0.44%: the higher threshold and fewer sleeves show. Without reversal and with less first bar, turnover is less than half of a year ago. Six-month sleeve numbers are all around zero now, so the bleeding stopped but the edge is not visible either. YTD -5.7%, room 4.7%, 62 days left. No change."
+ },
+ {
+  "date": "2023-11-02",
+  "text": "Year 5 month 10: -0.8% (replay at full size -3.6%), nearly all from gap-and-go (-3.2) between 10:00 and 10:30 on the short side: gap-downs that were bought. Six months of gap-and-go is -3.0; its yearly table was positive in each of five years, thus I don't touch it. Room 3.9%, YTD -6.4%, 41 days left. With 1,469 days I also re-run the learned model walk-forward; it had gone from losing to mildly profitable as its training data grew, and I want to know if that continued after day 1175."
+ },
+ {
+  "date": "2023-12-04",
+  "text": "Year 5 month 11: -1.9% at a quarter size, gap-and-go -1.9 and ST03 -2.6; room 1.9%. Fixed rules have lost money for ten months. So I asked a more basic question: does what worked recently keep working? I built a library of 486 simple rules (signal, entry, exit), both directions, and let a program choose each month the 12 best of the last 250 days, using only earlier data. That walk-forward portfolio has a Sharpe of 1.2-1.4 since day 525 for any window between 220 and 300 days, against 0.4 with a 2,000 day memory; correlation with my rules is only 0.25. The effects are real but drift. v11 mixes 0.6 of the rules with this adaptive book. It has also lost a little lately, so no miracle is expected."
+ },
+ {
+  "date": "2024-01-04",
+  "text": "Year 5 month 12: +0.3%; the last year begins at about 147k after -8% in year 5, my worst complete year since the first. The adaptive block's first live month was poor (-3.5 at full size in replay, very little in money as bets were at the minimum); the fixed rules made +1.0. One month against 990 walk-forward days doesn't refute it, but selection of the best of many always flatters even an honest walk-forward (I chose window and size after seeing them), so I lower its weight from 3 to 2, which tested about equally well. New line about 132k. I start at the normal formula: 10% of the room, i.e. about 1.1% daily volatility."
+ },
+ {
+  "date": "2024-02-05",
+  "text": "Year 6 month 1: -2.5%, room 8.9%. Gap-and-go -3.3 (-7.8 over six months) again; the adaptive block +0.9 this time. Before touching rules, I looked at when we lose in the last 300 days: on the calm half of days (index 3-day volatility under about 0.9%), and over 1,000 walk-forward days the calmest quarter earned nothing after costs either. I found that in year 1, then softened the shrinkage two times when year 2-3 data suggested calm days were fine. That was a mistake I paid for in year 5. From now on the whole book is scaled by volatility squared, with full size only above 1.0%. It raises walk-forward Sharpe from 1.2 to 1.4 and saves 4 points in the last year."
+ },
+ {
+  "date": "2024-03-06",
+  "text": "Year 6 month 2: -0.1% in the quietest market for over a year (0.57% a day), just what the new calm-market scaling is for: exposure 0.31, costs 0.45% instead of 0.9%, worst day -0.56%. Gap-and-go made +5.1 at its own full size but had little weight. The adaptive selection now leans on fading yesterday's relative movers (eight of twelve picks are versions of that), which is concentration in one idea; I noted earlier that forcing variety (picks with correlation under 0.6) did not improve results, so I leave it. YTD -2.5%, room 8.8%. Waiting for movement."
+ },
+ {
+  "date": "2024-04-05",
+  "text": "Year 6 month 3: -1.6%. The day-3 loss of 1.1% was two thirds of it, ST02 alone -2.0. The fixed rules lost 3.2 at full size (gap-and-go -5.6, breakout -2.8), the adaptive block earned 0.7, its third fair month in a row at -0.4 to +0.9. My fixed momentum rules have now lost for about fifteen months since day 1217: that meets the 12-month standard I used on all other sleeves, so honesty demands the same treatment for my oldest idea: weight halved from 0.6 to 0.3, adaptive from 2 to 2.5. If momentum returns, the monthly selection will find it on its own. YTD -4.1%, room 7.1%."
+ },
+ {
+  "date": "2024-05-06",
+  "text": "Year 6 month 4: -0.9%, YTD -5.0%, room 6.1%. This time the fixed rules made +0.4 and the adaptive block lost 2.6. To learn if the poor results come from a particular choice, I ran the walk-forward selection on other pools: funds only, the five most volatile stocks, stricter and looser entry thresholds, all pooled. Every version was profitable from day 525 to 1280, and every one lost since. So no knob explains it: simple intraday patterns in these 15 names have paid less than costs for over 300 days. The rational answer is small size, low turnover and patience, which the scaling enforces. I'd rather end the last year at -5% than fight."
+ },
+ {
+  "date": "2024-06-05",
+  "text": "Year 6 month 5: -0.7%, almost parked: exposure 0.11, costs 0.17%, largest day 0.2%. The index moved 0.56% a day. Only 2 of 21 days were up, which looks bad, but the amounts are tiny (typical day -0.03%). The replay at full budget was -1.9%, so shrinking spared over a point. Adaptive picks are now nearly all fades: of the gap by relative movers, and of yesterday's move, so the program sees a mean-reverting market while my old rules bet on continuation; together they partly cancel, which is fine when neither has an edge. Room 5.3%, 144 days left. I keep the course and wait for volatility."
+ },
+ {
+  "date": "2024-07-08",
+  "text": "Year 6 month 6: -1.0%, YTD -6.6%, room 4.25%. Rules +0.5, adaptive -1.6; since I introduced the adaptive block 7 months ago it has cost about 8 points at full size: its fine walk-forward record was earned entirely before day 1280. I looked at a gate again, trading full size only if the whole book, traded on paper, made money in the last 126 days. In year 1 shorter gates showed nothing, but with a long memory of 63 to 250 days all eight variants keep or improve the Sharpe and nearly eliminate the loss of the past 350 days. It's what a sensible trader does: when your method hasn't worked for half a year, trade a quarter of the size and wait until the paper results improve."
+ },
+ {
+  "date": "2024-08-06",
+  "text": "Year 6 month 7: exactly flat, +7 dollars. Not by design: with the gate at a quarter the targets fell below the rebalancing threshold of 5.5%, so nearly nothing was traded. The same class of bug as in year 1 month 8 (fixed threshold against shrunken sizes); now the threshold scales with the gate as well. The accident cost nothing: shadow result at full size was near zero. The index moves are back at 1.2% a day, and all four rule sleeves except the index one were positive on their own (+0.7 to +1.0), a first sign of life. The gate stays at a quarter as long as the paper book's 126 days (-5.3) are negative."
+ },
+ {
+  "date": "2024-09-05",
+  "text": "Year 6 month 8: +0.06%, practically cash. Two brakes multiply here: the room-based risk budget (about 30% of normal) and the quarter-size gate, giving an average exposure of 4%. That is more cautious than I meant, but I looked at the paper book at full size: -3.0% in the month before and -8.8% over 126 days, so every extra bit of size would have lost money. No reason to loosen it. What I would need to see to size up is a positive 126-day paper result; breakout alone is showing life (+1.6 this month). 80 days left, equity 137.7k."
+ },
+ {
+  "date": "2024-10-04",
+  "text": "Year 6 month 9: -0.04%, still parked. The paper book improved to +1.6 in the 21 days before this month, but 126 days are still at -6.2, and the month itself was flat at best even at full size. Noteworthy: eleven of twelve adaptive picks now fade intraday extremes, i.e. the last 250 days were clearly mean-reverting, the opposite of the study year. A new bot which finds my notes should not start from 'momentum works' but should measure which way the market leans. 59 days left. I stay with the gate; there is little upside in improvising with two months to go and 4.3% room."
+ },
+ {
+  "date": "2024-11-04",
+  "text": "Year 6 month 10: +0.09%, exposure 5%. Gap-and-go +2.0 at its own full size and all four fixed rules at zero or above for the first month in a long time; for six months they are at about -1 on average, no longer falling. The calm-market scaling keeps the book small as well (index 0.76% a day). The gate's 126-day window still contains the losses of months 3 to 6, so it will not open before the end unless the coming weeks are strong. I accept that: a rule changed in the last 40 days because I want action would be the year-2 error in another form."
+ },
+ {
+  "date": "2024-12-04",
+  "text": "Year 6 month 11: -0.2%, at small size. The adaptive block cost 0.3; the fixed gap-and-go made +2.8 at own full size, +5.2 over six months, the one signal that seems to have come back, as it did after every earlier bad patch. If the market went on I'd raise its share next year from the start. With about 17 trading days left at 137.5k and 4.1% room I keep the settings unchanged to the end. Final lessons are in the notebook already in pieces; the main ones: size by portfolio volatility from day one, begin small, demand evidence after discovery, and cut size when the paper record of the last half year is negative."
+ }
+]

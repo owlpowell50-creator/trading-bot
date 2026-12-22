@@ -1,0 +1,51 @@
+# DAY notebook
+Tools: lib.py (data prep, pnl on weight path), strat.py (signals+alloc), run.py (live loop), cmp.py (live vs sim; sim matches live to 0.02%/month so backtests are trustworthy), go.py "review text" = submit review then trade next month.
+## Strategy v1
+- Breakout: price beyond max(open,prevclose)*(1+mu*avg |move from open| at that time, 14d) -> go with it until it crosses VWAP. Ensemble k=30/60min checks, mu .7/1/1.4. Study-year SR ~2. Earns mostly late in the day (last hour) and in volatile periods.
+- Morning: after first 5-min bar, trade in its direction if it opposes the overnight gap (gap fade confirmed), until ~10:30. Study SR big (t 3.4) but in-sample: watch.
+- Alloc: gross<=1, cap 25%/stock 40%/fund, tilt to volatile names, sum|w|*vol<=risk; risk=min(base, 0.2*room to death); daily loss stop 2.5%.
+## Lessons
+- 2/3 of exposure cost: ~1.5%/month trading costs. 
+- Yr1 M2: -6.8% in ONE quiet month (index open-close vol 0.52%/day). Too many small breakouts failed + 1.75% costs. Room to death fell to 4.6%. Lesson: start a year at LESS risk until a cushion exists.
+- Fix (v2): only wider bands (mu 1-1.8), half size when stock's cumulative volume is below its 14d normal. Same return in backtest, half the drawdown.
+- The opening "first bar against gap" sleeve lost 3 months in a row after I found it (study profit was 1-2 lucky episodes). Cut 0.5->0.15 after month 3.
+- Quiet regimes are death by costs: strategy earns ~2-4bp/day when index 3-day realised 5-min vol is in the lowest 40%, 20-40bp when high. v3: whole book scaled by (3d vol/0.75%)^2, between .15 and 1.
+- Walk-forward ridge model on 15 intraday features (~250 train days): much worse than the simple breakout rule (SR 0.5-1.4 vs 2.2). Too little data. Retry at 700+ days.
+- v4: hourly decisions only, bands 1.4/1.8/2.2, morning sleeve OFF (OOS loss 5 months). Costs fall from 21%/yr to ~9%.
+- v5 (day 398): trade table of 2,060 breakouts: those in the same direction as the overnight gap (>0.2 daily vol) made ~20bp, those against/no gap ~0. Others get 0.3 size. Check whether this holds later!
+- Ideas that failed: separate last-hour momentum sleeve, same-time-of-day persistence, market-agreement filter.
+- Regime gating by the strategy's own trailing 10-90d performance: no predictive value (corr about -0.05). Do not chase or flip.
+- Governor (risk = 0.2 x room) works: 9 losing-ish months and still alive, but once room is ~2% you are effectively parked. Protect the cushion EARLY in the year.
+- Scan (440 days, kept only what had same sign, t>1.5 in both halves): (A) gap-and-go: |price vs prev close| > 0.9 daily vol after 10 min -> with it until ~13:00; (B) index 15-min move >1 (scaled) -> everything with it to close; (C) breakout. v6 = A+B+C (scores2). In-sample SR 2.2; expect half. Also weak: intraday reversal of 5-day relative winners (too small for costs).
+- YEAR 1 result: 150,000 -> 136,428 (-9.05%). Nearly all lost in months 2-4 through full-size trading of an over-trusted backtest. Start each year at 80% risk with rk=0.15.
+- v7 (day 503): + D: if first 5-min bar closes in the top/bottom 10% of its range go with it until noon. Four sleeves equal weight.
+- Yr2 M1-2: +3.9%, +12.2% with v7, when index vol went to 1.8%/day. The money is made in volatile markets; be at full size then. Base risk raised .02->.03 (only allowed when room > 20%).
+- Yr2 M3: -17.4% (159k->131k). WORST MISTAKE: right after a +12% month I raised risk in an exploding-vol regime (index 2.5%/day) where all sleeves pointed the same way = one giant index bet, 4 daily stops. Sizing used a slow 20d vol and ignored correlation. 
+- v8 fix: size to a PORTFOLIO vol target (one-factor corr .55, vol=max(20d,5d)): daily vol <= min(1.2%, 0.1*room). Backtest Sharpe rises 2.0->2.4, drawdown -13%->-5%. Never raise size after a good month.
+- ML retried at 587 days (ridge, walk-forward, rule signals added as features): still negative OOS, any shrinkage. Give up on ML; simple threshold rules are better.
+- Daily portfolio stop tested on 650 days: every level from 1% to 2.2% LOWERS return and deepens drawdowns (losses inside the day tend to recover a bit). With vol-targeted sizing keep only a 3% catastrophe stop.
+- Risk rule now: daily vol target = min(1.5%, 0.1*room).
+- Giving every sleeve its own risk budget vs simply adding votes: same Sharpe. Keep simple.
+- YEAR 2: 136.4k -> ~158k (+16%), despite -17% in month 3.
+- v9 (day 755): two reversal sleeves uncorrelated (0.0) to the momentum block: X = buy last-5-day relative losers/short winners among the 12 stocks 11:00->close (seen weakly at day 440, got STRONGER after: real OOS support); Y = afternoon (13:30->close) fade of yesterday's open-to-close move if >1 daily vol. Backtest SR 2.2->2.9.
+- Index opening-range sleeve (all names one way): since discovery at day 461 about zero over 350 days, with the biggest drawdowns. Weight .5->.2 at day 818.
+- Day 902: second scan (volume, prior-day close location, weekday, 5-day intraday relative reversal...). New variants of the same reversal effect only; swapping them in leaves Sharpe unchanged (2.5-2.7). System is on a plateau: stop tuning.
+- Day 944: when markets are calm the book is capital-limited, so tilt all sleeves to volatile names (tilt 1.25): cost is the same per dollar, the move is bigger. Return rises monotonically with tilt in calm and wild halves.
+- Day 986: trades with votes of 2+ sleeves agreeing carry ~3x the edge of single-vote trades (10:55-13:00). Position ~ strength^1.5; dropping weak trades altogether hurts.
+- YEAR 3: 157.3k -> 154.3k (-2%): calm market, gross ~ costs (14%/yr).
+- v10 (day 1007): X now = fade of relative OPEN-to-CLOSE moves over last 5 days (overnight part excluded; t about -3 in each third of 1000 days), and only from 12:30 so mornings' capital goes to momentum. Y = average of yesterday's intraday move, total move, closing position; fade from 13:30. "Morning momentum, afternoon reversal."
+- 'Fade yesterday' sleeve (Y): since adoption (day 755) negative over 315 days; halved at day 1070.
+- Lesson: the sleeve I nearly cut (first bar, -3.6 over 6 months) made +8.8 the very next month. Only cut on 12+ months of out-of-sample evidence.
+- Day 1175: ridge model (1000+ training days, 29 features) walk-forward now positive alone (SR 0.5-1.3) but a 50/50 blend is WORSE than rules alone. Still out.
+- YEAR 4: 154.3k -> 160.3k (+3.9%), peak 169.7k. 
+- Day 1260 yearly table (yr.py): gap-and-go is the only signal positive in all 5 years; first bar strong yr1 & yr3, ~0 lately. Late-day (14:30-close) reversal of the day's RELATIVE movers has become strong in the last 250 days (t -4.6) but costs/crowding out momentum made it negative in the full system in earlier years -> not adopted, re-check in 6 months.
+- Relative 5-day reversal halved (x .6->.3) per pre-set 12-month rule.
+- Day 1322: BOTH multi-day reversal sleeves retired. Out of sample (315 and 565 days) they lost, though the scan that found them showed t=-3 in all thirds. Scan-found effects decay; judge by post-discovery P&L only.
+- Day 1364: first-bar sleeve halved (.5->.25): over 860 out-of-sample days about zero net. Gap-and-go .5->.6 (only one positive every year).
+- Day 1406: rebalance threshold .03->.055 (scaled with risk): same gross, costs -25%.
+- Day 1490, v11 BEST IDEA SO FAR: walk-forward ADAPTIVE selection. Library of 486 simple rules x 2 signs (signal, entry bar, exit bar, raw/relative); each month trade the 12 with the best net-of-cost t-stat over the last 250 days. Tested with no hindsight from day 525: SR 1.2-1.4 alone for windows 220-300 and top 5-20, correlation 0.25 with my fixed rules; combined SR 0.93 -> 1.45. Signals do drift from year to year; fixed rules age, 2000-day windows are worse (0.4).
+- YEAR 5: 159.3k -> ~147k (-8%): all fixed momentum rules stopped working; the floor governor saved the account.
+- Day 1532: whole book x (3-day index vol/1.0%)^2, floor .1. Calmest quarter of days (vol<0.8%) earned NOTHING after costs over 1000 days walk-forward; SR 1.20->1.42. I had weakened this scaling twice before; that was wrong in year 5.
+- Day 1595: variants of the adaptive library (funds only, 5 most volatile names, stricter/looser thresholds, joint pools): same Sharpe or worse, and ALL lose over days 1280-1595. The bad period is general, not a flaw of one parameter.
+- Day 1637: GATE: run the full book on paper (walk-forward) and trade only 1/4 size while its last 126 days are negative. Over 1100 days SR 1.3->1.55; it would have avoided most of the loss since day 1300. (At day 440 shorter gates looked useless; long memory 125-250d is what works.)
+- END: 137.5k after 6 years (from 150k), never died. Costs paid 78k - more than half the starting capital.

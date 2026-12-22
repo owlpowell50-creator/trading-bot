@@ -1,0 +1,39 @@
+# THEME notebook
+- Tools: look.py (market + theme table), plan.py/engine.py (monthly plan, daily risk budget), rev.py (review from stdin). 
+- Engine: exposure = min(1, 1.2*room to death/plan vol), halved if market below both 50d and 200d means.
+- y1 m1: +3.8% vs mkt +8.0%: rebound after a 14% drawdown was fast; defensives + half exposure captured half of it.
+- y1 m2-4: monthly rotation to top 6m-momentum clusters ~= market in a calm uptrend. 4-stock baskets are idiosyncratic (F breakaway -4% right after 53% year): cap them at 10%.
+- y1 m5: high-beta D themes at 40% lost 11% in a 6% market dip; absolute -10% theme stops sold at the low. Now stops are measured RELATIVE to the market; market risk is handled by the exposure budget instead.
+- y1 m6: went all-defensive after the dip, market then +8.5%, I got +3.5%. Rotating on 21-63d data = whipsaw. Barbell instead: core of high-beta leaders + low-beta leaders at all times, judge by 6-12m strength.
+- y1 m7-8: barbell of tight clusters (corr >.25), held not rotated: +1.7% while market -0.8%. Avoid "themes" with intra-corr ~.1.
+- bt.py tests cluster-selection rules on past data. After year 1: momentum of any horizon (r250..r21) lost ~0.6%/month to the market; a simple diversified set did as well as the market. Rerun quarterly. So: keep a diversified core, momentum only as a tilt; relative stops at -8% also cost.
+- YEAR 1 result: 150.0k -> 175.1k (+16.7%), market about +34% since the low start. Lost ground: half exposure at start, May-type dip whipsaw, chasing small hot clusters. Best: large tight D hardware cluster (held 5 months), core cyclicals.
+- New year: room resets to 10%. Rule: start the year at portfolio beta ~1 or lower, add beta only after room > 15%.
+- y2 m2: market fell 11% in ~6 days from a calm high; risk budget cut exposure 100%->31% in 4 days, account -4.3% vs market -6.7%. Even beta .3 themes fell with everything (Power -5.6%).
+- y2 m3: market -17.5% (dd -27%, vol 91%), account only -1.6% at 7-26% exposure. The daily rule exposure = 1.2*room/vol saved the life. Resist bigger bets when room is 5%: let falling vol + growing room raise size by rule.
+- sim.py (bootstrap of past returns incl. crash): budget 1.2 => ~2% chance of death per year; 2.0 => 6-8%, for only +0.5%/yr. KEEP 1.2 and the regime filter. The cost: after a crash the account is locked small until the line resets at the new year.
+- y2 m6-8: D/C resilient theme (tight, 13-25 stocks, corr .45, leader on ALL horizons before, in and after the crash) made +3..+18% every month: a theme that leads through a crash is the best signal so far. bt.py (19m): top-63d worst signal (-1.2%/mo), 12m-skip-1m least bad.
+- RULE: no theme with intra-corr < .25 (broke it 3x, lost each time: BL cyclicals, H infra, LFBA mix).
+- YEAR 2: 175.1k -> ~187.9k (+7%), market +17%. Survived a -34% type crash with max account fall ~7%. Missed the rebound while room was small. bt.py at 24 months: no selection signal is significant; diversification + size discipline is what counts.
+- y3 m2: +8.0% vs +1.4%, best month: broad recovery themes (L-C value, G-B real assets, C5 breakaway corr .60 at only 10%). Staples ballast dropped: hold less instead of holding ballast.
+- Bug fixed (y3 m4): a stopped theme bought again kept its OLD peak and was stopped again at once. Now entry resets. Relative stops so far sold 5 of 6 times near a low; use >=18% for wild themes, 12% calm.
+- y3 m5: +4.2% vs +0.5%. Real cyclical themes with corr >.45 and positive 12/6/3m (K, B-F, G19, L-C) held for months: this is where the money is. New picks on 21d strength keep losing.
+- y3 m6-7: value/real-asset book fell 7-9% in one month together: max 50% in one macro driver. K energy: stopped again at -20%.
+- y3 m9-10: growth/steady vs value/energy flip every 2-4 months; I was late both ways (-6.5% in m9). Balanced book holding BOTH sides, risk-weighted (~1/vol): +7.0% next month, everything up. This is the standard book.
+- YEAR 3: 187.9k -> 227.0k (+20.8%), market about +31%?? (check: year r250 = +31%). Best: owning real cyclical themes in the spring; worst: giving back in one-driver concentration (m6) and a steady-growth-only book (m9). In narrow markets own the leading big D cluster.
+- When suspecting the period: keep mechanical rules (year start beta<=1, budget 1.2), no view-based trades.
+- y4 m1: -6.4% in the first month of the year (my own fault: started the year WITHOUT the value/energy side: steady growth/low-beta property fell 10-16% while K +19%). Room 3.8% now -> tiny size for months. At year start: must hold both sides, and consider starting at ~70% size until some gain is banked.
+- y4 m2-5: in a slow downtrend, persistent leaders (K energy rank 0 five months, Power J, L value) gained +0.5..+1%/month at 20-40% size while market fell. Persistence of rank over consecutive months = best theme signal.
+- y4 m6: K energy -20% in days again after +70% in 6m (3rd time). Account within 1.4% of death line, engine went to 0%. After a vertical 6m run (>40% above 200d mean) keep a wild theme at <=7% even if rank 0.
+- With room 2% stay tiny (5-15%), rest in bills, wait for the year reset.
+- y4 m9: Power J fell 12.8% in one month, more than the market: low past beta gives no protection when rates/regime hit it. Survived because size was 0-20%. Bills now >2%/yr.
+- sim.py: size cap 70% until the year is +3%, and a 12% vol floor: cost ~0.1-0.2%/yr, half the deaths. Built into engine from y4 m11 on.
+- YEAR 4: 227.0k -> ~207.9k (-8.4%), market -18.6%. Alive with a low of 1.3% room. All the loss came in month 1 (one-driver book at full size right after a reset) and month 6 (vertical K energy).
+- FOUND (bt2/bt3, 48 months, both halves): stock-level 12-month strength (rank 12m + 12m-skip-1m), top 30-40, max 8 per sector, EQUAL weight, beats market by ~0.6-1%/month (t~1.5-2). Cluster picks, 52w-high, low vol, inverse-vol weighting do not. lead.py builds sector "leaders" themes from it + optional market core.
+- y5 m1-4: 12m leaders lagged after the downtrend turned (their edge in the 2nd half of the data is ~0 now). Not a free lunch: keep 40-50% market core with it. Size whipsaw (70->35->68%) at V-dips costs ~1%/event.
+- y5 m9: 4 dips in 9 months, each: size cut near the low, rebought higher (~1% each). Book beta 1.3 makes the vol engine twitchy. Steps in size rules flip-flop: use ramps.
+- YEAR 5: 207.9k -> ~213k (+2.7%), market +24%. Themes per unit of size kept up with the market, SIZE did not (avg ~60%, 4 whipsaws). 12m leaders: weak for 4 months after a bear turns, strong afterwards.
+- y6 m1-2: +5.1%, +3.3%: sector leaders (12m strength) 80% + core 20%, resizing band 20% (1 trade/month). Best working setup so far, in an uptrend.
+- BEST TOOL FOUND LATE (y6 m6): track.py builds a non-negative regression basket (~40 stocks) that tracks the broad index to 0.9%/month out of sample (+0.1%/mo) in narrow AND broad markets. Equal-weight cores lag 0.5%/month in narrow markets. Use it as the core from day 1; tilt with 12m leaders.
+- YEAR 6: 213.5k -> 248.5k (+16.4%), market +25%. FINAL: 150k -> 248.5k (+66%), never died; market 2.58x with a -34% drawdown.
+- START HERE NEXT TIME: core = track.py basket (50%), tilt = lead.py sector leaders on 12m strength (50%, max 8/sector, equal weight, vertical groups at half or less), engine.py size rule with ramp 70%->100%, resize band 20%.
