@@ -39,7 +39,7 @@ California Attorney General Sues DraftKings Over Daily Fantasy Sports. Classifie
 
 ## AFFECTED MARKETS
 
-- DraftKings Inc. (DKNG): CIK 1883685, Nasdaq, sector unmapped (SIC 7990) (SIC 7990 Services-Miscellaneous Amusement & Recreation, approximate mapping)
+- [[DraftKings Inc. (DKNG)|DraftKings Inc. (DKNG)]]: CIK 1883685, Nasdaq, sector unmapped (SIC 7990) (SIC 7990 Services-Miscellaneous Amusement & Recreation, approximate mapping)
 - Instruments: DKNG
 - Countries: —
 
@@ -116,4 +116,4 @@ California Attorney General Sues DraftKings Over Daily Fantasy Sports. Classifie
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DraftKings Inc. (DKNG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DraftKings Inc. (DKNG)]] · [[00 - Trading Opportunity Agent]]

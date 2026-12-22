@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-22 02:44 UTC (21:44 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-22 19:40 UTC (14:40 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -46,9 +46,24 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-22 02
 - AMZN: Amazon Reaches $8.25 Million Settlement in D.C. Prime Delivery Lawsuit (LOW)
 - META: Stifel Maintains Buy Rating and $765 Price Target for Meta Platforms (LOW)
 - UNH: UnitedHealth Group Announces Earnings Release Date for Fourth Quarter and Full Year 2026 (LOW)
-- UBER: Rosenblatt Securities Maintains Bullish Rating on Uber Technologies (pending)
-- NVDA: NVIDIA Faces Ongoing Securities Litigation and Investigations Regarding Payment Terms (pending)
-- AAPL: Apple Siri Settlement Claims Open for iPhone Owners (pending)
+- UBER: Rosenblatt Securities Maintains Bullish Rating on Uber Technologies (LOW)
+- NVDA: NVIDIA Faces Ongoing Securities Litigation and Investigations Regarding Payment Terms (LOW)
+- AAPL: Apple Siri Settlement Claims Open for iPhone Owners (LOW)
+- AMD: [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]] (pending)
+- META: Meta Platforms Faces India Scrutiny Over Decision to Bar Rival AI Agents From WhatsApp (pending)
+- PLTR: Palantir Technologies CFO David A. Glazer Sells Shares (pending)
+- BA: Korea Aerospace Industries Secures Additional Boeing 787 Supply Order (pending)
+- INTC: Intel Secures $20 Billion in AI Chip Purchase Commitments from Chinese Tech Giants (pending)
+- META: KeyBanc Adjusts Meta Platforms Price Target to $880 (pending)
+- TSLA: JPMorgan Adjusts Tesla Price Target to $385 (pending)
+- AMD: Mizuho Adjusts Price Target on Advanced Micro Devices to $620 From $610 (pending)
+- UBER: Uber Expands Intercity Partnership with Zoomcar in India (pending)
+- COST: Roth Capital Partners Maintains Sell Rating on Costco Wholesale (pending)
+- QCOM: Tigress Financial Raises Price Target on Qualcomm to $285 (pending)
+- JPM: J.P. Morgan Asset Management Announces Estimated December 2026 Cash Distributions for JPMo (pending)
+- COST: Lucas Oil Launches Enhanced Fuel Treatment at Costco (pending)
+- CAT: Securities Class Action Lawsuit Filed Against Caterpillar Inc. (pending)
+- DIS: FCC Appeals Ruling Blocking Early Review of Disney's ABC Stations (pending)
 
 ## Results dates announced by companies (12)
 

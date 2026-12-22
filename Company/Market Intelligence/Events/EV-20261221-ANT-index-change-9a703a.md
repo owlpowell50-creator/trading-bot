@@ -39,7 +39,7 @@ Anthropic Joins Nasdaq 100 Index. Classified **INSUFFICIENT EVIDENCE**: no direc
 
 ## AFFECTED MARKETS
 
-- Anthropic, PBC (ANT): CIK 2130357, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Anthropic, PBC (ANT)|Anthropic, PBC (ANT)]]: CIK 2130357, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: ANT, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Anthropic Joins Nasdaq 100 Index. Classified **INSUFFICIENT EVIDENCE**: no direc
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Anthropic, PBC (ANT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Anthropic, PBC (ANT)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook. C
 
 ## AFFECTED MARKETS
 
-- STIFEL FINANCIAL CORP (SF): CIK 720672, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
+- [[STIFEL FINANCIAL CORP (SF)|STIFEL FINANCIAL CORP (SF)]]: CIK 720672, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
 - Instruments: SF, XLF
 - Countries: —
 
@@ -130,4 +130,4 @@ Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook. C
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · STIFEL FINANCIAL CORP (SF) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[STIFEL FINANCIAL CORP (SF)]] · [[00 - Trading Opportunity Agent]]

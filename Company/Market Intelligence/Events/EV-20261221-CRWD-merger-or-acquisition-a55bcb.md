@@ -39,7 +39,7 @@ CrowdStrike CEO George Kurtz Files to Sell 74,700 Shares. Classified **INSUFFICI
 
 ## AFFECTED MARKETS
 
-- CrowdStrike Holdings, Inc. (CRWD): CIK 1535527, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[CrowdStrike Holdings, Inc. (CRWD)|CrowdStrike Holdings, Inc. (CRWD)]]: CIK 1535527, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: CRWD, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ CrowdStrike CEO George Kurtz Files to Sell 74,700 Shares. Classified **INSUFFICI
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CrowdStrike Holdings, Inc. (CRWD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CrowdStrike Holdings, Inc. (CRWD)]] · [[00 - Trading Opportunity Agent]]

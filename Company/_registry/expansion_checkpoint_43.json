@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-22T02:44:35+00:00",
+ "updated": "2026-12-22T19:40:18+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 189,
-   "newest": "2026-12-22T01:02:16+00:00",
-   "checked": "2026-12-22T02:44:35+00:00"
+   "items": 87,
+   "newest": "2026-12-22T19:02:40+00:00",
+   "checked": "2026-12-22T19:40:18+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-21T21:00:00+00:00",
-   "checked": "2026-12-22T02:44:35+00:00"
+   "checked": "2026-12-22T19:40:18+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 100,
-   "newest": "2026-12-21T22:30:18+00:00",
-   "checked": "2026-12-22T02:44:35+00:00"
+   "items": 69,
+   "newest": "2026-12-22T19:38:41+00:00",
+   "checked": "2026-12-22T19:40:18+00:00"
   }
  },
- "last_refresh": "2026-12-22T02:44:35+00:00",
+ "last_refresh": "2026-12-22T19:40:18+00:00",
  "totals": {
-  "processed": 22585,
-  "no_event_type": 9957,
-  "new_events": 11341,
-  "linked_follow_ups": 536,
-  "duplicates_removed": 91,
-  "already_known": 660,
-  "pruned": 1464
+  "processed": 23807,
+  "no_event_type": 10410,
+  "new_events": 11947,
+  "linked_follow_ups": 551,
+  "duplicates_removed": 99,
+  "already_known": 800,
+  "pruned": 2327
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 9997,
- "material_events": 210,
+ "events_stored": 9740,
+ "material_events": 216,
  "materiality_counts": {
-  "HIGH": 41,
-  "MEDIUM": 169,
-  "LOW": 9787,
+  "HIGH": 42,
+  "MEDIUM": 174,
+  "LOW": 9524,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261221-ANT-index-change-9a703a",
- "assessments": 558,
- "outcomes": 906,
+ "latest_material_event": "EV-20261222-SNPS-geopolitics-or-trade-b79ed6",
+ "assessments": 576,
+ "outcomes": 969,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-22 [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (HIGH, ALREADY REFLECTED IN PRICE)
 - 2026-12-08 [[EV-20261208-SNPS-results-f55c80|SYNOPSYS INC: 8-K Item 2.02 results of operations (earnings)]] (HIGH, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

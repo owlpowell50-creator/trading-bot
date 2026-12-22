@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-22 [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]] (MEDIUM, BULLISH SCENARIO)
 - 2026-12-07 [[EV-20261207-SNY-results-b1557b|Sanofi Raises 2026 Financial Guidance and Updates R&D Strategy]] (MEDIUM, BULLISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

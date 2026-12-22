@@ -39,7 +39,7 @@ iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement. Classifi
 
 ## AFFECTED MARKETS
 
-- iRhythm Holdings, Inc. (IRTC): CIK 1388658, Nasdaq, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
+- [[iRhythm Holdings, Inc. (IRTC)|iRhythm Holdings, Inc. (IRTC)]]: CIK 1388658, Nasdaq, sector Health Care (SIC 3841 Surgical & Medical Instruments & Apparatus, approximate mapping)
 - Instruments: IRTC, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement. Classifi
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · iRhythm Holdings, Inc. (IRTC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[iRhythm Holdings, Inc. (IRTC)]] · [[00 - Trading Opportunity Agent]]

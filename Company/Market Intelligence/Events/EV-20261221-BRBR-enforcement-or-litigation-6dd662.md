@@ -39,7 +39,7 @@ BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit. Classified *
 
 ## AFFECTED MARKETS
 
-- BELLRING BRANDS, INC. (BRBR): CIK 1772016, NYSE, sector Consumer Staples (SIC 2000 Food and Kindred Products, approximate mapping)
+- [[BELLRING BRANDS, INC. (BRBR)|BELLRING BRANDS, INC. (BRBR)]]: CIK 1772016, NYSE, sector Consumer Staples (SIC 2000 Food and Kindred Products, approximate mapping)
 - Instruments: BRBR, XLP
 - Countries: —
 
@@ -126,4 +126,4 @@ BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit. Classified *
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · BELLRING BRANDS, INC. (BRBR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[BELLRING BRANDS, INC. (BRBR)]] · [[00 - Trading Opportunity Agent]]

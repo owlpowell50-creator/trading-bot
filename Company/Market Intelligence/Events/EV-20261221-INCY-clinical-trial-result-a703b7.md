@@ -39,7 +39,7 @@ Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitin
 
 ## AFFECTED MARKETS
 
-- INCYTE CORP (INCY): CIK 879169, Nasdaq, sector unmapped (SIC 8731) (SIC 8731 Services-Commercial Physical & Biological Research, approximate mapping)
+- [[INCYTE CORP (INCY)|INCYTE CORP (INCY)]]: CIK 879169, Nasdaq, sector unmapped (SIC 8731) (SIC 8731 Services-Commercial Physical & Biological Research, approximate mapping)
 - Instruments: INCY
 - Countries: —
 
@@ -116,4 +116,4 @@ Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitin
 
 - 2026-12-22T02:44:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T02:44:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · INCYTE CORP (INCY) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[INCYTE CORP (INCY)]] · [[00 - Trading Opportunity Agent]]
