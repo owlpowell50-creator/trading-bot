@@ -22,6 +22,14 @@ no evidence pipeline, and the owner decides them the same way.
 GRANDFATHERED: core@v1 on the long-term account was put on paper by the owner on 9 Dec 2026 (GRANT-0002,
 ACT-long-term-2), before this list existed, although it did not pass the evidence bar. It is recorded as grandfathered
 for the long-term account so the bot keeps running as he decided; any change to it goes through this list.
+
+OWNER_EXCEPTIONS: a strategy the owner lets trade ON PAPER although it has not passed the evidence pipeline. An entry
+exists only because the owner approved, in his own words, the pull request that added it (`approved`). It waives the
+evidence requirement for that one strategy on that one bot and nothing else: the sealed limits, the pause, the kill
+switches, the risk officer and the paper-only hosts apply to it like to any other. It never counts as an approved
+strategy (the go-live clock stays off), and a later rejection on the list beats it. Delete the entry and the pre-order
+guard refuses the strategy's orders again. No session adds, widens or restores an entry without the owner's own words
+on that pull request.
 """
 from __future__ import annotations
 
@@ -39,6 +47,20 @@ GRANDFATHERED = [
      "why": "put on paper by the owner on 9 Dec 2026 ('paper-trade the top-3 momentum rotation on the long-term account'), "
             "before the approval list existed; it did NOT pass the evidence bar (FB40 family deflated Sharpe 0.855 vs 0.95). "
             "Kept as he decided; any change goes through the list."},
+]
+OWNER_EXCEPTIONS = [
+    {"id": "OX-0001", "bot": "day-trader", "strategy": "orb-pair@v1", "at": "2026-12-22",
+     "owner_words": "Yes, day trader too",
+     "where": "Claude main chat, 2026-12-21 23:46 UTC, asked whether to turn the day trader's paper orders back on, after being "
+              "told no strategy had passed the tests",
+     "approved": "'ight so do it', Claude paper bot task, 2026-12-22 00:33 UTC, in reply to the summary of pull request 116 (the "
+                 "rule it overrides, the largest trades, the planned loss); Claude merged it on those words",
+     "overrides": "his 14 Dec 2026 rule that a strategy must pass the evidence pipeline before it trades on paper, and his "
+                  "4 Dec 2026 no-trade paper policy for the day trader",
+     "why": "he wants the day trader placing paper orders in market hours. The SPY/QQQ rule has NOT passed: Financial Brain "
+            "40.0 found its deflated Sharpe below the bar, and it failed 3 of 11 risk checks. Practice money only.",
+     "off": "python -m bot.strategy_config set day-trader no-trade --shadow orb-pair@v1 skill-pack@v1 --why ... --approval ... "
+            "(needs no approval step), or delete this entry"},
 ]
 GATE_PASSED = ("gate_passed", "shadow", "ready_for_approval", "promoted")
 
@@ -197,13 +219,14 @@ def _valid_decision(r: dict) -> bool:
 
 
 def items(path: Optional[Path] = None) -> List[dict]:
-    """Every proposal with its current status (pending / approved / rejected / refused) and the grandfathered entries."""
+    """Every proposal with its current status (pending / approved / rejected / refused), the grandfathered entries and,
+    first, the owner's exceptions (so any later decision on the list beats them)."""
     L = _log(path)
     try:
         recs = L.load()
     except Exception:  # noqa: BLE001
         return []
-    out, by_id = [], {}
+    out, by_id = [{"kind": "strategy", "status": "owner-exception", **x} for x in OWNER_EXCEPTIONS], {}
     for r in recs:
         if r["kind"] == "grandfather":
             out.append({"id": r["id"], "kind": "strategy", "status": "grandfathered", "at": r["recorded_at"], **r["data"]})
@@ -224,13 +247,13 @@ def decision(pid: str, path: Optional[Path] = None) -> Optional[dict]:
 
 
 def approved(bot: str, strategy: str, path: Optional[Path] = None, root: Optional[Path] = None) -> Optional[dict]:
-    """The approval (or grandfathered entry) that lets `strategy` place paper orders on `bot`, else None.
+    """The approval (or grandfathered entry, or owner's exception) that lets `strategy` place paper orders on `bot`, else None.
     A damaged log approves nothing."""
     if verify(path, root):
         return None
     for i in reversed(items(path)):
         if i.get("kind") == "strategy" and i.get("bot") == bot and i.get("strategy") == strategy:
-            if i["status"] in ("approved", "grandfathered"):
+            if i["status"] in ("approved", "grandfathered", "owner-exception"):
                 return i
             if i["status"] == "rejected":
                 return None
@@ -270,8 +293,8 @@ def verify(path: Optional[Path] = None, root: Optional[Path] = None) -> List[str
 
 
 def is_approved(bot: str, strategy: str, path: Optional[Path] = None) -> Optional[dict]:
-    """For other modules (the go-live check): the approval record (id, status, decided_at; grandfathered entries have
-    decided_at None) that lets `strategy` place paper orders on `bot`, or None."""
+    """For other modules (the go-live check): the approval record (id, status, decided_at; grandfathered entries
+    and owner's exceptions have no decided_at) that lets `strategy` place paper orders on `bot`, or None."""
     return approved(bot, strategy, path)
 
 

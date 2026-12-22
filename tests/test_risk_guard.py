@@ -401,6 +401,37 @@ class ApprovalCannotBeBypassed(Sandbox):
                 SC.activate("day-trader", "paper", active=["new@v1"], why="t", approval="t", path=cfg, approvals_path=ap,
                             approval_list_path=self.P["approvals"])
 
+    def test_the_owners_exception_covers_one_strategy_on_one_paper_bot(self):
+        self.assertEqual([(x["bot"], x["strategy"]) for x in AL.OWNER_EXCEPTIONS], [("day-trader", "orb-pair@v1")])
+        ok = lambda bot, s: AL.approved(bot, s, self.P["approvals"], self.root)                      # noqa: E731
+        self.assertEqual(ok("day-trader", "orb-pair@v1")["status"], "owner-exception")
+        for bot, s in (("day-trader", "skill-pack@v1"), ("day-trader", "orb-pair@v2"), ("long-term", "orb-pair@v1")):
+            self.assertIsNone(ok(bot, s), (bot, s))
+        from tools.golive import approvals as GA
+        view = types.SimpleNamespace(is_approved=lambda b, v: ok(b, v))
+        self.assertFalse(GA.strategy_approved("day-trader", "orb-pair@v1", AL=view)["approved"])        # never counts towards go-live
+
+    def test_the_exception_waives_the_evidence_and_no_limit(self):
+        self.set_config("day-trader", "paper", ["orb-pair@v1"])
+        o = dt_order(strategy="orb-pair@v1")
+        self.assertEqual(self.go(o), (True, ""))
+        self.assertIn("position size", self.go(dict(o, qty=60))[1])                                    # $600 at risk
+        self.assertIn("total risk", self.go(o, open_positions=[{"symbol": "QQQ", "side": "buy", "risk": 4950}])[1])
+        self.assertIn("not an active paper strategy", self.go(dict(o, strategy="skill-pack@v1"))[1])
+        with unittest.mock.patch.object(AL, "OWNER_EXCEPTIONS", []):                                    # entry deleted = off
+            self.assertIn("no owner approval", self.go(o)[1])
+        self.set_config("day-trader", "no-trade", [])
+        self.assertIn("not an active paper strategy", self.go(o)[1])                                    # switched off
+        self.set_config("day-trader", "paper", ["orb-pair@v1"])
+        self.assertIn("PAUSED", self.go(dict(o, equity=97000.0))[1])                                    # a 3% day still stops it
+
+    def test_a_rejection_on_the_list_beats_the_exception(self):
+        eid = self.add_passing_experiment("orb-pair", 1)
+        pid = AL.propose("day-trader", "orb-pair@v1", [eid], "", "t", self.P["approvals"], root=self.root)["id"]
+        with unittest.mock.patch.object(AL, "ROOT", self.root):
+            AL.decide(pid, "reject", "stop it", self.P["approvals"], env=OWNER_ENV)
+        self.assertIsNone(AL.approved("day-trader", "orb-pair@v1", self.P["approvals"], self.root))
+
 
 # ------------------------------------------------------------------ 5. owner runs, wiring, workflow
 
@@ -436,7 +467,8 @@ class OwnerRunsAndWiring(Sandbox):
         self.assertIn("Owner decision", never)                          # agents never run it (CLAUDE.md, Never list)
 
     def test_the_real_layer_is_intact(self):
-        self.assertEqual(RG.check(), [])
+        with unittest.mock.patch.object(LC, "STATE", self.saved):       # the repository's activation records, not the sandbox's
+            self.assertEqual(RG.check(), [])
         self.assertEqual(AL.verify(), [])
 
 
