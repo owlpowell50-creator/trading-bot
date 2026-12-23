@@ -2224,6 +2224,79 @@
 "13:00",
 "14:00"
 ]
+},
+{
+"at": "2026-12-23T21:45:01Z",
+"accounts": {
+"long-term": {
+"change": 0.0011,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": "2026-12-22T15:34:53Z",
+"moves": [
+[
+"VNQ",
+0.0091
+],
+[
+"PDBC",
+-0.0073
+],
+[
+"SGOV",
+0.0003
+]
+]
+},
+"day-trader": {
+"change": 0.0,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": []
+},
+"themes": {
+"change": 0.032,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"CRWV",
+0.0707
+],
+[
+"SMCI",
+0.059
+],
+[
+"ASTS",
+-0.0458
+]
+]
+}
+},
+"market": {
+"SPY": 0.008,
+"QQQ": 0.0138
+},
+"news": {
+"AMZN": 1,
+"TSLA": 1
+},
+"flags": [
+"CRWV in the theme baskets moved +7% today"
+],
+"started_today": [
+"10:00",
+"11:00",
+"12:00",
+"13:00",
+"14:00"
+]
 }
 ]
 }
