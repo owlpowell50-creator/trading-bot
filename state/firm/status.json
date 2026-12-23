@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "guard": "PASS",
  "needs_owner": [
   "Review the long-term account drawdown: -8.36% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
@@ -7,14 +7,14 @@
  ],
  "messages": [
   {
-   "n": 40,
-   "ts": "2026-12-22T22:05:30+00:00",
+   "n": 50,
+   "ts": "2026-12-23T01:38:32+00:00",
    "from": "GUARD",
    "to": "CIO",
    "type": "REPORT",
    "subject": "Paper guard PASS",
    "body": {
-    "at": "2026-12-22T22:05:30+00:00",
+    "at": "2026-12-23T01:38:32+00:00",
     "status": "PASS",
     "passed": [
      "firm.LIVE_TRADING is False",
@@ -27,12 +27,12 @@
     "keys_checked": 0
    },
    "ref": null,
-   "prev": "ef43f2ea23d6ca25a1c28f7f7e2bf70194170cdcb568d3d68499229c39ccb6c7",
-   "hash": "260c582499f1d48c8f56aa7e6418b9646540d3f658ffba7ffe9c8e0ae82d761f"
+   "prev": "d96842dc37b700ac20357c2ccaa9631f588c2848a82baa4b6a600c8a47fb62dc",
+   "hash": "6262a7a10cbb7f4c6f3213d683f8815e23a244d932dd856027659a442328689d"
   },
   {
-   "n": 41,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 51,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "DATA",
    "to": "CIO",
    "type": "REPORT",
@@ -54,12 +54,12 @@
     "newest_bar": "2026-12-22"
    },
    "ref": null,
-   "prev": "260c582499f1d48c8f56aa7e6418b9646540d3f658ffba7ffe9c8e0ae82d761f",
-   "hash": "52dd5076d2a7732bb23cad8e8b00da05cdf3710682cc1e75b0cb108f6616b6db"
+   "prev": "6262a7a10cbb7f4c6f3213d683f8815e23a244d932dd856027659a442328689d",
+   "hash": "2f9301b48e22132d788335a2eb97e80a557b6289f744fab1e708510be1b193d4"
   },
   {
-   "n": 42,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 52,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "RESEARCH",
    "to": "CIO",
    "type": "REPORT",
@@ -74,12 +74,12 @@
     "data_through": "2026-12-22"
    },
    "ref": null,
-   "prev": "52dd5076d2a7732bb23cad8e8b00da05cdf3710682cc1e75b0cb108f6616b6db",
-   "hash": "9e0f077b4930ba0d16bf4706852d65dba100721588ccb3207555244221a9fe3f"
+   "prev": "2f9301b48e22132d788335a2eb97e80a557b6289f744fab1e708510be1b193d4",
+   "hash": "59b5957ff98327835a0f1b31ac4981e3ff0b49c7a6b94d8d78e41d104e55e3c7"
   },
   {
-   "n": 43,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 53,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "SKEPTIC",
    "to": "CIO",
    "type": "REPORT",
@@ -126,7 +126,7 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.815 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.811 at the trial count of record (needs 0.95)",
        "does not beat holding SPY: Sharpe 0.68 vs 0.79"
       ]
      },
@@ -135,7 +135,7 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.708 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.702 at the trial count of record (needs 0.95)",
        "does not beat holding SPY: Sharpe 0.56 vs 0.79"
       ]
      },
@@ -144,8 +144,8 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.270 at the trial count of record (needs 0.95)",
-       "does not beat holding SPY: Sharpe 0.52 vs 0.79"
+       "too many tests: deflated Sharpe 0.241 at the trial count of record (needs 0.95)",
+       "does not beat holding SPY: Sharpe 0.51 vs 0.79"
       ]
      },
      "T1-musk-ecosystem": {
@@ -153,7 +153,7 @@
       "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.036 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.030 at the trial count of record (needs 0.95)",
        "too few changes to judge: 4"
       ]
      },
@@ -162,7 +162,7 @@
       "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.136 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.120 at the trial count of record (needs 0.95)",
        "too few changes to judge: 5"
       ]
      },
@@ -171,7 +171,7 @@
       "gate": "FAIL: deflated_sharpe, min_changes",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.104 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.091 at the trial count of record (needs 0.95)",
        "too few changes to judge: 8"
       ]
      },
@@ -180,7 +180,7 @@
       "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.019 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.016 at the trial count of record (needs 0.95)",
        "too few changes to judge: 4"
       ]
      }
@@ -188,16 +188,16 @@
     "cleared": []
    },
    "ref": null,
-   "prev": "9e0f077b4930ba0d16bf4706852d65dba100721588ccb3207555244221a9fe3f",
-   "hash": "9933f36940cca86654dee373fdbe5c1263b14368f9f9cb41094a67407432697b"
+   "prev": "59b5957ff98327835a0f1b31ac4981e3ff0b49c7a6b94d8d78e41d104e55e3c7",
+   "hash": "9e0d0022f2304a9ed7011d5147452aece76d31362fdb68f41604e656a7f79a03"
   },
   {
-   "n": 44,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 54,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "EXECUTION",
    "to": "CIO",
    "type": "REPORT",
-   "subject": "Last bot run 2026-12-22 in alpaca-paper: 3 orders, 3 fills, 0 not filled, 0 problems; reviewed 13 fills: 16 rule breaks, 13 new lessons",
+   "subject": "Last bot run 2026-12-22 in alpaca-paper: 3 orders, 3 fills, 0 not filled, 0 problems; reviewed 13 fills: 16 rule breaks, 0 new lessons",
    "body": {
     "last_run": "2026-12-22",
     "mode": "alpaca-paper",
@@ -210,20 +210,20 @@
      "fills_reviewed": 13,
      "breaks": 16,
      "unknown": 1,
-     "new_records": 13
+     "new_records": 0
     }
    },
    "ref": null,
-   "prev": "9933f36940cca86654dee373fdbe5c1263b14368f9f9cb41094a67407432697b",
-   "hash": "9d31a74d5ad63ff60530c31125f8c295adc07fb0b2905848cf6281e4f51f41e0"
+   "prev": "9e0d0022f2304a9ed7011d5147452aece76d31362fdb68f41604e656a7f79a03",
+   "hash": "15e5da4484b5bd2ef288d92fd6d7ee648e45c49551614f5d1124315adf4afbfa"
   },
   {
-   "n": 45,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 55,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "THEMES",
    "to": "CIO",
-   "type": "REPORT",
-   "subject": "Baskets since 2026-12-09: best T2-ai-compute-power +8.7%, SPY +1.1%",
+   "type": "ALERT",
+   "subject": "Baskets since 2026-12-09: best T2-ai-compute-power +8.7%, SPY +1.1%; no basket run today (last 2026-12-22)",
    "body": {
     "date": "2026-12-22",
     "since_start": {
@@ -241,19 +241,21 @@
      "T4-us-grid": 0.0,
      "T5-space": 0.0
     },
-    "issues": [],
+    "issues": [
+     "no basket run today (last 2026-12-22)"
+    ],
     "account": {
      "mode": "alpaca-paper (own account)",
      "equity": 106249.95
     }
    },
    "ref": null,
-   "prev": "9d31a74d5ad63ff60530c31125f8c295adc07fb0b2905848cf6281e4f51f41e0",
-   "hash": "dd5261402f9dd2f16ed22534bbf2a25aed93ec19969ba0a1ae99e2ae3b091eae"
+   "prev": "15e5da4484b5bd2ef288d92fd6d7ee648e45c49551614f5d1124315adf4afbfa",
+   "hash": "f0027f0fb2a41a9707d552301e764fbcf182a8f7fc74738dba6bed9ca4835d7d"
   },
   {
-   "n": 46,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 56,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "RISK",
    "to": "OWNER",
    "type": "ALERT",
@@ -291,12 +293,12 @@
     }
    },
    "ref": null,
-   "prev": "dd5261402f9dd2f16ed22534bbf2a25aed93ec19969ba0a1ae99e2ae3b091eae",
-   "hash": "8ab1260507975d48f72496167dfc3bebc210ad4fe59023562794a5ca358d69f2"
+   "prev": "f0027f0fb2a41a9707d552301e764fbcf182a8f7fc74738dba6bed9ca4835d7d",
+   "hash": "086f1d209512c2fa167ee22ec5f2a7fc416b47983d7aa877ff4367a6999fb9ba"
   },
   {
-   "n": 47,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 57,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "RISK",
    "to": "CIO",
    "type": "VETO",
@@ -305,12 +307,12 @@
     "current_drawdown": -0.08360667132383859
    },
    "ref": null,
-   "prev": "8ab1260507975d48f72496167dfc3bebc210ad4fe59023562794a5ca358d69f2",
-   "hash": "bbf9d19553be9f645ee16b61ae4f5cad55b75c649c0f30982e9482259e0d9676"
+   "prev": "086f1d209512c2fa167ee22ec5f2a7fc416b47983d7aa877ff4367a6999fb9ba",
+   "hash": "8c82c2a722057d96c1e2b035a0ee4b3a4418a2763a848114ee23cedf970e4a86"
   },
   {
-   "n": 48,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 58,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
@@ -321,12 +323,12 @@
     "note": "The family count is reported for reference only; it is not the bar."
    },
    "ref": null,
-   "prev": "bbf9d19553be9f645ee16b61ae4f5cad55b75c649c0f30982e9482259e0d9676",
-   "hash": "08574dbb82d0b86500086f57effb6346d76a4fa24e3c68c3181ef114d3ecc6d3"
+   "prev": "8c82c2a722057d96c1e2b035a0ee4b3a4418a2763a848114ee23cedf970e4a86",
+   "hash": "adf2564c903074389c63d1ea6778abb868082d8e6d2bb91e519bedc78bbbeced"
   },
   {
-   "n": 49,
-   "ts": "2026-12-22T22:05:31+00:00",
+   "n": 59,
+   "ts": "2026-12-23T01:38:33+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
@@ -338,8 +340,8 @@
     ]
    },
    "ref": null,
-   "prev": "08574dbb82d0b86500086f57effb6346d76a4fa24e3c68c3181ef114d3ecc6d3",
-   "hash": "d96842dc37b700ac20357c2ccaa9631f588c2848a82baa4b6a600c8a47fb62dc"
+   "prev": "adf2564c903074389c63d1ea6778abb868082d8e6d2bb91e519bedc78bbbeced",
+   "hash": "1432f5f748313be15abb27b489ec0c816b501c1e9d85be4c0e032dd09b44ea9a"
   }
  ],
  "research": {
@@ -387,7 +389,7 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.815 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.811 at the trial count of record (needs 0.95)",
       "does not beat holding SPY: Sharpe 0.68 vs 0.79"
      ]
     },
@@ -396,7 +398,7 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.708 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.702 at the trial count of record (needs 0.95)",
       "does not beat holding SPY: Sharpe 0.56 vs 0.79"
      ]
     },
@@ -405,8 +407,8 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.270 at the trial count of record (needs 0.95)",
-      "does not beat holding SPY: Sharpe 0.52 vs 0.79"
+      "too many tests: deflated Sharpe 0.241 at the trial count of record (needs 0.95)",
+      "does not beat holding SPY: Sharpe 0.51 vs 0.79"
      ]
     },
     "T1-musk-ecosystem": {
@@ -414,7 +416,7 @@
      "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.036 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.030 at the trial count of record (needs 0.95)",
       "too few changes to judge: 4"
      ]
     },
@@ -423,7 +425,7 @@
      "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.136 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.120 at the trial count of record (needs 0.95)",
       "too few changes to judge: 5"
      ]
     },
@@ -432,7 +434,7 @@
      "gate": "FAIL: deflated_sharpe, min_changes",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.104 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.091 at the trial count of record (needs 0.95)",
       "too few changes to judge: 8"
      ]
     },
@@ -441,7 +443,7 @@
      "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.019 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.016 at the trial count of record (needs 0.95)",
       "too few changes to judge: 4"
      ]
     }
@@ -509,7 +511,7 @@
    "fills_reviewed": 13,
    "breaks": 16,
    "unknown": 1,
-   "new_records": 13
+   "new_records": 0
   }
  },
  "scorecard": {
@@ -529,7 +531,7 @@
   },
   "ops_pass": false,
   "trading_days": 10,
-  "firm_runs": 4,
+  "firm_runs": 5,
   "finished": false
  }
 }
