@@ -2,8 +2,6 @@
 # learn. Market data only (GET): bot/lab/rehearse.py refuses accounts and orders. Prints its result, saves nothing.
 name: Learning lab rehearsal (no orders)
 on:
-  push:
-    branches: [claude/learning-lab]
   workflow_dispatch:
     inputs:
       sessions:

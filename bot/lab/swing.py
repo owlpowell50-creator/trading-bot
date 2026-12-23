@@ -54,6 +54,12 @@ def stops() -> str | None:
     return None
 
 
+def basket_day(st: dict, today: str, month_end: bool) -> tuple:
+    """(do the baskets rebalance today?, why the account is paused or None), from the baskets' own run just before this."""
+    row = next((h for h in reversed(st.get("history") or []) if h["date"] == today), {})
+    return bool(month_end or row.get("rebalanced")), st.get("loss_pause") or row.get("paused")
+
+
 def _wait(api, oid, tries=10, pause=2.0):
     """The order once it is filled (market orders take a second or two), or its last state."""
     o = {}
@@ -84,7 +90,8 @@ def _daily(data, syms, today: str) -> tuple:
     return {s: x for s, x in ((s, I.daily_stats(b)) for s, b in out.items()) if x}, days
 
 
-def run(today: str, api, data, log=print, trade_log=None, lessons=None, rebalancing: bool = False, buy: bool = True) -> dict:
+def run(today: str, api, data, log=print, trade_log=None, lessons=None, rebalancing: bool = False, buy: bool = True,
+        paused: str | None = None) -> dict:
     """One look a day: sell what is due, then buy today's picks. `api` = the themes account, `data` = market data."""
     from firm import themes
     from ..theme_trader import last_closes
@@ -95,6 +102,8 @@ def run(today: str, api, data, log=print, trade_log=None, lessons=None, rebalanc
     res = {"bought": [], "sold": [], "why_none": None}
     if off():                                                   # his switch means nothing is opened or changed
         res["why_none"] = "the owner's off switch is on"
+    elif paused:                                                # the account's own loss limit: it sends no orders until the owner resumes it
+        res["why_none"] = f"the theme account is paused, {paused}"
     elif rebalancing:
         res["why_none"] = "the baskets rebalance today, so the learning trades wait a day"
     if res["why_none"]:

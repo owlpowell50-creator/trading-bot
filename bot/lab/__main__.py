@@ -36,7 +36,8 @@ def main(argv) -> int:
         if not api("GET", "/v2/clock").get("is_open"):
             print("swing lab: the market is shut")
             return 0
-        print(swing.run(today, api, data, rebalancing=TT.month_end_today(data, today), buy=on))
+        busy, paused = swing.basket_day(TT.load(), today, TT.month_end_today(data, today))
+        print(swing.run(today, api, data, rebalancing=busy, buy=on, paused=paused))
         return 0
     if cmd == "status":
         from .note import BOOKS, table

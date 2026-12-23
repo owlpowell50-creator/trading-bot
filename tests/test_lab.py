@@ -373,6 +373,10 @@ class Swing(unittest.TestCase):
 
     def test_waits_on_rebalancing_days_and_obeys_the_stops(self):
         self.assertEqual(self.go("2031-03-03", rebalancing=True)["bought"], [])
+        self.assertIn("paused", self.go("2031-03-03", paused="25% below its best value")["why_none"])
+        d = "2031-03-03"
+        self.assertEqual(swing.basket_day({"history": [{"date": d, "rebalanced": True}]}, d, False), (True, None))      # a missed month end made up
+        self.assertEqual(swing.basket_day({"loss_pause": "x", "history": [{"date": d, "rebalanced": False}]}, d, False), (False, "x"))
         (self.root / "state" / "fb46").mkdir(parents=True)
         (self.root / "state" / "fb46" / "kill.json").write_text("{broken")
         self.assertIn("stop is on", self.go("2031-03-03")["why_none"])
