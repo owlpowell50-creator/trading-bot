@@ -142,6 +142,22 @@ How a version moves: frozen spec → evidence pipeline → gate (beats the live 
 |---|---|---|---|---|---|---|---|---|
 | v1 | rejected | 2026-12-21 | `ccdbbab10a` | rejected | 0.81 | – | – | evidence pipeline rejected it (loop:pead@v1:30e6c1a8d4035f4a): dsr_family_min: deflated Sharpe at 9 family trial(s) >= threshold (value 0.761231989098522, threshold 0.95); dsr_global_min: deflated Sha |
 
+## polaris-rotation
+
+| ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
+|---|---|---|---|---|---|---|---|---|
+| v1 | rejected | 2026-12-23 | `8cbf17e41b` | rejected | 0.58 | – | – | evidence pipeline rejected it (loop:polaris_rotation@v1:eadab06aa3a24f5a): dsr_family_min: deflated Sharpe at 8 family trial(s) >= threshold (value 0.6167187337924017, threshold 0.95); dsr_global_min: |
+| v2 | rejected | 2026-12-23 | `b4037ea349` | rejected | 0.52 | – | – | evidence pipeline rejected it (loop:polaris_rotation@v2:7cbb3f7a49757d75): dsr_family_min: deflated Sharpe at 17 family trial(s) >= threshold (value 0.6086651040430231, threshold 0.95); dsr_global_min |
+
+## polaris-tactical
+
+| ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
+|---|---|---|---|---|---|---|---|---|
+| v1 | rejected | 2026-12-23 | `7c07d10241` | rejected | 0.90 | – | – | evidence pipeline rejected it (loop:polaris_tactical@v1:8a57cd9521931079): dsr_global_min: deflated Sharpe at 247684 global trial(s) >= threshold (value 0.09997033613495498, threshold 0.95); worst_fal |
+| v2 | rejected | 2026-12-23 | `694043cc99` | rejected | 0.74 | – | – | evidence pipeline rejected it (loop:polaris_tactical@v2:c73b2d46c8cf25c6): dsr_global_min: deflated Sharpe at 247697 global trial(s) >= threshold (value 0.19592556713664772, threshold 0.95); sharpe_di |
+| v3 | rejected | 2026-12-23 | `ab13c53297` | rejected | 0.67 | – | – | evidence pipeline rejected it (loop:polaris_tactical@v3:41ffb173cc040a67): dsr_family_min: deflated Sharpe at 20 family trial(s) >= threshold (value 0.8021481021709593, threshold 0.95); dsr_global_min |
+| v4 | rejected | 2026-12-23 | `fad001a432` | rejected | 0.63 | – | – | evidence pipeline rejected it (loop:polaris_tactical@v4:9568c90db3ef60e9): dsr_family_min: deflated Sharpe at 27 family trial(s) >= threshold (value 0.7815993429375623, threshold 0.95); dsr_global_min |
+
 ## risk-parity
 
 | ver | stage | frozen | spec | pipeline | holdout Sharpe | gate | shadow days | why |
