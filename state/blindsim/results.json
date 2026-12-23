@@ -1,0 +1,151 @@
+{
+ "start": 150000,
+ "window": [
+  "2019-01-02",
+  "2024-12-31"
+ ],
+ "rule": "death = a close more than 10% below the value at the start of the calendar year",
+ "bots": {
+  "long": {
+   "final": 247778.06,
+   "lives": 1,
+   "deaths": 0,
+   "trades": 11681,
+   "costs": 8260,
+   "reviews": 71,
+   "years": [
+    {
+     "year": 2019,
+     "end": 166753,
+     "return_pct": 11.2,
+     "lowest_vs_year_start_pct": -0.0
+    },
+    {
+     "year": 2020,
+     "end": 180597,
+     "return_pct": 8.3,
+     "lowest_vs_year_start_pct": -8.9
+    },
+    {
+     "year": 2021,
+     "end": 208585,
+     "return_pct": 15.5,
+     "lowest_vs_year_start_pct": -0.7
+    },
+    {
+     "year": 2022,
+     "end": 189960,
+     "return_pct": -8.9,
+     "lowest_vs_year_start_pct": -9.6
+    },
+    {
+     "year": 2023,
+     "end": 204091,
+     "return_pct": 7.4,
+     "lowest_vs_year_start_pct": -3.3
+    },
+    {
+     "year": 2024,
+     "end": 247778,
+     "return_pct": 21.4,
+     "lowest_vs_year_start_pct": -2.7
+    }
+   ],
+   "lessons": "Corrected version (replaces the first). LESSONS from LONG, life 1 (survived six years; 150,000 -> 247,778, +65%; broad market +158%).\n1. The yearly 10% line decides everything. Size by volatility: ceiling about 10-13% annual at the start of a year, up to 18% only after the year has earned a cushion. This kept the closest approach in year 5 at 6.9% (year 4: 0.5%).\n2. Never let volatility exceed about 2x the cushion. At 3.2x, choppy weeks withered my cushion to 0.6% in year 4, and I sat out half a year. Stuck near the line you miss the whole rebound (years 2 and 4): that costs more than the fall.\n3. Do not use fast trend switches (50-day average, all or nothing): two whipsaws cost about 11 points in year 1. Use 150/200-day averages, a smooth ramp, and keep 50-65% of the stock allowance even in a downtrend; let volatility and cushion do the cutting.\n4. With a big cushion sit still in 5-10% dips; they recovered in weeks (years 3 and 6).\n5. Names: 12 stocks on plain 12-1 plus 3-month momentum, inverse-volatility weights, sector cap. Small and uncertain edge, a few big winners pay for all. They fall harder in turns. Replays are flattered because delisted names vanish from prices().\n6. Bonds and gold can fall together with stocks (weeks in year 2, all of year 4). Trending commodities/currency helped at first, then all reversed at once: treat every trend sleeve as one bet. Bills are the only safe place.\n7. Judge settings by many separate one-year games (years.py), not one path. I over-learned from single episodes three times.\n8. Biggest shortfall: being under-invested in rising years. Holding more of the broad fund, with the volatility ceiling and cushion rule, would be my first test for the next life. I never beat the market over the whole run.\n"
+  },
+  "theme": {
+   "final": 248487.29,
+   "lives": 1,
+   "deaths": 0,
+   "trades": 15347,
+   "costs": 6978,
+   "reviews": 71,
+   "years": [
+    {
+     "year": 2019,
+     "end": 175109,
+     "return_pct": 16.7,
+     "lowest_vs_year_start_pct": -0.3
+    },
+    {
+     "year": 2020,
+     "end": 188437,
+     "return_pct": 7.6,
+     "lowest_vs_year_start_pct": -6.0
+    },
+    {
+     "year": 2021,
+     "end": 227012,
+     "return_pct": 20.5,
+     "lowest_vs_year_start_pct": -1.2
+    },
+    {
+     "year": 2022,
+     "end": 207875,
+     "return_pct": -8.4,
+     "lowest_vs_year_start_pct": -8.8
+    },
+    {
+     "year": 2023,
+     "end": 213466,
+     "return_pct": 2.7,
+     "lowest_vs_year_start_pct": -6.2
+    },
+    {
+     "year": 2024,
+     "end": 248487,
+     "return_pct": 16.4,
+     "lowest_vs_year_start_pct": -2.0
+    }
+   ],
+   "lessons": "Lessons of THEME, life 1: 150.0k -> 248.5k (+66%) in six years, never died. The broad market made +158% with a 34% crash inside, so I survived but lagged it a lot.\n1. The account died of nothing because size was a formula, not an opinion: size = 1.2 x room to the death line / volatility, checked daily. In the crash it went 100% -> 31% in four days and 7% later. A bootstrap showed budget 1.2 gives ~1-2% deaths a year and 2.0 gives 6-8% for half a percent more return.\n2. That insurance is expensive: after a crash you are locked small (5-20%) until the year resets, and every V-shaped dip sells low and buys back higher (~1% each). Use a ramp (70% size at the start of a year up to 100% at +6%), a 20% resize band and a 12% volatility floor. Hard steps flip-flop.\n3. The most dangerous day is the first of a new market year: room falls back to 10%. In year 4 I started at full size with a book of 'different' themes that were all one driver (steady growers): -6.4% in a month, and the whole year was lost. Hold both growth and value/energy sides, at 70% size.\n4. Picking whole clusters by their recent strength had no edge in my tests or results. Single stocks on 12-month strength (30-50 names, max 8 per sector, at least 4 per sector = a theme, equal weight) had some: about +0.3 to +0.8% a month, t < 2, weak for months after a bear market turns. Do not trust it with more than half the book.\n5. Equal-weight baskets lag in narrow markets. track.py finds ~40 stocks that follow the broad fund within ~1% a month (non-negative regression). I found it in year 6; use it as the core from day 1.\n6. Groups that went vertical (over +40% above their 200-day mean, vol 35%+) fell 15-20% within days five times. Hold them at half size or less, whatever their rank.\n7. Theme stops relative to the market mostly sold near lows. Control risk by size, not by stops. Low past beta (power, staples) is no protection in a real panic.\n8. A cluster with internal correlation under .25 is not a theme but a random bag; four-stock clusters are stock picking.\n9. Test your habit early on all data you have; I waited 11 months for the first test and 48 for the useful one. And expect the best of 40 variants to shrink."
+  },
+  "day": {
+   "final": 137504.48,
+   "lives": 1,
+   "deaths": 0,
+   "trades": 50291,
+   "costs": 78161,
+   "reviews": 71,
+   "years": [
+    {
+     "year": 2019,
+     "end": 136428,
+     "return_pct": -9.0,
+     "lowest_vs_year_start_pct": -9.2
+    },
+    {
+     "year": 2020,
+     "end": 157295,
+     "return_pct": 15.3,
+     "lowest_vs_year_start_pct": -4.4
+    },
+    {
+     "year": 2021,
+     "end": 153745,
+     "return_pct": -2.3,
+     "lowest_vs_year_start_pct": -4.8
+    },
+    {
+     "year": 2022,
+     "end": 160312,
+     "return_pct": 4.3,
+     "lowest_vs_year_start_pct": -6.4
+    },
+    {
+     "year": 2023,
+     "end": 146686,
+     "return_pct": -8.5,
+     "lowest_vs_year_start_pct": -8.5
+    },
+    {
+     "year": 2024,
+     "end": 137504,
+     "return_pct": -6.3,
+     "lowest_vs_year_start_pct": -6.4
+    }
+   ],
+   "lessons": "Final: 150,000 -> 137,504 in six years, never died, but no profit: peak 173.6k in year 4, deepest fall from a peak -21% (year 2). 78k went in trading costs; before costs the signals did earn, after them they did not.\n1. SIZE FIRST. My two big losses (-7% in month 2, -17% in month 15) were sizing errors, not signal errors. Size by portfolio volatility, assume your names move together (correlation about 0.5), use the higher of 5- and 20-day volatility, target a daily swing of at most 10% of the room to the death line, max 1.5%. Never raise size after a good month. That floor rule kept me alive in years 1, 5 and 6.\n2. A backtest on the first 250 days overstates. Study-year Sharpe was 2-3; live it was about 0. Start at a third of normal size until 3-6 months of live results agree.\n3. Costs decide. A stock round trip costs 4 bp and typical simple effects are 4-12 bp gross. Decide hourly or less, use a rebalancing threshold (scale it when you shrink size), few sleeves. Trade volatile names: same cost, bigger move.\n4. Calm markets (index 3-day realised volatility under about 0.9% a day) earn nothing after costs: shrink strongly. The money came in volatile months. I weakened this rule twice and regretted it.\n5. What lasted longest: gap-and-go (price 10 minutes after the open is 0.9 to 2 daily volatilities from yesterday's close: go with it until early afternoon). What decayed after I found it: first-bar direction, index opening move with all names, fades of yesterday's or of the last 5 days' moves. A scan with t=3 in every third of history still failed afterwards. Judge a rule only by days after its discovery, and by 12+ months, not by one bad half-year.\n6. Effects drift: study year and years 2-4 leaned to continuation, years 5-6 to reversal late in the day. Monthly re-selection on the last 250 days looked great walk-forward, then lost live from the month I started it. Learned (ridge) models never beat simple rules.\n7. Keep the full-size book running on paper and trade a quarter of the size while its last 126 days are negative. I found this only in year 6; its backtest includes the loss it was designed to avoid, so test it yourself.\n8. A 1-2% daily stop lowers returns when sizing is right; keep only a 3% emergency brake."
+  }
+ }
+}
