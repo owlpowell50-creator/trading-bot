@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T03:19:30Z",
+ "fetched_at": "2026-12-23T02:16:25Z",
  "source": "Alpaca market data GET /v1/corporate-actions",
  "request": {
   "symbols": [
@@ -17,7 +17,7 @@
    "VOO"
   ],
   "start": "2024-01-01",
-  "end": "2026-12-22"
+  "end": "2026-12-23"
  },
  "actions": {
   "cash_dividends": [
@@ -1750,6 +1750,18 @@
     "symbol": "IEF"
    },
    {
+    "cusip": "464287440",
+    "ex_date": "2026-12-18",
+    "foreign": false,
+    "id": "3589ded4-92d1-4873-893a-d0f393ca346e",
+    "payable_date": "2026-12-23",
+    "process_date": "2026-12-23",
+    "rate": 0.333914,
+    "record_date": "2026-12-18",
+    "special": false,
+    "symbol": "IEF"
+   },
+   {
     "cusip": "46432F842",
     "ex_date": "2026-06-15",
     "foreign": false,
@@ -1966,6 +1978,18 @@
     "symbol": "SGOV"
    },
    {
+    "cusip": "46436E718",
+    "ex_date": "2026-12-18",
+    "foreign": false,
+    "id": "8008990e-159d-4eea-b270-744bb815b772",
+    "payable_date": "2026-12-23",
+    "process_date": "2026-12-23",
+    "rate": 0.334192,
+    "record_date": "2026-12-18",
+    "special": false,
+    "symbol": "SGOV"
+   },
+   {
     "cusip": "78462F103",
     "ex_date": "2025-12-19",
     "foreign": false,
@@ -2146,6 +2170,18 @@
     "symbol": "TLT"
    },
    {
+    "cusip": "464287432",
+    "ex_date": "2026-12-18",
+    "foreign": false,
+    "id": "e092d940-4561-4e66-98d5-a5b76468d993",
+    "payable_date": "2026-12-23",
+    "process_date": "2026-12-23",
+    "rate": 0.325641,
+    "record_date": "2026-12-18",
+    "special": false,
+    "symbol": "TLT"
+   },
+   {
     "cusip": "92826C839",
     "ex_date": "2026-02-10",
     "foreign": false,
@@ -2230,6 +2266,18 @@
     "symbol": "VNQ"
    },
    {
+    "cusip": "922908553",
+    "ex_date": "2026-12-21",
+    "foreign": false,
+    "id": "eea8a14e-0a9b-43d4-94b8-9a71a0d64990",
+    "payable_date": "2026-12-23",
+    "process_date": "2026-12-23",
+    "rate": 0.7949,
+    "record_date": "2026-12-21",
+    "special": false,
+    "symbol": "VNQ"
+   },
+   {
     "cusip": "922908363",
     "ex_date": "2026-03-27",
     "foreign": false,
@@ -2262,6 +2310,18 @@
     "process_date": "2026-09-30",
     "rate": 1.8226,
     "record_date": "2026-09-28",
+    "special": false,
+    "symbol": "VOO"
+   },
+   {
+    "cusip": "922908363",
+    "ex_date": "2026-12-21",
+    "foreign": false,
+    "id": "426518bf-7d47-4094-b23e-a5788c33fec3",
+    "payable_date": "2026-12-23",
+    "process_date": "2026-12-23",
+    "rate": 2.0439,
+    "record_date": "2026-12-21",
     "special": false,
     "symbol": "VOO"
    }
