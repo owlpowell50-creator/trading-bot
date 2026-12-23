@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 23 Dec 2026 at 8:03 AM Chicago time. Paper money only.
+The one page to open first. Written 23 Dec 2026 at 9:35 AM Chicago time. Paper money only.
 
 ## The latest day: 22 Dec 2026
 
@@ -46,13 +46,13 @@ The details: [[00 - Go-Live Check]]
 
 | Page | What it's for | Last written |
 |---|---|---|
-| [[00 - Bot Dashboard]] | The long-term bot: what it holds and its last run | 22 Dec 2026 |
-| [[10 - Live Paper Account]] | The long-term account as the broker shows it | 22 Dec 2026 |
-| [[07 - Trade Log]] | Every trade of the long-term bot | 22 Dec 2026 |
+| [[00 - Bot Dashboard]] | The long-term bot: what it holds and its last run | 23 Dec 2026 |
+| [[10 - Live Paper Account]] | The long-term account as the broker shows it | 23 Dec 2026 |
+| [[07 - Trade Log]] | Every trade of the long-term bot | 23 Dec 2026 |
 | [[12 - Live Day Trading]] | The day trader's trades | 22 Dec 2026 |
 | [[23 - Paper Performance]] | Each account against the stock market | 22 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 22 Dec 2026 |
-| [[16 - Bot Brain]] | What the day trader has learned | 22 Dec 2026 |
+| [[16 - Bot Brain]] | What the day trader has learned | 23 Dec 2026 |
 | [[28 - Estimated Days]] | The days the bots missed, estimated | 22 Dec 2026 |
 | [[00 - Go-Live Check]] | The checks before any real money | 23 Dec 2026 |
 | [[00 - Firm Dashboard]] | The research firm's daily page | 23 Dec 2026 |
