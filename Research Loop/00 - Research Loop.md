@@ -12,25 +12,25 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-22T19:31:49Z. Agents online: **6/6**.
+Updated 2026-12-23T12:27:19Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
 | Library | yes | 62 entries, 22 coded |
 | Coder | yes | 29 modules import |
 | Backtester | yes | prices to 2026-12-22; 0 errors this cycle |
-| Critic | yes | 5 post-mortems this cycle |
+| Critic | yes | 0 post-mortems this cycle |
 | Memory | yes | log chain intact, 108 records |
 | Risk lock | yes | limits as approved; no stop active |
 
 ## Experiment memory
 
-Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. Whole memory: 381 experiments and ideas from every registry, 258 failure records, 41 post-mortems.
+Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. Whole memory: 382 experiments and ideas from every registry, 258 failure records, 41 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
 | loop | 47 | 1351 |
-| ledger | 101 | 88504 |
+| ledger | 102 | 88508 |
 | evidence | 55 | 1575 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
@@ -44,7 +44,7 @@ Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. W
 | fb691 | 1 | 12 |
 | evolution | 3 | 144745 |
 | daytrade | 2 | 93442 |
-| orb | 1 | 55 |
+| orb | 1 | 57 |
 | coregrid | 1 | 36 |
 | strategy_search | 1 | 523 |
 | gh_strategies | 1 | 6 |
@@ -87,7 +87,7 @@ Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. W
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 | pairs:cointegration | 1 | rejected | 2.3% | 0.40 | 0.54 | -8.9% | 0.068 at 840 | 0.049 at 1502 | 0.49 | None | - |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 247729 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 247733 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
@@ -130,9 +130,9 @@ Correlation of daily returns, every tested idea (information only):
 
 | | asset_growth | bll_ma | country_mom | country_reversal | credit_lead | donchian | gross_profit | halloween | high52 | ibs | industry_lead | intermediate_mom | low_beta_sectors | min_var | oil_signal | pead | polaris_rotation | polaris_tactical | risk_parity | seasonality | sector_mom_ma | term_spread | three_ma | trend_broad | tsmom | user_e_956e9d7d | vix_reversal | vix_ts | volmanaged |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| asset_growth | 1.00 | 0.61 | 0.40 | 0.74 | 0.42 | 0.26 | 0.85 | 0.58 | 0.84 | 0.43 | 0.38 | 0.63 | 0.75 | 0.15 | 0.71 | 0.90 | 0.52 | 0.41 | 0.56 | 0.88 | 0.59 | -0.08 | 0.52 | 0.63 | 0.27 | 0.49 | 0.52 | 0.62 | 0.39 |
+| asset_growth | 1.00 | 0.61 | 0.40 | 0.74 | 0.42 | 0.26 | 0.85 | 0.58 | 0.84 | 0.43 | 0.38 | 0.63 | 0.75 | 0.15 | 0.71 | 0.90 | 0.52 | 0.41 | 0.55 | 0.88 | 0.59 | -0.08 | 0.52 | 0.63 | 0.27 | 0.49 | 0.52 | 0.62 | 0.39 |
 | bll_ma | 0.61 | 1.00 | 0.63 | 0.54 | 0.61 | 0.38 | 0.64 | 0.40 | 0.69 | 0.36 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.59 | 0.70 | 0.75 | 0.43 | 0.57 | 0.84 | -0.17 | 0.85 | 0.65 | 0.45 | 0.17 | 0.27 | 0.70 | 0.71 |
-| country_mom | 0.40 | 0.63 | 1.00 | 0.52 | 0.45 | 0.36 | 0.40 | 0.29 | 0.46 | 0.27 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.36 | 0.59 | 0.59 | 0.38 | 0.36 | 0.61 | -0.16 | 0.60 | 0.56 | 0.44 | 0.06 | 0.15 | 0.50 | 0.59 |
+| country_mom | 0.40 | 0.63 | 1.00 | 0.52 | 0.45 | 0.36 | 0.40 | 0.29 | 0.46 | 0.27 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.36 | 0.58 | 0.59 | 0.38 | 0.36 | 0.61 | -0.16 | 0.60 | 0.55 | 0.44 | 0.06 | 0.15 | 0.50 | 0.59 |
 | country_reversal | 0.74 | 0.54 | 0.52 | 1.00 | 0.35 | 0.30 | 0.63 | 0.43 | 0.61 | 0.31 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.67 | 0.48 | 0.37 | 0.52 | 0.67 | 0.46 | -0.03 | 0.46 | 0.54 | 0.31 | 0.35 | 0.35 | 0.50 | 0.36 |
 | credit_lead | 0.42 | 0.61 | 0.45 | 0.35 | 1.00 | 0.51 | 0.44 | 0.28 | 0.48 | 0.26 | 0.35 | 0.33 | 0.37 | 0.30 | 0.44 | 0.41 | 0.67 | 0.54 | 0.45 | 0.43 | 0.58 | -0.04 | 0.60 | 0.55 | 0.52 | 0.02 | 0.17 | 0.57 | 0.49 |
 | donchian | 0.26 | 0.38 | 0.36 | 0.30 | 0.51 | 1.00 | 0.25 | 0.20 | 0.30 | 0.12 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.26 | 0.54 | 0.36 | 0.73 | 0.23 | 0.35 | 0.22 | 0.36 | 0.53 | 0.72 | -0.06 | -0.00 | 0.40 | 0.33 |
@@ -146,14 +146,14 @@ Correlation of daily returns, every tested idea (information only):
 | min_var | 0.15 | 0.33 | 0.25 | 0.16 | 0.30 | 0.46 | 0.15 | 0.08 | 0.20 | 0.07 | 0.40 | 0.14 | 0.17 | 1.00 | 0.13 | 0.15 | 0.38 | 0.51 | 0.36 | 0.16 | 0.28 | 0.14 | 0.37 | 0.35 | 0.54 | 0.02 | -0.03 | 0.20 | 0.45 |
 | oil_signal | 0.71 | 0.59 | 0.42 | 0.54 | 0.44 | 0.24 | 0.78 | 0.73 | 0.78 | 0.67 | 0.33 | 0.86 | 0.68 | 0.13 | 1.00 | 0.70 | 0.50 | 0.46 | 0.56 | 0.69 | 0.58 | -0.20 | 0.52 | 0.59 | 0.21 | 0.36 | 0.77 | 0.80 | 0.49 |
 | pead | 0.90 | 0.59 | 0.36 | 0.67 | 0.41 | 0.26 | 0.88 | 0.59 | 0.81 | 0.42 | 0.37 | 0.62 | 0.74 | 0.15 | 0.70 | 1.00 | 0.47 | 0.41 | 0.55 | 0.86 | 0.54 | -0.04 | 0.50 | 0.60 | 0.23 | 0.50 | 0.51 | 0.62 | 0.39 |
-| polaris_rotation | 0.52 | 0.70 | 0.59 | 0.48 | 0.67 | 0.54 | 0.55 | 0.36 | 0.61 | 0.32 | 0.41 | 0.44 | 0.51 | 0.38 | 0.50 | 0.47 | 1.00 | 0.61 | 0.61 | 0.51 | 0.73 | -0.04 | 0.64 | 0.79 | 0.61 | 0.15 | 0.26 | 0.54 | 0.57 |
+| polaris_rotation | 0.52 | 0.70 | 0.58 | 0.48 | 0.67 | 0.54 | 0.55 | 0.36 | 0.61 | 0.32 | 0.41 | 0.44 | 0.51 | 0.38 | 0.50 | 0.47 | 1.00 | 0.61 | 0.61 | 0.51 | 0.73 | -0.04 | 0.64 | 0.79 | 0.61 | 0.15 | 0.26 | 0.54 | 0.57 |
 | polaris_tactical | 0.41 | 0.75 | 0.59 | 0.37 | 0.54 | 0.36 | 0.44 | 0.27 | 0.53 | 0.29 | 0.66 | 0.40 | 0.39 | 0.51 | 0.46 | 0.41 | 0.61 | 1.00 | 0.34 | 0.38 | 0.70 | -0.17 | 0.70 | 0.51 | 0.47 | 0.07 | 0.14 | 0.57 | 0.91 |
-| risk_parity | 0.56 | 0.43 | 0.38 | 0.52 | 0.45 | 0.73 | 0.57 | 0.43 | 0.58 | 0.34 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 0.55 | 0.61 | 0.34 | 1.00 | 0.52 | 0.42 | 0.23 | 0.37 | 0.73 | 0.61 | 0.28 | 0.39 | 0.47 | 0.32 |
+| risk_parity | 0.55 | 0.43 | 0.38 | 0.52 | 0.45 | 0.73 | 0.57 | 0.43 | 0.58 | 0.34 | 0.24 | 0.57 | 0.56 | 0.36 | 0.56 | 0.55 | 0.61 | 0.34 | 1.00 | 0.52 | 0.42 | 0.23 | 0.37 | 0.73 | 0.61 | 0.28 | 0.39 | 0.47 | 0.32 |
 | seasonality | 0.88 | 0.57 | 0.36 | 0.67 | 0.43 | 0.23 | 0.82 | 0.60 | 0.80 | 0.42 | 0.35 | 0.59 | 0.74 | 0.16 | 0.69 | 0.86 | 0.51 | 0.38 | 0.52 | 1.00 | 0.53 | -0.04 | 0.51 | 0.61 | 0.25 | 0.50 | 0.52 | 0.59 | 0.35 |
 | sector_mom_ma | 0.59 | 0.84 | 0.61 | 0.46 | 0.58 | 0.35 | 0.62 | 0.37 | 0.72 | 0.39 | 0.50 | 0.53 | 0.56 | 0.28 | 0.58 | 0.54 | 0.73 | 0.70 | 0.42 | 0.53 | 1.00 | -0.19 | 0.76 | 0.71 | 0.43 | 0.09 | 0.29 | 0.68 | 0.66 |
 | term_spread | -0.08 | -0.17 | -0.16 | -0.03 | -0.04 | 0.22 | -0.06 | -0.12 | -0.13 | -0.12 | -0.08 | -0.16 | -0.05 | 0.14 | -0.20 | -0.04 | -0.04 | -0.17 | 0.23 | -0.04 | -0.19 | 1.00 | -0.14 | 0.01 | 0.07 | -0.02 | -0.12 | -0.19 | -0.21 |
 | three_ma | 0.52 | 0.85 | 0.60 | 0.46 | 0.60 | 0.36 | 0.55 | 0.35 | 0.60 | 0.34 | 0.53 | 0.43 | 0.47 | 0.37 | 0.52 | 0.50 | 0.64 | 0.70 | 0.37 | 0.51 | 0.76 | -0.14 | 1.00 | 0.62 | 0.45 | 0.10 | 0.21 | 0.60 | 0.64 |
-| trend_broad | 0.63 | 0.65 | 0.56 | 0.54 | 0.55 | 0.53 | 0.66 | 0.44 | 0.74 | 0.38 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.60 | 0.79 | 0.51 | 0.73 | 0.61 | 0.71 | 0.01 | 0.62 | 1.00 | 0.56 | 0.28 | 0.38 | 0.57 | 0.47 |
+| trend_broad | 0.63 | 0.65 | 0.55 | 0.54 | 0.55 | 0.53 | 0.66 | 0.44 | 0.74 | 0.38 | 0.35 | 0.58 | 0.65 | 0.35 | 0.59 | 0.60 | 0.79 | 0.51 | 0.73 | 0.61 | 0.71 | 0.01 | 0.62 | 1.00 | 0.56 | 0.28 | 0.38 | 0.57 | 0.47 |
 | tsmom | 0.27 | 0.45 | 0.44 | 0.31 | 0.52 | 0.72 | 0.22 | 0.14 | 0.32 | 0.15 | 0.31 | 0.21 | 0.23 | 0.54 | 0.21 | 0.23 | 0.61 | 0.47 | 0.61 | 0.25 | 0.43 | 0.07 | 0.45 | 0.56 | 1.00 | -0.03 | -0.01 | 0.33 | 0.43 |
 | user_e_956e9d7d | 0.49 | 0.17 | 0.06 | 0.35 | 0.02 | -0.06 | 0.45 | 0.43 | 0.44 | 0.17 | 0.05 | 0.35 | 0.46 | 0.02 | 0.36 | 0.50 | 0.15 | 0.07 | 0.28 | 0.50 | 0.09 | -0.02 | 0.10 | 0.28 | -0.03 | 1.00 | 0.42 | 0.07 | 0.07 |
 | vix_reversal | 0.52 | 0.27 | 0.15 | 0.35 | 0.17 | -0.00 | 0.56 | 0.57 | 0.55 | 0.60 | 0.08 | 0.73 | 0.51 | -0.03 | 0.77 | 0.51 | 0.26 | 0.14 | 0.39 | 0.52 | 0.29 | -0.12 | 0.21 | 0.38 | -0.01 | 0.42 | 1.00 | 0.46 | 0.13 |

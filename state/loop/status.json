@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-22T19:31:49Z",
+ "generated": "2026-12-23T12:27:19Z",
  "cycle": {
-  "started": "2026-12-22T19:30:39Z",
-  "finished": "2026-12-22T19:31:49Z",
-  "tested": 2,
-  "killed": 2,
-  "patched": 4,
+  "started": "2026-12-23T12:27:09Z",
+  "finished": "2026-12-23T12:27:19Z",
+  "tested": 0,
+  "killed": 0,
+  "patched": 0,
   "survivors": 0,
   "skipped": 0,
   "errors": 0,
@@ -38,7 +38,7 @@
    "name": "Critic",
    "role": "post-mortems and patches",
    "online": true,
-   "detail": "5 post-mortems this cycle"
+   "detail": "0 post-mortems this cycle"
   },
   {
    "id": "memory",
@@ -58,9 +58,9 @@
  "online": 6,
  "of": 6,
  "current": {
-  "experiment": "Polaris-style tactical stock and bond mix v1",
-  "stage": "cycle finished",
-  "next": "polaris_rotation"
+  "experiment": "idle",
+  "stage": "idle",
+  "next": null
  },
  "accounts": {
   "long-term": [
@@ -209,6 +209,10 @@
    [
     "2026-12-14",
     98281.36
+   ],
+   [
+    "2026-12-22",
+    98281.36
    ]
   ],
   "benchmarks": {
@@ -323,7 +327,7 @@
     ],
     [
      "2026-12-22",
-     49805.13
+     49798.7
     ]
    ],
    "^GSPC": [
@@ -437,7 +441,7 @@
     ],
     [
      "2026-12-22",
-     7310.89
+     7317.7
     ]
    ],
    "^IXIC": [
@@ -551,7 +555,7 @@
     ],
     [
      "2026-12-22",
-     24735.72
+     24745.15
     ]
    ]
   },
@@ -563,9 +567,9 @@
   "long-term return": -0.08360667132383859,
   "day-trader return": -0.019496466325337525,
   "benchmarks_return": {
-   "^DJI": -0.04765007001345578,
-   "^GSPC": -0.03707786734102514,
-   "^IXIC": -0.024850893456579204
+   "^DJI": -0.04777302140520634,
+   "^GSPC": -0.036180917759865094,
+   "^IXIC": -0.024479137304960985
   }
  },
  "postmortems": [
@@ -1156,9 +1160,9 @@
   ]
  },
  "memory": {
-  "rows": 381,
+  "rows": 382,
   "by_status": {
-   "dead": 227,
+   "dead": 228,
    "idea": 62,
    "inconclusive": 61,
    "lesson": 10,
@@ -1175,11 +1179,11 @@
  },
  "trials": {
   "global": {
-   "total": 247729,
-   "research_index": 246154,
+   "total": 247733,
+   "research_index": 246158,
    "evidence_registry": 1575,
    "by_unit": {
-    "variant": 2556,
+    "variant": 2560,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1828,12 +1832,12 @@
  "benchmarks_backtest": {
   "SPY": {
    "cagr": 0.10560052917865881,
-   "sharpe": 0.602748731452314,
+   "sharpe": 0.602748731452313,
    "worst_fall": -0.5518946060199212
   },
   "60/40 SPY/IEF": {
    "cagr": 0.08087207260367557,
-   "sharpe": 0.7528801992920473,
+   "sharpe": 0.7528801992920476,
    "worst_fall": -0.32584962633437375
   },
   "first": "2007-07-03",
@@ -2724,8 +2728,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-22T20:08:08Z",
-  "tries": 247750,
+  "generated": "2026-12-23T12:47:36Z",
+  "tries": 247754,
   "verdicts": {
    "loop:asset_growth": {
     "version": 1,
@@ -2774,7 +2778,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247750 tries",
+    "verdict": "not significant after 247754 tries",
     "passed": false
    },
    "loop:industry_lead": {
@@ -2814,7 +2818,7 @@
    },
    "loop:polaris_tactical": {
     "version": 4,
-    "verdict": "not significant after 247750 tries",
+    "verdict": "not significant after 247754 tries",
     "passed": false
    },
    "loop:risk_parity": {
