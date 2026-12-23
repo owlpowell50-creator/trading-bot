@@ -1,0 +1,23 @@
+name: Learning lab theme picks, dry (temporary, no orders)
+on:
+  push:
+    branches: [claude/learning-lab-dryrun]
+permissions:
+  contents: read
+jobs:
+  dry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID || secrets.ALPACA_API_KEY }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_DT_KEY_ID: ${{ secrets.APCA_DT_KEY_ID }}
+          APCA_DT_SECRET_KEY: ${{ secrets.APCA_DT_SECRET_KEY }}
+          THEMES_APCA_KEY_ID: ${{ secrets.THEMES_APCA_KEY_ID || secrets.APCA_THEMES_KEY_ID || secrets.ALPACA_API_THEMES_KEY }}
+          THEMES_APCA_SECRET_KEY: ${{ secrets.THEMES_APCA_SECRET_KEY || secrets.APCA_THEMES_SECRET_KEY }}
+        run: python lab_dry.py
