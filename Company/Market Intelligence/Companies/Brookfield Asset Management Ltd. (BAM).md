@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-23 [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-22 [[EV-20261222-BAM-merger-or-acquisition-e31a58|Brookfield Asset Management to Sell 90% Stake in Pennsylvania Hydropower Assets]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

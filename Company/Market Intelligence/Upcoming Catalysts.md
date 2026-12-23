@@ -10,12 +10,10 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-23 01:28 UTC (20:28 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-23 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
-| 2026-12-23 08:30 | GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026 | U.S. Bureau of Economic Analysis | 08:30 New York, before the open: GDP and PCE inflation can move rates and stocks |
-| 2026-12-23 08:30 | Personal Income and Outlays, November 2026 | U.S. Bureau of Economic Analysis | 08:30 New York, before the open: GDP and PCE inflation can move rates and stocks |
 | 2026-12-30 10:00 | Metropolitan Area Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
 
 ## News today on symbols the bots trade
@@ -37,11 +35,24 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-23 01
 - COST: Lucas Oil Launches Enhanced Fuel Treatment at Costco (LOW)
 - CAT: Securities Class Action Lawsuit Filed Against Caterpillar Inc. (LOW)
 - DIS: FCC Appeals Ruling Blocking Early Review of Disney's ABC Stations (LOW)
-- ORCL: Oracle Corporation Japan Reports First Half Fiscal Results (pending)
-- JPM: JPMorgan Chase & Co. Discloses Major Holding in Burberry Group PLC (pending)
-- NVDA: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (pending)
-- DIS: Hong Kong Disneyland Resort Introduces Robotic Olaf Character (pending)
-- ADBE: DBS Bank Downgrades Adobe Inc. to Neutral (pending)
+- ORCL: Oracle Corporation Japan Reports First Half Fiscal Results (LOW)
+- JPM: JPMorgan Chase & Co. Discloses Major Holding in Burberry Group PLC (LOW)
+- NVDA: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (MEDIUM)
+- DIS: Hong Kong Disneyland Resort Introduces Robotic Olaf Character (LOW)
+- ADBE: DBS Bank Downgrades Adobe Inc. to Neutral (LOW)
+- AMD: HCLTech Launches AMD AI Factory Hub in Chennai (pending)
+- BAC: BofA Securities Adjusts Price Target for The New York Times (pending)
+- ORCL: DZ Bank Adjusts Price Target on Oracle to $234 From $225 (pending)
+- NVDA: [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (pending)
+- NVDA: [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (pending)
+- AMZN: Rosenblatt Securities Raises Price Target for Amazon.com (pending)
+- WMT: Citic Securities Adjusts Price Target on Walmart to $125 From $120 (pending)
+- MU: Phillip Securities Adjusts Price Target on Micron Technology to $1,800 From $1,950 (pending)
+- TSLA: [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]] (pending)
+- COST: Deutsche Bank Adjusts Price Target on Costco Wholesale to $1,155 From $1,082 (pending)
+- DIS: Goldman Sachs Adjusts Price Target on Walt Disney to $155 From $143 (pending)
+- AVGO: Erste Group Upgrades Broadcom to Buy Rating (pending)
+- TSLA: Tesla Faces Lawsuit Over 2025 Fatal Crash in Illinois (pending)
 
 ## Results dates announced by companies (13)
 

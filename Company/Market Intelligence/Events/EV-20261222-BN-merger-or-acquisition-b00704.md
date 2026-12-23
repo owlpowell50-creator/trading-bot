@@ -39,7 +39,7 @@ Brookfield to Sell 90% Stake in Pennsylvania Hydropower Plants for $3 Billion. C
 
 ## AFFECTED MARKETS
 
-- Brookfield Corp Ltd. (BN): CIK 2161815, NYSE, sector Financials (SIC 6512 Opeators of  Nonresidential Buildings, approximate mapping)
+- [[Brookfield Corp Ltd. (BN)|Brookfield Corp Ltd. (BN)]]: CIK 2161815, NYSE, sector Financials (SIC 6512 Opeators of  Nonresidential Buildings, approximate mapping)
 - Instruments: BN, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Brookfield to Sell 90% Stake in Pennsylvania Hydropower Plants for $3 Billion. C
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Brookfield Corp Ltd. (BN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Brookfield Corp Ltd. (BN)]] · [[00 - Trading Opportunity Agent]]

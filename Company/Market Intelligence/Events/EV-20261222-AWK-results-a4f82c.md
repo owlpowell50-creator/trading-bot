@@ -39,7 +39,7 @@ Kentucky American Water Receives Approval for $8 Million Annual Revenue Increase
 
 ## AFFECTED MARKETS
 
-- American Water Works Company, Inc. (AWK): CIK 1410636, NYSE, sector Utilities (SIC 4941 Water Supply, approximate mapping)
+- [[American Water Works Company, Inc. (AWK)|American Water Works Company, Inc. (AWK)]]: CIK 1410636, NYSE, sector Utilities (SIC 4941 Water Supply, approximate mapping)
 - Instruments: AWK, XLU
 - Countries: —
 
@@ -130,4 +130,4 @@ Kentucky American Water Receives Approval for $8 Million Annual Revenue Increase
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · American Water Works Company, Inc. (AWK) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[American Water Works Company, Inc. (AWK)]] · [[00 - Trading Opportunity Agent]]

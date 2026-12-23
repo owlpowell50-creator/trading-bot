@@ -39,7 +39,7 @@ The Wendy's Company to Acquire 163 Meritage Restaurants. Classified **INSUFFICIE
 
 ## AFFECTED MARKETS
 
-- Wendy's Co (WEN): CIK 30697, Nasdaq, sector Consumer Discretionary (SIC 5810 Retail-Eating & Drinking Places, approximate mapping)
+- [[Wendy's Co (WEN)|Wendy's Co (WEN)]]: CIK 30697, Nasdaq, sector Consumer Discretionary (SIC 5810 Retail-Eating & Drinking Places, approximate mapping)
 - Instruments: WEN, XLY
 - Countries: —
 
@@ -126,4 +126,4 @@ The Wendy's Company to Acquire 163 Meritage Restaurants. Classified **INSUFFICIE
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Wendy's Co (WEN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Wendy's Co (WEN)]] · [[00 - Trading Opportunity Agent]]

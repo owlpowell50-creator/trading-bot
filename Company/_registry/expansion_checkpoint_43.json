@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-23T01:28:52+00:00",
+ "updated": "2026-12-23T13:30:52+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 192,
-   "newest": "2026-12-23T01:02:52+00:00",
-   "checked": "2026-12-23T01:28:52+00:00"
+   "items": 504,
+   "newest": "2026-12-23T13:02:48+00:00",
+   "checked": "2026-12-23T13:30:52+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-21T21:00:00+00:00",
-   "checked": "2026-12-23T01:28:52+00:00"
+   "checked": "2026-12-23T13:30:52+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-22T22:29:08+00:00",
-   "checked": "2026-12-23T01:28:52+00:00"
+   "newest": "2026-12-23T13:16:12+00:00",
+   "checked": "2026-12-23T13:30:52+00:00"
   }
  },
- "last_refresh": "2026-12-23T01:28:52+00:00",
+ "last_refresh": "2026-12-23T13:30:52+00:00",
  "totals": {
-  "processed": 24282,
-  "no_event_type": 10517,
-  "new_events": 12179,
-  "linked_follow_ups": 558,
+  "processed": 24887,
+  "no_event_type": 10788,
+  "new_events": 12436,
+  "linked_follow_ups": 565,
   "duplicates_removed": 104,
-  "already_known": 924,
-  "pruned": 2457
+  "already_known": 994,
+  "pruned": 2507
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 9842,
- "material_events": 231,
+ "events_stored": 10049,
+ "material_events": 247,
  "materiality_counts": {
-  "HIGH": 42,
-  "MEDIUM": 189,
-  "LOW": 9611,
+  "HIGH": 43,
+  "MEDIUM": 204,
+  "LOW": 9802,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261222-NU-merger-or-acquisition-4fdfe6",
- "assessments": 606,
+ "latest_material_event": "EV-20261223-STLA-merger-or-acquisition-05f7d9",
+ "assessments": 640,
  "outcomes": 969,
  "chain_intact": true,
  "interfaces": {

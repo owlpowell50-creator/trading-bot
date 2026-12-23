@@ -43,7 +43,7 @@ Official text (excerpt): Filed:  2026-12-22  AccNo:  0000795266-26-000085  Size:
 
 ## AFFECTED MARKETS
 
-- KB HOME (KBH): CIK 795266, NYSE, sector unmapped (SIC 1531) (SIC 1531 Operative Builders, approximate mapping)
+- [[KB HOME (KBH)|KB HOME (KBH)]]: CIK 795266, NYSE, sector unmapped (SIC 1531) (SIC 1531 Operative Builders, approximate mapping)
 - Instruments: KBH
 - Countries: United States
 
@@ -125,4 +125,4 @@ Official text (excerpt): Filed:  2026-12-22  AccNo:  0000795266-26-000085  Size:
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · KB HOME (KBH) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[KB HOME (KBH)]] · [[00 - Trading Opportunity Agent]]

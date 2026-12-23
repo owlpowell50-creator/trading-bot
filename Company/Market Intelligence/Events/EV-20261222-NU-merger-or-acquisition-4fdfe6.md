@@ -39,7 +39,7 @@ Nu Holdings Executive Files to Sell Shares. Classified **INSUFFICIENT EVIDENCE**
 
 ## AFFECTED MARKETS
 
-- Nu Holdings Ltd. (NU): CIK 1691493, NYSE, sector Financials (SIC 6199 Finance Services, approximate mapping)
+- [[Nu Holdings Ltd. (NU)|Nu Holdings Ltd. (NU)]]: CIK 1691493, NYSE, sector Financials (SIC 6199 Finance Services, approximate mapping)
 - Instruments: NU, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Nu Holdings Executive Files to Sell Shares. Classified **INSUFFICIENT EVIDENCE**
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Nu Holdings Ltd. (NU) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Nu Holdings Ltd. (NU)]] · [[00 - Trading Opportunity Agent]]

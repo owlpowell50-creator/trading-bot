@@ -39,7 +39,7 @@ Viatris Receives FDA Approval for Kladglo. Classified **BULLISH SCENARIO**: the 
 
 ## AFFECTED MARKETS
 
-- Viatris Inc (VTRS): CIK 1792044, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[Viatris Inc (VTRS)|Viatris Inc (VTRS)]]: CIK 1792044, Nasdaq, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: VTRS, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Viatris Receives FDA Approval for Kladglo. Classified **BULLISH SCENARIO**: the 
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Viatris Inc (VTRS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Viatris Inc (VTRS)]] · [[00 - Trading Opportunity Agent]]

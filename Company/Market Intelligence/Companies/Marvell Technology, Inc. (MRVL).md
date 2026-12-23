@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-23 [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-16 [[EV-20261215-MRVL-results-fc682a|Marvell Technology Raises Fiscal 2028 Revenue Outlook]] (HIGH, BULLISH SCENARIO)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

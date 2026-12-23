@@ -39,7 +39,7 @@ Hilton Worldwide Holdings Inc. Joins the Nasdaq-100 Index. Classified **INSUFFIC
 
 ## AFFECTED MARKETS
 
-- Hilton Worldwide Holdings Inc. (HLT): CIK 1585689, Nasdaq, sector unmapped (SIC 7011) (SIC 7011 Hotels & Motels, approximate mapping)
+- [[Hilton Worldwide Holdings Inc. (HLT)|Hilton Worldwide Holdings Inc. (HLT)]]: CIK 1585689, Nasdaq, sector unmapped (SIC 7011) (SIC 7011 Hotels & Motels, approximate mapping)
 - Instruments: HLT
 - Countries: —
 
@@ -116,4 +116,4 @@ Hilton Worldwide Holdings Inc. Joins the Nasdaq-100 Index. Classified **INSUFFIC
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Hilton Worldwide Holdings Inc. (HLT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Hilton Worldwide Holdings Inc. (HLT)]] · [[00 - Trading Opportunity Agent]]

@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-22 · **Last successful refresh:** 2026-12-23 01:28 UTC (20:28 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-23 · **Last successful refresh:** 2026-12-23 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,42 +20,43 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 192 | 2026-12-23 01:02 UTC (20:02 New York) |
+| alpaca_news | working | 504 | 2026-12-23 13:02 UTC (08:02 New York) |
 | fed_press | working | 1 | 2026-12-21 21:00 UTC (16:00 New York) |
-| sec_8k | working | 100 | 2026-12-22 22:29 UTC (17:29 New York) |
+| sec_8k | working | 100 | 2026-12-23 13:16 UTC (08:16 New York) |
 
-Last run: 293 items processed, 121 new events, 2 duplicate copies linked instead of re-reported, 7 follow-ups linked.
+Last run: 605 items processed, 257 new events, 0 duplicate copies linked instead of re-reported, 7 follow-ups linked.
 
 ## Most important developments
 
 - **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
-- **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
-- **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
-- **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
-- **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
-- **MEDIUM** [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura®) in Patien]] (clinical trial result; INSUFFICIENT EVIDENCE; 2026-12-21 23:01 UTC)
-- **MEDIUM** [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
-- **MEDIUM** [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
-- **MEDIUM** [[EV-20261221-BRBR-enforcement-or-litigation-6dd662|BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-21 23:02 UTC)
-- **MEDIUM** [[EV-20261221-IRTC-enforcement-or-litigation-a80f8e|iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-21 23:02 UTC)
-- **MEDIUM** [[EV-20261221-CRWD-merger-or-acquisition-a55bcb|CrowdStrike CEO George Kurtz Files to Sell 74,700 Shares]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 00:01 UTC)
-- **MEDIUM** [[EV-20261221-ANT-index-change-9a703a|Anthropic Joins Nasdaq 100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 01:01 UTC)
+- **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
+- **MEDIUM** [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-22 11:31 UTC)
+- **MEDIUM** [[EV-20261222-GILD-FDA-or-regulatory-decision-748e19|Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myeloma]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-22 13:01 UTC)
+- **MEDIUM** [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-22 14:01 UTC)
+- **MEDIUM** [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:01 UTC)
+- **MEDIUM** [[EV-20261222-VSNT-merger-or-acquisition-afb0b4|AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:32 UTC)
+- **MEDIUM** [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit rating; ALREADY REFLECTED IN PRICE; 2026-12-22 20:02 UTC)
+- **MEDIUM** [[EV-20261222-AFL-results-37c929|AFLAC INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-22 21:10 UTC)
+- **MEDIUM** [[EV-20261222-KBH-results-2759df|KB HOME: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-22 21:15 UTC)
+- **MEDIUM** [[EV-20261222-HLT-index-change-8863a8|Hilton Worldwide Holdings Inc. Joins the Nasdaq-100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 22:31 UTC)
+- **MEDIUM** [[EV-20261222-GM-index-change-467d81|General Motors Added to Nasdaq-100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 22:31 UTC)
 
 ## Equities
 
 - **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
-- **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
-- **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
-- **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
-- **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
-- **MEDIUM** [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura®) in Patien]] (clinical trial result; INSUFFICIENT EVIDENCE; 2026-12-21 23:01 UTC)
-- **MEDIUM** [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
-- **MEDIUM** [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
+- **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
+- **MEDIUM** [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-22 11:31 UTC)
+- **MEDIUM** [[EV-20261222-GILD-FDA-or-regulatory-decision-748e19|Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myeloma]] (FDA or regulatory decision; ALREADY REFLECTED IN PRICE; 2026-12-22 13:01 UTC)
+- **MEDIUM** [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-22 14:01 UTC)
+- **MEDIUM** [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:01 UTC)
+- **MEDIUM** [[EV-20261222-VSNT-merger-or-acquisition-afb0b4|AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:32 UTC)
+- **MEDIUM** [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit rating; ALREADY REFLECTED IN PRICE; 2026-12-22 20:02 UTC)
 
 ## Fixed income
 
 - **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
 - **MEDIUM** [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-22 11:31 UTC)
+- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
 
 ## Credit
 
@@ -74,35 +75,36 @@ Last run: 293 items processed, 121 new events, 2 duplicate copies linked instead
 - **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
 - **MEDIUM** [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-22 11:31 UTC)
 - **MEDIUM** [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:01 UTC)
+- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
 
 ## Sector implications
 
 - Communication Services: VSNT
-- Consumer Discretionary: GM, WEN
-- Consumer Staples: BRBR, MO, STZ
-- Energy: SHEL
-- Financials: AFL, BAM, BN, BX, MRX, NU, SF
-- Health Care: BBIO, BMY, GILD, IRTC, SNY, VTRS
+- Consumer Discretionary: GM, STLA, TSLA, WEN
+- Consumer Staples: STZ
+- Energy: FANG, SHEL
+- Financials: AFL, BAM, BN, BX, KKR, MFG, NU
+- Health Care: GILD, NVS, SNY, VTRS
 - Industrials: MAS
-- Information Technology: AMD, ANT, CRWD, NVDA, SNPS, SSNC
-- Utilities: AWK
+- Information Technology: AMD, GOOG, LITE, MRVL, NVDA, Q, SNPS, SSNC
+- Utilities: AWK, BIP, VG
 - unmapped (SIC 1531): KBH
+- unmapped (SIC 3825): TER
 - unmapped (SIC 7011): HLT
-- unmapped (SIC 7990): DKNG
-- unmapped (SIC 8731): INCY
 
 ## Trading implications
 
 - [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacc]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb']]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitin]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261221-BRBR-enforcement-or-litigation-6dd662|BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261221-IRTC-enforcement-or-litigation-a80f8e|iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisiti]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261222-GILD-FDA-or-regulatory-decision-748e19|Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myel]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261222-VSNT-merger-or-acquisition-afb0b4|AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261222-AFL-results-37c929|AFLAC INC: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261222-KBH-results-2759df|KB HOME: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -125,8 +127,6 @@ Last run: 293 items processed, 121 new events, 2 duplicate copies linked instead
 
 ## Upcoming catalysts
 
-- 2026-12-23 08:30 New York: GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026
-- 2026-12-23 08:30 New York: Personal Income and Outlays, November 2026
 - 2026-12-30 10:00 New York: Metropolitan Area Employment and Unemployment (Monthly)
 - Full list: [[Upcoming Catalysts]]
 
@@ -157,4 +157,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-22]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-23]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

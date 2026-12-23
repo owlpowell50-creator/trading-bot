@@ -39,7 +39,7 @@ Walmart to Purchase Emissions-Free Electricity from Constellation's Dresden Clea
 
 ## AFFECTED MARKETS
 
-- CONSTELLATION BRANDS, INC. (STZ): CIK 16918, NYSE, sector Consumer Staples (SIC 2080 Beverages, approximate mapping)
+- [[CONSTELLATION BRANDS, INC. (STZ)|CONSTELLATION BRANDS, INC. (STZ)]]: CIK 16918, NYSE, sector Consumer Staples (SIC 2080 Beverages, approximate mapping)
 - Instruments: STZ, XLP
 - Countries: —
 
@@ -126,4 +126,4 @@ Walmart to Purchase Emissions-Free Electricity from Constellation's Dresden Clea
 
 - 2026-12-23T01:28:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T01:28:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · CONSTELLATION BRANDS, INC. (STZ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[CONSTELLATION BRANDS, INC. (STZ)]] · [[00 - Trading Opportunity Agent]]
