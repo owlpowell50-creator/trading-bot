@@ -40,7 +40,7 @@ US Congress Passes New Export Restrictions on Advanced Microchips. Classified **
 
 ## AFFECTED MARKETS
 
-- ADVANCED MICRO DEVICES INC (AMD): CIK 2488, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[ADVANCED MICRO DEVICES INC (AMD)|ADVANCED MICRO DEVICES INC (AMD)]]: CIK 2488, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: China
 
@@ -157,4 +157,4 @@ US Congress Passes New Export Restrictions on Advanced Microchips. Classified **
 
 - 2026-12-22T19:40:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T19:40:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ADVANCED MICRO DEVICES INC (AMD) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ADVANCED MICRO DEVICES INC (AMD)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

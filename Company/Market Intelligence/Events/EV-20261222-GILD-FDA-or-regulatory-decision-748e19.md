@@ -39,7 +39,7 @@ Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myel
 
 ## AFFECTED MARKETS
 
-- GILEAD SCIENCES, INC. (GILD): CIK 882095, Nasdaq, sector Health Care (SIC 2836 Biological Products, (No Diagnostic Substances), approximate mapping)
+- [[GILEAD SCIENCES, INC. (GILD)|GILEAD SCIENCES, INC. (GILD)]]: CIK 882095, Nasdaq, sector Health Care (SIC 2836 Biological Products, (No Diagnostic Substances), approximate mapping)
 - Instruments: GILD, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Gilead Sciences Receives FDA Accelerated Approval for ZENDDMYA for Multiple Myel
 
 - 2026-12-22T19:40:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T19:40:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GILEAD SCIENCES, INC. (GILD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GILEAD SCIENCES, INC. (GILD)]] · [[00 - Trading Opportunity Agent]]

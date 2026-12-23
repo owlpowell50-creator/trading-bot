@@ -39,7 +39,7 @@ Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds. Classi
 
 ## AFFECTED MARKETS
 
-- Shell plc (SHEL): CIK 1306965, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
+- [[Shell plc (SHEL)|Shell plc (SHEL)]]: CIK 1306965, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
 - Instruments: SHEL, XLE
 - Countries: —
 
@@ -126,4 +126,4 @@ Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds. Classi
 
 - 2026-12-22T19:40:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T19:40:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Shell plc (SHEL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Shell plc (SHEL)]] · [[00 - Trading Opportunity Agent]]

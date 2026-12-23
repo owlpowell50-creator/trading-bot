@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-BAM-merger-or-acquisition-c859aa|Brookfield Asset Management Nears Deal for Controlling Stake in Eyewa]] (LOW, NO ACTION)
+- 2026-12-22 [[EV-20261222-BAM-merger-or-acquisition-e31a58|Brookfield Asset Management to Sell 90% Stake in Pennsylvania Hydropower Assets]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

@@ -39,7 +39,7 @@ AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.. 
 
 ## AFFECTED MARKETS
 
-- Versant Media Group, Inc. (VSNT): CIK 2067876, Nasdaq, sector Communication Services (SIC 4833 Television Broadcasting Stations, approximate mapping)
+- [[Versant Media Group, Inc. (VSNT)|Versant Media Group, Inc. (VSNT)]]: CIK 2067876, Nasdaq, sector Communication Services (SIC 4833 Television Broadcasting Stations, approximate mapping)
 - Instruments: VSNT, XLC
 - Countries: —
 
@@ -126,4 +126,4 @@ AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.. 
 
 - 2026-12-22T19:40:18+00:00: materiality pending -> MEDIUM (analysis 2026-12-22T19:40:18+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Versant Media Group, Inc. (VSNT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Versant Media Group, Inc. (VSNT)]] · [[00 - Trading Opportunity Agent]]

@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-23 [[EV-20261222-BX-results-26cf61|Blackstone Reports Preliminary Intra-Q4 Realized Performance Revenue]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-17 [[EV-20261217-BX-merger-or-acquisition-8e2359|Blackstone-backed Champions Group Acquires Hoffmann Brothers]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

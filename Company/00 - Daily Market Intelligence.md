@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-22 · **Last successful refresh:** 2026-12-22 19:40 UTC (14:40 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-22 · **Last successful refresh:** 2026-12-23 01:28 UTC (20:28 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,16 +20,15 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 87 | 2026-12-22 19:02 UTC (14:02 New York) |
+| alpaca_news | working | 192 | 2026-12-23 01:02 UTC (20:02 New York) |
 | fed_press | working | 1 | 2026-12-21 21:00 UTC (16:00 New York) |
-| sec_8k | working | 69 | 2026-12-22 19:38 UTC (14:38 New York) |
+| sec_8k | working | 100 | 2026-12-22 22:29 UTC (17:29 New York) |
 
-Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 293 items processed, 121 new events, 2 duplicate copies linked instead of re-reported, 7 follow-ups linked.
 
 ## Most important developments
 
 - **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
-- **MEDIUM** [[EV-20261221-DD-merger-or-acquisition-f529e2|DuPont to Acquire Nelipak Healthcare Packaging]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 12:31 UTC)
 - **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
 - **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
 - **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
@@ -40,17 +39,18 @@ Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead 
 - **MEDIUM** [[EV-20261221-BRBR-enforcement-or-litigation-6dd662|BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-21 23:02 UTC)
 - **MEDIUM** [[EV-20261221-IRTC-enforcement-or-litigation-a80f8e|iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-21 23:02 UTC)
 - **MEDIUM** [[EV-20261221-CRWD-merger-or-acquisition-a55bcb|CrowdStrike CEO George Kurtz Files to Sell 74,700 Shares]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 00:01 UTC)
+- **MEDIUM** [[EV-20261221-ANT-index-change-9a703a|Anthropic Joins Nasdaq 100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 01:01 UTC)
 
 ## Equities
 
 - **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
-- **MEDIUM** [[EV-20261221-DD-merger-or-acquisition-f529e2|DuPont to Acquire Nelipak Healthcare Packaging]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 12:31 UTC)
 - **MEDIUM** [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:01 UTC)
 - **MEDIUM** [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-21 14:32 UTC)
 - **MEDIUM** [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacco]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-21 19:01 UTC)
 - **MEDIUM** [[EV-20261221-BMY-FDA-or-regulatory-decision-2ed1cf|FDA Approves FoundationOne®CDx as Companion Diagnostic for Bristol Myers Squibb's Augtyro®]] (FDA or regulatory decision; INSUFFICIENT EVIDENCE; 2026-12-21 21:32 UTC)
 - **MEDIUM** [[EV-20261221-INCY-clinical-trial-result-a703b7|Incyte Reports Topline Results from Phase 3 TRuE-HS Program Evaluating Ruxolitinib Cream (Opzelura®) in Patien]] (clinical trial result; INSUFFICIENT EVIDENCE; 2026-12-21 23:01 UTC)
 - **MEDIUM** [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
+- **MEDIUM** [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-21 23:02 UTC)
 
 ## Fixed income
 
@@ -59,7 +59,7 @@ Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead 
 
 ## Credit
 
-- nothing material in the window
+- **MEDIUM** [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit rating; ALREADY REFLECTED IN PRICE; 2026-12-22 20:02 UTC)
 
 ## Macroeconomics
 
@@ -78,19 +78,22 @@ Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead 
 ## Sector implications
 
 - Communication Services: VSNT
-- Consumer Staples: BRBR, MO
+- Consumer Discretionary: GM, WEN
+- Consumer Staples: BRBR, MO, STZ
 - Energy: SHEL
-- Financials: MRX, SF
-- Health Care: BBIO, BMY, GILD, IRTC, SNY
-- Information Technology: AMD, ANT, CRWD, SNPS
-- Materials: DD
+- Financials: AFL, BAM, BN, BX, MRX, NU, SF
+- Health Care: BBIO, BMY, GILD, IRTC, SNY, VTRS
+- Industrials: MAS
+- Information Technology: AMD, ANT, CRWD, NVDA, SNPS, SSNC
+- Utilities: AWK
+- unmapped (SIC 1531): KBH
+- unmapped (SIC 7011): HLT
 - unmapped (SIC 7990): DKNG
 - unmapped (SIC 8731): INCY
 
 ## Trading implications
 
 - [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261221-DD-merger-or-acquisition-f529e2|DuPont to Acquire Nelipak Healthcare Packaging]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-MRX-merger-or-acquisition-d69870|Marex to Acquire Brazilian Execution and Clearing Provider Nova Futura]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-BBIO-merger-or-acquisition-f17677|BridgeBio Pharma Acquires Royalty Interest in Acoramidis for $25 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-MO-deal-break-f2e7f2|Imperial Brands Rejects Latest Acquisition Proposal from Altria and Japan Tobacc]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
@@ -99,6 +102,7 @@ Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead 
 - [[EV-20261221-SF-results-e52c01|Stifel Financial Corp. Reports November 2026 Operating Results and Q4 Outlook]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-DKNG-enforcement-or-litigation-8b650d|California Attorney General Sues DraftKings Over Daily Fantasy Sports]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261221-BRBR-enforcement-or-litigation-6dd662|BellRing Brands Reaches $50 Million Settlement in Investor Lawsuit]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261221-IRTC-enforcement-or-litigation-a80f8e|iRhythm to Record $31.6 Million Reserve for Preliminary DOJ Settlement]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -110,6 +114,7 @@ Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead 
 
 ## Alerts (last 7 days)
 
+- 2026-12-23 01:28 UTC: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit)
 - 2026-12-22 19:40 UTC: [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (sector)
 - 2026-12-19 00:41 UTC: [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (credit)
 - 2026-12-18 17:54 UTC: [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
@@ -117,7 +122,6 @@ Last run: 157 items processed, 52 new events, 0 duplicate copies linked instead 
 - 2026-12-17 18:05 UTC: [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 - 2026-12-17 18:05 UTC: [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 - 2026-12-17 18:05 UTC: [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01]] (filing)
-- 2026-12-16 21:25 UTC: [[EV-20261216-JBL-results-48bc65|Jabil Reports Fiscal Q1 2027 Financial Results and Raises Full-Year Outlook]] (earnings)
 
 ## Upcoming catalysts
 

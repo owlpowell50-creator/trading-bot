@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-22 [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 - 2026-12-17 [[EV-20261217-NVDA-geopolitics-or-trade-3d7d22|Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 - 2026-12-07 [[EV-20261207-NVDA-restatement-or-auditor-d7e730|NVIDIA Files Form NT 10-Q Disclosing Material Weaknesses in Financial Reporting]] (HIGH, BEARISH SCENARIO)
 

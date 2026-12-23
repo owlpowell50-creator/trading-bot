@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-22 [[EV-20261222-SSNC-index-change-b8fff0|SS&C Technologies Holdings, Inc. Joins S&P MidCap 400 Index]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-16 [[EV-20261216-SSNC-index-change-729a2d|SS&C Technologies to Join S&P MidCap 400]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.
