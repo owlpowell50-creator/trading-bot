@@ -1,10 +1,10 @@
 {
  "counts": {
-  "closed": 0,
-  "open": 2,
-  "tickets": 2
+  "closed": 2,
+  "open": 3,
+  "tickets": 5
  },
- "generated": "2026-12-22T12:18:13Z",
+ "generated": "2026-12-23T11:55:32Z",
  "open": [
   {
    "from": "researcher",
@@ -23,6 +23,16 @@
    "ref": null,
    "status": "taken",
    "subject": "Risk-managed momentum (volatility-scaled) (grade B, shortlist #15)",
+   "to": "quant",
+   "type": "IDEA"
+  },
+  {
+   "from": "researcher",
+   "id": "RS-0003",
+   "opened_at": "2026-12-23T11:55:25Z",
+   "ref": "AN-0001",
+   "status": "taken",
+   "subject": "Rule change proposed by the Analyst: Rule broken in paper trading: Buy only in an uptrend (price above its 200-day average)",
    "to": "quant",
    "type": "IDEA"
   }
@@ -80,7 +90,28 @@
  ],
  "queue_ok": true,
  "queue_problems": [],
- "recent_closed": [],
+ "recent_closed": [
+  {
+   "closed_at": "2026-12-23T11:55:25Z",
+   "id": "TR-0001",
+   "result": "",
+   "status": "done",
+   "subject": "Long-term paper run 2026-12-22: 3 fill(s)",
+   "to": "analyst",
+   "type": "TRADE_REVIEW",
+   "verdict": "info"
+  },
+  {
+   "closed_at": "2026-12-23T11:55:25Z",
+   "id": "AN-0001",
+   "result": "",
+   "status": "done",
+   "subject": "Rule broken in paper trading: Buy only in an uptrend (price above its 200-day average)",
+   "to": "researcher",
+   "type": "RULE_CHANGE",
+   "verdict": "info"
+  }
+ ],
  "roles": [
   {
    "assigned": 0,
@@ -92,15 +123,15 @@
    "holder": "claude-1",
    "job": "Finds and writes up strategy ideas from papers, data and markets.",
    "last_event": {
-    "at": "2026-12-22T12:18:06Z",
+    "at": "2026-12-23T11:55:25Z",
     "kind": "REPORT",
-    "subject": "Catalogue 60 strategies, 29 tested; 0 shortlisted ideas untested; opened 0 ticket(s)",
+    "subject": "Catalogue 62 strategies, 31 tested; 0 shortlisted ideas untested; opened 1 ticket(s)",
     "ticket": null
    },
    "last_report": {
     "actor": "workflow",
-    "at": "2026-12-22T12:18:06Z",
-    "subject": "Catalogue 60 strategies, 29 tested; 0 shortlisted ideas untested; opened 0 ticket(s)"
+    "at": "2026-12-23T11:55:25Z",
+    "subject": "Catalogue 62 strategies, 31 tested; 0 shortlisted ideas untested; opened 1 ticket(s)"
    },
    "role": "researcher",
    "runs": [
@@ -112,7 +143,7 @@
    "title": "Researcher"
   },
   {
-   "assigned": 2,
+   "assigned": 3,
    "doing": "working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16)",
    "firm": [
     "firm RESEARCH (testing side)"
@@ -121,15 +152,15 @@
    "holder": "claude-3",
    "job": "Turns ideas into exact rules and backtests them through the evidence pipeline.",
    "last_event": {
-    "at": "2026-12-22T12:18:06Z",
+    "at": "2026-12-23T11:55:25Z",
     "kind": "REPORT",
-    "subject": "41 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:credit_lead@v1:0c9a71322b4d10f3 rejected",
+    "subject": "47 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:polaris_tactical@v4:9568c90db3ef60e9 rejected",
     "ticket": null
    },
    "last_report": {
     "actor": "workflow",
-    "at": "2026-12-22T12:18:06Z",
-    "subject": "41 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:credit_lead@v1:0c9a71322b4d10f3 rejected"
+    "at": "2026-12-23T11:55:25Z",
+    "subject": "47 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:polaris_tactical@v4:9568c90db3ef60e9 rejected"
    },
    "role": "quant",
    "runs": [
@@ -151,14 +182,14 @@
    "holder": "workflow",
    "job": "Runs the scorecard and the locked risk layer; can veto any ticket, never loosen a limit.",
    "last_event": {
-    "at": "2026-12-22T12:18:06Z",
+    "at": "2026-12-23T11:55:25Z",
     "kind": "REPORT",
     "subject": "Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0",
     "ticket": null
    },
    "last_report": {
     "actor": "workflow",
-    "at": "2026-12-22T12:18:06Z",
+    "at": "2026-12-23T11:55:25Z",
     "subject": "Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0"
    },
    "role": "risk",
@@ -180,15 +211,15 @@
    "holder": "workflow",
    "job": "Executes only approved strategies on the paper accounts (the bots' own runs), and checks that every active strategy carries the owner's recorded approval.",
    "last_event": {
-    "at": "2026-12-22T12:18:06Z",
+    "at": "2026-12-23T11:55:25Z",
     "kind": "REPORT",
-    "subject": "Only approved paper strategies run: day-trader paper (orb-pair@v1); long-term paper (core@v1); last long-term run 2026-12-08 with 0 fill(s)",
+    "subject": "Only approved paper strategies run: day-trader paper (orb-pair@v1); long-term paper (core@v1); last long-term run 2026-12-22 with 3 fill(s)",
     "ticket": null
    },
    "last_report": {
     "actor": "workflow",
-    "at": "2026-12-22T12:18:06Z",
-    "subject": "Only approved paper strategies run: day-trader paper (orb-pair@v1); long-term paper (core@v1); last long-term run 2026-12-08 with 0 fill(s)"
+    "at": "2026-12-23T11:55:25Z",
+    "subject": "Only approved paper strategies run: day-trader paper (orb-pair@v1); long-term paper (core@v1); last long-term run 2026-12-22 with 3 fill(s)"
    },
    "role": "trader",
    "runs": [
@@ -209,15 +240,15 @@
    "holder": "claude-2",
    "job": "Reviews every trade, finds mistakes and proposes rule changes (as new ideas, never as edits).",
    "last_event": {
-    "at": "2026-12-22T12:18:06Z",
+    "at": "2026-12-23T11:55:25Z",
     "kind": "REPORT",
-    "subject": "3 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s)",
+    "subject": "16 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 1, proposed 1 rule change(s)",
     "ticket": null
    },
    "last_report": {
     "actor": "workflow",
-    "at": "2026-12-22T12:18:06Z",
-    "subject": "3 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s)"
+    "at": "2026-12-23T11:55:25Z",
+    "subject": "16 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 1, proposed 1 rule change(s)"
    },
    "role": "analyst",
    "runs": [
@@ -239,14 +270,14 @@
    "holder": "workflow",
    "job": "Checks results and code independently before anything merges: recomputes the numbers from the registered records, verifies every hash chain, runs the safety checks.",
    "last_event": {
-    "at": "2026-12-22T12:18:13Z",
+    "at": "2026-12-23T11:55:32Z",
     "kind": "REPORT",
     "subject": "Desk queue intact; chains intact; safety checks pass; audited 0",
     "ticket": null
    },
    "last_report": {
     "actor": "workflow",
-    "at": "2026-12-22T12:18:13Z",
+    "at": "2026-12-23T11:55:32Z",
     "subject": "Desk queue intact; chains intact; safety checks pass; audited 0"
    },
    "role": "auditor",
