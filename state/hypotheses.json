@@ -1301,6 +1301,19 @@
    "evidence": "1997-05-30..2026-12-22, live config (vol cap 22.3%, max 80%, 10% band, 10 bp). Sharpe over T-bills CORE / V1 PAA2 / V2 PAA1: full 0.749 / 0.644 / 0.710; first half (to 2012-03-09) 0.821 / 0.741 / 0.780; second half 0.677 / 0.533 / 0.637; last 30% (from 2018-02-06) 0.682 / 0.685 / 0.782; at 20 bp full 0.705 / 0.566 / 0.649. CAGR 9.9% / 6.2% / 7.3%; worst fall -17.6% / -13.1% / -15.1%; 2008 +20.3% / +4.6% / +6.1%; 2020 +10.1% / +2.4% / +5.7%; 2022 -6.9% / +0.0% / +0.0%; turnover 2.29 / 2.44 / 2.25 a year; mean share moved to T-bills (V1) 55%; V1 share on 22 Dec 2026 if it were a month-end: 100% (V2: 76%).",
    "updated": "2026-12-22",
    "variants": 2
+  },
+  {
+   "id": "H-103",
+   "idea": "Fresh signal for late CORE rebalances: when the month-end rebalance is carried out k trading days late, rank on the close of the day before the trade instead of trading the stale month-end signal",
+   "key": "before carried close core day days end for fresh instead is k late month out rank rebalance rebalances signal stale trade trading when",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-23",
+   "status": "testing",
+   "why": "Research desk 2026-12-23. Passed all 6 pre-registered kill tests at k=15 (the 22 Dec case): Sharpe over T-bills fresh vs stale 0.846 vs 0.604 (first half), 0.777 vs 0.673 (second half), 0.762 vs 0.571 (last 30%), 0.770 vs 0.592 at 20 bp; better in 2020 and 2008, slightly worse in 2022; asset set differs in 37.6% of months. Status testing, not alive: it is an execution policy for missed runs, not a new strategy, and the gain is not smooth in the delay. At k=5 fresh is slightly worse (0.703 vs 0.709); a post-hoc look at k=11-14 shows fresh worse in the second half every time; only from k=15 (a few days before the next month-end) does fresh win in both halves, where it is close to an early version of the next month-end signal. Read as optimistic: 3 pre-registered variants plus 9 post-hoc looks. The owner decides whether a late signal should be refreshed.",
+   "evidence": "1997-06-20..2026-12-23, data.build_series(), live config (vol cap 22.3%, max 80%, 10% band), 10 bp unless noted; both arms delayed k trading days every month; fills at next close. Sharpe full / h1 (to 2012-03-20) / h2 / last30 (from 2018-02-13): on-time CORE 0.738/0.803/0.671/0.689; k=15 stale 0.636/0.604/0.673/0.571, fresh 0.812/0.846/0.777/0.762; k=10 stale 0.653/0.678/0.627/0.517, fresh 0.715/0.877/0.562/0.530; k=5 stale 0.709/0.748/0.668/0.662, fresh 0.703/0.746/0.658/0.622. k=15 20 bp full: stale 0.592, fresh 0.770. k=15 worst fall stale -26.5%, fresh -17.5%; 2008 +17.1%/+18.0%, 2020 -0.0%/+8.7%, 2022 -6.3%/-7.3%. Post-hoc full Sharpe stale/fresh k=11..19: 0.655/0.651, 0.664/0.658, 0.649/0.668, 0.624/0.655, 0.636/0.812, 0.676/0.821, 0.649/0.815, 0.621/0.880, 0.635/0.785. Script: research desk scratch late_signal.py (header has the kill tests).",
+   "updated": "2026-12-23",
+   "variants": 3
   }
  ]
 }

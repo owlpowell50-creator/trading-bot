@@ -119,6 +119,13 @@
    "why": "Published crash-protection overlay that is not one of the 15 CORE add-ons already killed; the desk's own pick on 22 Dec 2026 because both queued ideas need intraday data (added by the research desk 2026-12-22)",
    "kill_if": "changes under 15% of month-ends; Sharpe over T-bills not above CORE in either half, the last 30%, or at 20 bp; worse than CORE in 2 of 2008/2020/2022; worst fall not smaller; V2 (a=1) fails either half",
    "status": "H-102"
+  },
+  {
+   "idea": "Fresh signal for late CORE rebalances: when the month-end rebalance is carried out days late, rank on the close before the trade instead of trading the stale month-end signal",
+   "data": "daily",
+   "why": "The 30 Nov signal was traded on 22 Dec, 15 trading days late; the skeptic's brief of 23 Dec argues a stale ranking has used up most of its holding period (added by the research desk 2026-12-23)",
+   "kill_if": "duplicate (<15% of months changed); fresh Sharpe not above stale in both halves, the last 30% or at 20 bp; worse in 2+ of 2008/2020/2022; not better at k=5 or k=10",
+   "status": "H-103"
   }
  ]
 }

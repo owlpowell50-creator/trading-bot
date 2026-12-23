@@ -2,8 +2,8 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-02
-source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-18 Dec 2026"
-updated: 2026-12-22
+source: ".github/workflows/daytrade.yml, daily.yml; GitHub Actions runs 47115961095 and 47138482917 (3 Dec 2026); Actions run list for 14-18 Dec 2026; runs 51211302897 and 51266707847 (23 Dec 2026)"
+updated: 2026-12-23
 tags:
   - evergreen
 ---
@@ -89,6 +89,12 @@ That makes five missed weekdays in a row (15-18 and 21 Dec). Source: `gh api rep
 - **An early start is held, not wasted** (`hold.yml`, `tools/daily_start.py` `hold`): on 22 Dec GitHub sent each job one start around 1 AM in Chicago, 8 to 9 hours early, and all of them gave up; the next ones came after 8:39 AM, so research was missed by two minutes and the day trader's morning breakouts had passed. GitHub drops most hourly starts, it does not only delay them. Now two hold jobs in a row keep a start alive for up to 16 hours and 40 minutes, also from the evening before; the holding jobs only sleep and have no broker keys. A missed day is still reported first.
 - **Holidays and half days** come from the exchange calendar in `state/reality/calendar.json`.
 - **Not solved:** if GitHub starts nothing at all in time, as on 15 Dec, the day is still missed. A start from outside GitHub's scheduler (the *Run workflow* button) begins within seconds.
+
+**The hold jobs worked on their first full day, 23 Dec 2026.** GitHub started the day trader at 00:44 UTC (18:44 New York the evening before, about 14 hours early). The two hold jobs kept that start alive until 09:00 UTC, the wait job took over, and the morning session began at 14:20 UTC (09:20 New York) and ran to 10:45 (run 51211302897). It was the first morning session to start before the open since the scheduler delays began on 15 Dec. The long-term bot also checked in on time (14:01 UTC start), with no rebalance due. Two side effects:
+- **Spare starts show as cancelled.** Later starts queued behind the session in the `daytrade` concurrency group, and GitHub cancelled them ("cancelled" in the Actions list, runs 51266707847 and 51354338119). Nothing was missed: the morning and close sessions each ran once.
+- **The record shows whether the session ran, not whether it traded.** It ran but made no trade: QQQ broke up at 10:00 and SPY did not confirm before 10:45. The pair rule needs both, so the day trader stayed flat.
+
+Source: `gh api repos/.../actions/runs/<id>/jobs` and the morning job's log, read 23 Dec 2026 21:45 UTC.
 
 ## Why it matters
 
