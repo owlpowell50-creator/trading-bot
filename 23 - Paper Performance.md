@@ -2,7 +2,7 @@
 type: paper-performance
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-22
+updated: 2026-12-23
 generated: tools/paper_report.py
 tags:
   - trading-bot
@@ -14,7 +14,7 @@ tags:
 Each paper account against its benchmark. Paper money only. Rewritten by `tools/paper_report.py`; the numbers are in `state/paper_report.json`.
 
 > [!warning] **The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months.
-> Latest records: long-term account 23 Dec 2026, day-trading account 22 Dec 2026. Fewer than 60 days of results is too early to call, whatever the numbers say.
+> Latest records: long-term account 23 Dec 2026, day-trading account 23 Dec 2026. Fewer than 60 days of results is too early to call, whatever the numbers say.
 
 ## Long-term account against S&P 500 buy-and-hold
 
@@ -51,17 +51,27 @@ Under the current strategy, 8 Dec 2026 to 23 Dec 2026 (2 days):
 
 **Trading orb-pair@v1 on paper as an experiment since 22 Dec 2026.** It has not passed the evidence bar, so these days do not count towards the real-money quarter. Shadow trials without orders: skill-pack@v1.
 
-Since it started: -1.7% against +0.6%, **2.3 pts behind the benchmark** over 18 days. **Too early to call**: 18 days of results, and a verdict needs about 60.
+Since it started: -1.7% against +0.8%, **2.5 pts behind the benchmark** over 19 days. **Too early to call**: 19 days of results, and a verdict needs about 60.
 
-Since it started, 16 Nov 2026 to 22 Dec 2026 (18 days):
+Since it started, 16 Nov 2026 to 23 Dec 2026 (19 days):
 
 | | Account | Benchmark |
 |---|---|---|
-| Return | -1.7% | +0.6% |
-| Excess return | -2.3 pts | |
+| Return | -1.7% | +0.8% |
+| Excess return | -2.5 pts | |
 | Worst fall | -3.2% | -7.3% |
-| Sharpe ratio (yearly) | -3.54 ± 3.79 | +0.29 |
-| Days it beat the benchmark | 8 of 18 | |
+| Sharpe ratio (yearly) | -3.48 ± 3.69 | +0.34 |
+| Days it beat the benchmark | 8 of 19 | |
+
+Under the current strategy, 22 Dec 2026 to 23 Dec 2026 (1 day):
+
+| | Account | Benchmark |
+|---|---|---|
+| Return | +0.0% | +0.2% |
+| Excess return | -0.2 pts | |
+| Worst fall | +0.0% | +0.0% |
+| Sharpe ratio (yearly) | n/a | n/a |
+| Days it beat the benchmark | 0 of 1 | |
 
 - All closed trades: 21, 11 winners (52%), -$1,701, average -0.03R; by strategy: ORB 19 trades, -$1,955; Skill pack 2 trades, $254.
 - Under the current rules (since 30 Nov 2026): 7, 4 winners (57%), $58, average 0.00R; by strategy: ORB 5 trades, -$196; Skill pack 2 trades, $254.

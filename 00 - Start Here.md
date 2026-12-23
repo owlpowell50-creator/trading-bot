@@ -10,15 +10,15 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 23 Dec 2026 at 9:35 AM Chicago time. Paper money only.
+The one page to open first. Written 23 Dec 2026 at 3:31 PM Chicago time. Paper money only.
 
-## The latest day: 22 Dec 2026
+## The latest day: 23 Dec 2026
 
 - **Did it run?** Yes, all three bots ran.
-- **What changed?** 3 paper trades. The biggest: sold $61,089 of SGOV. The long-term bot +0.0%, the day trader +0.0% and the theme baskets -0.5%. The S&P 500 did -0.4%.
+- **What changed?** No trades. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +3.1%. The S&P 500 did +0.8%.
 - **What needs you?** Nothing.
 
-The full report: [[Report 2026-12-22]]
+The full report: [[Report 2026-12-23]]
 
 ## The three paper accounts
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,698** | **-2.3%** | 22 Dec 2026 |
-| Day trader | **$98,281** | **-1.7%** | 22 Dec 2026 |
-| Theme baskets | **$105,962** | **+6.0%** | 22 Dec 2026 |
+| Long-term bot | **$97,810** | **-2.2%** | 23 Dec 2026 |
+| Day trader | **$98,281** | **-1.7%** | 23 Dec 2026 |
+| Theme baskets | **$107,162** | **+7.2%** | 23 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,649, or -8.4%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,762, or -8.2%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
@@ -49,9 +49,9 @@ The details: [[00 - Go-Live Check]]
 | [[00 - Bot Dashboard]] | The long-term bot: what it holds and its last run | 23 Dec 2026 |
 | [[10 - Live Paper Account]] | The long-term account as the broker shows it | 23 Dec 2026 |
 | [[07 - Trade Log]] | Every trade of the long-term bot | 23 Dec 2026 |
-| [[12 - Live Day Trading]] | The day trader's trades | 22 Dec 2026 |
-| [[23 - Paper Performance]] | Each account against the stock market | 22 Dec 2026 |
-| [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 22 Dec 2026 |
+| [[12 - Live Day Trading]] | The day trader's trades | 23 Dec 2026 |
+| [[23 - Paper Performance]] | Each account against the stock market | 23 Dec 2026 |
+| [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 23 Dec 2026 |
 | [[16 - Bot Brain]] | What the day trader has learned | 23 Dec 2026 |
 | [[28 - Estimated Days]] | The days the bots missed, estimated | 22 Dec 2026 |
 | [[00 - Go-Live Check]] | The checks before any real money | 23 Dec 2026 |
