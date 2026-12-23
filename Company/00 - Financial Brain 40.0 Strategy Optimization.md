@@ -4,7 +4,7 @@ categories:
   - "[[Decisions]]"
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - financial-brain-40
   - strategy
@@ -83,7 +83,7 @@ Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 comb
 | Why | Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE does not meet the FB40 standard (deflated Sharpe 0.855 for its family vs 0.95). Account was 8.19% below its peak when switched; its halt stays at 25%. |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
 | Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none; 5 Dec addendum: 3 stock-factor tracks on 2017-01 to 2026-11, N = 40, eligible: none |
-| Paper record | **-2.32% counting the fund payouts the paper account never credited**; broker equity -8.37% on 2026-12-22 (since 12 Nov 2026; S&P 500 price index -3.62% to 2026-12-22) |
+| Paper record | **-2.56% counting the fund payouts the paper account never credited**; broker equity -8.61% on 2026-12-23 (since 12 Nov 2026; S&P 500 price index -3.62% to 2026-12-22) |
 | Experimental shadow NAV | core@v1: -0.14% since 2026-12-07 (1 days; simulated from closing prices) |
 | Investment theses | judged at each month-end from the account's own fills (3 judged so far) |
 

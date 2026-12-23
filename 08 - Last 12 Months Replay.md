@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - type/replay
   - department/trading
@@ -18,15 +18,15 @@ tags:
 > [!note] This is a replay, not live trading
 > The current rules run on real market prices from the past year, starting with 10,000 on 2025-12-01. Costs included. The live paper account is in [[06 - One-Month Trial]] and [[07 - Trade Log]].
 
-> [!success] Result: bot +16.6% (worst fall -10.4%) vs S&P 500 +8.6% (worst fall -11.6%)
+> [!success] Result: bot +16.4% (worst fall -10.4%) vs S&P 500 +8.8% (worst fall -11.6%)
 
 ```mermaid
 xychart-beta
     title "10,000 invested: bot vs S&P 500"
-    x-axis ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2026-12-22"]
+    x-axis ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2026-12-23"]
     y-axis "Value" 9428 --> 12539
-    line [10000.0, 10250.1, 10654.7, 11431.0, 11361.0, 11774.5, 11903.1, 11406.6, 11870.9, 12279.6, 12257.3, 12183.6, 11705.6, 11659.3]
-    line [10000.0, 10072.3, 10252.8, 10119.6, 9686.9, 10653.9, 11214.1, 11053.5, 11230.1, 11291.0, 11351.9, 11175.2, 10981.3, 10856.8]
+    line [10000.0, 10250.1, 10654.7, 11431.0, 11361.0, 11774.5, 11903.1, 11406.6, 11870.9, 12279.6, 12257.3, 12183.6, 11705.6, 11637.3]
+    line [10000.0, 10072.3, 10252.8, 10119.6, 9686.9, 10653.9, 11214.1, 11053.5, 11230.1, 11291.0, 11351.9, 11175.2, 10981.3, 10876.0]
 ```
 *Lines: first = **Bot** · second = **S&P 500***
 
@@ -114,6 +114,6 @@ Until the next rebalance: **bot -4.7%** vs S&P 500 -2.7%
 | 🔴 SELL | **VOO** (US stocks (S&P 500)) | -39.1 pts | 0.0% |
 
 Holdings: SGOV 36%, VNQ 36%, PDBC 28%
-Until the next rebalance: **bot -0.4%** vs S&P 500 -1.1%
+Until the next rebalance: **bot -0.6%** vs S&P 500 -1.0%
 
 Back to [[00 - Bot Dashboard]] · Full 30-year evidence: [[03 - Backtest Report]]

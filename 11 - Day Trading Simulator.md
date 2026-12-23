@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - type/day-trading-simulator
   - department/trading
@@ -17,21 +17,23 @@ tags:
 # 11 - Day Trading Simulator
 
 > [!success] Real market data — written automatically after every bot run
-> Source: Alpaca market data, IEX feed, 5-minute bars. Each finished trading day since 2026-10-26 is replayed bar by bar with the Opening Range Breakout rules from [[05 - Intraday Setups]] and the limits in [[12 - Day Trading Simulator]]. Prices and times are real; no orders are sent (the $25,000 is practice money).
+> Source: Alpaca market data, IEX feed, 5-minute bars. Each finished trading day since 2026-10-26 is replayed bar by bar with the Opening Range Breakout rules and limits explained in [[17 - Day Trader Research]]. Prices and times are real; no orders are sent (the $25,000 is practice money).
 
 ## Account
 
 | | |
 |---|---|
 | Started with | $25,000.00 on 2026-10-26 |
-| **Equity now** | **$25,287.85** (+1.15%) |
-| Days processed through | 2026-12-21 |
+| **Equity now** | **$25,261.91** (+1.05%) |
+| Days processed through | 2026-12-22 |
 | Instruments | SPY, QQQ |
 
 ## Ledger
 
 | # | Date | Sym | Dir | Range | Entry (time) | Stop | Target | Exit (time) | Shares | P&L $ | R | Exit reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 78 | 2026-12-22 | QQQ | 🔴 Short | 666.67–670.22 | 666.21 (09:55) | 670.22 | 660.90 | 668.68 (15:55) | 7 | -17.24 | -0.62 | Time (15:55) |
+| 77 | 2026-12-22 | SPY | 🔴 Short | 727.05–728.86 | 726.78 (09:55) | 728.86 | 724.07 | 728.23 (15:55) | 6 | -8.70 | -0.70 | Time (15:55) |
 | 76 | 2026-12-21 | QQQ | 🔴 Short | 676.42–681.47 | 675.04 (09:50) | 681.47 | 667.46 | 676.29 (15:55) | 7 | -8.75 | -0.19 | Time (15:55) |
 | 75 | 2026-12-21 | SPY | 🔴 Short | 729.88–733.41 | 729.41 (10:00) | 733.41 | 724.12 | 731.36 (15:55) | 6 | -11.71 | -0.49 | Time (15:55) |
 | 74 | 2026-12-18 | QQQ | 🟢 Long | 663.33–667.78 | 668.19 (09:50) | 663.33 | 674.87 | 674.80 (11:35) | 7 | +46.25 | +1.36 | Target |
@@ -113,23 +115,24 @@ tags:
 
 | Metric | Target | Actual |
 |---|---|---|
-| Trades logged | 100+ | 76 |
-| Expectancy (R) | > 0.15 | -0.01 |
-| Win rate | > 40% | 45% |
-| Average win : average loss | > 1.5 | 1.56 |
-| Profit factor | > 1.3 | 1.26 |
+| Trades logged | 100+ | 78 |
+| Expectancy (R) | > 0.15 | -0.02 |
+| Win rate | > 40% | 44% |
+| Average win : average loss | > 1.5 | 1.60 |
+| Profit factor | > 1.3 | 1.23 |
 | Max drawdown | < 10% | -0.69% |
 | Rule violations | 0 | 0 (rules are applied by code) |
-| Days processed / days with a trade | — | 39 / 39 |
-| Equity | — | $25,287.85 |
+| Days processed / days with a trade | — | 40 / 40 |
+| Equity | — | $25,261.91 |
 
 > [!important] Sample size
-> 76 trades. Under 30 is noise; under 100 is a hint. Judge it at 100.
+> 78 trades. Under 30 is noise; under 100 is a hint. Judge it at 100.
 
 ## Equity by day
 
 | Date | Trades | Day P&L | Equity |
 |---|---|---|---|
+| 2026-12-22 | 2 | -25.94 | $25,261.91 |
 | 2026-12-21 | 2 | -20.46 | $25,287.85 |
 | 2026-12-18 | 2 | +80.81 | $25,308.31 |
 | 2026-12-17 | 2 | +88.97 | $25,227.50 |
@@ -171,4 +174,4 @@ tags:
 | 2026-10-27 | 2 | -33.46 | $24,979.08 |
 | 2026-10-26 | 2 | +12.54 | $25,012.54 |
 
-Back to [[00 - Bot Dashboard]] · rules: [[12 - Day Trading Simulator]]
+Back to [[00 - Bot Dashboard]] · rules: [[17 - Day Trader Research]]

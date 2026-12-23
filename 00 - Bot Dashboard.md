@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-22
+updated: 2026-12-23
 tags:
   - type/dashboard
   - department/trading
@@ -15,23 +15,25 @@ tags:
 
 # Trading Bot — Dashboard
 
-> [!success] 🤖 Bot is ACTIVE — last run 2026-12-22 at 15:34: **TRADED**
-> Rebalanced on the 2026-11-30 signal: 3 orders.
+Every account at a glance, and whether this page is current: [[00 - Start Here]]
+
+> [!info] 🤖 Bot is ACTIVE — last run 2026-12-23 at 15:34: **HOLD**
+> No rebalance due (signal of 2026-11-30 already acted on).
 > Next scheduled rebalance: **2027-01-01** (first trading day of the month). Every other weekday it checks prices and risk, and writes a journal.
 
-**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `PAPER: core@v1 (experimental: not validated)` · **Data through:** 2026-12-22
+**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `PAPER: core@v1 (experimental: not validated)` · **Data through:** 2026-12-23
 
 ## Account
 
 | | |
 |---|---|
-| Equity (broker) | 91,629 |
-| Fund payouts the paper broker never credited | +5,747 (`state/distributions.json`) |
-| **Equity counting them** | **97,376** |
+| **Worth now, fund payouts counted** | **97,437** |
+| **Return since start** | **-2.6%** |
 | Started with | 100,000 |
-| **Return since start** | **-2.6% counting payouts** · broker figure -8.4% |
+| The broker's own figure | 91,389, or -8.6% |
+| Fund payouts it never credited | +6,048 (`state/distributions.json`) |
 | Peak (counting payouts) | 99,989 |
-| Drawdown | -2.6% counting payouts · broker -8.4% (the halt at -25% uses the broker figure) |
+| Drawdown | -2.6% counting payouts · broker -8.6% (the halt at -25% uses the broker figure) |
 
 > [!info] Why two figures
 > Alpaca's paper accounts do not pay fund dividends: a fund's price drops on its ex-date but the cash never arrives. A real account would get it, so the figure counting payouts is the fair score. Risk limits keep the broker's own, lower figure ([[L-003]]).
@@ -40,21 +42,22 @@ tags:
 
 | Asset | Weight | Instrument |
 |---|---|---|
-| US real estate | 35.7% | VNQ (US-listed) |
-| Cash (T-bills) | 33.7% | SGOV (US-listed) |
-| Commodities | 30.7% | PDBC (US-listed) |
+| US real estate | 36.1% | VNQ (US-listed) |
+| Cash (T-bills) | 33.8% | SGOV (US-listed) |
+| Commodities | 30.2% | PDBC (US-listed) |
 
 ```mermaid
 pie showData title What the bot holds now
-    "US real estate (VNQ)" : 35.7
-    "Cash (T-bills) (SGOV)" : 33.7
-    "Commodities (PDBC)" : 30.7
+    "US real estate (VNQ)" : 36.1
+    "Cash (T-bills) (SGOV)" : 33.8
+    "Commodities (PDBC)" : 30.2
 ```
 
 ## Recent runs
 
 | Date | Status | Equity |
 |---|---|---|
+| [[2026-12-23]] | HOLD | 91,389 |
 | [[2026-12-22]] | TRADED | 91,629 |
 | [[2026-12-08]] | NO CHANGE | 91,797 |
 | [[2026-12-07]] | TRADED | 91,793 |
@@ -66,18 +69,17 @@ pie showData title What the bot holds now
 | [[2026-11-26]] | HOLD | 94,848 |
 | [[2026-11-25]] | HOLD | 92,968 |
 | [[2026-11-24]] | HOLD | 94,051 |
-| [[2026-11-23]] | HOLD | 95,021 |
 
 ## Equity
 ```mermaid
 xychart-beta
     title "Paper account value"
-    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04", "12-07", "12-08", "12-22"]
-    y-axis "Value" 90793 --> 100825
-    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 91728.1, 91951.0, 91793.2, 91797.4, 91629.4]
-    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 97475.0, 97697.9, 97540.0, 97544.3, 97376.3]
+    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04", "12-07", "12-08", "12-22", "12-23"]
+    y-axis "Value" 90529 --> 100849
+    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 97475.0, 97697.9, 97540.0, 97544.3, 97677.9, 97437.2]
+    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 91728.1, 91951.0, 91793.2, 91797.4, 91629.4, 91388.8]
 ```
-*Lines: first = **Equity** · second = **Counting payouts***
+*Lines: first = **Counting payouts** · second = **Broker's figure***
 
 ## Notes
 
@@ -88,5 +90,5 @@ xychart-beta
 - [[01 - How the Bot Works]] — the rules, in plain words
 - [[02 - Risk Limits]] — **edit this to change the bot's settings**
 - [[03 - Backtest Report]] — 1997–2026 evidence incl. every crash
-- [[04 - How to Run It]] — commands, schedule, going live
+- [[04 - How to Run It]] — the bots' day, and your buttons
 - [[05 - Fixes to the Old Engine]] — what was broken and what changed
