@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 type: regime-report
-updated: 2026-12-22
+updated: 2026-12-23
 generated: tools/regime/report.py
 tags:
   - regime
