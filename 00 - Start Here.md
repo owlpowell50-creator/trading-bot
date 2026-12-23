@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 22 Dec 2026 at 6:49 PM Chicago time. Paper money only.
+The one page to open first. Written 22 Dec 2026 at 8:52 PM Chicago time. Paper money only.
 
 ## The latest day: 22 Dec 2026
 
@@ -55,9 +55,9 @@ The details: [[00 - Go-Live Check]]
 | [[16 - Bot Brain]] | What the day trader has learned | 22 Dec 2026 |
 | [[28 - Estimated Days]] | The days the bots missed, estimated | 22 Dec 2026 |
 | [[00 - Go-Live Check]] | The checks before any real money | 22 Dec 2026 |
-| [[00 - Firm Dashboard]] | The research firm's daily page | 22 Dec 2026 |
-| [[03 - Quarter Scorecard]] | The research firm's 13-week review | 22 Dec 2026 |
-| [[09 - Projections]] | Where each paper account could be in a year | 22 Dec 2026 |
+| [[00 - Firm Dashboard]] | The research firm's daily page | 23 Dec 2026 |
+| [[03 - Quarter Scorecard]] | The research firm's 13-week review | 23 Dec 2026 |
+| [[09 - Projections]] | Where each paper account could be in a year | 23 Dec 2026 |
 
 Finished: [[06 - One-Month Trial]]. It no longer changes.
 
