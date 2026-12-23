@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T03:35:34Z",
+ "generated": "2026-12-23T03:00:35Z",
  "roles": {
   "RESEARCH READER": {
    "read": [
@@ -168,7 +168,7 @@
   "state/learn/*.jsonl"
  ],
  "write_scan": {
-  "checked": "2026-12-22T03:35:25Z",
+  "checked": "2026-12-23T03:00:26Z",
   "packages": {
    "tools/titan": [
     "Company/_registry/expansion_checkpoint_titan.json",
@@ -225,6 +225,7 @@
     "contents_write": false,
     "commands": [
      "bot.risk_guard",
+     "run.py",
      "tools.fb66",
      "tools/check_done.py"
     ]
@@ -591,6 +592,14 @@
     ]
    },
    {
+    "workflow": "hold.yml",
+    "secrets": [],
+    "contents_write": false,
+    "commands": [
+     "tools/daily_start.py"
+    ]
+   },
+   {
     "workflow": "index_rebalancing.yml",
     "secrets": [],
     "contents_write": true,
@@ -686,7 +695,8 @@
     "secrets": [],
     "contents_write": true,
     "commands": [
-     "bot.risk_guard"
+     "bot.risk_guard",
+     "tools.golive"
     ]
    },
    {
@@ -964,7 +974,7 @@
   "real_money_disabled": true
  },
  "secret_scan": {
-  "files": 1596,
+  "files": 1636,
   "hits": [],
   "ok": true
  },
@@ -1088,7 +1098,7 @@
  },
  "audit_log": {
   "file": "state/titan/security_audit.jsonl",
-  "entries": 288
+  "entries": 300
  },
  "not_enforceable_here": [
   "the Claude chats' own tool permissions (set in the Claude apps by the owner)",
