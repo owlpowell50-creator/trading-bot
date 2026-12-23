@@ -6,7 +6,7 @@ department: risk
 tags:
   - trading-bot
   - risk-lock
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Approval List
@@ -26,6 +26,8 @@ Every strategy update must pass the evidence pipeline before it can be filed her
 | SA-0002 | **PENDING** | – | GL-T-2 Minimum trades: 50 day trades / 3 monthly rebalances | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
 | SA-0001 | **PENDING** | – | GL-T-1 Full quarter: 63 trading days | `tools/golive/core.py` (link), `Go-Live/00 - Go-Live Check.md` (link) | 2026-12-14 | – |
 | GF-0001 | grandfathered | long-term | core@v1 | owner grant GRANT-0002, ACT-long-term-2 | 2026-12-14 | – |
+| OX-0003 | **owner's exception (paper only)** | themes | learning-swing@v1 | NOT passed; owner's exception. Overrides the same rule, and the theme account's once-a-month trading, for up to nine buys of about $1,000 held three sessions (bot/lab/swing.py) | 2026-12-23 | – |
+| OX-0002 | **owner's exception (paper only)** | day-trader | learning-lab@v1 | NOT passed; owner's exception. Overrides his 14 Dec 2026 rule that a strategy must pass the evidence pipeline before it trades on paper, for the learning lab's small trades only (bot/lab: $50 of planned risk each, at most 12 a day) | 2026-12-23 | – |
 | OX-0001 | **owner's exception (paper only)** | day-trader | orb-pair@v1 | NOT passed; owner's exception. Overrides his 14 Dec 2026 rule that a strategy must pass the evidence pipeline before it trades on paper, and his 4 Dec 2026 no-trade paper policy for the day trader | 2026-12-22 | – |
 
 Evidence ids: `loop:...` = research-loop experiment ([[00 - Research Loop]]); a protocol id = evidence registry (`state/evidence/registry.jsonl`); `GV-...` = version gate. Grandfathered: put on paper by Oliver before this list existed; any change goes through the list. Owner's exception: Oliver lets it trade on paper without passing evidence, approved in his own words (`bot/approval_list.py`); all limits still apply and it never counts towards go-live. See [[00 - Risk Lock]].

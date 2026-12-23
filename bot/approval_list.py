@@ -62,19 +62,19 @@ OWNER_EXCEPTIONS = [
             "40.0 found its deflated Sharpe below the bar, and it failed 3 of 11 risk checks. Practice money only.",
      "off": "python -m bot.strategy_config set day-trader no-trade --shadow orb-pair@v1 skill-pack@v1 --why ... --approval ... "
             "(needs no approval step), or delete this entry"},
-    {"id": "OX-0002", "bot": "day-trader", "strategy": "learning-lab@v1", "at": "2026-12-22",
+    {"id": "OX-0002", "bot": "day-trader", "strategy": "learning-lab@v1", "at": "2026-12-23",
      "owner_words": "the whole point is to have them tradin gi dont care if they lose money or take risks the biggest thing is having them learn",
      "where": "Claude main chat, 2026-12-22 21:52 UTC, in reply to a report that the day trader and the theme baskets had not traded",
-     "approved": "",
+     "approved": "'Switch them on', Claude task on the paper bots learning, 2026-12-23 22:59 UTC, in reply to 'Should I drop your Dec 14 tests-first rule for small paper learning trades, and switch them on Wednesday?', after a report of what they would do each day, the practice run's loss and that no idea beat the coin flip",
      "overrides": "his 14 Dec 2026 rule that a strategy must pass the evidence pipeline before it trades on paper, for the learning lab's "
                   "small trades only (bot/lab: $50 of planned risk each, at most 12 a day)",
      "why": "he wants the bots trading so that they learn. None of the ideas has passed a test. Practice money only.",
      "off": "python -m bot.strategy_config set day-trader paper --active orb-pair@v1 --shadow skill-pack@v1 --why ... --approval ..., "
             "or empty `approved` in this entry"},
-    {"id": "OX-0003", "bot": "themes", "strategy": "learning-swing@v1", "at": "2026-12-22",
+    {"id": "OX-0003", "bot": "themes", "strategy": "learning-swing@v1", "at": "2026-12-23",
      "owner_words": "the whole point is to have them tradin gi dont care if they lose money or take risks the biggest thing is having them learn",
      "where": "Claude main chat, 2026-12-22 21:52 UTC, in reply to a report that the day trader and the theme baskets had not traded",
-     "approved": "",
+     "approved": "'Switch them on', Claude task on the paper bots learning, 2026-12-23 22:59 UTC, in reply to 'Should I drop your Dec 14 tests-first rule for small paper learning trades, and switch them on Wednesday?', after a report of what they would do each day, the practice run's loss and that no idea beat the coin flip",
      "overrides": "the same rule, and the theme account's once-a-month trading, for up to nine buys of about $1,000 held three sessions "
                   "(bot/lab/swing.py)",
      "why": "as OX-0002. The account is fully invested, so these buys use up to about 9% of paper margin.",
