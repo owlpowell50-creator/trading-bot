@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -63,7 +64,15 @@ class Apart(unittest.TestCase):
     def test_nothing_that_trades_or_scores_reads_the_estimates(self):
         hits = [str(p.relative_to(ROOT)) for d in ("bot", "tools", "firm") for p in (ROOT / d).rglob("*.py")
                 if "estimates" not in p.parts and "estimates.json" in p.read_text(encoding="utf-8", errors="ignore")]
-        self.assertEqual(hits, [])
+        self.assertEqual(hits, ["tools/front_page.py"])        # the owner's front page: shows, never trades or scores
+
+    def test_the_front_page_takes_only_the_real_values(self):
+        from tools import front_page
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "state").mkdir()
+            (Path(d) / "state" / "estimates.json").write_text(json.dumps(dict(raw(), chart=chart.build(raw(), RAN))))
+            row = next(a for a in front_page.accounts(Path(d)) if a["key"] == "day-trader")
+        self.assertEqual((row["as_of"], row["broker"]), ("2026-12-10", 100.0))        # the estimate for that day is 107
 
 
 if __name__ == "__main__":
