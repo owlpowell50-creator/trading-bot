@@ -19549,77 +19549,6 @@
     }
    }
   },
-  "EV-20261209-h4bf053-technology-or-product-d83f7b": {
-   "id": "EV-20261209-h4bf053-technology-or-product-d83f7b",
-   "key": "technology-or-product|h4bf053|2026-12-09",
-   "category": "technology or product",
-   "categories": [
-    "technology or product"
-   ],
-   "headline": "Nubank to Enable Customer Connection to AI Agents in 2027",
-   "first_published": "2026-12-09T19:31:24+00:00",
-   "event_at": "2026-12-09T19:31:24+00:00",
-   "event_time_basis": "the article's publication time (the source does not state the event time; it is an upper bound)",
-   "first_retrieved": "2026-12-09T22:31:03+00:00",
-   "articles": [
-    {
-     "source": "alpaca",
-     "publisher": "Fiscal.Ai",
-     "headline": "Nubank to Enable Customer Connection to AI Agents in 2027",
-     "url": "https://www.bankingnewsai.com/issues/2026-12-09",
-     "published_at": "2026-12-09T19:31:24+00:00",
-     "updated_at": "2026-12-09T19:31:24+00:00",
-     "retrieved_at": "2026-12-09T22:31:03+00:00",
-     "provider_id": "140672987",
-     "items": null
-    }
-   ],
-   "entities": [
-    {
-     "ticker": "NU",
-     "cik": 1691493,
-     "name": "Nu Holdings Ltd.",
-     "exchange": "NYSE",
-     "kind": "company",
-     "in_headline": false,
-     "subject": false
-    }
-   ],
-   "unverified_symbols": [],
-   "countries": [],
-   "direction_hint": null,
-   "direction_basis": [],
-   "new_information": true,
-   "new_information_basis": "first report of this event in the agent's records",
-   "materiality": "LOW",
-   "materiality_basis": [
-    "text only: event type technology or product",
-    "not price-checked (low base level and no symbol the bots trade)"
-   ],
-   "cat_detail": [
-    [
-     "technology or product",
-     "LOW",
-     "AI Agents"
-    ]
-   ],
-   "summary": "",
-   "source_types": [
-    "alpaca"
-   ],
-   "needs_analysis": false,
-   "rules": "2026-12-05f",
-   "created_at": "2026-12-09T22:30:57+00:00",
-   "versions": [
-    {
-     "at": "2026-12-09T22:30:57+00:00",
-     "field": "materiality",
-     "was": "pending",
-     "now": "LOW",
-     "reason": "text only, event-type rules 2026-12-05f"
-    }
-   ]
-  },
   "EV-20261209-CVS-analyst-action-b383d7": {
    "id": "EV-20261209-CVS-analyst-action-b383d7",
    "key": "analyst-action|CVS|2026-12-09",
@@ -864231,6 +864160,399 @@
      "reason": "text only, event-type rules 2026-12-05f"
     }
    ]
+  },
+  "EV-20261223-1316944-financing-429190": {
+   "id": "EV-20261223-1316944-financing-429190",
+   "key": "financing|1316944|2026-12-23",
+   "category": "financing",
+   "categories": [
+    "financing"
+   ],
+   "headline": "Federal Home Loan Bank of San Francisco: 8-K Item 2.03 new direct financial obligation",
+   "first_published": "2026-12-23T19:25:20+00:00",
+   "event_at": "2026-12-23T19:25:20+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-23T20:00:46+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "Federal Home Loan Bank of San Francisco: 8-K Item 2.03 new direct financial obligation",
+     "url": "https://www.sec.gov/Archives/edgar/data/1316944/000131694426000211/0001316944-26-000211-index.htm",
+     "published_at": "2026-12-23T19:25:20+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-23T20:00:46+00:00",
+     "provider_id": "0001316944-26-000211",
+     "items": [
+      "2.03"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": null,
+     "cik": 1316944,
+     "name": "Federal Home Loan Bank of San Francisco",
+     "exchange": null,
+     "kind": "company (no listed ticker)",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "financing",
+     "LOW",
+     "Item 2.03"
+    ]
+   ],
+   "summary": "Filed:  2026-12-23  AccNo:  0001316944-26-000211  Size:  165 KB\n Item 2.03: Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-23T20:00:46+00:00",
+   "versions": []
+  },
+  "EV-20261223-1713407-financing-34a148": {
+   "id": "EV-20261223-1713407-financing-34a148",
+   "key": "financing|1713407|2026-12-23",
+   "category": "financing",
+   "categories": [
+    "financing"
+   ],
+   "headline": "BROOKFIELD REAL ESTATE INCOME TRUST INC.: 8-K Item 3.02",
+   "first_published": "2026-12-23T19:33:55+00:00",
+   "event_at": "2026-12-23T19:33:55+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-23T20:00:46+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "BROOKFIELD REAL ESTATE INCOME TRUST INC.: 8-K Item 3.02",
+     "url": "https://www.sec.gov/Archives/edgar/data/1713407/000171340726000122/0001713407-26-000122-index.htm",
+     "published_at": "2026-12-23T19:33:55+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-23T20:00:46+00:00",
+     "provider_id": "0001713407-26-000122",
+     "items": [
+      "3.02"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": null,
+     "cik": 1713407,
+     "name": "BROOKFIELD REAL ESTATE INCOME TRUST INC.",
+     "exchange": null,
+     "kind": "company (no listed ticker)",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "financing",
+     "LOW",
+     "Item 3.02"
+    ]
+   ],
+   "summary": "Filed:  2026-12-23  AccNo:  0001713407-26-000122  Size:  134 KB\n Item 3.02: Unregistered Sales of Equity Securities",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-23T20:00:46+00:00",
+   "versions": []
+  },
+  "EV-20261223-2089975-financing-d4fedf": {
+   "id": "EV-20261223-2089975-financing-d4fedf",
+   "key": "financing|2089975|2026-12-23",
+   "category": "financing",
+   "categories": [
+    "disclosure",
+    "financing"
+   ],
+   "headline": "HPS Real Assets Lending Co LP: 8-K Item 3.02; Item 8.01 other events",
+   "first_published": "2026-12-23T19:38:04+00:00",
+   "event_at": "2026-12-23T19:38:04+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-23T20:00:46+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "HPS Real Assets Lending Co LP: 8-K Item 3.02; Item 8.01 other events",
+     "url": "https://www.sec.gov/Archives/edgar/data/2089975/000119312526508312/0001193125-26-508312-index.htm",
+     "published_at": "2026-12-23T19:38:04+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-23T20:00:46+00:00",
+     "provider_id": "0001193125-26-508312",
+     "items": [
+      "3.02",
+      "8.01",
+      "9.01"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": null,
+     "cik": 2089975,
+     "name": "HPS Real Assets Lending Co LP",
+     "exchange": null,
+     "kind": "company (no listed ticker)",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "financing",
+     "LOW",
+     "Item 3.02"
+    ],
+    [
+     "disclosure",
+     "LOW",
+     "Item 8.01"
+    ]
+   ],
+   "summary": "Filed:  2026-12-23  AccNo:  0001193125-26-508312  Size:  505 KB\n Item 3.02: Unregistered Sales of Equity Securities\n Item 8.01: Other Events\n Item 9.01: Financial Statements and Exhibits",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-23T20:00:46+00:00",
+   "versions": []
+  },
+  "EV-20261223-BNAI-disclosure-abec79": {
+   "id": "EV-20261223-BNAI-disclosure-abec79",
+   "key": "disclosure|BNAI|2026-12-23",
+   "category": "disclosure",
+   "categories": [
+    "disclosure"
+   ],
+   "headline": "Brand Engagement Network Inc.: 8-K Item 8.01 other events",
+   "first_published": "2026-12-23T19:41:14+00:00",
+   "event_at": "2026-12-23T19:41:14+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-23T20:00:46+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "Brand Engagement Network Inc.: 8-K Item 8.01 other events",
+     "url": "https://www.sec.gov/Archives/edgar/data/1838163/000149315226058101/0001493152-26-058101-index.htm",
+     "published_at": "2026-12-23T19:41:14+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-23T20:00:46+00:00",
+     "provider_id": "0001493152-26-058101",
+     "items": [
+      "8.01"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": "BNAI",
+     "cik": 1838163,
+     "name": "Brand Engagement Network Inc.",
+     "exchange": "Nasdaq",
+     "kind": "company",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "disclosure",
+     "LOW",
+     "Item 8.01"
+    ]
+   ],
+   "summary": "Filed:  2026-12-23  AccNo:  0001493152-26-058101  Size:  255 KB\n Item 8.01: Other Events",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-23T20:00:46+00:00",
+   "versions": []
+  },
+  "EV-20261223-AVR-material-agreement-f711e7": {
+   "id": "EV-20261223-AVR-material-agreement-f711e7",
+   "key": "material-agreement|AVR|2026-12-23",
+   "category": "material agreement",
+   "categories": [
+    "material agreement"
+   ],
+   "headline": "Anteris Technologies Global Corp.: 8-K Item 1.01 material agreement",
+   "first_published": "2026-12-23T19:42:59+00:00",
+   "event_at": "2026-12-23T19:42:59+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-23T20:00:46+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "Anteris Technologies Global Corp.: 8-K Item 1.01 material agreement",
+     "url": "https://www.sec.gov/Archives/edgar/data/2011514/000114036126049431/0001140361-26-049431-index.htm",
+     "published_at": "2026-12-23T19:42:59+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-23T20:00:46+00:00",
+     "provider_id": "0001140361-26-049431",
+     "items": [
+      "1.01",
+      "9.01"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": "AVR",
+     "cik": 2011514,
+     "name": "Anteris Technologies Global Corp.",
+     "exchange": "Nasdaq",
+     "kind": "company",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "material agreement",
+     "LOW",
+     "Item 1.01"
+    ]
+   ],
+   "summary": "Filed:  2026-12-23  AccNo:  0001140361-26-049431  Size:  195 KB\n Item 1.01: Entry into a Material Definitive Agreement\n Item 9.01: Financial Statements and Exhibits",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-23T20:00:46+00:00",
+   "versions": []
+  },
+  "EV-20261223-DOMH-delisting-notice-b0e4fd": {
+   "id": "EV-20261223-DOMH-delisting-notice-b0e4fd",
+   "key": "delisting-notice|DOMH|2026-12-23",
+   "category": "delisting notice",
+   "categories": [
+    "delisting notice"
+   ],
+   "headline": "Dominari Holdings Inc.: 8-K Item 3.01 delisting notice",
+   "first_published": "2026-12-23T19:45:24+00:00",
+   "event_at": "2026-12-23T19:45:24+00:00",
+   "event_time_basis": "EDGAR acceptance time of the filing (the 8-K's own event date can be up to four business days earlier)",
+   "first_retrieved": "2026-12-23T20:00:46+00:00",
+   "articles": [
+    {
+     "source": "sec",
+     "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+     "headline": "Dominari Holdings Inc.: 8-K Item 3.01 delisting notice",
+     "url": "https://www.sec.gov/Archives/edgar/data/12239/000121390026132386/0001213900-26-132386-index.htm",
+     "published_at": "2026-12-23T19:45:24+00:00",
+     "updated_at": null,
+     "retrieved_at": "2026-12-23T20:00:46+00:00",
+     "provider_id": "0001213900-26-132386",
+     "items": [
+      "3.01"
+     ]
+    }
+   ],
+   "entities": [
+    {
+     "ticker": "DOMH",
+     "cik": 12239,
+     "name": "Dominari Holdings Inc.",
+     "exchange": "Nasdaq",
+     "kind": "company",
+     "in_headline": true,
+     "subject": true
+    }
+   ],
+   "unverified_symbols": [],
+   "countries": [
+    "United States"
+   ],
+   "direction_hint": null,
+   "direction_basis": [],
+   "new_information": true,
+   "new_information_basis": "first report of this event in the agent's records",
+   "materiality": "pending",
+   "materiality_basis": [],
+   "cat_detail": [
+    [
+     "delisting notice",
+     "MEDIUM",
+     "Item 3.01"
+    ]
+   ],
+   "summary": "Filed:  2026-12-23  AccNo:  0001213900-26-132386  Size:  192 KB\n Item 3.01: Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard; Transfer of Listing",
+   "source_types": [
+    "sec"
+   ],
+   "needs_analysis": true,
+   "rules": "2026-12-05f",
+   "created_at": "2026-12-23T20:00:46+00:00",
+   "versions": []
   }
  }
 }
