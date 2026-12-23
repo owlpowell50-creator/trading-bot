@@ -39,7 +39,7 @@ Stellantis Divests Stake in Argentine Copper Project. Classified **INSUFFICIENT 
 
 ## AFFECTED MARKETS
 
-- Stellantis N.V. (STLA): CIK 1605484, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
+- [[Stellantis N.V. (STLA)|Stellantis N.V. (STLA)]]: CIK 1605484, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
 - Instruments: STLA, XLY
 - Countries: —
 
@@ -126,4 +126,4 @@ Stellantis Divests Stake in Argentine Copper Project. Classified **INSUFFICIENT 
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Stellantis N.V. (STLA) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Stellantis N.V. (STLA)]] · [[00 - Trading Opportunity Agent]]

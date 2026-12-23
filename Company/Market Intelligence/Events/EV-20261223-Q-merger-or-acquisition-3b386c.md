@@ -39,7 +39,7 @@ Qnity Electronics to Acquire Taiwan Campus for $38 Million. Classified **INSUFFI
 
 ## AFFECTED MARKETS
 
-- Qnity Electronics, Inc. (Q): CIK 2058873, NYSE, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[Qnity Electronics, Inc. (Q)|Qnity Electronics, Inc. (Q)]]: CIK 2058873, NYSE, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: Q, XLK
 - Countries: Taiwan
 
@@ -126,4 +126,4 @@ Qnity Electronics to Acquire Taiwan Campus for $38 Million. Classified **INSUFFI
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Qnity Electronics, Inc. (Q) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Qnity Electronics, Inc. (Q)]] · [[00 - Trading Opportunity Agent]]

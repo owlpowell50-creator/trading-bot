@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T13:30:52+00:00",
+ "generated": "2026-12-23T19:20:34+00:00",
  "for_session": "2026-12-23",
  "upcoming": [
   {
@@ -193,7 +193,7 @@
    "event_id": "EV-20261222-AMD-technology-or-product-75ec95",
    "headline": "HCLTech Launches AMD AI Factory Hub in Chennai",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T03:01:27+00:00"
   },
   {
@@ -201,7 +201,7 @@
    "event_id": "EV-20261222-h4cd348-analyst-action-f74b36",
    "headline": "BofA Securities Adjusts Price Target for The New York Times",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T03:02:03+00:00"
   },
   {
@@ -209,7 +209,7 @@
    "event_id": "EV-20261223-ORCL-analyst-action-273d3d",
    "headline": "DZ Bank Adjusts Price Target on Oracle to $234 From $225",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T11:31:44+00:00"
   },
   {
@@ -217,7 +217,7 @@
    "event_id": "EV-20261223-NVDA-merger-or-acquisition-07bdd3",
    "headline": "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027",
    "category": "merger or acquisition",
-   "materiality": "pending",
+   "materiality": "MEDIUM",
    "published_at": "2026-12-23T11:31:45+00:00"
   },
   {
@@ -225,7 +225,7 @@
    "event_id": "EV-20261223-NVDA-geopolitics-or-trade-9d80cb",
    "headline": "NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges",
    "category": "geopolitics or trade",
-   "materiality": "pending",
+   "materiality": "MEDIUM",
    "published_at": "2026-12-23T11:31:45+00:00"
   },
   {
@@ -233,7 +233,7 @@
    "event_id": "EV-20261223-AMZN-analyst-action-b1b23c",
    "headline": "Rosenblatt Securities Raises Price Target for Amazon.com",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T11:31:49+00:00"
   },
   {
@@ -241,7 +241,7 @@
    "event_id": "EV-20261223-WMT-analyst-action-db287a",
    "headline": "Citic Securities Adjusts Price Target on Walmart to $125 From $120",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T11:31:50+00:00"
   },
   {
@@ -249,7 +249,7 @@
    "event_id": "EV-20261223-MU-analyst-action-de78fd",
    "headline": "Phillip Securities Adjusts Price Target on Micron Technology to $1,800 From $1,950",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T11:31:58+00:00"
   },
   {
@@ -257,7 +257,7 @@
    "event_id": "EV-20261223-TSLA-merger-or-acquisition-86b6d5",
    "headline": "Tesla Receives German Approval to Acquire Assets of EMAG",
    "category": "merger or acquisition",
-   "materiality": "pending",
+   "materiality": "MEDIUM",
    "published_at": "2026-12-23T11:32:00+00:00"
   },
   {
@@ -265,7 +265,7 @@
    "event_id": "EV-20261223-COST-analyst-action-46151a",
    "headline": "Deutsche Bank Adjusts Price Target on Costco Wholesale to $1,155 From $1,082",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T11:32:13+00:00"
   },
   {
@@ -273,7 +273,7 @@
    "event_id": "EV-20261223-DIS-analyst-action-f0eabc",
    "headline": "Goldman Sachs Adjusts Price Target on Walt Disney to $155 From $143",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T11:32:20+00:00"
   },
   {
@@ -281,7 +281,7 @@
    "event_id": "EV-20261223-AVGO-analyst-action-709bdb",
    "headline": "Erste Group Upgrades Broadcom to Buy Rating",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T12:31:19+00:00"
   },
   {
@@ -289,11 +289,46 @@
    "event_id": "EV-20261223-TSLA-regulatory-or-legal-update-81c44f",
    "headline": "Tesla Faces Lawsuit Over 2025 Fatal Crash in Illinois",
    "category": "regulatory or legal update",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T12:32:59+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261223-ORCL-financing-ff53f6",
+   "headline": "Oracle Commodity Holding Corp. Announces Amendment to Outstanding Warrants",
+   "category": "financing",
+   "materiality": "pending",
+   "published_at": "2026-12-23T14:05:30+00:00"
+  },
+  {
+   "symbol": "TSLA",
+   "event_id": "EV-20261223-TSLA-technology-or-product-923648",
+   "headline": "Tesla Launches FSD (Supervised) in Germany",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-23T16:01:28+00:00"
+  },
+  {
+   "symbol": "META",
+   "event_id": "EV-20261223-META-regulatory-or-legal-update-ea8dbc",
+   "headline": "Meta Smart Glasses Face Potential Regulatory Ban in the Netherlands",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-23T16:02:06+00:00"
   }
  ],
  "company_dates": [
+  {
+   "date": "2026-12-29",
+   "symbol": "AVXL",
+   "name": "ANAVEX LIFE SCIENCES CORP.",
+   "event_id": "EV-20261223-AVXL-earnings-date-f3ceb2",
+   "headline": "Anavex Life Sciences to Report Fiscal Fourth Quarter and Full Year 2026 Results on December 29, 2026",
+   "url": "https://www.morningstar.com/news/globe-newswire/9900959/anavex-life-sciences-to-report-fiscal-fourth-quarter-and-full-year-2026-results-and-host-conference-call-on-tuesday-december-29-2026",
+   "published_at": "2026-12-23T14:03:36+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
   {
    "date": "2027-01-05",
    "symbol": "ANGO",

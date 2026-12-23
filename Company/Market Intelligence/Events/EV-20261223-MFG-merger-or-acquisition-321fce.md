@@ -39,7 +39,7 @@ Mizuho Financial Group Plans Buyout Loan Fund in Japan. Classified **INSUFFICIEN
 
 ## AFFECTED MARKETS
 
-- MIZUHO FINANCIAL GROUP INC (MFG): CIK 1335730, NYSE, sector Financials (SIC 6021 National Commercial Banks, approximate mapping)
+- [[MIZUHO FINANCIAL GROUP INC (MFG)|MIZUHO FINANCIAL GROUP INC (MFG)]]: CIK 1335730, NYSE, sector Financials (SIC 6021 National Commercial Banks, approximate mapping)
 - Instruments: MFG, XLF
 - Countries: Japan
 
@@ -126,4 +126,4 @@ Mizuho Financial Group Plans Buyout Loan Fund in Japan. Classified **INSUFFICIEN
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MIZUHO FINANCIAL GROUP INC (MFG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MIZUHO FINANCIAL GROUP INC (MFG)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure to Western 
 
 ## AFFECTED MARKETS
 
-- Brookfield Infrastructure Partners Inc. (BIP): CIK 2155396, NYSE, sector Utilities (SIC 4923 Natural Gas Transmisison & Distribution, approximate mapping)
+- [[Brookfield Infrastructure Partners Inc. (BIP)|Brookfield Infrastructure Partners Inc. (BIP)]]: CIK 2155396, NYSE, sector Utilities (SIC 4923 Natural Gas Transmisison & Distribution, approximate mapping)
 - Instruments: BIP, XLU
 - Countries: —
 
@@ -126,4 +126,4 @@ Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure to Western 
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Brookfield Infrastructure Partners Inc. (BIP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Brookfield Infrastructure Partners Inc. (BIP)]] · [[00 - Trading Opportunity Agent]]

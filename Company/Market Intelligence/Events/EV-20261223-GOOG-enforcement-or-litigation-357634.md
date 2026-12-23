@@ -39,7 +39,7 @@ Waymo Faces Proposed $2.5 Million Fine in California. Classified **BEARISH SCENA
 
 ## AFFECTED MARKETS
 
-- Alphabet Inc. (GOOG): CIK 1652044, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[Alphabet Inc. (GOOG)|Alphabet Inc. (GOOG)]]: CIK 1652044, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: GOOG, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Waymo Faces Proposed $2.5 Million Fine in California. Classified **BEARISH SCENA
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Alphabet Inc. (GOOG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Alphabet Inc. (GOOG)]] · [[00 - Trading Opportunity Agent]]

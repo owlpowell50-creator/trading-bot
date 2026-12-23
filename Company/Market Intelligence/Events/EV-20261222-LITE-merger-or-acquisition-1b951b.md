@@ -39,7 +39,7 @@ Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger. Classified 
 
 ## AFFECTED MARKETS
 
-- Lumentum Holdings Inc. (LITE): CIK 1633978, Nasdaq, sector Information Technology (SIC 3669 Communications Equipment, NEC, approximate mapping)
+- [[Lumentum Holdings Inc. (LITE)|Lumentum Holdings Inc. (LITE)]]: CIK 1633978, Nasdaq, sector Information Technology (SIC 3669 Communications Equipment, NEC, approximate mapping)
 - Instruments: LITE, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger. Classified 
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Lumentum Holdings Inc. (LITE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Lumentum Holdings Inc. (LITE)]] · [[00 - Trading Opportunity Agent]]

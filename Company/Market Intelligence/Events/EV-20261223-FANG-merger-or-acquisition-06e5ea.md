@@ -39,7 +39,7 @@ Diamondback Energy and KKR to Acquire Water-Management Company. Classified **INS
 
 ## AFFECTED MARKETS
 
-- Diamondback Energy, Inc. (FANG): CIK 1539838, Nasdaq, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
+- [[Diamondback Energy, Inc. (FANG)|Diamondback Energy, Inc. (FANG)]]: CIK 1539838, Nasdaq, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
 - Instruments: FANG, XLE
 - Countries: —
 
@@ -126,4 +126,4 @@ Diamondback Energy and KKR to Acquire Water-Management Company. Classified **INS
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Diamondback Energy, Inc. (FANG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Diamondback Energy, Inc. (FANG)]] · [[00 - Trading Opportunity Agent]]

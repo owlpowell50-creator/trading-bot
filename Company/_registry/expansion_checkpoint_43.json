@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-23T13:30:52+00:00",
+ "updated": "2026-12-23T19:20:34+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 504,
-   "newest": "2026-12-23T13:02:48+00:00",
-   "checked": "2026-12-23T13:30:52+00:00"
+   "items": 66,
+   "newest": "2026-12-23T19:02:48+00:00",
+   "checked": "2026-12-23T19:20:34+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-21T21:00:00+00:00",
-   "checked": "2026-12-23T13:30:52+00:00"
+   "checked": "2026-12-23T19:20:34+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 100,
-   "newest": "2026-12-23T13:16:12+00:00",
-   "checked": "2026-12-23T13:30:52+00:00"
+   "items": 50,
+   "newest": "2026-12-23T19:09:08+00:00",
+   "checked": "2026-12-23T19:20:34+00:00"
   }
  },
- "last_refresh": "2026-12-23T13:30:52+00:00",
+ "last_refresh": "2026-12-23T19:20:34+00:00",
  "totals": {
-  "processed": 24887,
-  "no_event_type": 10788,
-  "new_events": 12436,
-  "linked_follow_ups": 565,
-  "duplicates_removed": 104,
-  "already_known": 994,
-  "pruned": 2507
+  "processed": 25610,
+  "no_event_type": 11069,
+  "new_events": 12770,
+  "linked_follow_ups": 570,
+  "duplicates_removed": 108,
+  "already_known": 1093,
+  "pruned": 2797
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 10049,
+ "events_stored": 10093,
  "material_events": 247,
  "materiality_counts": {
   "HIGH": 43,
   "MEDIUM": 204,
-  "LOW": 9802,
+  "LOW": 9846,
   "INSUFFICIENT EVIDENCE": 0
  },
  "latest_material_event": "EV-20261223-STLA-merger-or-acquisition-05f7d9",
  "assessments": 640,
- "outcomes": 969,
+ "outcomes": 1088,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

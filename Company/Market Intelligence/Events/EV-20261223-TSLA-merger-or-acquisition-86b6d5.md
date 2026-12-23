@@ -39,7 +39,7 @@ Tesla Receives German Approval to Acquire Assets of EMAG. Classified **BULLISH S
 
 ## AFFECTED MARKETS
 
-- Tesla, Inc. (TSLA): CIK 1318605, Nasdaq, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
+- [[Tesla, Inc. (TSLA)|Tesla, Inc. (TSLA)]]: CIK 1318605, Nasdaq, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
 - Instruments: TSLA, XLY
 - Countries: Germany
 
@@ -126,4 +126,4 @@ Tesla Receives German Approval to Acquire Assets of EMAG. Classified **BULLISH S
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Tesla, Inc. (TSLA) · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Tesla, Inc. (TSLA)]] · [[12 - Live Day Trading]] · [[17 - Day Trader Research]] · [[00 - Trading Opportunity Agent]]

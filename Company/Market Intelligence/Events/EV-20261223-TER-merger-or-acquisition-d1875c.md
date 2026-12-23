@@ -39,7 +39,7 @@ Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte. Cla
 
 ## AFFECTED MARKETS
 
-- TERADYNE, INC (TER): CIK 97210, Nasdaq, sector unmapped (SIC 3825) (SIC 3825 Instruments For Meas & Testing of  Electricity & Elec Signals, approximate mapping)
+- [[TERADYNE, INC (TER)|TERADYNE, INC (TER)]]: CIK 97210, Nasdaq, sector unmapped (SIC 3825) (SIC 3825 Instruments For Meas & Testing of  Electricity & Elec Signals, approximate mapping)
 - Instruments: TER
 - Countries: —
 
@@ -116,4 +116,4 @@ Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte. Cla
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · TERADYNE, INC (TER) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TERADYNE, INC (TER)]] · [[00 - Trading Opportunity Agent]]

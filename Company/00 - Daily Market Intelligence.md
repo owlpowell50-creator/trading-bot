@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-23 · **Last successful refresh:** 2026-12-23 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-23 · **Last successful refresh:** 2026-12-23 19:20 UTC (14:20 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 504 | 2026-12-23 13:02 UTC (08:02 New York) |
+| alpaca_news | working | 66 | 2026-12-23 19:02 UTC (14:02 New York) |
 | fed_press | working | 1 | 2026-12-21 21:00 UTC (16:00 New York) |
-| sec_8k | working | 100 | 2026-12-23 13:16 UTC (08:16 New York) |
+| sec_8k | working | 50 | 2026-12-23 19:09 UTC (14:09 New York) |
 
-Last run: 605 items processed, 257 new events, 0 duplicate copies linked instead of re-reported, 7 follow-ups linked.
+Last run: 117 items processed, 36 new events, 2 duplicate copies linked instead of re-reported, 1 follow-ups linked.
 
 ## Most important developments
 

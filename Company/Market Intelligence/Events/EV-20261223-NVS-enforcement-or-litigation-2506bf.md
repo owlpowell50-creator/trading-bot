@@ -39,7 +39,7 @@ Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rule
 
 ## AFFECTED MARKETS
 
-- NOVARTIS AG (NVS): CIK 1114448, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
+- [[NOVARTIS AG (NVS)|NOVARTIS AG (NVS)]]: CIK 1114448, NYSE, sector Health Care (SIC 2834 Pharmaceutical Preparations, approximate mapping)
 - Instruments: NVS, XLV
 - Countries: Italy
 
@@ -126,4 +126,4 @@ Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rule
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NOVARTIS AG (NVS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NOVARTIS AG (NVS)]] · [[00 - Trading Opportunity Agent]]

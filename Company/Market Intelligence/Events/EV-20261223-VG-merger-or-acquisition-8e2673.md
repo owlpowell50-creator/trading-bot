@@ -39,7 +39,7 @@ Venture Global Agrees to Sell Thailand's PTT Natural Gas for 20 Years. Classifie
 
 ## AFFECTED MARKETS
 
-- Venture Global, Inc. (VG): CIK 2007855, NYSE, sector Utilities (SIC 4924 Natural Gas Distribution, approximate mapping)
+- [[Venture Global, Inc. (VG)|Venture Global, Inc. (VG)]]: CIK 2007855, NYSE, sector Utilities (SIC 4924 Natural Gas Distribution, approximate mapping)
 - Instruments: VG, XLU
 - Countries: —
 
@@ -126,4 +126,4 @@ Venture Global Agrees to Sell Thailand's PTT Natural Gas for 20 Years. Classifie
 
 - 2026-12-23T13:30:52+00:00: materiality pending -> MEDIUM (analysis 2026-12-23T13:30:52+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Venture Global, Inc. (VG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Venture Global, Inc. (VG)]] · [[00 - Trading Opportunity Agent]]
