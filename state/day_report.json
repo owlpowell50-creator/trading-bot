@@ -1,18 +1,18 @@
 {
- "date": "2026-12-23",
- "generated": "2026-12-23T21:31:09Z",
+ "date": "2026-12-24",
+ "generated": "2026-12-24T18:30:56Z",
  "short": [
-  "**Did it run?** Yes, all three bots ran.",
-  "**What changed?** No trades. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +3.1%. The S&P 500 did +0.8%.",
+  "**Did it run?** Yes. The long-term bot and the theme baskets ran. The day trader sits out half days.",
+  "**What changed?** 3 paper trades. The biggest: bought $1,000 of BKSY. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +1.8%. The S&P 500 did +0.8%.",
   "**What needs you?** Nothing."
  ],
- "text": "- **Did it run?** Yes, all three bots ran.\n- **What changed?** No trades. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +3.1%. The S&P 500 did +0.8%.\n- **What needs you?** Nothing.\n\n**The accounts**\n- The long-term bot: +0.14% today, now $97,810 (-2.2% since it started). That counts $6,048 of fund payouts the paper broker doesn't pay; the broker shows $91,762.\n- The day trader: +0.00% today, now $98,281 (-1.7% since it started).\n- The theme baskets: +3.14% today, now $107,162 (+7.2% since it started).\n- S&P 500 (SPY): +0.80% today.\n\n**Trades, and why**\n- The long-term bot follows its month-end ranking of 2026-11-30, which picks real estate, Treasury bills and commodities. No rebalance due (signal of 2026-11-30 already acted on).\n\n**Researched**\n- Market briefing at 1:07 PM, after the open: the market was volatile, with 36% of the funds and stocks it follows above their 50-day average.\n- 3 scans of 1,509 prices for ideas: 79 worth following, MA (long), ZBH (long), COST (long), CMG (long), AES (long).\n- 1 important news items for the companies and funds it follows.\n\n**Watched**\n- Checked the accounts, prices, news and limits 34 times from 7:30 AM to 3:30 PM.\n- 2:15 PM: CRWV in the theme baskets moved +8% today.\n\n**Learned**\n- 13 trades added to the trade record, for Saturday's review of what wins and loses.\n- The long-term account finished 0.7% behind the S&P 500: it holds other things than US stocks, so one day says little.",
- "trades": 0,
- "spy": 0.008042601081496459,
+ "text": "- **Did it run?** Yes. The long-term bot and the theme baskets ran. The day trader sits out half days.\n- **What changed?** 3 paper trades. The biggest: bought $1,000 of BKSY. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +1.8%. The S&P 500 did +0.8%.\n- **What needs you?** Nothing.\n\n**The accounts**\n- The long-term bot: +0.14% today, now $97,939 (-2.1% since it started). That counts $6,048 of fund payouts the paper broker doesn't pay; the broker shows $91,891.\n- The day trader: +0.00% today, now $98,281 (-1.7% since it started).\n- The theme baskets: +1.76% today, now $106,968 (+7.0% since it started).\n- S&P 500 (SPY): +0.76% today.\n\n**Trades, and why**\n- The theme baskets: bought $1,000 of BKSY, bought $1,000 of CEG, bought $1,000 of ATI.\n- The long-term bot follows its month-end ranking of 2026-11-30, which picks real estate, Treasury bills and commodities. No rebalance due (signal of 2026-11-30 already acted on).\n\n**Researched**\n- Market briefing at 7:31 AM: the market was volatile, with 41% of the funds and stocks it follows above their 50-day average.\n- 2 scans of 1,006 prices for ideas: 75 worth following, GEHC (long), COST (long), CMG (long), MA (long), TYL (long).\n\n**Watched**\n- Checked the accounts, prices, news and limits 21 times from 7:30 AM to 12:30 PM.\n- 10:15 AM: The day trader's morning session did not run.\n\n**Learned**\n- 3 learning trades opened in the theme account and 0 finished.\n- No new lesson from the learning trades today: no idea has enough trades yet to tell skill from luck.\n- The long-term account finished 0.6% behind the S&P 500: it holds other things than US stocks, so one day says little.",
+ "trades": 3,
+ "spy": 0.007624441781941105,
  "accounts": {
   "long-term": {
-   "equity": 91762.02,
-   "change": 0.0013700744493463368,
+   "equity": 91890.51,
+   "change": 0.001400219877350617,
    "trades": 0
   },
   "day-trader": {
@@ -21,9 +21,9 @@
    "trades": 0
   },
   "themes": {
-   "equity": 107162.35,
-   "change": 0.031402193105985576,
-   "trades": 0
+   "equity": 106967.87,
+   "change": 0.017628712093597176,
+   "trades": 3
   }
  },
  "needs_owner": [],
