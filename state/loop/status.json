@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-23T12:27:19Z",
+ "generated": "2026-12-24T12:36:16Z",
  "cycle": {
-  "started": "2026-12-23T12:27:09Z",
-  "finished": "2026-12-23T12:27:19Z",
+  "started": "2026-12-24T12:36:02Z",
+  "finished": "2026-12-24T12:36:16Z",
   "tested": 0,
   "killed": 0,
   "patched": 0,
@@ -31,7 +31,7 @@
    "name": "Backtester",
    "role": "walk-forward, costs, holdout, regimes",
    "online": true,
-   "detail": "prices to 2026-12-22; 0 errors this cycle"
+   "detail": "prices to 2026-12-23; 0 errors this cycle"
   },
   {
    "id": "critic",
@@ -139,6 +139,10 @@
    [
     "2026-12-22",
     91629.39
+   ],
+   [
+    "2026-12-23",
+    91388.78
    ]
   ],
   "day-trader": [
@@ -212,6 +216,10 @@
    ],
    [
     "2026-12-22",
+    98281.36
+   ],
+   [
+    "2026-12-23",
     98281.36
    ]
   ],
@@ -326,8 +334,8 @@
      49799.83
     ],
     [
-     "2026-12-22",
-     49798.7
+     "2026-12-23",
+     50083.95
     ]
    ],
    "^GSPC": [
@@ -440,8 +448,8 @@
      7349.16
     ],
     [
-     "2026-12-22",
-     7317.7
+     "2026-12-23",
+     7375.39
     ]
    ],
    "^IXIC": [
@@ -554,8 +562,8 @@
      25017.28
     ],
     [
-     "2026-12-22",
-     24745.15
+     "2026-12-23",
+     25020.11
     ]
    ]
   },
@@ -564,12 +572,12 @@
    "day-trader": "state/daytrade_live.json",
    "benchmarks": "state/benchmarks.json"
   },
-  "long-term return": -0.08360667132383859,
+  "long-term return": -0.08601303241401692,
   "day-trader return": -0.019496466325337525,
   "benchmarks_return": {
-   "^DJI": -0.04777302140520634,
-   "^GSPC": -0.036180917759865094,
-   "^IXIC": -0.024479137304960985
+   "^DJI": -0.042318607020008225,
+   "^GSPC": -0.02858252989831933,
+   "^IXIC": -0.013639469070716004
   }
  },
  "postmortems": [
@@ -1160,14 +1168,14 @@
   ]
  },
  "memory": {
-  "rows": 382,
+  "rows": 383,
   "by_status": {
    "dead": 228,
    "idea": 62,
    "inconclusive": 61,
    "lesson": 10,
    "promoted": 2,
-   "testing": 19
+   "testing": 20
   },
   "loop": {
    "dead": 42,
@@ -1179,11 +1187,11 @@
  },
  "trials": {
   "global": {
-   "total": 247733,
-   "research_index": 246158,
+   "total": 247736,
+   "research_index": 246161,
    "evidence_registry": 1575,
    "by_unit": {
-    "variant": 2560,
+    "variant": 2563,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -1831,14 +1839,14 @@
  },
  "benchmarks_backtest": {
   "SPY": {
-   "cagr": 0.10560052917865881,
-   "sharpe": 0.602748731452313,
-   "worst_fall": -0.5518946060199212
+   "cagr": 0.10560052917865836,
+   "sharpe": 0.6027489117064021,
+   "worst_fall": -0.5518946060199226
   },
   "60/40 SPY/IEF": {
-   "cagr": 0.08087207260367557,
-   "sharpe": 0.7528801992920476,
-   "worst_fall": -0.32584962633437375
+   "cagr": 0.08087207060433466,
+   "sharpe": 0.752880611517398,
+   "worst_fall": -0.32584956167388346
   },
   "first": "2007-07-03",
   "last": "2025-11-28"
@@ -1846,8 +1854,8 @@
  "rule": "research only: the loop proposes; nothing here trades or changes a bot",
  "hunt": {
   "counts": {
-   "sources_checked": 24,
-   "ideas_found": 132,
+   "sources_checked": 25,
+   "ideas_found": 133,
    "catalogued": 62,
    "shortlisted": 20,
    "tested": 28,
@@ -1915,7 +1923,7 @@
      "D": 0
     }
    },
-   "arxiv_seen": 222
+   "arxiv_seen": 226
   },
   "table": [
    {
@@ -2728,8 +2736,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-23T12:47:36Z",
-  "tries": 247754,
+  "generated": "2026-12-24T13:08:58Z",
+  "tries": 247757,
   "verdicts": {
    "loop:asset_growth": {
     "version": 1,
@@ -2778,7 +2786,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247754 tries",
+    "verdict": "not significant after 247757 tries",
     "passed": false
    },
    "loop:industry_lead": {
@@ -2818,7 +2826,7 @@
    },
    "loop:polaris_tactical": {
     "version": 4,
-    "verdict": "not significant after 247754 tries",
+    "verdict": "not significant after 247757 tries",
     "passed": false
    },
    "loop:risk_parity": {
