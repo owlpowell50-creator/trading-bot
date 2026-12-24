@@ -1,12 +1,20 @@
 {
- "generated": "2026-12-24T01:35:25+00:00",
- "for_session": "2026-12-23",
+ "generated": "2026-12-24T13:30:45+00:00",
+ "for_session": "2026-12-24",
  "upcoming": [
   {
    "at": "2026-12-30T15:00:00+00:00",
    "at_ny": "2026-12-30T10:00:00-05:00",
    "name": "Metropolitan Area Employment and Unemployment (Monthly)",
    "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "scheduled release",
+   "major": false
+  },
+  {
+   "at": "2027-01-07T13:30:00+00:00",
+   "at_ny": "2027-01-07T08:30:00-05:00",
+   "name": "U.S. International Trade in Goods and Services, November 2026",
+   "publisher": "U.S. Bureau of Economic Analysis",
    "note": "scheduled release",
    "major": false
   }
@@ -145,7 +153,7 @@
    "event_id": "EV-20261223-MSFT-enforcement-or-litigation-e7d4c6",
    "headline": "UK CMA Continues Investigation into Microsoft's Business Software Ecosystem",
    "category": "enforcement or litigation",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T20:01:26+00:00"
   },
   {
@@ -153,8 +161,24 @@
    "event_id": "EV-20261223-COST-insider-transaction-64c4d4",
    "headline": "Costco Wholesale Insider Executes Share Sale",
    "category": "insider transaction",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-23T21:31:50+00:00"
+  },
+  {
+   "symbol": "XOM",
+   "event_id": "EV-20261224-XOM-merger-or-acquisition-4c30f9",
+   "headline": "ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy",
+   "category": "merger or acquisition",
+   "materiality": "pending",
+   "published_at": "2026-12-24T11:32:03+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261224-NVDA-analyst-action-e3b1df",
+   "headline": "Tigress Financial Partners Adjusts NVIDIA Price Target",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-24T13:01:38+00:00"
   }
  ],
  "company_dates": [

@@ -10,11 +10,12 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-24 01:35 UTC (20:35 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-24 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
 | 2026-12-30 10:00 | Metropolitan Area Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
+| 2027-01-07 08:30 | U.S. International Trade in Goods and Services, November 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 
 ## News today on symbols the bots trade
 
@@ -34,8 +35,10 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-24 01
 - ORCL: Oracle Commodity Holding Corp. Announces Amendment to Outstanding Warrants (LOW)
 - TSLA: Tesla Launches FSD (Supervised) in Germany (LOW)
 - META: Meta Smart Glasses Face Potential Regulatory Ban in the Netherlands (LOW)
-- MSFT: UK CMA Continues Investigation into Microsoft's Business Software Ecosystem (pending)
-- COST: Costco Wholesale Insider Executes Share Sale (pending)
+- MSFT: UK CMA Continues Investigation into Microsoft's Business Software Ecosystem (LOW)
+- COST: Costco Wholesale Insider Executes Share Sale (LOW)
+- XOM: [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (pending)
+- NVDA: Tigress Financial Partners Adjusts NVIDIA Price Target (pending)
 
 ## Results dates announced by companies (14)
 

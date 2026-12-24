@@ -44,7 +44,7 @@ Official text (excerpt): Filed:  2026-12-23  AccNo:  0001628280-26-081155  Size:
 
 ## AFFECTED MARKETS
 
-- Avantor, Inc. (AVTR): CIK 1722482, NYSE, sector unmapped (SIC 3826) (SIC 3826 Laboratory Analytical Instruments, approximate mapping)
+- [[Avantor, Inc. (AVTR)|Avantor, Inc. (AVTR)]]: CIK 1722482, NYSE, sector unmapped (SIC 3826) (SIC 3826 Laboratory Analytical Instruments, approximate mapping)
 - Instruments: AVTR
 - Countries: United States
 
@@ -121,4 +121,4 @@ Official text (excerpt): Filed:  2026-12-23  AccNo:  0001628280-26-081155  Size:
 
 - 2026-12-24T01:35:25+00:00: materiality pending -> MEDIUM (analysis 2026-12-24T01:35:25+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Avantor, Inc. (AVTR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Avantor, Inc. (AVTR)]] · [[00 - Trading Opportunity Agent]]

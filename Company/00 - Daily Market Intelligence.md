@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-23
+updated: 2026-12-24
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-23 · **Last successful refresh:** 2026-12-24 01:35 UTC (20:35 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-24 · **Last successful refresh:** 2026-12-24 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,46 +20,45 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 108 | 2026-12-24 01:03 UTC (20:03 New York) |
+| alpaca_news | working | 212 | 2026-12-24 13:02 UTC (08:02 New York) |
 | fed_press | working | 0 | — |
 | sec_8k | working | 98 | 2026-12-23 22:27 UTC (17:27 New York) |
 
-Last run: 206 items processed, 87 new events, 1 duplicate copies linked instead of re-reported, 6 follow-ups linked.
+Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead of re-reported, 2 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
 - **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-22 14:01 UTC)
-- **MEDIUM** [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:01 UTC)
-- **MEDIUM** [[EV-20261222-VSNT-merger-or-acquisition-afb0b4|AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:32 UTC)
-- **MEDIUM** [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit rating; ALREADY REFLECTED IN PRICE; 2026-12-22 20:02 UTC)
-- **MEDIUM** [[EV-20261222-AFL-results-37c929|AFLAC INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-22 21:10 UTC)
-- **MEDIUM** [[EV-20261222-KBH-results-2759df|KB HOME: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-22 21:15 UTC)
-- **MEDIUM** [[EV-20261222-HLT-index-change-8863a8|Hilton Worldwide Holdings Inc. Joins the Nasdaq-100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 22:31 UTC)
-- **MEDIUM** [[EV-20261222-GM-index-change-467d81|General Motors Added to Nasdaq-100 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-22 22:31 UTC)
-- **MEDIUM** [[EV-20261222-WEN-merger-or-acquisition-49f092|The Wendy's Company to Acquire 163 Meritage Restaurants]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 22:31 UTC)
-- **MEDIUM** [[EV-20261222-BAM-merger-or-acquisition-e31a58|Brookfield Asset Management to Sell 90% Stake in Pennsylvania Hydropower Assets]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 22:32 UTC)
+- **MEDIUM** [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:01 UTC)
+- **MEDIUM** [[EV-20261222-LITE-merger-or-acquisition-1b951b|Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:02 UTC)
+- **MEDIUM** [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rules]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
+- **MEDIUM** [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
+- **MEDIUM** [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]] (merger or acquisition; BULLISH SCENARIO; 2026-12-23 11:32 UTC)
+- **MEDIUM** [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
+- **MEDIUM** [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
+- **MEDIUM** [[EV-20261223-TER-merger-or-acquisition-d1875c|Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
 - **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]] (FDA or regulatory decision; BULLISH SCENARIO; 2026-12-22 14:01 UTC)
-- **MEDIUM** [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:01 UTC)
-- **MEDIUM** [[EV-20261222-VSNT-merger-or-acquisition-afb0b4|AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:32 UTC)
-- **MEDIUM** [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit rating; ALREADY REFLECTED IN PRICE; 2026-12-22 20:02 UTC)
-- **MEDIUM** [[EV-20261222-AFL-results-37c929|AFLAC INC: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-22 21:10 UTC)
-- **MEDIUM** [[EV-20261222-KBH-results-2759df|KB HOME: 8-K Item 2.02 results of operations (earnings)]] (results; INSUFFICIENT EVIDENCE; 2026-12-22 21:15 UTC)
+- **MEDIUM** [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:01 UTC)
+- **MEDIUM** [[EV-20261222-LITE-merger-or-acquisition-1b951b|Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:02 UTC)
+- **MEDIUM** [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rules]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
+- **MEDIUM** [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
+- **MEDIUM** [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
 
 ## Fixed income
 
-- **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
 - **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
 
 ## Credit
 
-- **MEDIUM** [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit rating; ALREADY REFLECTED IN PRICE; 2026-12-22 20:02 UTC)
+- nothing material in the window
 
 ## Macroeconomics
 
@@ -71,39 +70,36 @@ Last run: 206 items processed, 87 new events, 1 duplicate copies linked instead 
 
 ## Commodities
 
-- **HIGH** [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-22 19:01 UTC)
-- **MEDIUM** [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-22 14:01 UTC)
 - **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
 - **MEDIUM** [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
+- **MEDIUM** [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:32 UTC)
+- **MEDIUM** [[EV-20261224-DVN-enforcement-or-litigation-f07225|Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-24 12:32 UTC)
 
 ## Sector implications
 
-- Communication Services: VSNT
-- Consumer Discretionary: GM, STLA, TSLA, WEN
-- Consumer Staples: STZ
-- Energy: FANG, SHEL
-- Financials: AFL, BAM, BN, BX, KKR, MFG, NU
-- Health Care: NVS, SNY, VTRS
-- Industrials: MAS
-- Information Technology: GOOG, LITE, MRVL, NVDA, Q, SNPS, SSNC
-- Utilities: AWK, BIP, VG
-- unmapped (SIC 1531): KBH
+- Consumer Discretionary: BOOT, STLA, TSLA
+- Consumer Staples: MO
+- Energy: DVN, FANG, XOM
+- Financials: BAM, GS, KKR, MFG, NDAQ
+- Health Care: NVS
+- Information Technology: GOOG, LITE, MRVL, NVDA, Q
+- Real Estate: WELL
+- Utilities: BIP, VG
 - unmapped (SIC 3825): TER
 - unmapped (SIC 3826): AVTR
-- unmapped (SIC 7011): HLT
 
 ## Trading implications
 
-- [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
 - [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisiti]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261222-SNY-FDA-or-regulatory-decision-90b24f|Sanofi Receives US FDA Approval for Expanded Cablivi Indication]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261222-SHEL-merger-or-acquisition-2a339b|Shell to Sell Stake in Silicon Ranch Corporation to Apollo-managed Funds]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261222-VSNT-merger-or-acquisition-afb0b4|AI Media Investments to Acquire Significant Stake in Versant Media Group, Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
-- [[EV-20261222-AFL-results-37c929|AFLAC INC: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261222-KBH-results-2759df|KB HOME: 8-K Item 2.02 results of operations (earnings)]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261222-HLT-index-change-8863a8|Hilton Worldwide Holdings Inc. Joins the Nasdaq-100 Index]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261222-GM-index-change-467d81|General Motors Added to Nasdaq-100 Index]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261222-LITE-merger-or-acquisition-1b951b|Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rule]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -115,6 +111,7 @@ Last run: 206 items processed, 87 new events, 1 duplicate copies linked instead 
 
 ## Alerts (last 7 days)
 
+- 2026-12-24 13:30 UTC: [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit)
 - 2026-12-23 01:28 UTC: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit)
 - 2026-12-22 19:40 UTC: [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (sector)
 - 2026-12-19 00:41 UTC: [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (credit)
@@ -122,11 +119,11 @@ Last run: 206 items processed, 87 new events, 1 duplicate copies linked instead 
 - 2026-12-18 17:54 UTC: [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 com]] (filing)
 - 2026-12-17 18:05 UTC: [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 - 2026-12-17 18:05 UTC: [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (earnings)
-- 2026-12-17 18:05 UTC: [[EV-20261217-IRDM-merger-or-acquisition-c43ca5|Iridium Communications Inc.: 8-K Item 2.01 completed acquisition or disposition; Item 3.01]] (filing)
 
 ## Upcoming catalysts
 
 - 2026-12-30 10:00 New York: Metropolitan Area Employment and Unemployment (Monthly)
+- 2027-01-07 08:30 New York: U.S. International Trade in Goods and Services, November 2026
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns
@@ -156,4 +153,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-23]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-24]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
