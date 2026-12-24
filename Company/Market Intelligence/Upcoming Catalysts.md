@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-24 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-24 19:16 UTC (14:16 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -37,8 +37,9 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-24 13
 - META: Meta Smart Glasses Face Potential Regulatory Ban in the Netherlands (LOW)
 - MSFT: UK CMA Continues Investigation into Microsoft's Business Software Ecosystem (LOW)
 - COST: Costco Wholesale Insider Executes Share Sale (LOW)
-- XOM: [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (pending)
-- NVDA: Tigress Financial Partners Adjusts NVIDIA Price Target (pending)
+- XOM: [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (MEDIUM)
+- NVDA: Tigress Financial Partners Adjusts NVIDIA Price Target (LOW)
+- META: Court Documents Reveal Meta Internal Discussions on AI Traffic Impact (pending)
 
 ## Results dates announced by companies (14)
 

@@ -39,7 +39,7 @@ Goldman Sachs to Acquire Controlling Stake in Tmap Mobility. Classified **INSUFF
 
 ## AFFECTED MARKETS
 
-- GOLDMAN SACHS GROUP INC (GS): CIK 886982, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
+- [[GOLDMAN SACHS GROUP INC (GS)|GOLDMAN SACHS GROUP INC (GS)]]: CIK 886982, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
 - Instruments: GS, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Goldman Sachs to Acquire Controlling Stake in Tmap Mobility. Classified **INSUFF
 
 - 2026-12-24T13:30:45+00:00: materiality pending -> MEDIUM (analysis 2026-12-24T13:30:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · GOLDMAN SACHS GROUP INC (GS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[GOLDMAN SACHS GROUP INC (GS)]] · [[00 - Trading Opportunity Agent]]

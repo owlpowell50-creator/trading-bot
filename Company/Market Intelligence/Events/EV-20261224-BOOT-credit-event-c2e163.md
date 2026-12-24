@@ -39,7 +39,7 @@ Henry Boot PLC Secures Interest Cover Covenant Waiver. Classified **BEARISH SCEN
 
 ## AFFECTED MARKETS
 
-- Boot Barn Holdings, Inc. (BOOT): CIK 1610250, NYSE, sector Consumer Discretionary (SIC 5661 Retail-Shoe Stores, approximate mapping)
+- [[Boot Barn Holdings, Inc. (BOOT)|Boot Barn Holdings, Inc. (BOOT)]]: CIK 1610250, NYSE, sector Consumer Discretionary (SIC 5661 Retail-Shoe Stores, approximate mapping)
 - Instruments: BOOT, XLY
 - Countries: —
 
@@ -126,4 +126,4 @@ Henry Boot PLC Secures Interest Cover Covenant Waiver. Classified **BEARISH SCEN
 
 - 2026-12-24T13:30:45+00:00: materiality pending -> MEDIUM (analysis 2026-12-24T13:30:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Boot Barn Holdings, Inc. (BOOT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Boot Barn Holdings, Inc. (BOOT)]] · [[00 - Trading Opportunity Agent]]

@@ -39,7 +39,7 @@ Nasdaq Issues Non-Compliance Notice to Netcapital Inc.. Classified **INSUFFICIEN
 
 ## AFFECTED MARKETS
 
-- NASDAQ, INC. (NDAQ): CIK 1120193, Nasdaq, sector Financials (SIC 6200 Security & Commodity Brokers, Dealers, Exchanges & Services, approximate mapping)
+- [[NASDAQ, INC. (NDAQ)|NASDAQ, INC. (NDAQ)]]: CIK 1120193, Nasdaq, sector Financials (SIC 6200 Security & Commodity Brokers, Dealers, Exchanges & Services, approximate mapping)
 - Instruments: NDAQ, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Nasdaq Issues Non-Compliance Notice to Netcapital Inc.. Classified **INSUFFICIEN
 
 - 2026-12-24T13:30:45+00:00: materiality pending -> MEDIUM (analysis 2026-12-24T13:30:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NASDAQ, INC. (NDAQ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NASDAQ, INC. (NDAQ)]] · [[00 - Trading Opportunity Agent]]

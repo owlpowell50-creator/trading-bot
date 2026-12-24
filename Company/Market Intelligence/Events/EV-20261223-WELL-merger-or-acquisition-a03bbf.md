@@ -39,7 +39,7 @@ Welltower Acquires Delaware Rehabilitation Facility for $63.2 Million. Classifie
 
 ## AFFECTED MARKETS
 
-- WELLTOWER INC. (WELL): CIK 766704, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
+- [[WELLTOWER INC. (WELL)|WELLTOWER INC. (WELL)]]: CIK 766704, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
 - Instruments: WELL, XLRE
 - Countries: —
 
@@ -126,4 +126,4 @@ Welltower Acquires Delaware Rehabilitation Facility for $63.2 Million. Classifie
 
 - 2026-12-24T13:30:45+00:00: materiality pending -> MEDIUM (analysis 2026-12-24T13:30:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · WELLTOWER INC. (WELL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[WELLTOWER INC. (WELL)]] · [[00 - Trading Opportunity Agent]]

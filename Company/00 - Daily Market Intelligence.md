@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-24 · **Last successful refresh:** 2026-12-24 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-24 · **Last successful refresh:** 2026-12-24 19:16 UTC (14:16 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,17 +20,15 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 212 | 2026-12-24 13:02 UTC (08:02 New York) |
+| alpaca_news | working | 30 | 2026-12-24 19:02 UTC (14:02 New York) |
 | fed_press | working | 0 | — |
-| sec_8k | working | 98 | 2026-12-23 22:27 UTC (17:27 New York) |
+| sec_8k | working | 0 | — |
 
-Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead of re-reported, 2 follow-ups linked.
+Last run: 30 items processed, 17 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
 - **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:01 UTC)
-- **MEDIUM** [[EV-20261222-LITE-merger-or-acquisition-1b951b|Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:02 UTC)
 - **MEDIUM** [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rules]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
 - **MEDIUM** [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
 - **MEDIUM** [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
@@ -40,17 +38,19 @@ Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead 
 - **MEDIUM** [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
 - **MEDIUM** [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
 - **MEDIUM** [[EV-20261223-TER-merger-or-acquisition-d1875c|Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
+- **MEDIUM** [[EV-20261223-BIP-merger-or-acquisition-fd673d|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure to Western Australia]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:32 UTC)
+- **MEDIUM** [[EV-20261223-Q-merger-or-acquisition-3b386c|Qnity Electronics to Acquire Taiwan Campus for $38 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:32 UTC)
 
 ## Equities
 
 - **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:01 UTC)
-- **MEDIUM** [[EV-20261222-LITE-merger-or-acquisition-1b951b|Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 03:02 UTC)
 - **MEDIUM** [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rules]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
 - **MEDIUM** [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
 - **MEDIUM** [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
 - **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
 - **MEDIUM** [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]] (merger or acquisition; BULLISH SCENARIO; 2026-12-23 11:32 UTC)
+- **MEDIUM** [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
 
 ## Fixed income
 
@@ -77,12 +77,12 @@ Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead 
 
 ## Sector implications
 
-- Consumer Discretionary: BOOT, STLA, TSLA
-- Consumer Staples: MO
+- Consumer Discretionary: BOOT, GM, STLA, TSLA
+- Consumer Staples: CAG, MO
 - Energy: DVN, FANG, XOM
 - Financials: BAM, GS, KKR, MFG, NDAQ
 - Health Care: NVS
-- Information Technology: GOOG, LITE, MRVL, NVDA, Q
+- Information Technology: GOOG, NVDA, Q
 - Real Estate: WELL
 - Utilities: BIP, VG
 - unmapped (SIC 3825): TER
@@ -91,8 +91,6 @@ Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead 
 ## Trading implications
 
 - [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisiti]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261222-MRVL-merger-or-acquisition-cb591f|Marvell and Lumentum Schedule Stockholder Vote on Merger]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261222-LITE-merger-or-acquisition-1b951b|Marvell and Lumentum Schedule February 9 Stockholder Vote on Merger]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rule]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
@@ -100,6 +98,8 @@ Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead 
 - [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
 - [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-TER-merger-or-acquisition-d1875c|Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -117,8 +117,6 @@ Last run: 310 items processed, 97 new events, 2 duplicate copies linked instead 
 - 2026-12-19 00:41 UTC: [[EV-20261218-HOG-bankruptcy-cd5682|Harley-Davidson Proposes Asset Acquisition Following LiveWire Bankruptcy Filing]] (credit)
 - 2026-12-18 17:54 UTC: [[EV-20261218-DRI-results-31b68b|DARDEN RESTAURANTS INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 - 2026-12-18 17:54 UTC: [[EV-20261218-MKTX-merger-or-acquisition-ba3df9|MARKETAXESS HOLDINGS INC: 8-K Item 1.02 termination of a material agreement; Item 2.01 com]] (filing)
-- 2026-12-17 18:05 UTC: [[EV-20261217-KMX-results-2ec646|CARMAX INC: 8-K Item 2.02 results of operations (earnings)]] (earnings)
-- 2026-12-17 18:05 UTC: [[EV-20261217-CTAS-results-b3c45f|CINTAS CORP: 8-K Item 2.02 results of operations (earnings)]] (earnings)
 
 ## Upcoming catalysts
 

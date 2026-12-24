@@ -39,7 +39,7 @@ Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit. Classified
 
 ## AFFECTED MARKETS
 
-- DEVON ENERGY CORP/DE (DVN): CIK 1090012, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
+- [[DEVON ENERGY CORPDE (DVN)|DEVON ENERGY CORP/DE (DVN)]]: CIK 1090012, NYSE, sector Energy (SIC 1311 Crude Petroleum & Natural Gas, approximate mapping)
 - Instruments: DVN, XLE
 - Countries: —
 
@@ -126,4 +126,4 @@ Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit. Classified
 
 - 2026-12-24T13:30:45+00:00: materiality pending -> MEDIUM (analysis 2026-12-24T13:30:45+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DEVON ENERGY CORPDE (DVN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DEVON ENERGY CORPDE (DVN)]] · [[00 - Trading Opportunity Agent]]
