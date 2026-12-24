@@ -126,6 +126,13 @@
    "why": "The 30 Nov signal was traded on 22 Dec, 15 trading days late; the skeptic's brief of 23 Dec argues a stale ranking has used up most of its holding period (added by the research desk 2026-12-23)",
    "kill_if": "duplicate (<15% of months changed); fresh Sharpe not above stale in both halves, the last 30% or at 20 bp; worse in 2+ of 2008/2020/2022; not better at k=5 or k=10",
    "status": "H-103"
+  },
+  {
+   "idea": "13612W fast momentum score for CORE: rank on (12*r1+4*r3+2*r6+r12)/4 (Keller VAA) instead of the 3/6/12-month average",
+   "data": "daily",
+   "why": "Reacts faster to turns such as a stock rebound while keeping the 12-month anchor (added by the research desk 2026-12-24)",
+   "kill_if": "duplicate (<15% of month-ends changed), or Sharpe not above CORE in both halves, the last 30% or at 2x costs, or >2 pts worse in 2 of 2008/2020/2022",
+   "status": "H-104"
   }
  ]
 }
