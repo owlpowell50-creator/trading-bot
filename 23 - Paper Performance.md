@@ -14,34 +14,34 @@ tags:
 Each paper account against its benchmark. Paper money only. Rewritten by `tools/paper_report.py`; the numbers are in `state/paper_report.json`.
 
 > [!warning] **The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months.
-> Latest records: long-term account 23 Dec 2026, day-trading account 23 Dec 2026. Fewer than 60 days of results is too early to call, whatever the numbers say.
+> Latest records: long-term account 24 Dec 2026, day-trading account 23 Dec 2026. Fewer than 60 days of results is too early to call, whatever the numbers say.
 
 ## Long-term account against S&P 500 buy-and-hold
 
 **Trading core@v1 on paper as an experiment since 9 Dec 2026.** It has not passed the evidence bar, so these days do not count towards the real-money quarter.
 
-Since it started, with fund payouts counted: -2.6% against -3.3%, **0.8 pts ahead of the benchmark** over 19 days. **Too early to call**: 19 days of results, and a verdict needs about 60.
-The broker's own figure is -8.6%, 5.3 pts behind the benchmark. It leaves out $6,048 of fund payouts that the paper broker has not credited; a real account would have them.
+Since it started, with fund payouts counted: -2.0% against -1.9%, **0.1 pts behind the benchmark** over 20 days. **Too early to call**: 20 days of results, and a verdict needs about 60.
+The broker's own figure is -8.1%, 6.1 pts behind the benchmark. It leaves out $6,048 of fund payouts that the paper broker has not credited; a real account would have them.
 
-Since it started, 12 Nov 2026 to 23 Dec 2026 (19 days):
+Since it started, 12 Nov 2026 to 24 Dec 2026 (20 days):
 
 | | With payouts counted | Broker's figure | S&P 500 fund |
 |---|---|---|---|
-| Return | -2.6% | -8.6% | -3.3% |
-| Excess return | +0.8 pts | -5.3 pts | |
+| Return | -2.0% | -8.1% | -1.9% |
+| Excess return | -0.1 pts | -6.1 pts | |
 | Worst fall | -7.0% | -8.6% | -8.9% |
-| Sharpe ratio (yearly) | -2.12 ± 3.66 | -4.54 ± 3.72 | -1.67 |
-| Days it beat the benchmark | 9 of 19 | 7 of 19 | |
+| Sharpe ratio (yearly) | -1.67 ± 3.56 | -4.12 ± 3.61 | -0.95 |
+| Days it beat the benchmark | 8 of 20 | 7 of 20 | |
 
-Under the current strategy, 8 Dec 2026 to 23 Dec 2026 (2 days):
+Under the current strategy, 8 Dec 2026 to 24 Dec 2026 (3 days):
 
 | | With payouts counted | Broker's figure | S&P 500 fund |
 |---|---|---|---|
-| Return | -0.1% | -0.4% | +1.0% |
-| Excess return | -1.2 pts | -1.5 pts | |
-| Worst fall | -0.2% | -0.4% | -0.3% |
-| Sharpe ratio (yearly) | -4.16 ± 11.42 | -67.46 ± 35.55 | +7.29 |
-| Days it beat the benchmark | 1 of 2 | 0 of 2 | |
+| Return | +0.4% | +0.1% | +2.5% |
+| Excess return | -2.1 pts | -2.4 pts | |
+| Worst fall | -0.2% | -0.4% | +0.0% |
+| Sharpe ratio (yearly) | +5.09 ± 9.40 | +0.85 ± 9.17 | +143.14 |
+| Days it beat the benchmark | 0 of 3 | 0 of 3 | |
 
 - **Payouts owed: $6,048.** The paper broker does not credit fund payouts; a real account would. "With payouts counted" adds them from the day the fund's price dropped by the payout, which is the like-for-like comparison with a benchmark that reinvests dividends. The risk rules use the raw figure.
 - Benchmark: the SPY fund with dividends reinvested (data/history.csv, adjusted close).
@@ -60,7 +60,7 @@ Since it started, 16 Nov 2026 to 23 Dec 2026 (19 days):
 | Return | -1.7% | +0.8% |
 | Excess return | -2.5 pts | |
 | Worst fall | -3.2% | -7.3% |
-| Sharpe ratio (yearly) | -3.48 ± 3.69 | +0.34 |
+| Sharpe ratio (yearly) | -3.48 ± 3.69 | +0.35 |
 | Days it beat the benchmark | 8 of 19 | |
 
 - All closed trades: 21, 11 winners (52%), -$1,701, average -0.03R; by strategy: ORB 19 trades, -$1,955; Skill pack 2 trades, $254.
