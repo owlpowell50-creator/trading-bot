@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-23T02:16:25Z",
+ "checked_at": "2026-12-24T02:34:57Z",
  "accounts": {
   "long-term": {
-   "transactions": 20,
+   "transactions": 21,
    "reconciliation": {
-    "ok": true,
+    "ok": false,
     "checks": [
      {
       "check": "ledger cash = independently recomputed cash",
@@ -28,8 +28,8 @@
      },
      {
       "check": "SGOV average cost matches the broker",
-      "ok": true,
-      "detail": "100.454311 vs 100.454311"
+      "ok": false,
+      "detail": "100.454311 vs 100.480000"
      },
      {
       "check": "VNQ shares match the broker",
@@ -44,12 +44,12 @@
      {
       "check": "cash matches the broker after the documented differences",
       "ok": true,
-      "detail": "ledger 1,423.79, broker 1,421.15, difference -2.64, documented -2.64 (5 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)"
+      "detail": "ledger 1,423.79, broker 1,419.87, difference -3.92, documented -3.92 (7 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)"
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
-      "ok": true,
-      "detail": "ledger 91,633.50, broker 91,630.86, difference -2.64"
+      "ok": false,
+      "detail": "ledger 91,393.92, broker 91,388.78, difference -5.14"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -57,28 +57,29 @@
       "detail": "2 entitlements checked (OK)"
      }
     ],
-    "errors": [],
+    "errors": [
+     "SGOV average cost matches the broker: 100.454311 vs 100.480000",
+     "NAV (broker view) matches the broker's equity: ledger 91,393.92, broker 91,388.78, difference -5.14"
+    ],
     "warnings": [],
-    "status": "RECONCILED"
+    "status": "RECONCILIATION FAILED: performance claims withheld"
    },
    "performance": {
-    "status": "RECONCILED",
-    "account_change": -8369.142593712342,
-    "account_change_economic": -2320.682593712336,
-    "documented_differences": {
-     "5 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records": -2.64
-    },
-    "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
+    "status": "WITHHELD",
+    "why": [
+     "SGOV average cost matches the broker: 100.454311 vs 100.480000",
+     "NAV (broker view) matches the broker's equity: ledger 91,393.92, broker 91,388.78, difference -5.14"
+    ]
    },
    "value": {
     "cash": 1423.7862356768637,
-    "market_value": 90209.7111706108,
-    "nav_broker_view": 91633.49740628766,
-    "nav_economic": 97681.95740628766,
+    "market_value": 89970.13810346395,
+    "nav_broker_view": 91393.92433914081,
+    "nav_economic": 97442.38433914082,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 90209.7111706108,
-    "net_exposure": 90209.7111706108,
-    "unrealized": -44.04181074396553,
+    "gross_exposure": 89970.13810346395,
+    "net_exposure": 89970.13810346395,
+    "unrealized": -283.61487789080553,
     "realized": -8322.46078296837,
     "fees": 0,
     "dividends": 6048.46,
@@ -102,44 +103,44 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.9109849185718,
-     "PDBC": -874.6519715955183,
-     "VNQ": 598.5444067772368,
-     "SGOV": 165.2683836363535
+     "PDBC": -1402.0572737931589,
+     "VNQ": 883.4429904323497,
+     "SGOV": 168.20203503204084
     },
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.9109849185718,
-     "commodities": -874.6519715955183,
-     "real estate": 598.5444067772368,
-     "T-bills (cash fund)": 165.2683836363535
+     "commodities": -1402.0572737931589,
+     "real estate": 883.4429904323497,
+     "T-bills (cash fund)": 168.20203503204084
     },
     "by_strategy": {
-     "core@v1": -2318.042593712336
+     "core@v1": -2557.615660859176
     },
     "fees": 0,
     "dividends": 6048.46,
-    "max_weight": 0.33463983409436615,
+    "max_weight": 0.3383863482788715,
     "weights": {
-     "PDBC": 0.287606644522287,
-     "SGOV": 0.30125785694249596,
-     "VNQ": 0.33463983409436615
+     "PDBC": 0.2829012742735271,
+     "SGOV": 0.30202863980762046,
+     "VNQ": 0.3383863482788715
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-22T15:34:56+00:00",
+   "broker_as_of": "2026-12-23T15:34:32+00:00",
    "broker_source": "state/alpaca_snapshot.json",
    "notes": [],
    "errors": []
   },
   "long-term (broker history)": {
-   "transactions": 54,
+   "transactions": 56,
    "reconciliation": {
-    "ok": true,
+    "ok": false,
     "checks": [
      {
       "check": "ledger cash = independently recomputed cash",
       "ok": true,
-      "detail": "1,421.15 vs 1,421.15"
+      "detail": "1,419.87 vs 1,419.87"
      },
      {
       "check": "PDBC shares match the broker",
@@ -158,8 +159,8 @@
      },
      {
       "check": "SGOV average cost matches the broker",
-      "ok": true,
-      "detail": "100.454311 vs 100.454311"
+      "ok": false,
+      "detail": "100.454311 vs 100.480000"
      },
      {
       "check": "VNQ shares match the broker",
@@ -174,12 +175,12 @@
      {
       "check": "cash matches the broker",
       "ok": true,
-      "detail": "ledger 1,421.15, broker 1,421.15, difference +0.00"
+      "detail": "ledger 1,419.87, broker 1,419.87, difference +0.00"
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
-      "detail": "ledger 91,565.82, broker 91,565.82, difference +0.00"
+      "detail": "ledger 91,817.49, broker 91,817.49, difference +0.00"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -187,28 +188,29 @@
       "detail": "2 entitlements checked (OK)"
      }
     ],
-    "errors": [],
+    "errors": [
+     "SGOV average cost matches the broker: 100.454311 vs 100.480000"
+    ],
     "warnings": [],
-    "status": "RECONCILED"
+    "status": "RECONCILIATION FAILED: performance claims withheld"
    },
    "performance": {
-    "status": "RECONCILED",
-    "account_change": -8434.184753745853,
-    "account_change_economic": -2385.724753745846,
-    "documented_differences": {},
-    "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
+    "status": "WITHHELD",
+    "why": [
+     "SGOV average cost matches the broker: 100.454311 vs 100.480000"
+    ]
    },
    "value": {
-    "cash": 1421.1462085186513,
-    "market_value": 90144.6690377355,
-    "nav_broker_view": 91565.81524625415,
-    "nav_economic": 97614.27524625415,
+    "cash": 1419.8662085186513,
+    "market_value": 90397.62364645481,
+    "nav_broker_view": 91817.48985497346,
+    "nav_economic": 97865.94985497347,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 90144.6690377355,
-    "net_exposure": 90144.6690377355,
-    "unrealized": -109.08394361925892,
+    "gross_exposure": 90397.62364645481,
+    "net_exposure": 90397.62364645481,
+    "unrealized": 143.87066510003913,
     "realized": -8322.460810126571,
-    "fees": 2.6399999999999997,
+    "fees": 3.92,
     "dividends": 6048.46,
     "missing_marks": []
    },
@@ -230,33 +232,33 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.91101207679,
-     "PDBC": -1026.6990611559077,
-     "VNQ": 685.5493634623253,
-     "SGOV": 165.26838363637913,
-     "account": -2.6399999999999997
+     "PDBC": -1088.1868012657815,
+     "VNQ": 982.3898039173569,
+     "SGOV": 182.8702920105198,
+     "account": -3.92
     },
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.91101207679,
-     "commodities": -1026.6990611559077,
-     "real estate": 685.5493634623253,
-     "T-bills (cash fund)": 165.26838363637913,
-     "broker fees (REG, CAT)": -2.6399999999999997
+     "commodities": -1088.1868012657815,
+     "real estate": 982.3898039173569,
+     "T-bills (cash fund)": 182.8702920105198,
+     "broker fees (REG, CAT)": -3.92
     },
     "by_strategy": {
-     "core@v1": -2383.084753745829
+     "core@v1": -2130.130145026531
     },
-    "fees": 2.6399999999999997,
+    "fees": 3.92,
     "dividends": 6048.46,
-    "max_weight": 0.3357631749501296,
+    "max_weight": 0.3379328506656544,
     "weights": {
-     "PDBC": 0.28624842872562545,
-     "SGOV": 0.30146673809674823,
-     "VNQ": 0.3357631749501296
+     "PDBC": 0.2848840195352606,
+     "SGOV": 0.3008713357625902,
+     "VNQ": 0.3379328506656544
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-23T02:16:24Z",
+   "broker_as_of": "2026-12-24T02:34:55Z",
    "broker_source": "state/reality/broker_long-term.json",
    "notes": [],
    "errors": []
@@ -416,7 +418,7 @@
     "weights": {},
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-23T02:16:25Z",
+   "broker_as_of": "2026-12-24T02:34:56Z",
    "broker_source": "state/reality/broker_day-trader.json",
    "notes": [],
    "errors": []

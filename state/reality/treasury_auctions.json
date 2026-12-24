@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-12-23T02:16:25Z",
+ "fetched_at": "2026-12-24T02:34:58Z",
  "source": "TreasuryDirect securities web service (https://www.treasurydirect.gov/TA_WS/securities), public domain",
  "approval": "GRANT-0001",
  "days_back": 45,
- "announced": 19,
- "history_rows": 52,
+ "announced": 22,
+ "history_rows": 55,
  "truncated_at_250": [],
  "errors": [],
  "auctions": [
@@ -6688,8 +6688,18 @@
    "offeringAmount": "75000000000",
    "reopening": "No",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-22T11:03:51",
-   "pdfFilenameAnnouncement": "A_20261222_3.pdf"
+   "highDiscountRate": "4.435",
+   "highPrice": "98.533986",
+   "bidToCoverRatio": "2.96",
+   "competitiveAccepted": "73806950000",
+   "indirectBidderAccepted": "40354175000",
+   "directBidderAccepted": "5676950000",
+   "primaryDealerAccepted": "27775825000",
+   "totalAccepted": "80726055900",
+   "totalTendered": "227897930900",
+   "updatedTimestamp": "2026-12-23T11:34:23",
+   "pdfFilenameAnnouncement": "A_20261222_3.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261223_2.pdf"
   },
   {
    "cusip": "91282CRR4",
@@ -6706,9 +6716,20 @@
    "reopening": "Yes",
    "floatingRate": "No",
    "tips": "Yes",
+   "highYield": "2.712",
+   "highPrice": "98.841261",
    "interestRate": "2.250",
-   "updatedTimestamp": "2026-12-17T11:06:21",
-   "pdfFilenameAnnouncement": "A_20261217_6.pdf"
+   "bidToCoverRatio": "2.62",
+   "competitiveAccepted": "23848118300",
+   "indirectBidderAccepted": "17244184000",
+   "directBidderAccepted": "5488934300",
+   "primaryDealerAccepted": "1115000000",
+   "totalAccepted": "26364239100",
+   "totalTendered": "65251304800",
+   "allocationPercentage": "28.36",
+   "updatedTimestamp": "2026-12-23T13:03:38",
+   "pdfFilenameAnnouncement": "A_20261217_6.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261223_3.pdf"
   },
   {
    "cusip": "91282CRS2",
@@ -6725,8 +6746,18 @@
    "reopening": "Yes",
    "floatingRate": "Yes",
    "tips": "No",
-   "updatedTimestamp": "2026-12-17T11:05:46",
-   "pdfFilenameAnnouncement": "A_20261217_5.pdf"
+   "highPrice": "99.931101",
+   "highDiscountMargin": "0.075",
+   "bidToCoverRatio": "2.84",
+   "competitiveAccepted": "27975783000",
+   "indirectBidderAccepted": "17684913000",
+   "directBidderAccepted": "200000000",
+   "primaryDealerAccepted": "10090870000",
+   "totalAccepted": "28000112700",
+   "totalTendered": "79512329700",
+   "updatedTimestamp": "2026-12-23T11:33:37",
+   "pdfFilenameAnnouncement": "A_20261217_5.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261223_1.pdf"
   },
   {
    "cusip": "912797WR4",
@@ -6761,6 +6792,111 @@
    "cashManagementBillCMB": "No",
    "updatedTimestamp": "2026-12-22T11:05:50",
    "pdfFilenameAnnouncement": "A_20261222_2.pdf"
+  },
+  {
+   "cusip": "912797WM5",
+   "issueDate": "2026-12-31T00:00:00",
+   "securityType": "Bill",
+   "securityTerm": "13-Week",
+   "originalSecurityTerm": "26-Week",
+   "maturityDate": "2027-04-01T00:00:00",
+   "announcementDate": "2026-12-23T00:00:00",
+   "auctionDate": "2026-12-28T00:00:00",
+   "closingTimeCompetitive": "01:00 PM",
+   "closingTimeNoncompetitive": "12:00 PM",
+   "offeringAmount": "95000000000",
+   "reopening": "Yes",
+   "cashManagementBillCMB": "No",
+   "updatedTimestamp": "2026-12-23T11:08:43",
+   "pdfFilenameAnnouncement": "A_20261223_2.pdf"
+  },
+  {
+   "cusip": "912797XP7",
+   "issueDate": "2026-12-31T00:00:00",
+   "securityType": "Bill",
+   "securityTerm": "26-Week",
+   "originalSecurityTerm": "26-Week",
+   "maturityDate": "2027-07-01T00:00:00",
+   "announcementDate": "2026-12-23T00:00:00",
+   "auctionDate": "2026-12-28T00:00:00",
+   "closingTimeCompetitive": "11:30 AM",
+   "closingTimeNoncompetitive": "11:00 AM",
+   "offeringAmount": "82000000000",
+   "reopening": "No",
+   "cashManagementBillCMB": "No",
+   "updatedTimestamp": "2026-12-23T11:08:43",
+   "pdfFilenameAnnouncement": "A_20261223_3.pdf"
+  },
+  {
+   "cusip": "91282CSC6",
+   "issueDate": "2026-12-31T00:00:00",
+   "securityType": "Note",
+   "securityTerm": "2-Year",
+   "originalSecurityTerm": "2-Year",
+   "maturityDate": "2028-12-31T00:00:00",
+   "announcementDate": "2026-12-23T00:00:00",
+   "auctionDate": "2026-12-28T00:00:00",
+   "closingTimeCompetitive": "11:30 AM",
+   "closingTimeNoncompetitive": "11:00 AM",
+   "offeringAmount": "69000000000",
+   "reopening": "No",
+   "floatingRate": "No",
+   "tips": "No",
+   "updatedTimestamp": "2026-12-23T11:08:43",
+   "pdfFilenameAnnouncement": "A_20261223_4.pdf"
+  },
+  {
+   "cusip": "91282CSD4",
+   "issueDate": "2026-12-31T00:00:00",
+   "securityType": "Note",
+   "securityTerm": "5-Year",
+   "originalSecurityTerm": "5-Year",
+   "maturityDate": "2031-12-31T00:00:00",
+   "announcementDate": "2026-12-23T00:00:00",
+   "auctionDate": "2026-12-28T00:00:00",
+   "closingTimeCompetitive": "01:00 PM",
+   "closingTimeNoncompetitive": "12:00 PM",
+   "offeringAmount": "70000000000",
+   "reopening": "No",
+   "floatingRate": "No",
+   "tips": "No",
+   "updatedTimestamp": "2026-12-23T11:12:43",
+   "pdfFilenameAnnouncement": "A_20261223_5.pdf"
+  },
+  {
+   "cusip": "912797WB9",
+   "issueDate": "2026-12-31T00:00:00",
+   "securityType": "Bill",
+   "securityTerm": "6-Week",
+   "originalSecurityTerm": "26-Week",
+   "maturityDate": "2027-02-11T00:00:00",
+   "announcementDate": "2026-12-23T00:00:00",
+   "auctionDate": "2026-12-29T00:00:00",
+   "closingTimeCompetitive": "11:30 AM",
+   "closingTimeNoncompetitive": "11:00 AM",
+   "offeringAmount": "90000000000",
+   "reopening": "Yes",
+   "cashManagementBillCMB": "No",
+   "updatedTimestamp": "2026-12-23T11:02:45",
+   "pdfFilenameAnnouncement": "A_20261223_1.pdf"
+  },
+  {
+   "cusip": "91282CSE2",
+   "issueDate": "2026-12-31T00:00:00",
+   "securityType": "Note",
+   "securityTerm": "7-Year",
+   "originalSecurityTerm": "7-Year",
+   "maturityDate": "2033-12-31T00:00:00",
+   "announcementDate": "2026-12-23T00:00:00",
+   "auctionDate": "2026-12-29T00:00:00",
+   "closingTimeCompetitive": "01:00 PM",
+   "closingTimeNoncompetitive": "12:00 PM",
+   "offeringAmount": "44000000000",
+   "reopening": "No",
+   "floatingRate": "No",
+   "tips": "No",
+   "updatedTimestamp": "2026-12-23T11:06:10",
+   "pdfFilenameAnnouncement": "A_20261223_6.pdf"
   }
  ],
  "reactions": {
@@ -6939,33 +7075,12 @@
    "window": "last 1-minute bar ending at or before the competitive close -> bar ending 30 minutes after"
   }
  },
- "reaction_bars_sha256": {
-  "UST-2026-12-22-912810UZ9 TLT": "6ca86e9657daa839c750a3f44e1e24e2e07278cabe65937092d9cf54548a829f",
-  "UST-2026-12-22-912810UZ9 SPY": "b711030beef0f3b0f967c943168d54aa5d4db9e62b34aa449eb4a2495e1e0760"
- },
+ "reaction_bars_sha256": {},
  "summary": {
-  "auctions": 232,
-  "with_results": 227,
-  "upcoming_confirmed": 5,
+  "auctions": 238,
+  "with_results": 230,
+  "upcoming_confirmed": 8,
   "next": [
-   {
-    "id": "UST-2026-12-23-912797XT9",
-    "at": "2026-12-23T16:30:00+00:00",
-    "term": "17-Week",
-    "kind": "Bill"
-   },
-   {
-    "id": "UST-2026-12-23-91282CRS2",
-    "at": "2026-12-23T16:30:00+00:00",
-    "term": "1-Year 10-Month",
-    "kind": "FRN"
-   },
-   {
-    "id": "UST-2026-12-23-91282CRR4",
-    "at": "2026-12-23T18:00:00+00:00",
-    "term": "4-Year 10-Month",
-    "kind": "TIPS"
-   },
    {
     "id": "UST-2026-12-24-912797WR4",
     "at": "2026-12-24T15:00:00+00:00",
@@ -6977,6 +7092,42 @@
     "at": "2026-12-24T15:00:00+00:00",
     "term": "8-Week",
     "kind": "Bill"
+   },
+   {
+    "id": "UST-2026-12-28-912797XP7",
+    "at": "2026-12-28T16:30:00+00:00",
+    "term": "26-Week",
+    "kind": "Bill"
+   },
+   {
+    "id": "UST-2026-12-28-91282CSC6",
+    "at": "2026-12-28T16:30:00+00:00",
+    "term": "2-Year",
+    "kind": "Note"
+   },
+   {
+    "id": "UST-2026-12-28-912797WM5",
+    "at": "2026-12-28T18:00:00+00:00",
+    "term": "13-Week",
+    "kind": "Bill"
+   },
+   {
+    "id": "UST-2026-12-28-91282CSD4",
+    "at": "2026-12-28T18:00:00+00:00",
+    "term": "5-Year",
+    "kind": "Note"
+   },
+   {
+    "id": "UST-2026-12-29-912797WB9",
+    "at": "2026-12-29T16:30:00+00:00",
+    "term": "6-Week",
+    "kind": "Bill"
+   },
+   {
+    "id": "UST-2026-12-29-91282CSE2",
+    "at": "2026-12-29T18:00:00+00:00",
+    "term": "7-Year",
+    "kind": "Note"
    }
   ],
   "major_with_baseline": 33,
