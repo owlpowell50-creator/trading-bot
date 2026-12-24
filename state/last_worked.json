@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:00:01Z",
+ "updated": "2026-12-24T16:15:00Z",
  "hours": {
   "days": "market days",
   "start": "07:30",
@@ -7,29 +7,31 @@
   "time_zone": "America/Chicago"
  },
  "check_every_minutes": 15,
- "flags": [],
+ "flags": [
+  "The day trader's morning session did not run"
+ ],
  "bots": {
   "long-term": {
    "name": "Long-term bot",
-   "last_worked": "2026-12-24T16:00:01Z",
+   "last_worked": "2026-12-24T16:15:00Z",
    "what": "Checked its 3 holdings",
    "last_trade": "2026-12-22T15:34:53Z"
   },
   "day-trader": {
    "name": "Day trader",
-   "last_worked": "2026-12-24T16:00:01Z",
+   "last_worked": "2026-12-24T16:15:00Z",
    "what": "Checked its account: nothing held",
    "last_trade": null
   },
   "themes": {
    "name": "Theme baskets",
-   "last_worked": "2026-12-24T16:00:01Z",
+   "last_worked": "2026-12-24T16:15:00Z",
    "what": "Checked its 49 holdings",
    "last_trade": "2026-12-24T15:30:39Z"
   },
   "news": {
    "name": "News reader",
-   "last_worked": "2026-12-24T13:30:45Z",
+   "last_worked": "2026-12-24T16:00:42Z",
    "what": "Read the news"
   },
   "opportunity": {
