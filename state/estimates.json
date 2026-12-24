@@ -1,6 +1,6 @@
 {
  "label": "ESTIMATED: replayed days are not results and never enter any record, score or gate",
- "generated": "2026-12-22T00:24:21Z",
+ "generated": "2026-12-24T02:55:01Z",
  "sessions": [
   "2026-11-12",
   "2026-11-13",
@@ -28,7 +28,9 @@
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23"
  ],
  "half_days": [
   "2026-11-27"
@@ -141,7 +143,15 @@
    ],
    [
     "2026-12-21",
-    91628.01
+    91629.63
+   ],
+   [
+    "2026-12-22",
+    91636.47
+   ],
+   [
+    "2026-12-23",
+    91814.59
    ]
   ],
   "day-trader": [
@@ -248,6 +258,14 @@
    [
     "2026-12-21",
     98281.36
+   ],
+   [
+    "2026-12-22",
+    98281.36
+   ],
+   [
+    "2026-12-23",
+    98281.36
    ]
   ],
   "themes": [
@@ -289,7 +307,15 @@
    ],
    [
     "2026-12-21",
-    108239.02
+    106448.08
+   ],
+   [
+    "2026-12-22",
+    103899.67
+   ],
+   [
+    "2026-12-23",
+    107054.58
    ]
   ]
  },
@@ -1894,6 +1920,207 @@
     }
    ],
    "pnl": 0
+  },
+  "2026-12-22": {
+   "date": "2026-12-22",
+   "trades": [],
+   "skipped": [
+    {
+     "symbol": "SPY",
+     "strategy": "ORB",
+     "why": "breakout down is against the 20-day trend (price 726.84 vs average 718.07)"
+    },
+    {
+     "symbol": "QQQ",
+     "strategy": "ORB",
+     "why": "breakout down is against the 20-day trend (price 666.31 vs average 650.74)"
+    },
+    {
+     "symbol": "MA",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "NVDA",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "XOM",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "MSFT",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "V",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "AMZN",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "GOOGL",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "TSLA",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "ORCL",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "MU",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "UBER",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "BA",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "CAT",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "META",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "PLTR",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "JPM",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    }
+   ],
+   "pnl": 0
+  },
+  "2026-12-23": {
+   "date": "2026-12-23",
+   "trades": [
+    {
+     "strategy": "Skill pack",
+     "symbol": "DIS",
+     "side": "LONG",
+     "qty": 684,
+     "at": "10:30",
+     "stop": 133.93,
+     "target": 136.12,
+     "risk": 499.32,
+     "outcome": "neither",
+     "entry": 134.7,
+     "exit": 134.78,
+     "exit_at": "15:55",
+     "pnl": 25.5,
+     "r": 0.05
+    }
+   ],
+   "skipped": [
+    {
+     "symbol": "AVGO",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "ORCL",
+     "strategy": "Skill pack",
+     "why": "news: earnings (DZ Bank Adjusts Price Target on Oracle to $234 From $225)"
+    },
+    {
+     "symbol": "INTC",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "MU",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "QCOM",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "UNH",
+     "strategy": "Skill pack",
+     "why": "news: earnings (Raymond James Analysts Comment on UnitedHealth Group Guidance)"
+    },
+    {
+     "symbol": "NFLX",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "COST",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "PLTR",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "V",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "MA",
+     "strategy": "Skill pack",
+     "why": "time machine: close to break-even"
+    },
+    {
+     "symbol": "CAT",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "XOM",
+     "strategy": "Skill pack",
+     "why": "time machine: strongly toward the stop"
+    },
+    {
+     "symbol": "LLY",
+     "strategy": "Skill pack",
+     "why": "time machine: leans toward the stop"
+    },
+    {
+     "symbol": "SPY",
+     "strategy": "ORB",
+     "why": "confirmation at 12:40 already passed"
+    },
+    {
+     "symbol": "QQQ",
+     "strategy": "ORB",
+     "why": "confirmation at 12:40 already passed"
+    }
+   ],
+   "pnl": 25.5
   }
  },
  "orders_off": [
@@ -1907,7 +2134,9 @@
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23"
  ],
  "chart": {
   "long-term": {
@@ -2045,8 +2274,18 @@
     ],
     [
      "2026-12-21",
-     91628.01,
+     91629.63,
      false
+    ],
+    [
+     "2026-12-22",
+     91636.47,
+     true
+    ],
+    [
+     "2026-12-23",
+     91814.59,
+     true
     ]
    ],
    "missed": {
@@ -2112,6 +2351,10 @@
     {
      "date": "2026-12-03",
      "text": "$5,747 fund payout, not credited by the practice broker"
+    },
+    {
+     "date": "2026-12-18",
+     "text": "$302 fund payout, not credited by the practice broker"
     }
    ],
    "held": [
@@ -2245,6 +2488,16 @@
      "2026-12-21",
      98281.36,
      false
+    ],
+    [
+     "2026-12-22",
+     98281.36,
+     true
+    ],
+    [
+     "2026-12-23",
+     98281.36,
+     true
     ]
    ],
    "missed": {
@@ -2325,6 +2578,14 @@
       [
        "2026-12-21",
        101444.68
+      ],
+      [
+       "2026-12-22",
+       101444.68
+      ],
+      [
+       "2026-12-23",
+       101470.18
       ]
      ]
     }
@@ -2376,8 +2637,18 @@
     ],
     [
      "2026-12-21",
-     108239.02,
+     106448.08,
      false
+    ],
+    [
+     "2026-12-22",
+     103899.67,
+     true
+    ],
+    [
+     "2026-12-23",
+     107054.58,
+     true
     ]
    ],
    "missed": {
