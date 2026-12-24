@@ -1,20 +1,20 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "guard": "PASS",
  "needs_owner": [
-  "Review the long-term account drawdown: -8.36% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
+  "Review the long-term account drawdown: -8.60% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
   "Playbook (shadow): 16 rule breaks in past fills, mostly P5 (single holding above 25%; the bot's own cap is 60%). Decide whether the playbook should ENFORCE."
  ],
  "messages": [
   {
-   "n": 50,
-   "ts": "2026-12-23T01:38:32+00:00",
+   "n": 60,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "GUARD",
    "to": "CIO",
    "type": "REPORT",
    "subject": "Paper guard PASS",
    "body": {
-    "at": "2026-12-23T01:38:32+00:00",
+    "at": "2026-12-24T01:44:57+00:00",
     "status": "PASS",
     "passed": [
      "firm.LIVE_TRADING is False",
@@ -27,16 +27,16 @@
     "keys_checked": 0
    },
    "ref": null,
-   "prev": "d96842dc37b700ac20357c2ccaa9631f588c2848a82baa4b6a600c8a47fb62dc",
-   "hash": "6262a7a10cbb7f4c6f3213d683f8815e23a244d932dd856027659a442328689d"
+   "prev": "1432f5f748313be15abb27b489ec0c816b501c1e9d85be4c0e032dd09b44ea9a",
+   "hash": "61cfe84cbf6e0210ebc8638fc7d55d0cf8eca2aeb8ceb217080d60c4703a1236"
   },
   {
-   "n": 51,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 61,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "DATA",
    "to": "CIO",
    "type": "REPORT",
-   "subject": "Data quality OK: 9 symbols, newest bar 2026-12-22",
+   "subject": "Data quality OK: 9 symbols, newest bar 2026-12-23",
    "body": {
     "status": "OK",
     "issues": [],
@@ -51,35 +51,35 @@
      "VNQ",
      "BIL"
     ],
-    "newest_bar": "2026-12-22"
+    "newest_bar": "2026-12-23"
    },
    "ref": null,
-   "prev": "6262a7a10cbb7f4c6f3213d683f8815e23a244d932dd856027659a442328689d",
-   "hash": "2f9301b48e22132d788335a2eb97e80a557b6289f744fab1e708510be1b193d4"
+   "prev": "61cfe84cbf6e0210ebc8638fc7d55d0cf8eca2aeb8ceb217080d60c4703a1236",
+   "hash": "ea1a93fa92d7b564cbfc82681d83490347a9abeea3d48938379efd53777c67fb"
   },
   {
-   "n": 52,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 62,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "RESEARCH",
    "to": "CIO",
    "type": "REPORT",
-   "subject": "0 of 4 rules pass the gate; lead F3-rotation-top3 (deflated Sharpe 0.833 at the trial count of record, 0.997 at the family count)",
+   "subject": "0 of 4 rules pass the gate; lead F3-rotation-top3 (deflated Sharpe 0.835 at the trial count of record, 0.997 at the family count)",
    "body": {
     "family": "QF-FAMILY-1",
     "trials_of_record": 243888,
     "passed": [],
     "lead": "F3-rotation-top3",
     "lead_dsr_family": 0.997,
-    "lead_dsr_of_record": 0.833,
-    "data_through": "2026-12-22"
+    "lead_dsr_of_record": 0.835,
+    "data_through": "2026-12-23"
    },
    "ref": null,
-   "prev": "2f9301b48e22132d788335a2eb97e80a557b6289f744fab1e708510be1b193d4",
-   "hash": "59b5957ff98327835a0f1b31ac4981e3ff0b49c7a6b94d8d78e41d104e55e3c7"
+   "prev": "ea1a93fa92d7b564cbfc82681d83490347a9abeea3d48938379efd53777c67fb",
+   "hash": "edd4e9cfbfcb1a173e6537d0b9cf07657fd63fb058b22283eddc7c7593034665"
   },
   {
-   "n": 53,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 63,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "SKEPTIC",
    "to": "CIO",
    "type": "REPORT",
@@ -91,7 +91,7 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.644 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.648 at the trial count of record (needs 0.95)",
        "does not beat holding SPY: Sharpe 0.66 vs 0.68"
       ]
      },
@@ -100,7 +100,7 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.433 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.439 at the trial count of record (needs 0.95)",
        "does not beat holding SPY: Sharpe 0.53 vs 0.68"
       ]
      },
@@ -109,7 +109,7 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.833 at the trial count of record (needs 0.95)"
+       "too many tests: deflated Sharpe 0.835 at the trial count of record (needs 0.95)"
       ]
      },
      "F4-monthly-breakout": {
@@ -117,7 +117,7 @@
       "gate": "FAIL: deflated_sharpe",
       "verdict": "BLOCK",
       "why": [
-       "too many tests: deflated Sharpe 0.473 at the trial count of record (needs 0.95)",
+       "too many tests: deflated Sharpe 0.477 at the trial count of record (needs 0.95)",
        "does not beat holding SPY: Sharpe 0.55 vs 0.68"
       ]
      },
@@ -188,21 +188,21 @@
     "cleared": []
    },
    "ref": null,
-   "prev": "59b5957ff98327835a0f1b31ac4981e3ff0b49c7a6b94d8d78e41d104e55e3c7",
-   "hash": "9e0d0022f2304a9ed7011d5147452aece76d31362fdb68f41604e656a7f79a03"
+   "prev": "edd4e9cfbfcb1a173e6537d0b9cf07657fd63fb058b22283eddc7c7593034665",
+   "hash": "3e34743ce3bca1e0085b794c5fdb40eea8e3bb31d05302517dcd3535dd15027a"
   },
   {
-   "n": 54,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 64,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "EXECUTION",
    "to": "CIO",
    "type": "REPORT",
-   "subject": "Last bot run 2026-12-22 in alpaca-paper: 3 orders, 3 fills, 0 not filled, 0 problems; reviewed 13 fills: 16 rule breaks, 0 new lessons",
+   "subject": "Last bot run 2026-12-23 in alpaca-paper: 0 orders, 0 fills, 0 not filled, 0 problems; reviewed 13 fills: 16 rule breaks, 0 new lessons",
    "body": {
-    "last_run": "2026-12-22",
+    "last_run": "2026-12-23",
     "mode": "alpaca-paper",
-    "orders": 3,
-    "fills": 3,
+    "orders": 0,
+    "fills": 0,
     "not_filled": 0,
     "problems": [],
     "dry_run": false,
@@ -214,52 +214,52 @@
     }
    },
    "ref": null,
-   "prev": "9e0d0022f2304a9ed7011d5147452aece76d31362fdb68f41604e656a7f79a03",
-   "hash": "15e5da4484b5bd2ef288d92fd6d7ee648e45c49551614f5d1124315adf4afbfa"
+   "prev": "3e34743ce3bca1e0085b794c5fdb40eea8e3bb31d05302517dcd3535dd15027a",
+   "hash": "9a03b1991da56947f9f51d3ef0d3ceb3b9c987f844d99ac535afac04ead46306"
   },
   {
-   "n": 55,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 65,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "THEMES",
    "to": "CIO",
    "type": "ALERT",
-   "subject": "Baskets since 2026-12-09: best T2-ai-compute-power +8.7%, SPY +1.1%; no basket run today (last 2026-12-22)",
+   "subject": "Baskets since 2026-12-09: best T2-ai-compute-power +9.3%, SPY +1.2%; no basket run today (last 2026-12-23)",
    "body": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "since_start": {
-     "T1-musk-ecosystem": 0.05247999999999986,
-     "T2-ai-compute-power": 0.08701950000000003,
-     "T3-musk-plus-ai": 0.07187549999999998,
-     "T4-us-grid": 0.033631999999999884,
-     "T5-space": 0.07685249999999999
+     "T1-musk-ecosystem": 0.06311200000000006,
+     "T2-ai-compute-power": 0.09300200000000003,
+     "T3-musk-plus-ai": 0.08046100000000012,
+     "T4-us-grid": 0.02883950000000013,
+     "T5-space": 0.033895999999999926
     },
-    "spy_since_start": 0.01123431775285888,
+    "spy_since_start": 0.01212945486843564,
     "drawdown": {
      "T1-musk-ecosystem": 0.0,
      "T2-ai-compute-power": 0.0,
      "T3-musk-plus-ai": 0.0,
-     "T4-us-grid": 0.0,
-     "T5-space": 0.0
+     "T4-us-grid": 0.004636563109501224,
+     "T5-space": 0.03989079284303099
     },
     "issues": [
-     "no basket run today (last 2026-12-22)"
+     "no basket run today (last 2026-12-23)"
     ],
     "account": {
      "mode": "alpaca-paper (own account)",
-     "equity": 106249.95
+     "equity": 105886.14
     }
    },
    "ref": null,
-   "prev": "15e5da4484b5bd2ef288d92fd6d7ee648e45c49551614f5d1124315adf4afbfa",
-   "hash": "f0027f0fb2a41a9707d552301e764fbcf182a8f7fc74738dba6bed9ca4835d7d"
+   "prev": "9a03b1991da56947f9f51d3ef0d3ceb3b9c987f844d99ac535afac04ead46306",
+   "hash": "494416fe62876ba904ba1b931a33bec9ab0a3340ef51e382aa2443b478851e68"
   },
   {
-   "n": 56,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 66,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "RISK",
    "to": "OWNER",
    "type": "ALERT",
-   "subject": "Long-term paper account is -8.36% below its peak, past the 8% drawdown limit; the account holds cash by policy, so no new risk is being taken. Stops present: none",
+   "subject": "Long-term paper account is -8.60% below its peak, past the 8% drawdown limit; the account holds cash by policy, so no new risk is being taken. Stops present: none",
    "body": {
     "limits": {
      "daily_loss": 0.02,
@@ -268,15 +268,15 @@
     },
     "account": {
      "from": "2026-11-12",
-     "to": "2026-12-22",
+     "to": "2026-12-23",
      "start": 99989.15,
-     "end": 91629.39,
-     "return": -0.08360667132383859,
-     "max_drawdown": -0.08360667132383859,
-     "current_drawdown": -0.08360667132383859,
+     "end": 91388.78,
+     "return": -0.08601303241401692,
+     "max_drawdown": -0.08601303241401692,
+     "current_drawdown": -0.08601303241401692,
      "worst_day": -0.05621408835018227,
-     "vol_ann": 0.2711383540301395,
-     "sharpe_ann": -4.36647006623539
+     "vol_ann": 0.263607161411566,
+     "sharpe_ann": -4.386959120469362
     },
     "stops_present": {
      "bot halt file": false,
@@ -289,59 +289,59 @@
      "lights_on": 0,
      "lights": 2,
      "on": [],
-     "as_of": "2026-12-22T03:29:33+00:00"
+     "as_of": "2026-12-23T02:53:53+00:00"
     }
    },
    "ref": null,
-   "prev": "f0027f0fb2a41a9707d552301e764fbcf182a8f7fc74738dba6bed9ca4835d7d",
-   "hash": "086f1d209512c2fa167ee22ec5f2a7fc416b47983d7aa877ff4367a6999fb9ba"
+   "prev": "494416fe62876ba904ba1b931a33bec9ab0a3340ef51e382aa2443b478851e68",
+   "hash": "5f1cb9409a061e8f59afb96c4161168ff26b2fe6466c16010d374abc800a8e6e"
   },
   {
-   "n": 57,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 67,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "RISK",
    "to": "CIO",
    "type": "VETO",
    "subject": "No proposal that adds risk to the long-term account until the owner reviews the drawdown breach",
    "body": {
-    "current_drawdown": -0.08360667132383859
+    "current_drawdown": -0.08601303241401692
    },
    "ref": null,
-   "prev": "086f1d209512c2fa167ee22ec5f2a7fc416b47983d7aa877ff4367a6999fb9ba",
-   "hash": "8c82c2a722057d96c1e2b035a0ee4b3a4418a2763a848114ee23cedf970e4a86"
+   "prev": "5f1cb9409a061e8f59afb96c4161168ff26b2fe6466c16010d374abc800a8e6e",
+   "hash": "7746293a3678b56a37f876ffa3fbe6d7f03f9d4d4d32c75af418001f7a4d2211"
   },
   {
-   "n": 58,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 68,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
    "subject": "No strategy passes the gate at the trial count of record (243,888)",
    "body": {
     "lead": "F3-rotation-top3",
-    "deflated_sharpe_family": 0.997301608669144,
+    "deflated_sharpe_family": 0.9973181022694257,
     "note": "The family count is reported for reference only; it is not the bar."
    },
    "ref": null,
-   "prev": "8c82c2a722057d96c1e2b035a0ee4b3a4418a2763a848114ee23cedf970e4a86",
-   "hash": "adf2564c903074389c63d1ea6778abb868082d8e6d2bb91e519bedc78bbbeced"
+   "prev": "7746293a3678b56a37f876ffa3fbe6d7f03f9d4d4d32c75af418001f7a4d2211",
+   "hash": "3b84fe0790ee7143731ad07535ff87343ec35850ac008227bd83404a2955f7aa"
   },
   {
-   "n": 59,
-   "ts": "2026-12-23T01:38:33+00:00",
+   "n": 69,
+   "ts": "2026-12-24T01:44:57+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
    "subject": "Daily cycle done; 2 items need you",
    "body": {
     "needs_owner": [
-     "Review the long-term account drawdown: -8.36% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
+     "Review the long-term account drawdown: -8.60% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
      "Playbook (shadow): 16 rule breaks in past fills, mostly P5 (single holding above 25%; the bot's own cap is 60%). Decide whether the playbook should ENFORCE."
     ]
    },
    "ref": null,
-   "prev": "adf2564c903074389c63d1ea6778abb868082d8e6d2bb91e519bedc78bbbeced",
-   "hash": "1432f5f748313be15abb27b489ec0c816b501c1e9d85be4c0e032dd09b44ea9a"
+   "prev": "3b84fe0790ee7143731ad07535ff87343ec35850ac008227bd83404a2955f7aa",
+   "hash": "27c0055a78b8fca4d6262f20bf5e438b5ef276ec870c24bc323031705bab16c0"
   }
  ],
  "research": {
@@ -354,7 +354,7 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.644 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.648 at the trial count of record (needs 0.95)",
       "does not beat holding SPY: Sharpe 0.66 vs 0.68"
      ]
     },
@@ -363,7 +363,7 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.433 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.439 at the trial count of record (needs 0.95)",
       "does not beat holding SPY: Sharpe 0.53 vs 0.68"
      ]
     },
@@ -372,7 +372,7 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.833 at the trial count of record (needs 0.95)"
+      "too many tests: deflated Sharpe 0.835 at the trial count of record (needs 0.95)"
      ]
     },
     "F4-monthly-breakout": {
@@ -380,7 +380,7 @@
      "gate": "FAIL: deflated_sharpe",
      "verdict": "BLOCK",
      "why": [
-      "too many tests: deflated Sharpe 0.473 at the trial count of record (needs 0.95)",
+      "too many tests: deflated Sharpe 0.477 at the trial count of record (needs 0.95)",
       "does not beat holding SPY: Sharpe 0.55 vs 0.68"
      ]
     },
@@ -465,7 +465,7 @@
    "VNQ",
    "BIL"
   ],
-  "newest_bar": "2026-12-22"
+  "newest_bar": "2026-12-23"
  },
  "risk": {
   "limits": {
@@ -475,15 +475,15 @@
   },
   "account": {
    "from": "2026-11-12",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "start": 99989.15,
-   "end": 91629.39,
-   "return": -0.08360667132383859,
-   "max_drawdown": -0.08360667132383859,
-   "current_drawdown": -0.08360667132383859,
+   "end": 91388.78,
+   "return": -0.08601303241401692,
+   "max_drawdown": -0.08601303241401692,
+   "current_drawdown": -0.08601303241401692,
    "worst_day": -0.05621408835018227,
-   "vol_ann": 0.2711383540301395,
-   "sharpe_ann": -4.36647006623539
+   "vol_ann": 0.263607161411566,
+   "sharpe_ann": -4.386959120469362
   },
   "stops_present": {
    "bot halt file": false,
@@ -496,14 +496,14 @@
    "lights_on": 0,
    "lights": 2,
    "on": [],
-   "as_of": "2026-12-22T03:29:33+00:00"
+   "as_of": "2026-12-23T02:53:53+00:00"
   }
  },
  "execution": {
-  "last_run": "2026-12-22",
+  "last_run": "2026-12-23",
   "mode": "alpaca-paper",
-  "orders": 3,
-  "fills": 3,
+  "orders": 0,
+  "fills": 0,
   "not_filled": 0,
   "problems": [],
   "dry_run": false,
@@ -531,7 +531,7 @@
   },
   "ops_pass": false,
   "trading_days": 10,
-  "firm_runs": 5,
+  "firm_runs": 6,
   "finished": false
  }
 }
