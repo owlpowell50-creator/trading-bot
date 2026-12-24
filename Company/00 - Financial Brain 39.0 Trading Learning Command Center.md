@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-23
+updated: 2026-12-24
 tags:
   - financial-brain-39
   - learning
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 849 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 850 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (CORE) | 2026-11-12 | **-2.56% counting the fund payouts the paper account never credited**; broker equity -8.61% on 2026-12-23 | -7.0% counting payouts; -8.6% broker (to 2026-12-23) | S&P 500 -2.86% to 2026-12-23 (price index) |
+| Long-term (CORE) | 2026-11-12 | **-2.04% counting the fund payouts the paper account never credited**; broker equity -8.09% on 2026-12-24 | -7.0% counting payouts; -8.6% broker (to 2026-12-23) | S&P 500 -2.86% to 2026-12-23 (price index) |
 | Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.69 to +0.64) | -3.2% | 52% winners |
 
 ## Strategies: champions, trials and challengers

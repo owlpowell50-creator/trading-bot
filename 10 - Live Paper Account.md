@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-23
+updated: 2026-12-24
 tags:
   - type/live-account
   - department/trading
@@ -16,7 +16,7 @@ tags:
 
 # 10 - Live Paper Account
 
-> [!success] Real data from Alpaca (ALPACA-PAPER) — pulled 2026-12-23 15:34 UTC
+> [!success] Real data from Alpaca (ALPACA-PAPER) — pulled 2026-12-24 15:35 UTC
 > Every number on this page comes from the broker's API: the trades really happened in Alpaca's paper-trading account, at real market prices. Paper means the $100,000 is practice money, not your savings.
 
 ## Account
@@ -25,15 +25,15 @@ tags:
 |---|---|
 | Account | •••PJMU · ACTIVE · USD |
 | Started with | $100,000.00 on 2026-11-12 |
-| **Worth now, fund payouts counted** | **$97,437.24** |
-| **Since start, fund payouts counted** | **-2,562.76 (-2.56%)** |
+| **Worth now, fund payouts counted** | **$97,956.68** |
+| **Since start, fund payouts counted** | **-2,043.32 (-2.04%)** |
 | Fund payouts the paper broker never credited | +6,048.46 (`state/distributions.json`) |
-| The figure at the broker | $91,388.78 |
-| Since start, by that figure | -8,611.22 (-8.61%) |
-| Change today | -247.69 (-0.27%) |
-| Invested | $89,968.91 |
+| The figure at the broker | $91,908.22 |
+| Since start, by that figure | -8,091.78 (-8.09%) |
+| Change today | +146.20 (+0.16%) |
+| Invested | $90,488.35 |
 | Cash | $1,419.87 |
-| Unrealised P&L (open positions) | -291.15 |
+| Unrealised P&L (open positions) | +227.06 |
 | Realised P&L (closed lots) | -8,314.92 |
 
 > [!info] Alpaca's paper accounts do not pay dividends: a fund's price drops on its ex-date but no cash arrives. A real account would get it, so the first figure is the fairer score. The kill switch and every risk limit still use the broker's own equity.
@@ -42,9 +42,9 @@ tags:
 
 | ETF | What it is | Shares | Avg cost | Price | Value | Weight | P&L $ | P&L % | Today |
 |---|---|---|---|---|---|---|---|---|---|
-| **VNQ** | US real estate | 341.196 | $95.81 | $96.64 | $32,973.17 | 36.1% | +283.19 | +0.87% | +0.60% |
-| **SGOV** | Cash (T-bills) | 293.365 | $100.48 | $100.32 | $29,430.39 | 32.2% | -46.94 | -0.16% | +0.02% |
-| **PDBC** | Commodities | 2,572.709 | $10.92 | $10.71 | $27,566.57 | 30.2% | -527.41 | -1.88% | -1.61% |
+| **VNQ** | US real estate | 341.196 | $95.81 | $97.63 | $33,310.96 | 36.2% | +620.98 | +1.90% | +0.72% |
+| **SGOV** | Cash (T-bills) | 293.365 | $100.48 | $100.36 | $29,443.59 | 32.0% | -33.74 | -0.11% | +0.03% |
+| **PDBC** | Commodities | 2,572.709 | $10.92 | $10.78 | $27,733.80 | 30.2% | -360.18 | -1.28% | -0.37% |
 
 ## Ledger
 
@@ -99,17 +99,18 @@ Every filled order in the account, oldest first (from Alpaca's order history).
 | 2026-12-18 | $91,620.61 | -0.28% | -8.38% | -8.38% |
 | 2026-12-21 | $91,629.63 | +0.01% | -8.37% | -8.37% |
 | 2026-12-22 | $91,636.47 | +0.01% | -8.36% | -8.36% |
-| 2026-12-23 | $91,388.78 | -0.27% | -8.61% | -8.61% |
+| 2026-12-23 | $91,762.02 | +0.14% | -8.24% | -8.24% |
+| 2026-12-24 | $91,908.22 | +0.16% | -8.09% | -8.09% |
 
 ## Scorecard
 
 | Metric | Target | Actual |
 |---|---|---|
-| Total return | — | -8.61% |
-| Max drawdown | better than −25% (halt level) | -8.61% |
-| Sharpe (annualised) | > 0.5 | -3.42 |
+| Total return | — | -8.09% |
+| Max drawdown | better than −25% (halt level) | -8.38% |
+| Sharpe (annualised) | > 0.5 | -3.13 |
 | Best / worst day | — | +2.48% / -5.88% |
-| Trading days tracked | — | 30 |
+| Trading days tracked | — | 31 |
 | Filled orders | — | 13 |
 
 Updated automatically after every bot run. See also [[00 - Bot Dashboard]], [[07 - Trade Log]], [[06 - One-Month Trial]].
