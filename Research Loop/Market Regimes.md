@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 type: regime-report
-updated: 2026-12-23
+updated: 2026-12-24
 generated: tools/regime/report.py
 tags:
   - regime
@@ -14,25 +14,25 @@ tags:
 > [!info] Description, not a signal
 > This note describes the market; no bot reads it to trade. Switching strategies or sizes by regime is a strategy change: it goes through the version gate and Oliver's approval (PLAYBOOK section 37).
 
-## Today: **volatile** (close of 2026-12-21)
+## Today: **volatile** (close of 2026-12-23)
 
 Hidden Markov model, filtered (uses no later data); in this regime since 2026-12-10. K-Means says **sideways** (disagrees).
 
 | Regime | Probability |
 |---|---|
 | calm uptrend | 0.0% |
-| sideways | 0.0% |
-| volatile | 100.0% |
+| sideways | 0.2% |
+| volatile | 99.8% |
 | crash | 0.0% |
 
 | Feature | Today |
 |---|---|
-| spy 1m return pct | 2.51 |
-| spy 1m volatility pct | 29.3 |
-| spy vs 200d pct | -0.05 |
-| sectors above 200d pct | 56.0 |
-| hyg minus ief 3m pct | -2.11 |
-| vix over vix3m | 0.855 |
+| spy 1m return pct | 2.01 |
+| spy 1m volatility pct | 20.7 |
+| spy vs 200d pct | 0.27 |
+| sectors above 200d pct | 67.0 |
+| hyg minus ief 3m pct | -2.72 |
+| vix over vix3m | 0.818 |
 
 Models fitted on 4837 days to 2026-09-30 (refit 2026-10-01; re-fitted every quarter on past data only).
 
