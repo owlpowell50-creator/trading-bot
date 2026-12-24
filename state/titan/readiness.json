@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T02:59:46Z",
+ "generated": "2026-12-24T02:58:21Z",
  "components": [
   {
    "id": "bot.long-term",
@@ -28,13 +28,13 @@
    "job": {
     "file": "daily.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T00:34 schedule in_progress",
-    "next_run_utc": "2026-12-23 03:23"
+    "last_run": "2026-12-24T00:30 schedule in_progress",
+    "next_run_utc": "2026-12-24 03:23"
    },
    "health": {
     "component": "Paper-trading infrastructure",
     "status": "HEALTHY",
-    "detail": "Alpaca data reachable from GitHub (2026-12-22); day-trader on paper; long-term on paper",
+    "detail": "Alpaca data reachable from GitHub (2026-12-23); day-trader on paper; long-term on paper",
     "evidence": "news probe"
    },
    "outputs": {},
@@ -73,7 +73,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-23T00:34 schedule in_progress); FB46 check HEALTHY; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
+     "detail": "job daily.yml: HEALTHY (2026-12-24T00:30 schedule in_progress); FB46 check HEALTHY; written by a workflow run (state/runs.json, state/alpaca_snapshot.json)"
     },
     {
      "n": 7,
@@ -97,7 +97,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: cash paper policy) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: cash paper policy) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     },
     {
      "n": 11,
@@ -134,8 +134,8 @@
    "job": {
     "file": "daytrade.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T00:44 schedule in_progress",
-    "next_run_utc": "2026-12-23 03:43"
+    "last_run": "2026-12-24T00:47 schedule in_progress",
+    "next_run_utc": "2026-12-24 03:43"
    },
    "health": {
     "component": "Paper accounting (ledger vs broker fills)",
@@ -179,7 +179,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daytrade.yml: HEALTHY (2026-12-23T00:44 schedule in_progress); FB46 check HEALTHY; written by a workflow run (state/daytrade_live.json)"
+     "detail": "job daytrade.yml: HEALTHY (2026-12-24T00:47 schedule in_progress); FB46 check HEALTHY; written by a workflow run (state/daytrade_live.json)"
     },
     {
      "n": 7,
@@ -203,7 +203,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: no-trade paper policy) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "state/strategy_config.json (owner's written instruction, FB40, 4 Dec 2026: no-trade paper policy) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     },
     {
      "n": 11,
@@ -297,7 +297,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "02 - Risk Limits.md (owner's limits) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "02 - Risk Limits.md (owner's limits) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -321,8 +321,8 @@
    "job": {
     "file": "daily.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T00:34 schedule in_progress",
-    "next_run_utc": "2026-12-23 03:23"
+    "last_run": "2026-12-24T00:30 schedule in_progress",
+    "next_run_utc": "2026-12-24 03:23"
    },
    "health": {
     "component": "Learning journal integrity (39.0)",
@@ -366,7 +366,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-23T00:34 schedule in_progress); FB46 check HEALTHY; written by a workflow run (state/learn/journal.jsonl)"
+     "detail": "job daily.yml: HEALTHY (2026-12-24T00:30 schedule in_progress); FB46 check HEALTHY; written by a workflow run (state/learn/journal.jsonl)"
     },
     {
      "n": 7,
@@ -390,7 +390,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_39.json (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "Company/_registry/expansion_checkpoint_39.json (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -470,7 +470,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_40.json (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "Company/_registry/expansion_checkpoint_40.json (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -494,8 +494,8 @@
    "job": {
     "file": "opportunity.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T01:43 schedule success",
-    "next_run_utc": "2026-12-23 12:40"
+    "last_run": "2026-12-24T01:51 schedule success",
+    "next_run_utc": "2026-12-24 12:40"
    },
    "health": null,
    "outputs": {},
@@ -534,7 +534,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job opportunity.yml: HEALTHY (2026-12-23T01:43 schedule success); written by a workflow run (state/learn/opportunities.jsonl)"
+     "detail": "job opportunity.yml: HEALTHY (2026-12-24T01:51 schedule success); written by a workflow run (state/learn/opportunities.jsonl)"
     },
     {
      "n": 7,
@@ -558,7 +558,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_41.json (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "Company/_registry/expansion_checkpoint_41.json (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -651,7 +651,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination I-005 / M-0040: owner's FB42 request in claude-3's chat, merged by claude-1 (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "coordination I-005 / M-0040: owner's FB42 request in claude-3's chat, merged by claude-1 (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -675,13 +675,13 @@
    "job": {
     "file": "news.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T01:28 schedule success",
-    "next_run_utc": "2026-12-23 12:47"
+    "last_run": "2026-12-24T01:34 schedule success",
+    "next_run_utc": "2026-12-24 12:47"
    },
    "health": {
     "component": "News intelligence (FB43)",
     "status": "HEALTHY",
-    "detail": "source probe 2026-12-23T01:28; failing sources: none",
+    "detail": "source probe 2026-12-24T01:35; failing sources: none",
     "evidence": "state/news/status.json"
    },
    "outputs": {},
@@ -720,7 +720,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job news.yml: HEALTHY (2026-12-23T01:28 schedule success); FB46 check HEALTHY; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
+     "detail": "job news.yml: HEALTHY (2026-12-24T01:34 schedule success); FB46 check HEALTHY; written by a workflow run (state/news/events.json, state/news/catalysts.json)"
     },
     {
      "n": 7,
@@ -744,7 +744,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_43.json (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "Company/_registry/expansion_checkpoint_43.json (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -832,7 +832,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination I-008 / M-0040: owner's FB44 request, merged 5 Dec 2026 (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "coordination I-008 / M-0040: owner's FB44 request, merged 5 Dec 2026 (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -856,8 +856,8 @@
    "job": {
     "file": "technical.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:10 schedule success",
-    "next_run_utc": "2026-12-23 21:10"
+    "last_run": "2026-12-24T02:28 schedule success",
+    "next_run_utc": "2026-12-24 21:10"
    },
    "health": null,
    "outputs": {},
@@ -896,7 +896,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: HEALTHY (2026-12-23T02:10 schedule success); written by a workflow run (state/learn/technical_signals.jsonl)"
+     "detail": "job technical.yml: HEALTHY (2026-12-24T02:28 schedule success); written by a workflow run (state/learn/technical_signals.jsonl)"
     },
     {
      "n": 7,
@@ -920,7 +920,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "Company/_registry/expansion_checkpoint_45.json (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "Company/_registry/expansion_checkpoint_45.json (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1008,7 +1008,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination I-009 / M-0040: owner's FB46 request, merged 5 Dec 2026 (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "coordination I-009 / M-0040: owner's FB46 request, merged 5 Dec 2026 (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1103,7 +1103,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination M-0038 / M-0043: owner approved wiring the gate into both bots (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "coordination M-0038 / M-0043: owner approved wiring the gate into both bots (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1127,8 +1127,8 @@
    "job": {
     "file": "fb46_health.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:16 schedule success",
-    "next_run_utc": "2026-12-23 22:13"
+    "last_run": "2026-12-24T02:35 schedule success",
+    "next_run_utc": "2026-12-24 22:13"
    },
    "health": null,
    "outputs": {},
@@ -1167,7 +1167,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job fb46_health.yml: HEALTHY (2026-12-23T02:16 schedule success); written by a workflow run (state/fb46/daily_health.json)"
+     "detail": "job fb46_health.yml: HEALTHY (2026-12-24T02:35 schedule success); written by a workflow run (state/fb46/daily_health.json)"
     },
     {
      "n": 7,
@@ -1191,7 +1191,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "coordination M-0043: owner approved the daily health schedule (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "coordination M-0043: owner approved the daily health schedule (5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1279,7 +1279,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "FAIL",
-     "detail": "no approval record found; REALITY registry: 6 grants, 3 pending"
+     "detail": "no approval record found; REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1367,7 +1367,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "FAIL",
-     "detail": "no approval record found; REALITY registry: 6 grants, 3 pending"
+     "detail": "no approval record found; REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1450,7 +1450,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "FAIL",
-     "detail": "no approval record found; REALITY registry: 6 grants, 3 pending"
+     "detail": "no approval record found; REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1466,8 +1466,8 @@
    "job": {
     "file": "daily.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T00:34 schedule in_progress",
-    "next_run_utc": "2026-12-23 03:23"
+    "last_run": "2026-12-24T00:30 schedule in_progress",
+    "next_run_utc": "2026-12-24 03:23"
    },
    "health": {
     "component": "Market data (price files)",
@@ -1511,7 +1511,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job daily.yml: HEALTHY (2026-12-23T00:34 schedule in_progress); FB46 check DEGRADED; written by a workflow run (data/history.csv)"
+     "detail": "job daily.yml: HEALTHY (2026-12-24T00:30 schedule in_progress); FB46 check DEGRADED; written by a workflow run (data/history.csv)"
     },
     {
      "n": 7,
@@ -1546,7 +1546,7 @@
    "owner": "claude-1",
    "scope": "research data",
    "status": "DEGRADED",
-   "why": "generated 2026-12-23T02:53 (0.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
+   "why": "generated 2026-12-24T02:55 (0.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
    "tests": {
     "tests/test_macro.py": {
      "ran": 16,
@@ -1559,13 +1559,13 @@
    "job": {
     "file": "macro.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:53 schedule success",
-    "next_run_utc": "2026-12-23 22:37"
+    "last_run": "2026-12-24T02:54 schedule success",
+    "next_run_utc": "2026-12-24 22:37"
    },
    "health": {
     "component": "Macro data (FRED)",
     "status": "DEGRADED",
-    "detail": "generated 2026-12-23T02:53 (0.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
+    "detail": "generated 2026-12-24T02:55 (0.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
     "evidence": "state/macro.json"
    },
    "outputs": {},
@@ -1580,7 +1580,7 @@
      "n": 2,
      "requirement": "independent tests pass (data-quality checks)",
      "result": "FAIL",
-     "detail": "FB46 data check: DEGRADED: generated 2026-12-23T02:53 (0.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HY"
+     "detail": "FB46 data check: DEGRADED: generated 2026-12-24T02:55 (0.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HY"
     },
     {
      "n": 3,
@@ -1604,7 +1604,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job macro.yml: HEALTHY (2026-12-23T02:53 schedule success); FB46 check DEGRADED; written by a workflow run (state/macro.json)"
+     "detail": "job macro.yml: HEALTHY (2026-12-24T02:54 schedule success); FB46 check DEGRADED; written by a workflow run (state/macro.json)"
     },
     {
      "n": 7,
@@ -1729,13 +1729,13 @@
    "job": {
     "file": "technical.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:10 schedule success",
-    "next_run_utc": "2026-12-23 21:10"
+    "last_run": "2026-12-24T02:28 schedule success",
+    "next_run_utc": "2026-12-24 21:10"
    },
    "health": {
     "component": "Paper-trading infrastructure",
     "status": "HEALTHY",
-    "detail": "Alpaca data reachable from GitHub (2026-12-22); day-trader on paper; long-term on paper",
+    "detail": "Alpaca data reachable from GitHub (2026-12-23); day-trader on paper; long-term on paper",
     "evidence": "news probe"
    },
    "outputs": {},
@@ -1750,7 +1750,7 @@
      "n": 2,
      "requirement": "independent tests pass (data-quality checks)",
      "result": "PASS",
-     "detail": "FB46 data check: HEALTHY: Alpaca data reachable from GitHub (2026-12-22); day-trader on paper; long-term on paper"
+     "detail": "FB46 data check: HEALTHY: Alpaca data reachable from GitHub (2026-12-23); day-trader on paper; long-term on paper"
     },
     {
      "n": 3,
@@ -1774,7 +1774,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job technical.yml: HEALTHY (2026-12-23T02:10 schedule success); FB46 check HEALTHY; written by a workflow run (state/technical/latest.json)"
+     "detail": "job technical.yml: HEALTHY (2026-12-24T02:28 schedule success); FB46 check HEALTHY; written by a workflow run (state/technical/latest.json)"
     },
     {
      "n": 7,
@@ -1822,8 +1822,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -1862,7 +1862,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1886,7 +1886,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1910,8 +1910,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -1950,7 +1950,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -1974,7 +1974,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -1998,8 +1998,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2038,7 +2038,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2062,7 +2062,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -2086,8 +2086,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2126,7 +2126,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2150,7 +2150,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -2174,8 +2174,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2214,7 +2214,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2238,7 +2238,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -2262,8 +2262,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2302,7 +2302,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2326,7 +2326,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -2350,8 +2350,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2390,7 +2390,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2414,7 +2414,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -2438,8 +2438,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2478,7 +2478,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2502,7 +2502,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   },
@@ -2526,8 +2526,8 @@
    "job": {
     "file": "titan.yml",
     "status": "HEALTHY",
-    "last_run": "2026-12-23T02:56 schedule in_progress",
-    "next_run_utc": "2026-12-23 22:47"
+    "last_run": "2026-12-24T02:55 schedule in_progress",
+    "next_run_utc": "2026-12-24 22:47"
    },
    "health": null,
    "outputs": {},
@@ -2566,7 +2566,7 @@
      "n": 6,
      "requirement": "relevant integrations tested",
      "result": "PASS",
-     "detail": "job titan.yml: HEALTHY (2026-12-23T02:56 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
+     "detail": "job titan.yml: HEALTHY (2026-12-24T02:55 schedule in_progress); written by a workflow run (state/titan/readiness.json)"
     },
     {
      "n": 7,
@@ -2590,7 +2590,7 @@
      "n": 10,
      "requirement": "required approval recorded",
      "result": "PASS",
-     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 6 grants, 3 pending"
+     "detail": "owner's PROJECT TITAN request (chat, 5 Dec 2026) (recorded before the REALITY registry existed); REALITY registry: 7 grants, 3 pending"
     }
    ]
   }
@@ -2717,8 +2717,8 @@
   "UNIT TESTED": 3,
   "DEGRADED": 3
  },
- "jobs_checked": "2026-12-23T02:59:31+00:00",
- "actions_minutes_7d": 1248.8,
+ "jobs_checked": "2026-12-24T02:58:06+00:00",
+ "actions_minutes_7d": 10398.9,
  "health_error": null,
  "ladder": [
   "PROPOSED",

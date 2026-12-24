@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T02:59:17Z",
+ "generated": "2026-12-24T02:57:52Z",
  "strategies": [
   {
    "strategy": "long-term bot",
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-12",
-    "2026-12-22"
+    "2026-12-23"
    ],
-   "observations": 19,
+   "observations": 20,
    "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
@@ -273,9 +273,9 @@
     },
     {
      "item": "cash after all fills",
-     "claimed": 1421.15,
+     "claimed": 1419.87,
      "reproduced": 1423.786236,
-     "difference": 2.636236,
+     "difference": 3.916236,
      "tolerance": 1.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -313,10 +313,10 @@
      "source": "net of broker orders vs broker positions"
     },
     {
-     "item": "equity at the snapshot (2026-12-22T15:34)",
-     "claimed": 91630.86,
-     "reproduced": 91633.497406,
-     "difference": 2.637406,
+     "item": "equity at the snapshot (2026-12-23T15:34)",
+     "claimed": 91388.78,
+     "reproduced": 91393.924339,
+     "difference": 5.144339,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -358,9 +358,9 @@
     },
     {
      "item": "return since start",
-     "claimed": -0.0837,
-     "reproduced": -0.083706,
-     "difference": -6e-06,
+     "claimed": -0.0861,
+     "reproduced": -0.086112,
+     "difference": -1.2e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
      "result": "MATCH",
@@ -368,9 +368,9 @@
     },
     {
      "item": "worst fall (peak to trough, start counted as the first peak)",
-     "claimed": -0.0837,
-     "reproduced": -0.083706,
-     "difference": -6e-06,
+     "claimed": -0.0861,
+     "reproduced": -0.086112,
+     "difference": -1.2e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
      "result": "MATCH",
@@ -378,9 +378,9 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0362,
-     "reproduced": -0.034929,
-     "difference": 0.001271,
+     "claimed": -0.0286,
+     "reproduced": -0.033226,
+     "difference": -0.004626,
      "tolerance": 0.005,
      "unit": "fraction",
      "result": "MATCH",
@@ -402,9 +402,9 @@
    "immaterial": [
     {
      "item": "cash after all fills",
-     "claimed": 1421.15,
+     "claimed": 1419.87,
      "reproduced": 1423.786236,
-     "difference": 2.636236,
+     "difference": 3.916236,
      "tolerance": 1.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -412,10 +412,10 @@
      "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
-     "item": "equity at the snapshot (2026-12-22T15:34)",
-     "claimed": 91630.86,
-     "reproduced": 91633.497406,
-     "difference": 2.637406,
+     "item": "equity at the snapshot (2026-12-23T15:34)",
+     "claimed": 91388.78,
+     "reproduced": 91393.924339,
+     "difference": 5.144339,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -458,7 +458,7 @@
    ],
    "not_reproducible": 0,
    "limitations": [
-    "equity not reproducible on 16 of 19 days: no repo price file for IEFA, PDBC, SGOV, VOO"
+    "equity not reproducible on 17 of 20 days: no repo price file for IEFA, PDBC, SGOV, VNQ, VOO"
    ],
    "reproduced": {
     "cash": 1423.79,
@@ -468,12 +468,12 @@
      "VNQ": 341.195909
     },
     "realized_pnl": -8314.92,
-    "unrealized_pnl_broker": -44.04,
-    "return": -0.0837,
-    "worst_fall": -0.0837,
-    "spy_total_return": -0.0349,
-    "turnover_x_avg_equity": 4.97,
-    "annualized_vol_daily": 0.2711,
+    "unrealized_pnl_broker": -291.15,
+    "return": -0.0861,
+    "worst_fall": -0.0861,
+    "spy_total_return": -0.0332,
+    "turnover_x_avg_equity": 4.98,
+    "annualized_vol_daily": 0.2636,
     "distribution": {
      "ex_date": "2026-12-03",
      "pdbc_move": -0.2546,
@@ -483,7 +483,7 @@
      "implied_total": 5753.74
     }
    },
-   "statistical_uncertainty": "18 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "statistical_uncertainty": "19 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
    "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
   },
   {
@@ -491,7 +491,7 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-22"
+    "2026-12-23"
    ],
    "observations": 21,
    "status": "VERIFIED WITH LIMITATIONS",
@@ -1294,6 +1294,11 @@
       "date": "2026-12-22",
       "equity_change": 0.0,
       "trades_pnl_closed_that_day": 0.0
+     },
+     {
+      "date": "2026-12-23",
+      "equity_change": 0.0,
+      "trades_pnl_closed_that_day": 0.0
      }
     ]
    },
@@ -1303,7 +1308,7 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-23T02:16:25Z",
+  "checked_at": "2026-12-24T02:34:57Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1318,7 +1323,7 @@
    {
     "item": "long-term: the 1.55 USD cash difference",
     "result": "EXPLAINED",
-    "detail": "REALITY's ledger from the broker's activity history has 2.64 USD less cash than the one from the bots' records: the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells",
+    "detail": "REALITY's ledger from the broker's activity history has 3.92 USD less cash than the one from the bots' records: the itemised SEC/FINRA (REG/CAT) fees on the 1 Dec sells",
     "source": "state/reality/accounting.json"
    },
    {
@@ -1332,8 +1337,8 @@
    }
   ],
   "reality_status": {
-   "long-term": "RECONCILED",
-   "long-term (broker history)": "RECONCILED",
+   "long-term": "WITHHELD",
+   "long-term (broker history)": "WITHHELD",
    "day-trader": "RECONCILED",
    "day-trader (broker history)": "RECONCILED"
   }
@@ -1370,7 +1375,7 @@
  ],
  "self_improvement": {
   "status": "INSUFFICIENT EVIDENCE",
-  "strategy_records": 21,
+  "strategy_records": 22,
   "challenger_records": 27,
   "detail": "no revised strategy version has traded prospectively next to its predecessor: both bots run no-trade / cash policies with shadow trials since 4 Dec 2026; improvement can only be judged after untouched prospective sessions (T-008 collects them)"
  },

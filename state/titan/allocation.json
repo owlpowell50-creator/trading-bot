@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-23T02:59:53Z",
+ "generated": "2026-12-24T02:58:26Z",
  "portfolio": {
   "name": "Long-term paper account (Alpaca paper)",
-  "value": 91630.86,
-  "as_of": "2026-12-22T15:34 UTC",
+  "value": 91388.78,
+  "as_of": "2026-12-23T15:34 UTC",
   "weights": {
-   "PDBC": 0.3065995451750644,
-   "SGOV": 0.321152253181952,
-   "VNQ": 0.3567387015684454,
-   "CASH": 0.015509512843162229
+   "PDBC": 0.301640690443619,
+   "SGOV": 0.32203505509100794,
+   "VNQ": 0.36080110276119237,
+   "CASH": 0.015536589940253058
   },
   "source": "state/alpaca_snapshot.json (Alpaca paper API, written by the long-term bot)"
  },
@@ -20,26 +20,26 @@
  },
  "assumption_values": {
   "history": {
-   "PDBC": 0.0165,
+   "PDBC": 0.0155,
    "SGOV": 0.0145,
-   "VNQ": 0.0531,
+   "VNQ": 0.0536,
    "CASH": 0.0,
-   "SPY": 0.1031,
-   "EFA": 0.0414,
+   "SPY": 0.1032,
+   "EFA": 0.0417,
    "IEF": 0.0315,
-   "TLT": 0.028,
-   "GLD": 0.0871
+   "TLT": 0.0279,
+   "GLD": 0.0866
   },
   "lower equity premium": {
-   "PDBC": 0.0165,
+   "PDBC": 0.0155,
    "SGOV": 0.0145,
-   "VNQ": 0.0231,
+   "VNQ": 0.0236,
    "CASH": 0.0,
-   "SPY": 0.0731,
-   "EFA": 0.0114,
+   "SPY": 0.0732,
+   "EFA": 0.0117,
    "IEF": 0.0315,
-   "TLT": 0.028,
-   "GLD": 0.0871
+   "TLT": 0.0279,
+   "GLD": 0.0866
   },
   "stagflation": {
    "PDBC": 0.05,
@@ -57,48 +57,48 @@
   {
    "name": "A. Current",
    "weights": {
-    "PDBC": 0.30659954126021016,
-    "SGOV": 0.3211522490812797,
-    "VNQ": 0.3567386970133831,
-    "CASH": 0.015509512645127094
+    "PDBC": 0.3016366369792832,
+    "SGOV": 0.3220307275660684,
+    "VNQ": 0.36079625429595313,
+    "CASH": 0.015536381158695337
    },
-   "hhi": 0.32464508872023135,
-   "effective_n": 3.0802868570784625,
-   "largest": 0.3567386970133831,
-   "vol": 0.09987561861845594,
-   "vol_shrunk": 0.09972678876912028,
-   "beta": 0.37008959256015356,
-   "stress_loss_A": -0.08981143255089137,
-   "risk_share_max": 0.6200946475266358,
-   "diversification_ratio": 1.2986502847865058,
+   "hhi": 0.32510376651840156,
+   "effective_n": 3.075940985578824,
+   "largest": 0.36079625429595313,
+   "vol": 0.09996925831927171,
+   "vol_shrunk": 0.09982165568662849,
+   "beta": 0.37205315558431107,
+   "stress_loss_A": -0.09030453013222675,
+   "risk_share_max": 0.6311828039428181,
+   "diversification_ratio": 1.297026423629422,
    "scenarios": {
-    "A (10y)": -0.08659153547482103,
-    "A (stress)": -0.11705541573863816,
-    "B tech": -0.06504282182697607,
-    "C recession": -0.2046253241827409,
-    "D1 rates 2022": -0.0456155622474669,
-    "D2 rates pre-2021": 0.04811325256346527,
-    "E corr. breakdown": -0.10674632263061154,
-    "F liquidity": -0.12484438160332512,
-    "2008": -0.3461684408358273,
-    "2020": -0.23695211322441978,
-    "2022": -0.06176663995389886
+    "A (10y)": -0.08698733981236481,
+    "A (stress)": -0.11762903745381806,
+    "B tech": -0.06532100897820683,
+    "C recession": -0.20442137148339096,
+    "D1 rates 2022": -0.04597934449433271,
+    "D2 rates pre-2021": 0.04806142722966948,
+    "E corr. breakdown": -0.10696608531367774,
+    "F liquidity": -0.1254080310672663,
+    "2008": -0.3480589932108209,
+    "2020": -0.23746736279810976,
+    "2022": -0.06415272050741705
    },
-   "hist_cagr": 0.04129827991103019,
-   "hist_max_drawdown": -0.4268049920330431,
+   "hist_cagr": 0.04132918158471721,
+   "hist_max_drawdown": -0.42673724420987946,
    "hist_from": "2007-05-30",
-   "turnover": 6.384311963640588e-09,
-   "trade_cost_$": 1.1699999914733513e-06,
-   "trade_cost_share": 1.2768623927281175e-11,
+   "turnover": 6.719118036158621e-06,
+   "trade_cost_$": 0.0012281040000010645,
+   "trade_cost_share": 1.3438236072317241e-08,
    "expected_return_under_assumptions": {
     "history": 0.0287,
-    "lower equity premium": 0.018,
-    "stagflation": 0.0098
+    "lower equity premium": 0.0178,
+    "stagflation": 0.0093
    },
    "excess_over_cash_per_vol": {
-    "history": -0.078,
-    "lower equity premium": -0.185,
-    "stagflation": -0.267
+    "history": -0.077,
+    "lower equity premium": -0.186,
+    "stagflation": -0.271
    },
    "failure_reasons": [
     "no listed failure mode triggered; the history may not repeat"
@@ -107,44 +107,44 @@
   {
    "name": "B. Lower concentration",
    "weights": {
-    "PDBC": 0.24999999680784404,
-    "SGOV": 0.3211522490812797,
-    "VNQ": 0.24999999680784404,
-    "CASH": 0.015509512645127094,
-    "SPY": 0.032667648931581035,
-    "EFA": 0.032667648931581035,
-    "IEF": 0.032667648931581035,
-    "TLT": 0.032667648931581035,
-    "GLD": 0.032667648931581035
+    "PDBC": 0.24999664048612785,
+    "SGOV": 0.3220307275660684,
+    "VNQ": 0.24999664048612785,
+    "CASH": 0.015536381158695337,
+    "SPY": 0.03248792206059613,
+    "EFA": 0.03248792206059613,
+    "IEF": 0.03248792206059613,
+    "TLT": 0.03248792206059613,
+    "GLD": 0.03248792206059613
    },
-   "hhi": 0.23371518531388286,
-   "effective_n": 4.2787121369841055,
-   "largest": 0.3211522490812797,
-   "vol": 0.08384210482964666,
-   "vol_shrunk": 0.08358065687100237,
-   "beta": 0.32631365460037925,
-   "stress_loss_A": -0.0765325112237065,
-   "risk_share_max": 0.5082368688887691,
-   "diversification_ratio": 1.449256722922489,
+   "hhi": 0.23421913454401702,
+   "effective_n": 4.269505998930541,
+   "largest": 0.3220307275660684,
+   "vol": 0.08378540383088635,
+   "vol_shrunk": 0.08352489665550243,
+   "beta": 0.32602047369716675,
+   "stress_loss_A": -0.0764688892736981,
+   "risk_share_max": 0.5086521089973731,
+   "diversification_ratio": 1.4488044333654853,
    "scenarios": {
-    "A (10y)": -0.07600092230192351,
-    "A (stress)": -0.0972170114202358,
-    "B tech": -0.06009518335796087,
-    "C recession": -0.16669344268694877,
-    "D1 rates 2022": -0.04648562635164493,
-    "D2 rates pre-2021": 0.030895660955018302,
-    "E corr. breakdown": -0.09880955656981778,
-    "F liquidity": -0.10386260957231742,
-    "2008": -0.2770684823743981,
-    "2020": -0.1954658021609793,
-    "2022": -0.07072948562367298
+    "A (10y)": -0.07592439017375792,
+    "A (stress)": -0.09714823410869866,
+    "B tech": -0.060025305521815085,
+    "C recession": -0.16661983649208975,
+    "D1 rates 2022": -0.046408981273598694,
+    "D2 rates pre-2021": 0.030924101773336297,
+    "E corr. breakdown": -0.09869927186222043,
+    "F liquidity": -0.10379015045002606,
+    "2008": -0.2769217626444854,
+    "2020": -0.19537302764984443,
+    "2022": -0.07052761907724403
    },
-   "hist_cagr": 0.043874180014928266,
-   "hist_max_drawdown": -0.35467435657830215,
+   "hist_cagr": 0.04368254825372908,
+   "hist_max_drawdown": -0.35453028889978344,
    "hist_from": "2007-05-30",
-   "turnover": 0.16333825104221716,
-   "trade_cost_$": 29.933648827788513,
-   "trade_cost_share": 0.00032667650208443433,
+   "turnover": 0.1624463294210168,
+   "trade_cost_$": 29.691543722529662,
+   "trade_cost_share": 0.0003248926588420336,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -164,13 +164,13 @@
    },
    "verdict": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "expected_return_under_assumptions": {
-    "history": 0.0316,
-    "lower equity premium": 0.0221,
-    "stagflation": 0.0093
+    "history": 0.0314,
+    "lower equity premium": 0.0219,
+    "stagflation": 0.0094
    },
    "excess_over_cash_per_vol": {
-    "history": -0.058,
-    "lower equity premium": -0.171,
+    "history": -0.06,
+    "lower equity premium": -0.173,
     "stagflation": -0.323
    },
    "failure_reasons": [
@@ -180,42 +180,42 @@
   {
    "name": "C. Defensive (minimum variance)",
    "weights": {
-    "PDBC": 0.08693040572494938,
-    "SGOV": 0.3999999999999999,
-    "SPY": 0.06653124256139013,
-    "EFA": 0.020387709629258528,
-    "IEF": 0.3999999999999999,
-    "TLT": 0.0029227455012750393,
-    "GLD": 0.02322789658312703
+    "PDBC": 0.08692083477343673,
+    "SGOV": 0.4,
+    "SPY": 0.06636375477167486,
+    "EFA": 0.020640356378379462,
+    "IEF": 0.4,
+    "TLT": 0.002943583279891332,
+    "GLD": 0.023131470796617693
    },
-   "hhi": 0.33294703800113523,
-   "effective_n": 3.0034806917146697,
-   "largest": 0.3999999999999999,
-   "vol": 0.03546559098347528,
-   "vol_shrunk": 0.035428181590297765,
-   "beta": 0.09180630165911742,
-   "stress_loss_A": -0.01897552851304457,
-   "risk_share_max": 0.5137319789254619,
-   "diversification_ratio": 1.781654287336468,
+   "hhi": 0.33292913340027314,
+   "effective_n": 3.0036422159478686,
+   "largest": 0.4,
+   "vol": 0.03547977030542866,
+   "vol_shrunk": 0.03544211676588192,
+   "beta": 0.09183622930102638,
+   "stress_loss_A": -0.01898010548821116,
+   "risk_share_max": 0.5136090834949602,
+   "diversification_ratio": 1.7809592855609957,
    "scenarios": {
-    "A (10y)": -0.02239996245627348,
-    "A (stress)": -0.020991716204902904,
-    "B tech": -0.020971240617166577,
-    "C recession": -0.02491781200153291,
-    "D1 rates 2022": -0.04805943536769104,
-    "D2 rates pre-2021": -0.027274074902574493,
-    "E corr. breakdown": -0.048509127656696814,
-    "F liquidity": -0.024694843361214993,
-    "2008": 0.00854732283965931,
-    "2020": -0.031267482356205245,
-    "2022": -0.06764092012921707
+    "A (10y)": -0.022398954010563937,
+    "A (stress)": -0.021001566309657754,
+    "B tech": -0.02097264232854375,
+    "C recession": -0.024929341604890628,
+    "D1 rates 2022": -0.04806542784404764,
+    "D2 rates pre-2021": -0.02726482837898616,
+    "E corr. breakdown": -0.04850991291339113,
+    "F liquidity": -0.024703728116531192,
+    "2008": 0.008444194434166441,
+    "2020": -0.031287492724231925,
+    "2022": -0.06767613757154534
    },
-   "hist_cagr": 0.03369205279051246,
-   "hist_max_drawdown": -0.08923722146647961,
+   "hist_cagr": 0.03357898051766561,
+   "hist_max_drawdown": -0.0892419279833706,
    "hist_from": "2007-05-30",
-   "turnover": 0.5919173474774105,
-   "trade_cost_$": 108.47579119654792,
-   "trade_cost_share": 0.001183834694954821,
+   "turnover": 0.5910508292535915,
+   "trade_cost_$": 108.03082840694809,
+   "trade_cost_share": 0.001182101658507183,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -235,13 +235,13 @@
    },
    "verdict": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "expected_return_under_assumptions": {
-    "history": 0.0296,
-    "lower equity premium": 0.027,
+    "history": 0.0295,
+    "lower equity premium": 0.0269,
     "stagflation": 0.0077
    },
    "excess_over_cash_per_vol": {
-    "history": -0.191,
-    "lower equity premium": -0.265,
+    "history": -0.194,
+    "lower equity premium": -0.268,
     "stagflation": -0.81
    },
    "failure_reasons": [
@@ -251,44 +251,44 @@
   {
    "name": "D. Risk-balanced (equal risk contributions)",
    "weights": {
-    "PDBC": 0.09133241945001824,
-    "SGOV": 0.32115225318195206,
-    "VNQ": 0.055122284061852315,
-    "CASH": 0.01550951284316223,
-    "SPY": 0.06654401771357862,
-    "EFA": 0.06479325995308198,
-    "IEF": 0.20739586093756152,
-    "TLT": 0.10219571006621275,
-    "GLD": 0.0759546817925804
+    "PDBC": 0.09123455538528628,
+    "SGOV": 0.32203505509100794,
+    "VNQ": 0.055055579411633575,
+    "CASH": 0.015536589940253058,
+    "SPY": 0.06644262613188942,
+    "EFA": 0.06470753003157792,
+    "IEF": 0.20710098554666748,
+    "TLT": 0.10204545288669951,
+    "GLD": 0.07584162557498482
    },
-   "hhi": 0.18261178456026111,
-   "effective_n": 5.4760978455363825,
-   "largest": 0.32115225318195206,
-   "vol": 0.05216076424876479,
-   "vol_shrunk": 0.0518816739484269,
-   "beta": 0.1759032921346781,
-   "stress_loss_A": -0.037535781572290344,
-   "risk_share_max": 0.14325568993641513,
-   "diversification_ratio": 1.7929635907437556,
+   "hhi": 0.18296055510434,
+   "effective_n": 5.465658974579045,
+   "largest": 0.32203505509100794,
+   "vol": 0.05210199214731868,
+   "vol_shrunk": 0.05182323731311301,
+   "beta": 0.17568515963226364,
+   "stress_loss_A": -0.03748632482538257,
+   "risk_share_max": 0.14321734096170632,
+   "diversification_ratio": 1.792870473315088,
    "scenarios": {
-    "A (10y)": -0.04201926585120426,
-    "A (stress)": -0.043888194980206637,
-    "B tech": -0.03765911388056528,
-    "C recession": -0.05775215663879212,
-    "D1 rates 2022": -0.05654645148397049,
-    "D2 rates pre-2021": -0.022245139292328648,
-    "E corr. breakdown": -0.07334841722263111,
-    "F liquidity": -0.04829894663536031,
-    "2008": -0.0750250735903325,
-    "2020": -0.07395768656000823,
-    "2022": -0.10360560391577056
+    "A (10y)": -0.04195917522178924,
+    "A (stress)": -0.04383000753697576,
+    "B tech": -0.03760836662639145,
+    "C recession": -0.0576821992617514,
+    "D1 rates 2022": -0.05646714626900992,
+    "D2 rates pre-2021": -0.022209464108136193,
+    "E corr. breakdown": -0.07324899610800649,
+    "F liquidity": -0.048235579172688434,
+    "2008": -0.0749009049969801,
+    "2020": -0.07386568341224231,
+    "2022": -0.10345055813154591
    },
-   "hist_cagr": 0.04296062613295515,
-   "hist_max_drawdown": -0.15282439703300665,
+   "hist_cagr": 0.04282964955534507,
+   "hist_max_drawdown": -0.15263405560361032,
    "hist_from": "2007-05-30",
-   "turnover": 0.5168835368473272,
-   "trade_cost_$": 94.72496600232458,
-   "trade_cost_share": 0.0010337670736946547,
+   "turnover": 0.5161449392898554,
+   "trade_cost_$": 94.3397126097479,
+   "trade_cost_share": 0.0010322898785797108,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -308,13 +308,13 @@
    },
    "verdict": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "expected_return_under_assumptions": {
-    "history": 0.0346,
-    "lower equity premium": 0.029,
-    "stagflation": 0.0051
+    "history": 0.0345,
+    "lower equity premium": 0.0289,
+    "stagflation": 0.0052
    },
    "excess_over_cash_per_vol": {
-    "history": -0.034,
-    "lower equity premium": -0.141,
+    "history": -0.036,
+    "lower equity premium": -0.144,
     "stagflation": -0.6
    },
    "failure_reasons": [
@@ -324,42 +324,42 @@
   {
    "name": "E. Growth with risk limits",
    "weights": {
-    "PDBC": 0.1266711635035921,
-    "VNQ": 0.07645044223219631,
-    "SPY": 0.14829152363138193,
-    "EFA": 0.1138633549277551,
-    "IEF": 0.2876423855733612,
-    "TLT": 0.1417377266157635,
-    "GLD": 0.10534340351594987
+    "PDBC": 0.1267092362892957,
+    "VNQ": 0.07646280941747005,
+    "SPY": 0.1482774751153624,
+    "EFA": 0.11386772257335066,
+    "IEF": 0.28762794538275105,
+    "TLT": 0.1417237289913322,
+    "GLD": 0.10533108223043802
    },
-   "hhi": 0.17077045114603615,
-   "effective_n": 5.855814008155542,
-   "largest": 0.2876423855733612,
-   "vol": 0.08208354925936721,
-   "vol_shrunk": 0.08163265593529942,
-   "beta": 0.3191568704134679,
-   "stress_loss_A": -0.06725517026021739,
-   "risk_share_max": 0.23365327983070935,
-   "diversification_ratio": 1.740597112700584,
+   "hhi": 0.17076394686380408,
+   "effective_n": 5.8560370521159735,
+   "largest": 0.28762794538275105,
+   "vol": 0.08209893886120322,
+   "vol_shrunk": 0.08164792700910475,
+   "beta": 0.319198437217339,
+   "stress_loss_A": -0.0672581777522841,
+   "risk_share_max": 0.23365427997147872,
+   "diversification_ratio": 1.7405904969737784,
    "scenarios": {
-    "A (10y)": -0.07352225449886876,
-    "A (stress)": -0.07701141355153247,
-    "B tech": -0.06714677270150958,
-    "C recession": -0.1009233981561733,
-    "D1 rates 2022": -0.08310611688545752,
-    "D2 rates pre-2021": -0.02255094434249545,
-    "E corr. breakdown": -0.11686284333162736,
-    "F liquidity": -0.08294608581073126,
-    "2008": -0.17086511516053993,
-    "2020": -0.13054492697721465,
-    "2022": -0.16402866569620567
+    "A (10y)": -0.07352133062699605,
+    "A (stress)": -0.07701604580513875,
+    "B tech": -0.06714802381108888,
+    "C recession": -0.10093853096322758,
+    "D1 rates 2022": -0.08310335107380093,
+    "D2 rates pre-2021": -0.022542912975099076,
+    "E corr. breakdown": -0.11686450048203342,
+    "F liquidity": -0.08295100750208798,
+    "2008": -0.17088628585597299,
+    "2020": -0.13055889926558872,
+    "2022": -0.16401695861837207
    },
-   "hist_cagr": 0.060004984401776706,
-   "hist_max_drawdown": -0.24969948742749226,
+   "hist_cagr": 0.059883426068626955,
+   "hist_max_drawdown": -0.2497230046667651,
    "hist_from": "2007-05-30",
-   "turnover": 0.7968784006485237,
-   "trade_cost_$": 146.0373063336976,
-   "trade_cost_share": 0.0015937568012970474,
+   "turnover": 0.7968346734112705,
+   "trade_cost_$": 145.64349732950888,
+   "trade_cost_share": 0.0015936693468225408,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -379,13 +379,13 @@
    },
    "verdict": "WITHIN LIMITS: the limits hold on the full history; a higher future return is not established",
    "expected_return_under_assumptions": {
-    "history": 0.0484,
-    "lower equity premium": 0.0382,
+    "history": 0.0482,
+    "lower equity premium": 0.0381,
     "stagflation": -0.0139
    },
    "excess_over_cash_per_vol": {
-    "history": 0.146,
-    "lower equity premium": 0.022,
+    "history": 0.144,
+    "lower equity premium": 0.02,
     "stagflation": -0.613
    },
    "failure_reasons": [
@@ -396,30 +396,30 @@
   {
    "name": "F. Lower risk (half of each risky holding to T-bills)",
    "weights": {
-    "PDBC": 0.15329977063010503,
-    "SGOV": 0.6528213682180762,
-    "VNQ": 0.17836934850669153,
-    "CASH": 0.01550951264512709
+    "PDBC": 0.1508183184896416,
+    "SGOV": 0.6532471732036865,
+    "VNQ": 0.18039812714797657,
+    "CASH": 0.015536381158695337
    },
-   "hhi": 0.4817327279465548,
-   "effective_n": 2.0758398630348895,
-   "largest": 0.6528213682180762,
-   "vol": 0.04992003338928178,
-   "beta": 0.184979219775987,
-   "stress_loss_A": -0.04483747811394272,
-   "risk_share_max": 0.6204527719326606,
+   "hhi": 0.482262897908656,
+   "effective_n": 2.073557813251906,
+   "largest": 0.6532471732036865,
+   "vol": 0.04997146784411795,
+   "beta": 0.18595171902905636,
+   "stress_loss_A": -0.045084109051052174,
+   "risk_share_max": 0.6313306174638831,
    "scenarios": {
-    "A (stress)": -0.05803242783860717,
-    "D1 rates 2022": -0.022891606654583115,
-    "2008": -0.16838115401479614,
-    "2020": -0.12324268028378838,
-    "2022": -0.026351041776736417
+    "A (stress)": -0.058319258592419654,
+    "D1 rates 2022": -0.023073494320315906,
+    "2008": -0.16943845374807476,
+    "2020": -0.12351858048283404,
+    "2022": -0.027597079981230954
    },
-   "hist_cagr": 0.029979923567946987,
-   "hist_max_drawdown": -0.22962802115218106,
+   "hist_cagr": 0.030012038867337276,
+   "hist_max_drawdown": -0.22945951335223802,
    "hist_from": "2007-05-30",
-   "turnover": 0.3316691214204363,
-   "trade_cost_$": 60.782253662398006,
+   "turnover": 0.33121883723071477,
+   "trade_cost_$": 60.53937089506721,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -439,14 +439,14 @@
    },
    "verdict": "SUPPORTED as a risk reduction (lower volatility and tail loss in >=90% of resamples and in both halves)",
    "expected_return_under_assumptions": {
-    "history": 0.0214,
-    "lower equity premium": 0.0161,
-    "stagflation": 0.0231
+    "history": 0.0215,
+    "lower equity premium": 0.016,
+    "stagflation": 0.0229
    },
    "excess_over_cash_per_vol": {
-    "history": -0.3,
-    "lower equity premium": -0.407,
-    "stagflation": -0.267
+    "history": -0.299,
+    "lower equity premium": -0.408,
+    "stagflation": -0.271
    },
    "failure_reasons": [
     "no listed failure mode triggered; the history may not repeat"
@@ -455,33 +455,33 @@
   {
    "name": "G. Factor-aware (equal risk from equity, duration, inflation, real-estate sleeves)",
    "weights": {
-    "PDBC": 0.1280439971590554,
-    "VNQ": 0.14524603970212505,
-    "SPY": 0.09325317030205443,
-    "EFA": 0.09325317030205443,
-    "IEF": 0.20607981268782766,
-    "TLT": 0.20607981268782766,
-    "GLD": 0.1280439971590554
+    "PDBC": 0.12806345006840425,
+    "VNQ": 0.14525647074312897,
+    "SPY": 0.09324772913603842,
+    "EFA": 0.09324772913603842,
+    "IEF": 0.20606058542399291,
+    "TLT": 0.20606058542399291,
+    "GLD": 0.12806345006840425
    },
-   "hhi": 0.15621702840375584,
-   "effective_n": 6.4013508016259095,
-   "largest": 0.20607981268782766,
-   "vol": 0.08674816662734759,
-   "beta": 0.3023198275857852,
-   "stress_loss_A": -0.06600653135940386,
-   "risk_share_max": 0.24996632100248647,
+   "hhi": 0.15621214448820817,
+   "effective_n": 6.401550937516808,
+   "largest": 0.20606058542399291,
+   "vol": 0.08676364857539545,
+   "beta": 0.30235889623720175,
+   "stress_loss_A": -0.06600905303779873,
+   "risk_share_max": 0.24996527850621203,
    "scenarios": {
-    "A (stress)": -0.07903268349717038,
-    "D1 rates 2022": -0.08999140632172312,
-    "2008": -0.1709914150084232,
-    "2020": -0.1325185358697274,
-    "2022": -0.17559973587401334
+    "A (stress)": -0.07903604478907673,
+    "D1 rates 2022": -0.08998763821160718,
+    "2008": -0.17100024030109529,
+    "2020": -0.13252855596494328,
+    "2022": -0.17559000497053256
    },
-   "hist_cagr": 0.060271730369568344,
-   "hist_max_drawdown": -0.26179336257863195,
+   "hist_cagr": 0.06016286035051355,
+   "hist_max_drawdown": -0.26181025559343374,
    "hist_from": "2007-05-30",
-   "turnover": 0.7267099695231316,
-   "trade_cost_$": 133.17811895595668,
+   "turnover": 0.7266867983065031,
+   "trade_cost_$": 132.82203987867476,
    "robustness": {
     "resamples": 300,
     "block_days": 21,
@@ -501,13 +501,13 @@
    },
    "verdict": "NOT SUFFICIENTLY SUPPORTED: lower risk in most resamples but not robustly",
    "expected_return_under_assumptions": {
-    "history": 0.0467,
-    "lower equity premium": 0.0368,
+    "history": 0.0466,
+    "lower equity premium": 0.0367,
     "stagflation": -0.012
    },
    "excess_over_cash_per_vol": {
-    "history": 0.119,
-    "lower equity premium": 0.004,
+    "history": 0.118,
+    "lower equity premium": 0.003,
     "stagflation": -0.558
    },
    "failure_reasons": [
@@ -517,10 +517,10 @@
   }
  ],
  "cost_of_no_change": {
-  "current_stress_loss": -0.08981143255089137,
-  "best_stress_loss": -0.01897552851304457,
+  "current_stress_loss": -0.09030453013222675,
+  "best_stress_loss": -0.01898010548821116,
   "best": "C. Defensive (minimum variance)",
-  "extra_loss_in_stress_by_not_changing_$": 6491.0,
+  "extra_loss_in_stress_by_not_changing_$": 6518.0,
   "note": "the cost of making no change, measured as the additional loss in the FB42 stress scenario A; not a forecast"
  },
  "model": {
@@ -540,7 +540,7 @@
     {
      "symbol": "EFA",
      "side": "buy",
-     "notional": 2993.36,
+     "notional": 2969.03,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -551,7 +551,7 @@
     {
      "symbol": "GLD",
      "side": "buy",
-     "notional": 2993.36,
+     "notional": 2969.03,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -562,7 +562,7 @@
     {
      "symbol": "IEF",
      "side": "buy",
-     "notional": 2993.36,
+     "notional": 2969.03,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -573,7 +573,7 @@
     {
      "symbol": "PDBC",
      "side": "sell",
-     "notional": 5186.26,
+     "notional": 4719.32,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -583,7 +583,7 @@
     {
      "symbol": "SPY",
      "side": "buy",
-     "notional": 2993.36,
+     "notional": 2969.03,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -594,7 +594,7 @@
     {
      "symbol": "TLT",
      "side": "buy",
-     "notional": 2993.36,
+     "notional": 2969.03,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -605,7 +605,7 @@
     {
      "symbol": "VNQ",
      "side": "sell",
-     "notional": 9780.56,
+     "notional": 10125.84,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -622,7 +622,7 @@
     {
      "symbol": "EFA",
      "side": "buy",
-     "notional": 1868.14,
+     "notional": 1886.3,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -633,7 +633,7 @@
     {
      "symbol": "GLD",
      "side": "buy",
-     "notional": 2128.39,
+     "notional": 2113.96,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -644,7 +644,7 @@
     {
      "symbol": "IEF",
      "side": "buy",
-     "notional": 36652.34,
+     "notional": 36555.51,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -655,7 +655,7 @@
     {
      "symbol": "PDBC",
      "side": "sell",
-     "notional": 20128.47,
+     "notional": 19622.62,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -665,7 +665,7 @@
     {
      "symbol": "SGOV",
      "side": "buy",
-     "notional": 7224.89,
+     "notional": 7125.52,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -676,7 +676,7 @@
     {
      "symbol": "SPY",
      "side": "buy",
-     "notional": 6096.31,
+     "notional": 6064.9,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -687,7 +687,7 @@
     {
      "symbol": "VNQ",
      "side": "sell",
-     "notional": 32688.27,
+     "notional": 32972.73,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -704,7 +704,7 @@
     {
      "symbol": "EFA",
      "side": "buy",
-     "notional": 5937.06,
+     "notional": 5913.54,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -715,7 +715,7 @@
     {
      "symbol": "GLD",
      "side": "buy",
-     "notional": 6959.79,
+     "notional": 6931.07,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -726,7 +726,7 @@
     {
      "symbol": "IEF",
      "side": "buy",
-     "notional": 19003.86,
+     "notional": 18926.71,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -737,7 +737,7 @@
     {
      "symbol": "PDBC",
      "side": "sell",
-     "notional": 19725.11,
+     "notional": 19228.39,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -747,7 +747,7 @@
     {
      "symbol": "SPY",
      "side": "buy",
-     "notional": 6097.49,
+     "notional": 6072.11,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -758,7 +758,7 @@
     {
      "symbol": "TLT",
      "side": "buy",
-     "notional": 9364.28,
+     "notional": 9325.81,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -769,7 +769,7 @@
     {
      "symbol": "VNQ",
      "side": "sell",
-     "notional": 27637.37,
+     "notional": 27941.27,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -786,7 +786,7 @@
     {
      "symbol": "EFA",
      "side": "buy",
-     "notional": 10433.4,
+     "notional": 10406.23,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -797,7 +797,7 @@
     {
      "symbol": "GLD",
      "side": "buy",
-     "notional": 9652.71,
+     "notional": 9626.08,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -808,7 +808,7 @@
     {
      "symbol": "IEF",
      "side": "buy",
-     "notional": 26356.92,
+     "notional": 26285.97,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -819,7 +819,7 @@
     {
      "symbol": "PDBC",
      "side": "sell",
-     "notional": 16486.99,
+     "notional": 15986.4,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -829,7 +829,7 @@
     {
      "symbol": "SGOV",
      "side": "sell",
-     "notional": 29427.46,
+     "notional": 29430.0,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -839,7 +839,7 @@
     {
      "symbol": "SPY",
      "side": "buy",
-     "notional": 13588.08,
+     "notional": 13550.9,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -850,7 +850,7 @@
     {
      "symbol": "TLT",
      "side": "buy",
-     "notional": 12987.55,
+     "notional": 12951.96,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -861,7 +861,7 @@
     {
      "symbol": "VNQ",
      "side": "sell",
-     "notional": 25683.05,
+     "notional": 25984.89,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -878,7 +878,7 @@
     {
      "symbol": "PDBC",
      "side": "sell",
-     "notional": 14046.99,
+     "notional": 13783.1,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -888,7 +888,7 @@
     {
      "symbol": "SGOV",
      "side": "buy",
-     "notional": 30391.13,
+     "notional": 30269.47,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -899,7 +899,7 @@
     {
      "symbol": "VNQ",
      "side": "sell",
-     "notional": 16344.14,
+     "notional": 16486.36,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -916,7 +916,7 @@
     {
      "symbol": "EFA",
      "side": "buy",
-     "notional": 8544.87,
+     "notional": 8521.8,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -927,7 +927,7 @@
     {
      "symbol": "GLD",
      "side": "buy",
-     "notional": 11732.78,
+     "notional": 11703.56,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -938,7 +938,7 @@
     {
      "symbol": "IEF",
      "side": "buy",
-     "notional": 18883.27,
+     "notional": 18831.63,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -949,7 +949,7 @@
     {
      "symbol": "PDBC",
      "side": "sell",
-     "notional": 16361.2,
+     "notional": 15862.64,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -959,7 +959,7 @@
     {
      "symbol": "SGOV",
      "side": "sell",
-     "notional": 29427.46,
+     "notional": 29430.0,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -969,7 +969,7 @@
     {
      "symbol": "SPY",
      "side": "buy",
-     "notional": 8544.87,
+     "notional": 8521.8,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -980,7 +980,7 @@
     {
      "symbol": "TLT",
      "side": "buy",
-     "notional": 18883.27,
+     "notional": 18831.63,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",
@@ -991,7 +991,7 @@
     {
      "symbol": "VNQ",
      "side": "sell",
-     "notional": 19379.25,
+     "notional": 19697.92,
      "decision": "REJECT",
      "failed": [
       "Approved strategy active",

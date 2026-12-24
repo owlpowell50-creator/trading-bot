@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:00:35Z",
+ "generated": "2026-12-24T02:59:03Z",
  "roles": {
   "RESEARCH READER": {
    "read": [
@@ -168,7 +168,7 @@
   "state/learn/*.jsonl"
  ],
  "write_scan": {
-  "checked": "2026-12-23T03:00:26Z",
+  "checked": "2026-12-24T02:58:56Z",
   "packages": {
    "tools/titan": [
     "Company/_registry/expansion_checkpoint_titan.json",
@@ -527,6 +527,7 @@
     ],
     "contents_write": true,
     "commands": [
+     "bot.lab",
      "bot.theme_trader",
      "firm",
      "tools/daily_start.py"
@@ -606,6 +607,18 @@
     "commands": [
      "tools.indexrebal",
      "tools.indexrebal.fetch"
+    ]
+   },
+   {
+    "workflow": "lab_rehearsal.yml",
+    "secrets": [
+     "APCA_DT_KEY_ID",
+     "APCA_DT_SECRET_KEY"
+    ],
+    "contents_write": false,
+    "commands": [
+     "bot.lab",
+     "unittest"
     ]
    },
    {
@@ -974,7 +987,7 @@
   "real_money_disabled": true
  },
  "secret_scan": {
-  "files": 1636,
+  "files": 1682,
   "hits": [],
   "ok": true
  },
@@ -1098,7 +1111,7 @@
  },
  "audit_log": {
   "file": "state/titan/security_audit.jsonl",
-  "entries": 300
+  "entries": 312
  },
  "not_enforceable_here": [
   "the Claude chats' own tool permissions (set in the Claude apps by the owner)",

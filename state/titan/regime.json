@@ -1,29 +1,29 @@
 {
- "timestamp": "2026-12-23T02:59:50Z",
- "as_of": "2026-12-22",
+ "timestamp": "2026-12-24T02:58:23Z",
+ "as_of": "2026-12-23",
  "measurements": {
-  "as_of": "2026-12-22",
-  "data_through": "2026-12-22",
+  "as_of": "2026-12-23",
+  "data_through": "2026-12-23",
   "trend": {
-   "spy_vs_200d": -0.0053,
+   "spy_vs_200d": -0.0035,
    "200d_slope_20d": 0.0056,
-   "ret_63d": -0.0484,
-   "drawdown_252d": -0.0621
+   "ret_63d": -0.0467,
+   "drawdown_252d": -0.0605
   },
   "volatility": {
-   "realised_20d": 0.2056,
+   "realised_20d": 0.2052,
    "percentile_252d": 0.882,
    "vix": 18.78
   },
   "rates": {
    "ten_year": 5.066,
    "change_63d_pp": 0.27,
-   "curve_10y_3m_pp": 0.736
+   "curve_10y_3m_pp": 0.728
   },
   "credit": {
    "hy_band": "below 5",
    "hy_widening": true,
-   "hy_date": "2026-12-11",
+   "hy_date": "2026-12-16",
    "baa_label": "calm",
    "baa_month": "2026-11",
    "hy_minus_treasuries_63d": -0.033
@@ -44,7 +44,7 @@
    "share_above_200d": 0.5
   },
   "inflation": {
-   "commodities_126d": 0.086
+   "commodities_126d": 0.0658
   },
   "sector_stress": [
    "FSELX"
@@ -94,17 +94,17 @@
  "analogues": [
   {
    "date": "2000-02-29",
-   "distance": 0.77,
+   "distance": 0.76,
    "spy_next_63_sessions": 0.0395
   },
   {
    "date": "2025-03-31",
-   "distance": 0.99,
+   "distance": 1.0,
    "spy_next_63_sessions": 0.1074
   },
   {
    "date": "2002-05-31",
-   "distance": 1.17,
+   "distance": 1.18,
    "spy_next_63_sessions": -0.1376
   }
  ],
