@@ -1008,6 +1008,73 @@
 "10:00",
 "11:00"
 ]
+},
+{
+"at": "2026-12-24T17:30:01Z",
+"accounts": {
+"long-term": {
+"change": 0.0026,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": "2026-12-22T15:34:53Z",
+"moves": [
+[
+"VNQ",
+0.0098
+],
+[
+"PDBC",
+-0.0032
+],
+[
+"SGOV",
+0.0004
+]
+]
+},
+"day-trader": {
+"change": 0.0,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": []
+},
+"themes": {
+"change": 0.0254,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 3,
+"last_trade": "2026-12-24T15:30:39Z",
+"moves": [
+[
+"SATS",
+0.0474
+],
+[
+"CRWV",
+0.0409
+],
+[
+"VSAT",
+-0.0349
+]
+]
+}
+},
+"market": {
+"SPY": 0.0078,
+"QQQ": 0.007
+},
+"news": {},
+"flags": [
+"The day trader's morning session did not run"
+],
+"started_today": [
+"10:00",
+"11:00"
+]
 }
 ]
 }
