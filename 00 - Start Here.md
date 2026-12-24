@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 23 Dec 2026 at 8:55 PM Chicago time. Paper money only.
+The one page to open first. Written 23 Dec 2026 at 8:56 PM Chicago time. Paper money only.
 
 ## The latest day: 23 Dec 2026
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,810** | **-2.2%** | 23 Dec 2026 |
+| Long-term bot | **$97,863** | **-2.1%** | 23 Dec 2026 |
 | Day trader | **$98,281** | **-1.7%** | 23 Dec 2026 |
-| Theme baskets | **$107,162** | **+7.2%** | 23 Dec 2026 |
+| Theme baskets | **$107,055** | **+7.1%** | 23 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,762, or -8.2%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,815, or -8.2%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
@@ -42,7 +42,7 @@ The details: [[00 - Go-Live Check]]
 
 ## Which pages are up to date
 
-11 of 12 daily pages are up to date. The old ones carry a warning at the top.
+12 of 12 daily pages are up to date.
 
 | Page | What it's for | Last written |
 |---|---|---|
@@ -53,7 +53,7 @@ The details: [[00 - Go-Live Check]]
 | [[23 - Paper Performance]] | Each account against the stock market | 23 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 23 Dec 2026 |
 | [[16 - Bot Brain]] | What the day trader has learned | 23 Dec 2026 |
-| [[28 - Estimated Days]] | The days the bots missed, estimated | ⚠️ 22 Dec 2026 |
+| [[28 - Estimated Days]] | The days the bots missed, estimated | 24 Dec 2026 |
 | [[00 - Go-Live Check]] | The checks before any real money | 24 Dec 2026 |
 | [[00 - Firm Dashboard]] | The research firm's daily page | 24 Dec 2026 |
 | [[03 - Quarter Scorecard]] | The research firm's 13-week review | 24 Dec 2026 |
