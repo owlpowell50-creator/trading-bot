@@ -10,15 +10,15 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 24 Dec 2026 at 9:36 AM Chicago time. Paper money only.
+The one page to open first. Written 24 Dec 2026 at 12:31 PM Chicago time. Paper money only.
 
-## The latest day: 23 Dec 2026
+## The latest day: 24 Dec 2026
 
-- **Did it run?** Yes, all three bots ran.
-- **What changed?** No trades. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +3.1%. The S&P 500 did +0.8%.
+- **Did it run?** Yes. The long-term bot and the theme baskets ran. The day trader sits out half days.
+- **What changed?** 3 paper trades. The biggest: bought $1,000 of BKSY. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +1.8%. The S&P 500 did +0.8%.
 - **What needs you?** Nothing.
 
-The full report: [[Report 2026-12-23]]
+The full report: [[Report 2026-12-24]]
 
 ## The three paper accounts
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,863** | **-2.1%** | 23 Dec 2026 |
-| Day trader | **$98,281** | **-1.7%** | 23 Dec 2026 |
-| Theme baskets | **$107,055** | **+7.1%** | 23 Dec 2026 |
+| Long-term bot | **$97,939** | **-2.1%** | 24 Dec 2026 |
+| Day trader | **$98,281** | **-1.7%** | 24 Dec 2026 |
+| Theme baskets | **$106,968** | **+7.0%** | 24 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,815, or -8.2%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,891, or -8.1%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
