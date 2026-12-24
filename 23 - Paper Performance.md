@@ -49,7 +49,7 @@ Under the current strategy, 8 Dec 2026 to 23 Dec 2026 (2 days):
 
 ## Day-trading account against half S&P 500, half Nasdaq
 
-**Trading orb-pair@v1 on paper as an experiment since 22 Dec 2026.** It has not passed the evidence bar, so these days do not count towards the real-money quarter. Shadow trials without orders: skill-pack@v1.
+**Trading orb-pair@v1, learning-lab@v1 on paper as an experiment since 23 Dec 2026.** It has not passed the evidence bar, so these days do not count towards the real-money quarter. Shadow trials without orders: skill-pack@v1.
 
 Since it started: -1.7% against +0.8%, **2.5 pts behind the benchmark** over 19 days. **Too early to call**: 19 days of results, and a verdict needs about 60.
 
@@ -62,16 +62,6 @@ Since it started, 16 Nov 2026 to 23 Dec 2026 (19 days):
 | Worst fall | -3.2% | -7.3% |
 | Sharpe ratio (yearly) | -3.48 ± 3.69 | +0.34 |
 | Days it beat the benchmark | 8 of 19 | |
-
-Under the current strategy, 22 Dec 2026 to 23 Dec 2026 (1 day):
-
-| | Account | Benchmark |
-|---|---|---|
-| Return | +0.0% | +0.2% |
-| Excess return | -0.2 pts | |
-| Worst fall | +0.0% | +0.0% |
-| Sharpe ratio (yearly) | n/a | n/a |
-| Days it beat the benchmark | 0 of 1 | |
 
 - All closed trades: 21, 11 winners (52%), -$1,701, average -0.03R; by strategy: ORB 19 trades, -$1,955; Skill pack 2 trades, $254.
 - Under the current rules (since 30 Nov 2026): 7, 4 winners (57%), $58, average 0.00R; by strategy: ORB 5 trades, -$196; Skill pack 2 trades, $254.

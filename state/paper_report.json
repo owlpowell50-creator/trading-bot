@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "as_of": "2026-12-23",
  "quarter": {
   "running": false,
@@ -135,19 +135,19 @@
    "too_early": true
   },
   "under_current_policy": {
-   "from": "2026-12-22",
-   "to": "2026-12-23",
-   "days": 1,
-   "return": 0.0,
-   "benchmark_return": 0.0018155212828134815,
-   "excess_return": -0.0018155212828134815,
-   "max_drawdown": 0.0,
-   "benchmark_max_drawdown": 0.0,
+   "from": null,
+   "to": null,
+   "days": 0,
+   "return": null,
+   "benchmark_return": null,
+   "excess_return": null,
+   "max_drawdown": null,
+   "benchmark_max_drawdown": null,
    "sharpe": null,
    "sharpe_error": null,
    "benchmark_sharpe": null,
-   "days_ahead": 0,
-   "hit_rate": 0.0,
+   "days_ahead": null,
+   "hit_rate": null,
    "too_early": true
   },
   "cash_return": 0.0031035469576719582,
@@ -219,9 +219,10 @@
    "state": "experimental",
    "in_cash": false,
    "mode": "paper",
-   "since": "2026-12-22",
+   "since": "2026-12-23",
    "active": [
-    "orb-pair@v1"
+    "orb-pair@v1",
+    "learning-lab@v1"
    ],
    "shadow": [
     "skill-pack@v1"

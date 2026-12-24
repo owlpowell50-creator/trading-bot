@@ -12,6 +12,10 @@ tags:
 
 # 28 - Estimated Days
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 22 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 Each paper bot's account, with the days it missed filled in. **White is real. Amber is estimated.** Paper money only.
 
 > [!warning] The amber lines are not results
