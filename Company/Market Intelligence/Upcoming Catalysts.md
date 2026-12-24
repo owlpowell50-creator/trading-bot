@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-23
+updated: 2026-12-24
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-23 19:20 UTC (14:20 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-24 01:35 UTC (20:35 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -18,28 +18,6 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-23 19
 
 ## News today on symbols the bots trade
 
-- NVDA: NVIDIA Faces Ongoing Securities Litigation and Investigations Regarding Payment Terms (LOW)
-- AAPL: Apple Siri Settlement Claims Open for iPhone Owners (LOW)
-- AMD: [[EV-20261222-AMD-geopolitics-or-trade-ca0377|US Congress Passes New Export Restrictions on Advanced Microchips]] (MEDIUM)
-- META: Meta Platforms Faces India Scrutiny Over Decision to Bar Rival AI Agents From WhatsApp (LOW)
-- PLTR: Palantir Technologies CFO David A. Glazer Sells Shares (LOW)
-- BA: Korea Aerospace Industries Secures Additional Boeing 787 Supply Order (LOW)
-- INTC: Intel Secures $20 Billion in AI Chip Purchase Commitments from Chinese Tech Giants (LOW)
-- META: KeyBanc Adjusts Meta Platforms Price Target to $880 (LOW)
-- TSLA: JPMorgan Adjusts Tesla Price Target to $385 (LOW)
-- AMD: Mizuho Adjusts Price Target on Advanced Micro Devices to $620 From $610 (LOW)
-- UBER: Uber Expands Intercity Partnership with Zoomcar in India (LOW)
-- COST: Roth Capital Partners Maintains Sell Rating on Costco Wholesale (LOW)
-- QCOM: Tigress Financial Raises Price Target on Qualcomm to $285 (LOW)
-- JPM: J.P. Morgan Asset Management Announces Estimated December 2026 Cash Distributions for JPMo (LOW)
-- COST: Lucas Oil Launches Enhanced Fuel Treatment at Costco (LOW)
-- CAT: Securities Class Action Lawsuit Filed Against Caterpillar Inc. (LOW)
-- DIS: FCC Appeals Ruling Blocking Early Review of Disney's ABC Stations (LOW)
-- ORCL: Oracle Corporation Japan Reports First Half Fiscal Results (LOW)
-- JPM: JPMorgan Chase & Co. Discloses Major Holding in Burberry Group PLC (LOW)
-- NVDA: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (MEDIUM)
-- DIS: Hong Kong Disneyland Resort Introduces Robotic Olaf Character (LOW)
-- ADBE: DBS Bank Downgrades Adobe Inc. to Neutral (LOW)
 - AMD: HCLTech Launches AMD AI Factory Hub in Chennai (LOW)
 - BAC: BofA Securities Adjusts Price Target for The New York Times (LOW)
 - ORCL: DZ Bank Adjusts Price Target on Oracle to $234 From $225 (LOW)
@@ -53,9 +31,11 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-23 19
 - DIS: Goldman Sachs Adjusts Price Target on Walt Disney to $155 From $143 (LOW)
 - AVGO: Erste Group Upgrades Broadcom to Buy Rating (LOW)
 - TSLA: Tesla Faces Lawsuit Over 2025 Fatal Crash in Illinois (LOW)
-- ORCL: Oracle Commodity Holding Corp. Announces Amendment to Outstanding Warrants (pending)
-- TSLA: Tesla Launches FSD (Supervised) in Germany (pending)
-- META: Meta Smart Glasses Face Potential Regulatory Ban in the Netherlands (pending)
+- ORCL: Oracle Commodity Holding Corp. Announces Amendment to Outstanding Warrants (LOW)
+- TSLA: Tesla Launches FSD (Supervised) in Germany (LOW)
+- META: Meta Smart Glasses Face Potential Regulatory Ban in the Netherlands (LOW)
+- MSFT: UK CMA Continues Investigation into Microsoft's Business Software Ecosystem (pending)
+- COST: Costco Wholesale Insider Executes Share Sale (pending)
 
 ## Results dates announced by companies (14)
 
