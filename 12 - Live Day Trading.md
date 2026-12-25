@@ -16,6 +16,10 @@ tags:
 
 # 12 - Live Day Trading
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 23 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 > [!success] Real orders in a separate Alpaca paper account
 > One strategy sends orders: the Opening Range Breakout rules from [[11 - Day Trading Simulator]] on SPY and QQQ, under the owner's paper exception OX-0001 ([[Approval List]]): it has **not** passed the evidence tests. The skill pack ([[14 - Skill Pack Day Trader]]) only logs what it would have done. Real bracket orders, practice money. Risk: **$500 per trade (a second same-direction SPY/QQQ trade gets half), $5,000 a day** (losses so far + what open trades could lose at their stops). Flat every day by 15:55 New York (checked, with an alert if anything is left open). Every entry also passes the locked risk guard and the Financial Brain 46.0 risk officer first (`bot/cro_gate.py`), which refuse it during a stop, on stale data or past the size limits; the officer's decisions are in `state/fb46/gate_day-trader.jsonl`.
 

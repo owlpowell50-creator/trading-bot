@@ -11,6 +11,10 @@ tags:
 
 # 23 - Paper Performance
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 23 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 Each paper account against its benchmark. Paper money only. Rewritten by `tools/paper_report.py`; the numbers are in `state/paper_report.json`.
 
 > [!warning] **The real-money quarter hasn't started, so it has no dates yet.** It starts with the first paper trade of a strategy that has passed its tests and that you've approved. Then it runs for 63 trading days, about three months.

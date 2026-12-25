@@ -11,6 +11,10 @@ tags:
 
 # 19 - Scoreboard
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 23 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 Is each bot doing what its research said it would, and is it ready for real money? Rewritten after every trading day.
 
 ## Day trader (rules since 30 Nov 2026)
