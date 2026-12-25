@@ -1,17 +1,17 @@
 {
  "probe": {
-  "checked_at": "2026-12-24T19:16:51+00:00",
+  "checked_at": "2026-12-25T01:27:24+00:00",
   "alpaca_news": {
    "ok": true,
    "items": 100,
-   "newest": "2026-12-24T19:02:31+00:00",
+   "newest": "2026-12-25T01:02:13+00:00",
    "seconds": 0.1
   },
   "alpaca_bars": {
    "ok": true,
-   "items": 9,
+   "items": 8,
    "newest": "2026-12-24",
-   "seconds": 0.0
+   "seconds": 0.1
   },
   "fed_press": {
    "ok": true,
@@ -23,13 +23,13 @@
    "ok": true,
    "items": 98,
    "newest": "2026-12-23T22:27:01+00:00",
-   "seconds": 0.5
+   "seconds": 2.0
   },
   "sec_tickers": {
    "ok": true,
    "items": 10314,
    "newest": "",
-   "seconds": 0.1
+   "seconds": 0.4
   },
   "bls_calendar": {
    "ok": true,
@@ -50,44 +50,44 @@
    "seconds": 0.1
   }
  },
- "last_scan_until": "2026-12-24T22:00:51+00:00",
+ "last_scan_until": "2026-12-25T01:27:24+00:00",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 16,
-   "newest": "2026-12-24T21:32:21+00:00",
-   "checked": "2026-12-24T22:00:51+00:00"
+   "items": 80,
+   "newest": "2026-12-25T01:02:13+00:00",
+   "checked": "2026-12-25T01:27:24+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-24T22:00:51+00:00"
+   "checked": "2026-12-25T01:27:24+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-24T22:00:51+00:00"
+   "checked": "2026-12-25T01:27:24+00:00"
   }
  },
  "last_stats": {
-  "processed": 16,
-  "no_event_type": 11,
-  "new_events": 4,
+  "processed": 80,
+  "no_event_type": 44,
+  "new_events": 35,
   "linked_follow_ups": 1,
   "duplicates_removed": 0,
   "already_known": 0,
-  "pruned": 83
+  "pruned": 190
  },
  "totals": {
-  "processed": 26539,
-  "no_event_type": 11367,
-  "new_events": 13204,
-  "linked_follow_ups": 580,
+  "processed": 26619,
+  "no_event_type": 11411,
+  "new_events": 13239,
+  "linked_follow_ups": 581,
   "duplicates_removed": 112,
   "already_known": 1276,
-  "pruned": 3846
+  "pruned": 4036
  },
- "last_refresh": "2026-12-24T22:00:51+00:00"
+ "last_refresh": "2026-12-25T01:27:24+00:00"
 }

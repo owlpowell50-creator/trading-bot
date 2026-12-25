@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-24
+updated: 2026-12-25
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-24 19:16 UTC (14:16 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-25 01:27 UTC (20:27 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -19,27 +19,9 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-24 19
 
 ## News today on symbols the bots trade
 
-- AMD: HCLTech Launches AMD AI Factory Hub in Chennai (LOW)
-- BAC: BofA Securities Adjusts Price Target for The New York Times (LOW)
-- ORCL: DZ Bank Adjusts Price Target on Oracle to $234 From $225 (LOW)
-- NVDA: [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (MEDIUM)
-- NVDA: [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (MEDIUM)
-- AMZN: Rosenblatt Securities Raises Price Target for Amazon.com (LOW)
-- WMT: Citic Securities Adjusts Price Target on Walmart to $125 From $120 (LOW)
-- MU: Phillip Securities Adjusts Price Target on Micron Technology to $1,800 From $1,950 (LOW)
-- TSLA: [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]] (MEDIUM)
-- COST: Deutsche Bank Adjusts Price Target on Costco Wholesale to $1,155 From $1,082 (LOW)
-- DIS: Goldman Sachs Adjusts Price Target on Walt Disney to $155 From $143 (LOW)
-- AVGO: Erste Group Upgrades Broadcom to Buy Rating (LOW)
-- TSLA: Tesla Faces Lawsuit Over 2025 Fatal Crash in Illinois (LOW)
-- ORCL: Oracle Commodity Holding Corp. Announces Amendment to Outstanding Warrants (LOW)
-- TSLA: Tesla Launches FSD (Supervised) in Germany (LOW)
-- META: Meta Smart Glasses Face Potential Regulatory Ban in the Netherlands (LOW)
-- MSFT: UK CMA Continues Investigation into Microsoft's Business Software Ecosystem (LOW)
-- COST: Costco Wholesale Insider Executes Share Sale (LOW)
 - XOM: [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (MEDIUM)
 - NVDA: Tigress Financial Partners Adjusts NVIDIA Price Target (LOW)
-- META: Court Documents Reveal Meta Internal Discussions on AI Traffic Impact (pending)
+- META: Court Documents Reveal Meta Internal Discussions on AI Traffic Impact (LOW)
 
 ## Results dates announced by companies (14)
 

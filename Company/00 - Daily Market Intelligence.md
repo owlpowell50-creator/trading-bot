@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-24 · **Last successful refresh:** 2026-12-24 19:16 UTC (14:16 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-24 · **Last successful refresh:** 2026-12-25 01:27 UTC (20:27 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,41 +20,41 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 30 | 2026-12-24 19:02 UTC (14:02 New York) |
+| alpaca_news | working | 80 | 2026-12-25 01:02 UTC (20:02 New York) |
 | fed_press | working | 0 | — |
 | sec_8k | working | 0 | — |
 
-Last run: 30 items processed, 17 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 80 items processed, 35 new events, 0 duplicate copies linked instead of re-reported, 1 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rules]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
-- **MEDIUM** [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
-- **MEDIUM** [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]] (merger or acquisition; BULLISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
-- **MEDIUM** [[EV-20261223-TER-merger-or-acquisition-d1875c|Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
-- **MEDIUM** [[EV-20261223-BIP-merger-or-acquisition-fd673d|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure to Western Australia]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:32 UTC)
-- **MEDIUM** [[EV-20261223-Q-merger-or-acquisition-3b386c|Qnity Electronics to Acquire Taiwan Campus for $38 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:32 UTC)
+- **MEDIUM** [[EV-20261223-AVTR-restructuring-d72144|Avantor, Inc.: 8-K Item 2.06 material impairment; Item 7.01 Regulation FD disclosure]] (restructuring; BEARISH SCENARIO; 2026-12-23 21:33 UTC)
+- **MEDIUM** [[EV-20261223-AVTR-merger-or-acquisition-5f8a7e|Avantor to Sell Ritter Business for Approximately $150 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 23:02 UTC)
+- **MEDIUM** [[EV-20261223-WELL-merger-or-acquisition-a03bbf|Welltower Acquires Delaware Rehabilitation Facility for $63.2 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 03:01 UTC)
+- **MEDIUM** [[EV-20261223-NDAQ-delisting-notice-ce3130|Nasdaq Issues Non-Compliance Notice to Netcapital Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-24 03:01 UTC)
+- **MEDIUM** [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit event; BEARISH SCENARIO; 2026-12-24 09:02 UTC)
+- **MEDIUM** [[EV-20261224-GS-merger-or-acquisition-1e99bb|Goldman Sachs to Acquire Controlling Stake in Tmap Mobility]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:31 UTC)
+- **MEDIUM** [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:32 UTC)
+- **MEDIUM** [[EV-20261224-MO-merger-or-acquisition-3cdd1d|Altria and Japan Tobacco Extend Deadline for Potential Imperial Brands Takeover Bid]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:32 UTC)
+- **MEDIUM** [[EV-20261224-DVN-enforcement-or-litigation-f07225|Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-24 12:32 UTC)
+- **MEDIUM** [[EV-20261224-CAG-merger-or-acquisition-177ec5|Conagra Brands Enters Into Definitive Agreement to Divest Canadian Tomato Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 14:31 UTC)
+- **MEDIUM** [[EV-20261224-GM-results-e57556|General Motors Provides 2027 Financial Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-24 19:01 UTC)
+- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisition]] (deal break; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rules]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
-- **MEDIUM** [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 10:01 UTC)
-- **MEDIUM** [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]] (merger or acquisition; BULLISH SCENARIO; 2026-12-23 11:32 UTC)
-- **MEDIUM** [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-23 11:32 UTC)
+- **MEDIUM** [[EV-20261223-AVTR-restructuring-d72144|Avantor, Inc.: 8-K Item 2.06 material impairment; Item 7.01 Regulation FD disclosure]] (restructuring; BEARISH SCENARIO; 2026-12-23 21:33 UTC)
+- **MEDIUM** [[EV-20261223-AVTR-merger-or-acquisition-5f8a7e|Avantor to Sell Ritter Business for Approximately $150 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 23:02 UTC)
+- **MEDIUM** [[EV-20261223-WELL-merger-or-acquisition-a03bbf|Welltower Acquires Delaware Rehabilitation Facility for $63.2 Million]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 03:01 UTC)
+- **MEDIUM** [[EV-20261223-NDAQ-delisting-notice-ce3130|Nasdaq Issues Non-Compliance Notice to Netcapital Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-24 03:01 UTC)
+- **MEDIUM** [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit event; BEARISH SCENARIO; 2026-12-24 09:02 UTC)
+- **MEDIUM** [[EV-20261224-GS-merger-or-acquisition-1e99bb|Goldman Sachs to Acquire Controlling Stake in Tmap Mobility]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:31 UTC)
+- **MEDIUM** [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:32 UTC)
+- **MEDIUM** [[EV-20261224-MO-merger-or-acquisition-3cdd1d|Altria and Japan Tobacco Extend Deadline for Potential Imperial Brands Takeover Bid]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:32 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
+- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
 
 ## Credit
 
@@ -70,36 +70,32 @@ Last run: 30 items processed, 17 new events, 0 duplicate copies linked instead o
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-23 11:31 UTC)
-- **MEDIUM** [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-23 12:31 UTC)
 - **MEDIUM** [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 11:32 UTC)
 - **MEDIUM** [[EV-20261224-DVN-enforcement-or-litigation-f07225|Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-24 12:32 UTC)
+- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
 
 ## Sector implications
 
-- Consumer Discretionary: BOOT, GM, STLA, TSLA
+- Consumer Discretionary: BOOT, GM
 - Consumer Staples: CAG, MO
-- Energy: DVN, FANG, XOM
-- Financials: BAM, GS, KKR, MFG, NDAQ
-- Health Care: NVS
-- Information Technology: GOOG, NVDA, Q
+- Energy: DVN, XOM
+- Financials: GS, NDAQ
+- Materials: MP
 - Real Estate: WELL
-- Utilities: BIP, VG
-- unmapped (SIC 3825): TER
 - unmapped (SIC 3826): AVTR
 
 ## Trading implications
 
-- [[EV-20261223-KKR-deal-break-782461|KKR Affiliate Initiates Legal Action Against Perpetual Over Terminated Acquisiti]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261223-NVS-enforcement-or-litigation-2506bf|Italy Antitrust Regulator Finds Novartis and Others Breached EU Competition Rule]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261223-MFG-merger-or-acquisition-321fce|Mizuho Financial Group Plans Buyout Loan Fund in Japan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261223-NVDA-merger-or-acquisition-07bdd3|SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261223-NVDA-geopolitics-or-trade-9d80cb|NVIDIA-Linked Chip Smuggling Scandal Highlights Export Control Challenges]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261223-BAM-merger-or-acquisition-09fbff|Brookfield Infrastructure Partners Agrees to Sell Arc Infrastructure]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261223-TSLA-merger-or-acquisition-86b6d5|Tesla Receives German Approval to Acquire Assets of EMAG]]: BULLISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261223-GOOG-enforcement-or-litigation-357634|Waymo Faces Proposed $2.5 Million Fine in California]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261223-FANG-merger-or-acquisition-06e5ea|Diamondback Energy and KKR to Acquire Water-Management Company]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261223-TER-merger-or-acquisition-d1875c|Powertech Technology Subsidiary to Purchase Assets from Teradyne (Asia) Pte]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-AVTR-restructuring-d72144|Avantor, Inc.: 8-K Item 2.06 material impairment; Item 7.01 Regulation FD disclo]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261223-AVTR-merger-or-acquisition-5f8a7e|Avantor to Sell Ritter Business for Approximately $150 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-WELL-merger-or-acquisition-a03bbf|Welltower Acquires Delaware Rehabilitation Facility for $63.2 Million]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261223-NDAQ-delisting-notice-ce3130|Nasdaq Issues Non-Compliance Notice to Netcapital Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261224-GS-merger-or-acquisition-1e99bb|Goldman Sachs to Acquire Controlling Stake in Tmap Mobility]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energ]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261224-MO-merger-or-acquisition-3cdd1d|Altria and Japan Tobacco Extend Deadline for Potential Imperial Brands Takeover ]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261224-DVN-enforcement-or-litigation-f07225|Devon Energy Faces $50 Million Verdict in Permian Wastewater Lawsuit]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261224-CAG-merger-or-acquisition-177ec5|Conagra Brands Enters Into Definitive Agreement to Divest Canadian Tomato Busine]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
