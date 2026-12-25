@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "label": "volatile",
   "model": "hmm",
   "kmeans_label": "sideways",
@@ -11,12 +11,12 @@
     "crash": 0.0
   },
   "features": {
-    "spy_1m_return_pct": 2.01,
+    "spy_1m_return_pct": 3.32,
     "spy_1m_volatility_pct": 20.7,
-    "spy_vs_200d_pct": 0.27,
+    "spy_vs_200d_pct": 1.01,
     "sectors_above_200d_pct": 67.0,
-    "hyg_minus_ief_3m_pct": -2.72,
-    "vix_over_vix3m": 0.818
+    "hyg_minus_ief_3m_pct": -2.09,
+    "vix_over_vix3m": 0.792
   },
   "feature_names": {
     "ret": "S&P 500 one-month return",
@@ -127,6 +127,6 @@
     }
   },
   "since": "2026-12-10",
-  "built": "2026-12-24T02:52:14Z",
+  "built": "2026-12-25T02:42:26Z",
   "note": "A description of the market at the last close, from the HMM (filtered: no later data). It is not a trading signal; no bot reads it to trade. Regime switching is a strategy change: version gate and the owner's approval first."
 }
