@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-25 01:27 UTC (20:27 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-25 19:03 UTC (14:03 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -22,6 +22,10 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-25 01
 - XOM: [[EV-20261224-XOM-merger-or-acquisition-4c30f9|ExxonMobil to Sell 70% Stake in Southwest Crete Offshore Block to Hellenic Energy]] (MEDIUM)
 - NVDA: Tigress Financial Partners Adjusts NVIDIA Price Target (LOW)
 - META: Court Documents Reveal Meta Internal Discussions on AI Traffic Impact (LOW)
+- NVDA: US President Signs Legislation Restricting AI Chip Exports to China (pending)
+- NVDA: Reports Suggest Upcoming NVIDIA GeForce RTX 60 Series Launch (pending)
+- META: Amazon in Negotiations with Meta Platforms Regarding AI Agent Integration (pending)
+- AVGO: [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (pending)
 
 ## Results dates announced by companies (14)
 

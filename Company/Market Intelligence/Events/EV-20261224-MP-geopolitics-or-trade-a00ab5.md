@@ -40,7 +40,7 @@ MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension
 
 ## AFFECTED MARKETS
 
-- MP Materials Corp. / DE (MP): CIK 1801368, NYSE, sector Materials (SIC 1000 Metal Mining, approximate mapping)
+- [[MP Materials Corp.  DE (MP)|MP Materials Corp. / DE (MP)]]: CIK 1801368, NYSE, sector Materials (SIC 1000 Metal Mining, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: China
 
@@ -157,4 +157,4 @@ MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension
 
 - 2026-12-25T01:27:24+00:00: materiality pending -> MEDIUM (analysis 2026-12-25T01:27:24+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MP Materials Corp.  DE (MP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MP Materials Corp.  DE (MP)]] · [[00 - Trading Opportunity Agent]]

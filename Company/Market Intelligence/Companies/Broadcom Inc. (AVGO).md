@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-25 [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-11 [[EV-20261210-AVGO-results-4f6106|Broadcom Reports October-Quarter Financial Results and Raises AI Revenue Guidance]] (MEDIUM, BULLISH SCENARIO)
 - 2026-12-09 [[EV-20261209-AVGO-results-2a85d3|Broadcom Inc.: 8-K Item 2.02 results of operations (earnings); Item 8.01 other events]] (MEDIUM, ALREADY REFLECTED IN PRICE)
 
