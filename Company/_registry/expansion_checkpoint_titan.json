@@ -1,7 +1,7 @@
 {
  "project": "PROJECT TITAN",
  "versions": "47.0-54.0",
- "updated": "2026-12-24T02:58:56Z",
+ "updated": "2026-12-25T02:50:12Z",
  "owner_session": "claude-2 (T-018)",
  "branch": "claude-2/titan",
  "baseline": {
@@ -14,7 +14,7 @@
    "DEGRADED": 3
   },
   "requirements_unmet": 21,
-  "computed": "2026-12-24T02:57:45Z",
+  "computed": "2026-12-25T02:48:53Z",
   "note": "same moment, without Titan's security scan and performance audit as evidence",
   "after_titan_evidence": {
    "requirements_unmet": 19
@@ -56,7 +56,7 @@
   },
   "50 regime": {
    "status": "IMPLEMENTED",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "labels": {
     "trend": "sideways / transition",
     "volatility": "high",
@@ -77,7 +77,7 @@
   "52 performance": {
    "status": "IMPLEMENTED",
    "results": {
-    "long-term bot": "VERIFIED WITH LIMITATIONS",
+    "long-term bot": "DISCREPANCY FOUND",
     "day trader": "VERIFIED WITH LIMITATIONS"
    }
   },
@@ -102,9 +102,9 @@
   "A adversarial": "17 theses: CONTESTED 6, SUPPORTED WITH LIMITATIONS 7, REJECTED 2, SUPPORTED 2; H-006 / H-008 contested by the FB46 lab and multiple testing; the COST NO TRADE decision survives (SUPPORTED WITH LIMITATIONS)",
   "B network": "NVDA -0.4287 from its 2026-10-06 high traced to 15 members, 9 documented links, two hops ['ASML -> TSM -> NVDA']",
   "C experiment": "TX-001 INCONCLUSIVE; TX-002 REJECT",
-  "D regime": "2026-12-23: {'trend': 'sideways / transition', 'volatility': 'high', 'rates': 'stable', 'credit': 'calm', 'liquidity': 'loose', 'correlation': 'low', 'inflation': 'no shock', 'recession': 'not triggered', 'sector stress': 'FSELX'}; sensitivity grouped by the previous month-end's regime",
+  "D regime": "2026-12-24: {'trend': 'sideways / transition', 'volatility': 'high', 'rates': 'stable', 'credit': 'calm', 'liquidity': 'loose', 'correlation': 'low', 'inflation': 'no shock', 'recession': 'not triggered', 'sector stress': 'FSELX'}; sensitivity grouped by the previous month-end's regime",
   "E security": "simulated malicious 8-K: passed True",
-  "F performance audit": "reproduced: [('long-term bot', 'VERIFIED WITH LIMITATIONS'), ('day trader', 'VERIFIED WITH LIMITATIONS')]; planted errors caught True",
+  "F performance audit": "reproduced: [('long-term bot', 'DISCREPANCY FOUND'), ('day trader', 'VERIFIED WITH LIMITATIONS')]; planted errors caught True",
   "G allocation": "7 candidates under 3 assumption sets; CRO dry run rejects under the cash policy",
   "H production control": "failing integration test -> BLOCKED",
   "I workflow": "Should the long-term paper account add semiconductor exposure after NVIDIA's fall? -> NO TRADE (9 stages, journaled)"
@@ -162,7 +162,7 @@
   },
   "calculation_correctness (performance)": {
    "before": "the scoreboard reports the bots' figures without reproducing them",
-   "after": "102 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
+   "after": "100 figures reproduced from raw records; planted errors caught: True; real discrepancy found: day-trader fill-check summary"
   },
   "security": {
    "before": "check_done scans secrets and the paper/live settings",
@@ -178,7 +178,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "27 workflow runs with identical stage verdicts: False; 19 review rounds with identical statuses: False"
+   "after": "28 workflow runs with identical stage verdicts: False; 20 review rounds with identical statuses: False"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
