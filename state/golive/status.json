@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "thresholds": [
   {
    "id": "GL-T-1",
@@ -161,11 +161,11 @@
      "key": "quarter_days",
      "name": "Full quarter: 63 trading days",
      "status": "not yet measurable",
-     "value": 11,
+     "value": 12,
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):",
       "quarter ends 2027-03-11, owner's review from -",
       "core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline"
      ],
@@ -180,7 +180,7 @@
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):",
       "1 month-end rebalance decisions by core@v1 since 2026-12-09, 1 with orders (state/learn/journal.jsonl)"
      ],
      "preview_status": "not yet measurable"
@@ -194,7 +194,7 @@
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: failing):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):",
       "no backtest expectation for core@v1 was frozen before its quarter began on 2026-12-09 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first"
      ],
      "preview_status": "failing"
@@ -208,7 +208,7 @@
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):",
       "worst fall from the paper peak since 2026-12-09: -0.4% (hard limit -25%, bot/risk_lock.py)",
       "both bots together: -0.2% (limit -10%, bot/combined.py)",
       "backtest worst: none frozen (needed to pass)",
@@ -229,8 +229,8 @@
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: failing):",
-      "11 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):",
+      "12 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21",
       "runs reporting an error: none",
       "unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21 (explain with python -m tools.golive explain)"
      ],
@@ -243,14 +243,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 2,
-      "last_age_days": 6
+      "last_age_days": 0
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: failing):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):",
       "2 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-18T01:44:06Z: passed, 6 days old (max 7)",
+      "latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)",
       "weeks without a passed drill: 2026-W50"
      ],
      "preview_status": "failing"
@@ -264,7 +264,7 @@
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):",
       "the long-term bot does not yet record the price it decided at, so its slippage cannot be measured: it needs a decision price on each order (bot/live.py) before this criterion can pass",
       "model 10 bp a side (02 - Risk Limits.md cost_bps)"
      ],
@@ -286,7 +286,7 @@
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
+      "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):",
       "3 of 3 trades followed core@v1 exactly since 2026-12-09",
       "overrides 0, skipped steps 0, rules broken 0, unverifiable 0"
      ],
@@ -378,19 +378,19 @@
      "name": "No unexplained errors; at most 2 missed runs, each explained",
      "status": "not yet measurable",
      "value": {
-      "missed": 0,
+      "missed": 1,
       "errors": 0,
-      "unexplained": 0
+      "unexplained": 1
      },
-     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "orb-pair@v1 trades on paper since 2026-12-23, but it is not an approved strategy (orb-pair@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
-      "1 trading days due since 2026-12-23; missed: none",
+      "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: failing):",
+      "2 trading days due since 2026-12-23; missed: 2026-12-24",
       "runs reporting an error: none",
-      "unexplained: none (explain with python -m tools.golive explain)"
+      "unexplained: 2026-12-24 (explain with python -m tools.golive explain)"
      ],
-     "preview_status": "not yet measurable"
+     "preview_status": "failing"
     },
     {
      "id": "GL-T-6",
@@ -399,14 +399,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 0,
-      "last_age_days": 6
+      "last_age_days": 0
      },
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "orb-pair@v1 trades on paper since 2026-12-23, but it is not an approved strategy (orb-pair@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
       "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-18T01:44:06Z: passed, 6 days old (max 7)",
+      "latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)",
       "weeks without a passed drill: none"
      ],
      "preview_status": "not yet measurable"
@@ -535,19 +535,19 @@
      "name": "No unexplained errors; at most 2 missed runs, each explained",
      "status": "not yet measurable",
      "value": {
-      "missed": 0,
+      "missed": 1,
       "errors": 0,
-      "unexplained": 0
+      "unexplained": 1
      },
-     "progress": "clock not started \u00b7 preview: not yet measurable",
+     "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "learning-lab@v1 trades on paper since 2026-12-23, but it is not an approved strategy (learning-lab@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
-      "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
-      "1 trading days due since 2026-12-23; missed: none",
+      "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: failing):",
+      "2 trading days due since 2026-12-23; missed: 2026-12-24",
       "runs reporting an error: none",
-      "unexplained: none (explain with python -m tools.golive explain)"
+      "unexplained: 2026-12-24 (explain with python -m tools.golive explain)"
      ],
-     "preview_status": "not yet measurable"
+     "preview_status": "failing"
     },
     {
      "id": "GL-T-6",
@@ -556,14 +556,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 0,
-      "last_age_days": 6
+      "last_age_days": 0
      },
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "learning-lab@v1 trades on paper since 2026-12-23, but it is not an approved strategy (learning-lab@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
       "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-18T01:44:06Z: passed, 6 days old (max 7)",
+      "latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)",
       "weeks without a passed drill: none"
      ],
      "preview_status": "not yet measurable"
@@ -630,7 +630,7 @@
     "2026-12-18",
     "2026-12-21"
    ],
-   "last_record": "2026-12-23"
+   "last_record": "2026-12-24"
   },
   "day-trader": {
    "missed_since_1_dec": [
@@ -639,12 +639,13 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-24"
    ],
    "last_record": "2026-12-23"
   },
   "last_drill": {
-   "at": "2026-12-18T01:44:06Z",
+   "at": "2026-12-25T02:45:13Z",
    "passed": true
   }
  },

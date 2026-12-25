@@ -2,7 +2,7 @@
 type: dashboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-24
+updated: 2026-12-25
 generated: tools/golive/dashboard.py
 tags:
   - trading-bot
@@ -25,36 +25,36 @@ If one started on 28 Dec 2026, the earliest you could decide on real money would
 What the checks below show is a preview of recent days. It counts toward nothing.
 
 - ⏳ **GL-T-1 Full quarter: 63 trading days**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):
     - core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline
 - ⏳ **GL-T-2 Minimum trades: 50 day trades / 3 monthly rebalances**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):
     - 1 month-end rebalance decisions by core@v1 since 2026-12-09, 1 with orders (state/learn/journal.jsonl)
 - ⏳ **GL-T-3 Paper not worse than the backtest: z >= -1.96**: not yet measurable (clock not started · preview: failing)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: failing):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):
     - no backtest expectation for core@v1 was frozen before its quarter began on 2026-12-09 (python -m tools.golive expect): this criterion cannot pass for this track; a new track needs one frozen first
 - ⏳ **GL-T-4 Drawdown inside the limits and inside the backtest's worst**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):
     - worst fall from the paper peak since 2026-12-09: -0.4% (hard limit -25%, bot/risk_lock.py)
     - both bots together: -0.2% (limit -10%, bot/combined.py)
     - backtest worst: none frozen (needed to pass)
     - kill switches: never tripped in the quarter
 - ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: failing):
-    - 11 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):
+    - 12 trading days due since 2026-12-09; missed: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21
     - runs reporting an error: none
     - unexplained: 2026-12-09, 2026-12-10, 2026-12-11, 2026-12-14, 2026-12-15, 2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21 (explain with python -m tools.golive explain)
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: failing)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: failing):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):
     - 2 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 6 days old (max 7)
+    - latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)
     - weeks without a passed drill: 2026-W50
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):
     - the long-term bot does not yet record the price it decided at, so its slippage cannot be measured: it needs a decision price on each order (bot/live.py) before this criterion can pass
     - model 10 bp a side (02 - Risk Limits.md cost_bps)
 - ⏳ **GL-T-8 Every trade followed its strategy exactly**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-09 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
+    - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):
     - 3 of 3 trades followed core@v1 exactly since 2026-12-09
     - overrides 0, skipped steps 0, rules broken 0, unverifiable 0
 
@@ -79,15 +79,15 @@ What the checks below show is a preview of recent days. It counts toward nothing
     - both bots together: 0.0% (limit -10%, bot/combined.py)
     - backtest worst: none frozen (needed to pass)
     - kill switches: never tripped in the quarter
-- ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
-    - 1 trading days due since 2026-12-23; missed: none
+- ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
+    - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: failing):
+    - 2 trading days due since 2026-12-23; missed: 2026-12-24
     - runs reporting an error: none
-    - unexplained: none (explain with python -m tools.golive explain)
+    - unexplained: 2026-12-24 (explain with python -m tools.golive explain)
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
     - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 6 days old (max 7)
+    - latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)
     - weeks without a passed drill: none
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
@@ -120,15 +120,15 @@ What the checks below show is a preview of recent days. It counts toward nothing
     - both bots together: 0.0% (limit -10%, bot/combined.py)
     - backtest worst: none frozen (needed to pass)
     - kill switches: never tripped in the quarter
-- ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: not yet measurable)
-    - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
-    - 1 trading days due since 2026-12-23; missed: none
+- ⏳ **GL-T-5 No unexplained errors; at most 2 missed runs, each explained**: not yet measurable (clock not started · preview: failing)
+    - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: failing):
+    - 2 trading days due since 2026-12-23; missed: 2026-12-24
     - runs reporting an error: none
-    - unexplained: none (explain with python -m tools.golive explain)
+    - unexplained: 2026-12-24 (explain with python -m tools.golive explain)
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
     - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-18T01:44:06Z: passed, 6 days old (max 7)
+    - latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)
     - weeks without a passed drill: none
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
