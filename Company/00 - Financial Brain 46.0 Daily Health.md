@@ -4,7 +4,7 @@ categories:
 tags:
   - financial-brain-46
   - health-check
-updated: 2026-12-24 02:35 UTC
+updated: 2026-12-25 02:32 UTC
 generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 ---
 # Financial Brain 46.0 Daily Health
@@ -15,11 +15,11 @@ generated_by: python -m tools.fb46 daily (GitHub Actions, every day)
 > [!success] Nothing needs attention
 > No component failed, every hash-chained log is intact and no automatic stop trigger is active.
 
-**Checked:** 2026-12-24 02:35 UTC. **Kill switches:** 🟢 clear (no stop active).
+**Checked:** 2026-12-25 02:32 UTC. **Kill switches:** 🟢 clear (no stop active).
 
 ## Risk officer decisions since the last check
 
-Since 2026-12-23 02:17 UTC. Every paper order either bot tried to send went through the gate first.
+Since 2026-12-24 02:35 UTC. Every paper order either bot tried to send went through the gate first.
 
 | Bot | Orders reviewed | Approved | Rejected | Last rejections |
 |---|---|---|---|---|
@@ -31,36 +31,33 @@ Since 2026-12-23 02:17 UTC. Every paper order either bot tried to send went thro
 | Status | Component | Detail |
 |---|---|---|
 | 🟡 DEGRADED | Market data (price files) | 10 series OK, 47 to investigate, 0 failing; stale: AUDUSD=X, CL=F, DX-Y.NYB, EURUSD=X, FDFAX, FSCPX, FSDPX, FSELX, FSPTX, FSRBX, FSUTX, GBPUSD=X, GC=F, JPY=X, NAESX, PDBC, SGOV, VBMFX, VDIGX, VEIEX, VEIPX, VGENX, VGHCX,  |
-| 🟡 DEGRADED | Macro data (FRED) | generated 2026-12-23T02:53 (1.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI |
+| 🟡 DEGRADED | Macro data (FRED) | generated 2026-12-24T02:55 (1.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI |
 | 🟡 DEGRADED | SEC data | 8-K feed and submissions work (probe); point-in-time statements come from tools/factor_data.py (first-filed). The sec-data branch holds restated values (F-004) and must not feed backtests |
-| 🟡 DEGRADED | Scheduled jobs | Estimated days: FAILED (2026-12-23T02:51 schedule failure); Quant Firm daily: DEGRADED (2026-12-24T01:44 schedule success); Heartbeat: FAILED (2026-12-23T03:20 schedule failure); Reality checks (accounting, point-in-time |
+| 🟡 DEGRADED | Scheduled jobs | Heartbeat: DEGRADED (2026-12-24T03:15 schedule success) |
 | ⚫ UNKNOWN | Trading opportunity agent (FB41) | bot/opportunity present; no functional check defined yet |
 | ⚫ UNKNOWN | Technical analyst (FB45) | bot/technical present; no functional check defined yet |
-| 🟢 HEALTHY | News intelligence (FB43) | source probe 2026-12-24T01:35; failing sources: none |
+| 🟢 HEALTHY | News intelligence (FB43) | source probe 2026-12-25T01:27; failing sources: none |
 | 🟢 HEALTHY | Learning journal integrity (39.0) | 5 hash-chained files verified intact |
 | 🟢 HEALTHY | Paper accounting (ledger vs broker fills) | ledger -1,700.87 vs broker -1,700.87 USD (gap -0.00) for trades to 2026-12-04; account change not explained by fills -17.77 |
 | 🟢 HEALTHY | Kill switches (CRO, day-trader halt, owner off switch) | all clear: no stop is active |
 | 🟢 HEALTHY | Real money disabled | mode alpaca-paper, live_trading_confirmed false |
 | 🟢 HEALTHY | Strategy configuration | day-trader: paper (active ['orb-pair@v1', 'learning-lab@v1'], shadow skill-pack@v1); long-term: paper (active ['core@v1'], shadow ) |
-| 🟢 HEALTHY | Self-tests and playbook checks (Checks workflow) | 2026-12-23T23:03 push success |
+| 🟢 HEALTHY | Self-tests and playbook checks (Checks workflow) | 2026-12-24T22:04 push success |
 | 🟢 HEALTHY | Portfolio risk agent (FB42) | ran on the long-term paper snapshot: vol 10.0%, review 0 failed / 1 warnings |
 | 🟢 HEALTHY | Trade review agent (FB44) | read 21 round trips and linked 21 to decisions |
 | 🟢 HEALTHY | Strategy testing (FB40 protocol) | pre-registered competition record 2026-12-07T18:15:46Z |
-| 🟢 HEALTHY | Paper-trading infrastructure | Alpaca data reachable from GitHub (2026-12-23); day-trader on paper; long-term on paper |
+| 🟢 HEALTHY | Paper-trading infrastructure | Alpaca data reachable from GitHub (2026-12-24); day-trader on paper; long-term on paper |
 
 ## Market data
 
-Reference market day 2026-12-23: 10 series clean, 47 with items to investigate, 0 failing. Stale: AUDUSD=X, CL=F, DX-Y.NYB, EURUSD=X, FDFAX, FSCPX, FSDPX, FSELX, FSPTX, FSRBX, FSUTX, GBPUSD=X, GC=F, JPY=X, NAESX, PDBC, SGOV, VBMFX, VDIGX, VEIEX, VEIPX, VGENX, VGHCX, VGPMX, VIGRX, VIMSX, VIPSX, VIVAX, VWEHX, ^DJI, ^GSPC, ^IXIC, ^TNX, ^VIX.
+Reference market day 2026-12-24: 10 series clean, 47 with items to investigate, 0 failing. Stale: AUDUSD=X, CL=F, DX-Y.NYB, EURUSD=X, FDFAX, FSCPX, FSDPX, FSELX, FSPTX, FSRBX, FSUTX, GBPUSD=X, GC=F, JPY=X, NAESX, PDBC, SGOV, VBMFX, VDIGX, VEIEX, VEIPX, VGENX, VGHCX, VGPMX, VIGRX, VIMSX, VIPSX, VIVAX, VWEHX, ^DJI, ^GSPC, ^IXIC, ^TNX, ^VIX.
 
 
 ## Scheduled jobs
 
-66 workflows; 4 whose last run did not succeed; Actions minutes in the last 7 days: 10399.2.
+66 workflows; 1 whose last run did not succeed; Actions minutes in the last 7 days: 18888.8.
 
-- Estimated days (`estimates.yml`): FAILED, 2026-12-23T02:51 schedule failure; owner claude-1
-- Quant Firm daily (`firm.yml`): DEGRADED, 2026-12-24T01:44 schedule success; owner claude-1
-- Heartbeat (`heartbeat.yml`): FAILED, 2026-12-23T03:20 schedule failure; owner claude-1
-- Reality checks (accounting, point-in-time, replay) (`reality.yml`): DEGRADED, 2026-12-24T02:34 schedule success; owner claude-1
+- Heartbeat (`heartbeat.yml`): DEGRADED, 2026-12-24T03:15 schedule success; owner claude-1
 
 ## Hash-chained logs
 
@@ -69,7 +66,7 @@ Reference market day 2026-12-23: 10 series clean, 47 with items to investigate, 
 | `state/fb46/audit_log.jsonl` | 48 | intact |
 | `state/fb46/cio_decisions.jsonl` | 2 | intact |
 | `state/fb46/gate_long-term.jsonl` | 6 | intact |
-| `state/fb46/health_log.jsonl` | 20 | intact |
+| `state/fb46/health_log.jsonl` | 21 | intact |
 | `state/fb46/lab_registry.jsonl` | 8 | intact |
 
 ## If something is red
