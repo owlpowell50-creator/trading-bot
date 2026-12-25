@@ -1,8 +1,8 @@
 {
- "checked_at": "2026-12-24T02:34:57Z",
+ "checked_at": "2026-12-25T02:31:56Z",
  "accounts": {
   "long-term": {
-   "transactions": 21,
+   "transactions": 22,
    "reconciliation": {
     "ok": false,
     "checks": [
@@ -48,8 +48,8 @@
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
-      "ok": false,
-      "detail": "ledger 91,393.92, broker 91,388.78, difference -5.14"
+      "ok": true,
+      "detail": "ledger 91,912.14, broker 91,908.22, difference -3.92"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -58,8 +58,7 @@
      }
     ],
     "errors": [
-     "SGOV average cost matches the broker: 100.454311 vs 100.480000",
-     "NAV (broker view) matches the broker's equity: ledger 91,393.92, broker 91,388.78, difference -5.14"
+     "SGOV average cost matches the broker: 100.454311 vs 100.480000"
     ],
     "warnings": [],
     "status": "RECONCILIATION FAILED: performance claims withheld"
@@ -67,19 +66,18 @@
    "performance": {
     "status": "WITHHELD",
     "why": [
-     "SGOV average cost matches the broker: 100.454311 vs 100.480000",
-     "NAV (broker view) matches the broker's equity: ledger 91,393.92, broker 91,388.78, difference -5.14"
+     "SGOV average cost matches the broker: 100.454311 vs 100.480000"
     ]
    },
    "value": {
     "cash": 1423.7862356768637,
-    "market_value": 89970.13810346395,
-    "nav_broker_view": 91393.92433914081,
-    "nav_economic": 97442.38433914082,
+    "market_value": 90488.3495556564,
+    "nav_broker_view": 91912.13579133326,
+    "nav_economic": 97960.59579133327,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 89970.13810346395,
-    "net_exposure": 89970.13810346395,
-    "unrealized": -283.61487789080553,
+    "gross_exposure": 90488.3495556564,
+    "net_exposure": 90488.3495556564,
+    "unrealized": 234.59657430162696,
     "realized": -8322.46078296837,
     "fees": 0,
     "dividends": 6048.46,
@@ -103,31 +101,31 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.9109849185718,
-     "PDBC": -1402.0572737931589,
-     "VNQ": 883.4429904323497,
-     "SGOV": 168.20203503204084
+     "PDBC": -1234.8312023646395,
+     "VNQ": 1221.226939915658,
+     "SGOV": 181.40346631264632
     },
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.9109849185718,
-     "commodities": -1402.0572737931589,
-     "real estate": 883.4429904323497,
-     "T-bills (cash fund)": 168.20203503204084
+     "commodities": -1234.8312023646395,
+     "real estate": 1221.226939915658,
+     "T-bills (cash fund)": 181.40346631264632
     },
     "by_strategy": {
-     "core@v1": -2557.615660859176
+     "core@v1": -2039.4042086667437
     },
     "fees": 0,
     "dividends": 6048.46,
-    "max_weight": 0.3383863482788715,
+    "max_weight": 0.34004444628478403,
     "weights": {
-     "PDBC": 0.2829012742735271,
-     "SGOV": 0.30202863980762046,
-     "VNQ": 0.3383863482788715
+     "PDBC": 0.2831118016911438,
+     "SGOV": 0.3005656712782836,
+     "VNQ": 0.34004444628478403
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-23T15:34:32+00:00",
+   "broker_as_of": "2026-12-24T15:35:44+00:00",
    "broker_source": "state/alpaca_snapshot.json",
    "notes": [],
    "errors": []
@@ -180,7 +178,7 @@
      {
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
-      "detail": "ledger 91,817.49, broker 91,817.49, difference +0.00"
+      "detail": "ledger 91,959.53, broker 91,959.53, difference +0.00"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -202,13 +200,13 @@
    },
    "value": {
     "cash": 1419.8662085186513,
-    "market_value": 90397.62364645481,
-    "nav_broker_view": 91817.48985497346,
-    "nav_economic": 97865.94985497347,
+    "market_value": 90539.66189617527,
+    "nav_broker_view": 91959.52810469392,
+    "nav_economic": 98007.98810469393,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 90397.62364645481,
-    "net_exposure": 90397.62364645481,
-    "unrealized": 143.87066510003913,
+    "gross_exposure": 90539.66189617527,
+    "net_exposure": 90539.66189617527,
+    "unrealized": 285.90891482049153,
     "realized": -8322.460810126571,
     "fees": 3.92,
     "dividends": 6048.46,
@@ -232,33 +230,33 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.91101207679,
-     "PDBC": -1088.1868012657815,
-     "VNQ": 982.3898039173569,
+     "PDBC": -1324.8760100569189,
+     "VNQ": 1361.1172624289466,
      "SGOV": 182.8702920105198,
      "account": -3.92
     },
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.91101207679,
-     "commodities": -1088.1868012657815,
-     "real estate": 982.3898039173569,
+     "commodities": -1324.8760100569189,
+     "real estate": 1361.1172624289466,
      "T-bills (cash fund)": 182.8702920105198,
      "broker fees (REG, CAT)": -3.92
     },
     "by_strategy": {
-     "core@v1": -2130.130145026531
+     "core@v1": -1988.0918953060786
     },
     "fees": 3.92,
     "dividends": 6048.46,
-    "max_weight": 0.3379328506656544,
+    "max_weight": 0.3413073518086297,
     "weights": {
-     "PDBC": 0.2848840195352606,
-     "SGOV": 0.3008713357625902,
-     "VNQ": 0.3379328506656544
+     "PDBC": 0.28205615170878107,
+     "SGOV": 0.30043529744827313,
+     "VNQ": 0.3413073518086297
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-24T02:34:55Z",
+   "broker_as_of": "2026-12-25T02:31:53Z",
    "broker_source": "state/reality/broker_long-term.json",
    "notes": [],
    "errors": []
@@ -418,7 +416,7 @@
     "weights": {},
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-24T02:34:56Z",
+   "broker_as_of": "2026-12-25T02:31:54Z",
    "broker_source": "state/reality/broker_day-trader.json",
    "notes": [],
    "errors": []

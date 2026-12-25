@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T02:35:04Z",
+ "built": "2026-12-25T02:36:18Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -36461,9 +36461,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797WR4",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result not in the data yet",
    "result_known_from": "2026-12-24T15:15:00+00:00",
    "links": {
     "instruments": [],
@@ -36472,7 +36472,7 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/auctions/auction-query/"
   },
   {
    "id": "UST-2026-12-24-912797XA0",
@@ -36481,9 +36481,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797XA0",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result not in the data yet",
    "result_known_from": "2026-12-24T15:15:00+00:00",
    "links": {
     "instruments": [],
@@ -36492,7 +36492,7 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/auctions/auction-query/"
   },
   {
    "id": "UST-2026-12-28-912797XP7",
@@ -38048,8 +38048,8 @@
   }
  ],
  "counts": {
-  "historical": 1808,
-  "confirmed": 78,
+  "historical": 1810,
+  "confirmed": 76,
   "tentative": 8,
   "scheduled": 0
  },
