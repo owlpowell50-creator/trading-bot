@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/opportunity
-updated: 2026-12-24
+updated: 2026-12-25
 tags:
   - opportunity-agent
 ---
@@ -16,7 +16,7 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 2690 · hash chain intact |
+| Agent | operational · records 3134 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
 | Last completed scan | 2026-12-24T19:00:32Z · `index:sp500` · swing · NO QUALIFYING SETUPS: staying in cash is the recommendation |
