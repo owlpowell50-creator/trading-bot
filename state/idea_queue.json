@@ -133,6 +133,13 @@
    "why": "Reacts faster to turns such as a stock rebound while keeping the 12-month anchor (added by the research desk 2026-12-24)",
    "kill_if": "duplicate (<15% of month-ends changed), or Sharpe not above CORE in both halves, the last 30% or at 2x costs, or >2 pts worse in 2 of 2008/2020/2022",
    "status": "H-104"
+  },
+  {
+   "idea": "First half of the month: hold SPY from the last trading day of the prior month through the 11th trading day of the month, T-bills otherwise (Ariel 1987 half-month effect)",
+   "data": "daily",
+   "why": "Ariel (1987) and Lakonishok & Smidt (1988) found US stock returns concentrated in the first half of the month; added by the research desk 2026-12-25 because both queued ideas need intraday data",
+   "kill_if": "per day held not above buy-and-hold and out-of-window days in both halves, the last 30% or at 2x costs; excess t < 2; worse in-window than out-of-window in 2 of 2008/2020/2022; trading days 4-9 not above buy-and-hold in both halves",
+   "status": "H-105"
   }
  ]
 }

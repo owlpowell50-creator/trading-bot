@@ -2,7 +2,7 @@
 categories:
   - "[[Evergreen]]"
 created: 2026-12-03
-source: "Research Loop/Index Rebalancing.md (14 Dec 2026); Research desk tests on data/history.csv (SPY adjusted closes 1993-2026): H-024 turn of the month (2026-12-02) and H-037 pre-holiday drift (2026-12-03); Ko & Yang, Critical Finance Review 2024 (https://nowpublishers.com/article/Details/CFR-0111); GitHub strategies check 2026-12-09 (state/gh_strategies/results.json): H-054 option-expiration week, H-055 January Barometer, H-057 lunar cycle; research desk 2026-12-21: H-099 turn of the year"
+source: "Research Loop/Index Rebalancing.md (14 Dec 2026); Research desk tests on data/history.csv (SPY adjusted closes 1993-2026): H-024 turn of the month (2026-12-02) and H-037 pre-holiday drift (2026-12-03); Ko & Yang, Critical Finance Review 2024 (https://nowpublishers.com/article/Details/CFR-0111); GitHub strategies check 2026-12-09 (state/gh_strategies/results.json): H-054 option-expiration week, H-055 January Barometer, H-057 lunar cycle; research desk 2026-12-21: H-099 turn of the year; research desk 2026-12-25: H-105 half-month effect (Ariel 1987)"
 tags:
   - evergreen
 ---
@@ -20,6 +20,14 @@ On 21 Dec 2026 the desk tested the turn of the year (the "Santa Claus rally") as
 - **Before 1993 (VFINX, 1980-1992):** it also lost, -3.8 against 5.5 bp per day.
 
 So the best-known December effect is one more published calendar tilt that does not beat holding SPY.
+
+On 25 Dec 2026 the desk tested the half-month effect (Ariel 1987) as [[H-105]] and it died, failing 5 of 6 kill tests. The rule held SPY from the last trading day of a month through the 9th trading day of the next, and T-bills otherwise. The test covered 405 months, Mar 1993 to Nov 2026, at 4 bp a round trip.
+- **Full period:** 5.0 bp per day held against 4.7 for buy-and-hold. The excess had t=0.17.
+- **First half (1993-2009):** it lost, 2.96 against 3.65 bp per day.
+- **Days 4-9:** the days after the turn of the month lost to buy-and-hold in both halves. Whatever there is sits in the turn-of-month days already logged as [[H-024]].
+- **2008 and 2022:** the in-window days were worse than the rest of the month.
+
+A longer calendar window is not a stronger one: it mostly adds ordinary days to the few turn-of-month days.
 
 ## Why it matters
 
