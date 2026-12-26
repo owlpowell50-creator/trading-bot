@@ -139,7 +139,7 @@
   {
    "n": 9,
    "question": "Which of my Financial Brain agents are not actually operational?",
-   "answer": "Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (10 series OK, 47 to investigate, 0 failing; stale: AUDUSD=X, CL=F, DX-); Macro series: Treasury, BLS (state/macro.json): DEGRADED (generated 2026-12-25T02:45 (0.0 days ago), errors none; paused, no sou); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
+   "answer": "Strategy competition protocol (FB40): IMPLEMENTED BUT UNTESTED (unmet: independent tests pass; numerical outputs verified; failure mod); Price files (Yahoo daily: data/history.csv, universe.csv, indexes.csv, risk42_extra.csv): DEGRADED (10 series OK, 47 to investigate, 0 failing; stale: AUDUSD=X, CL=F, DX-); Macro series: Treasury, BLS (state/macro.json): DEGRADED (generated 2026-12-26T02:37 (0.0 days ago), errors none; paused, no sou); SEC fundamentals warehouse (sec-data branch): DEGRADED (8-K feed and submissions work (probe); point-in-time statements come f)",
    "status": "ANSWERED",
    "tools": [
     "tools/titan/inventory.py"
@@ -151,7 +151,7 @@
    ],
    "uncertainty": "statuses computed now; a workflow can fail tomorrow",
    "before_titan": "partly: FB46 health checks components, no status ladder",
-   "hash": "aca3790b48"
+   "hash": "d5d458e502"
   },
   {
    "n": 10,
@@ -200,7 +200,7 @@
   },
   "research reproducibility": {
    "before": "no journal of research runs to compare",
-   "after": "28 workflow runs with identical stage verdicts: False; 20 review rounds with identical statuses: False"
+   "after": "29 workflow runs with identical stage verdicts: False; 21 review rounds with identical statuses: False"
   },
   "not measured": [
    "research accuracy over time (needs outcomes that have not happened yet)",
