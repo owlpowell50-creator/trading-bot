@@ -2,7 +2,7 @@
 type: dashboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-25
+updated: 2026-12-26
 generated: tools/golive/dashboard.py
 tags:
   - trading-bot
@@ -47,7 +47,7 @@ What the checks below show is a preview of recent days. It counts toward nothing
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: failing)
     - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):
     - 2 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)
+    - latest drill 2026-12-25T02:45:13Z: passed, 1 days old (max 7)
     - weeks without a passed drill: 2026-W50
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: not yet measurable):
@@ -87,7 +87,7 @@ What the checks below show is a preview of recent days. It counts toward nothing
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
     - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)
+    - latest drill 2026-12-25T02:45:13Z: passed, 1 days old (max 7)
     - weeks without a passed drill: none
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
@@ -128,7 +128,7 @@ What the checks below show is a preview of recent days. It counts toward nothing
 - ⏳ **GL-T-6 Kill switches drilled weekly, every drill passed**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):
     - 0 drills in the quarter, failed: none (state/golive/drills.jsonl)
-    - latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)
+    - latest drill 2026-12-25T02:45:13Z: passed, 1 days old (max 7)
     - weeks without a passed drill: none
 - ⏳ **GL-T-7 Paper costs and slippage at most 2x the model**: not yet measurable (clock not started · preview: not yet measurable)
     - Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):

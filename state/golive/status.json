@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "thresholds": [
   {
    "id": "GL-T-1",
@@ -243,14 +243,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 2,
-      "last_age_days": 0
+      "last_age_days": 1
      },
      "progress": "clock not started \u00b7 preview: failing",
      "evidence": [
       "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-09 to 2026-12-24, counted toward no quarter (would be: failing):",
       "2 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)",
+      "latest drill 2026-12-25T02:45:13Z: passed, 1 days old (max 7)",
       "weeks without a passed drill: 2026-W50"
      ],
      "preview_status": "failing"
@@ -399,14 +399,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 0,
-      "last_age_days": 0
+      "last_age_days": 1
      },
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "orb-pair@v1 trades on paper since 2026-12-23, but it is not an approved strategy (orb-pair@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
       "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)",
+      "latest drill 2026-12-25T02:45:13Z: passed, 1 days old (max 7)",
       "weeks without a passed drill: none"
      ],
      "preview_status": "not yet measurable"
@@ -556,14 +556,14 @@
      "status": "not yet measurable",
      "value": {
       "drills": 0,
-      "last_age_days": 0
+      "last_age_days": 1
      },
      "progress": "clock not started \u00b7 preview: not yet measurable",
      "evidence": [
       "learning-lab@v1 trades on paper since 2026-12-23, but it is not an approved strategy (learning-lab@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
       "Preview over 2026-12-23 to 2026-12-23, counted toward no quarter (would be: not yet measurable):",
       "0 drills in the quarter, failed: none (state/golive/drills.jsonl)",
-      "latest drill 2026-12-25T02:45:13Z: passed, 0 days old (max 7)",
+      "latest drill 2026-12-25T02:45:13Z: passed, 1 days old (max 7)",
       "weeks without a passed drill: none"
      ],
      "preview_status": "not yet measurable"
