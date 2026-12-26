@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T02:36:18Z",
+ "built": "2026-12-26T02:18:36Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -36463,7 +36463,7 @@
    "major": false,
    "status": "historical",
    "cusip": "912797WR4",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result not in the data yet",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-24T15:15:00+00:00",
    "links": {
     "instruments": [],
@@ -36472,7 +36472,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/auction-query/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261224_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.165,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.89,
+    "indirect_share": 0.6737908933690457,
+    "direct_share": 0.04841118778192634,
+    "dealer_share": 0.2777979188490279,
+    "allocation_pct": null,
+    "offering_amount": 90000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.006666666666666821,
+    "indirect_share_vs_baseline": 0.0728235895696242,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-24-912797XA0",
@@ -36483,7 +36500,7 @@
    "major": false,
    "status": "historical",
    "cusip": "912797XA0",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result not in the data yet",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-24T15:15:00+00:00",
    "links": {
     "instruments": [],
@@ -36492,7 +36509,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/auction-query/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261224_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.295,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 3.07,
+    "indirect_share": 0.703200335820117,
+    "direct_share": 0.06728126755113242,
+    "dealer_share": 0.22951839662875057,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.18666666666666654,
+    "indirect_share_vs_baseline": 0.10223303202069545,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-28-912797XP7",

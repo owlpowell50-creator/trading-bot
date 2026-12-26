@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-25
+updated: 2026-12-26
 tags:
   - project-reality
   - control-center
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-25 02:36 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-26 02:18 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 3.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -24,21 +24,21 @@ tags:
 
 - **day-trader**: mode `paper`, active ['orb-pair@v1', 'learning-lab@v1'], shadow ['skill-pack@v1'] (since 2026-12-23T23:00)
 - **long-term**: mode `paper`, active ['core@v1'], shadow none (since 2026-12-09T03:37)
-- **long-term account**: NAV 91,959.53 at the broker, 98,007.99 counting the distribution Alpaca paper never credits; reconciliation failed: performance claims withheld against the broker as read 2026-12-25T02:31 UTC
+- **long-term account**: NAV 91,972.39 at the broker, 98,020.85 counting the distribution Alpaca paper never credits; reconciliation failed: performance claims withheld against the broker as read 2026-12-26T02:18 UTC
   - PDBC: 2,572.71 shares, average cost 10.92, 28% of NAV
   - SGOV: 293.37 shares, average cost 100.45, 30% of NAV
   - VNQ: 341.20 shares, average cost 95.81, 34% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled against the broker as read 2026-12-25T02:31 UTC
+- **day-trader account**: NAV 98,281.36 at the broker; reconciled against the broker as read 2026-12-26T02:18 UTC
 
 ## Readiness for a genuine forward test
 
-**NOT READY: 5 of 12 requirements not met.** The experiment has not been started.
+**NOT READY: 4 of 12 requirements not met.** The experiment has not been started.
 
 - ✅ Verified market data: FB46 data quality: {'OK': 10, 'WARN': 47, 'FAIL': 0}; failing: []
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ❌ Accurate portfolio ledger: reconciliation failed
-- ❌ Persistent scheduler: 66 GitHub workflows tracked by FB46 health; failed: ['Estimated days (2026-12-23T02:51 schedule failure)', 'Heartbeat (2026-12-23T03:20 schedule failure)']; not run on main yet: 35
+- ✅ Persistent scheduler: 66 GitHub workflows tracked by FB46 health; failed: none; not run on main yet: 35
 - ✅ Immutable trade records: 17/17 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ❌ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
@@ -65,13 +65,13 @@ tags:
 - **Forecast accuracy**: Brier 0.507 over 160 prospective forecasts
 - **Decision-rule compliance**: 23/23 entries within the $500 planned-risk rule; recurring mistakes: position carried overnight (4); risk-limit violation (2)
 - **Execution realism**: measured paper slippage 3.17 bp a round trip vs 2.0 bp assumed; replay of 7 trades: idealized 147, simulated -58, actual 58
-- **Portfolio reconciliation**: long-term RECONCILIATION FAILED: performance claims withheld (broker read 2026-12-25T02:31), day trader RECONCILED (broker read 2026-12-25T02:31)
+- **Portfolio reconciliation**: long-term RECONCILIATION FAILED: performance claims withheld (broker read 2026-12-26T02:18), day trader RECONCILED (broker read 2026-12-26T02:18)
 - **Risk-limit compliance**: kill-switch limits unchanged and never loosened; no CRO stop tripped
 - **Prediction calibration**: Brier 0.507 vs climatology 0.498 (NOT better than always forecasting the base rates)
 - **Benchmark comparison**: withheld: the long-term ledger does not reconcile
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 10, 'WARN': 47, 'FAIL': 0}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'PDBC', 'SGOV', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-25T02:31:56Z
-- **System uptime**: 27/66 workflows healthy at 2026-12-24T02:35:56+00:00
+- **Data freshness**: FB46 data quality {'OK': 10, 'WARN': 47, 'FAIL': 0}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'PDBC', 'SGOV', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-26T02:18:33Z
+- **System uptime**: 30/66 workflows healthy at 2026-12-25T02:32:51+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
 _no claim that the Brain is improving: two to three weeks of paper evidence and no strategy above the out-of-sample bar_
@@ -79,7 +79,7 @@ _no claim that the Brain is improving: two to three weeks of paper evidence and 
 ## Risk warnings and upcoming catalysts
 
 - none in the next 7 days
-- FB46 health 2026-12-24T02:35: {'HEALTHY': 11, 'DEGRADED': 4, 'UNKNOWN': 2}
+- FB46 health 2026-12-25T02:32: {'HEALTHY': 11, 'DEGRADED': 4, 'UNKNOWN': 2}
 
 ## System failures and blocked parts
 

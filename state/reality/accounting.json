@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T02:31:56Z",
+ "checked_at": "2026-12-26T02:18:33Z",
  "accounts": {
   "long-term": {
    "transactions": 22,
@@ -178,7 +178,7 @@
      {
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
-      "detail": "ledger 91,959.53, broker 91,959.53, difference +0.00"
+      "detail": "ledger 91,972.39, broker 91,972.40, difference +0.01"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -200,13 +200,13 @@
    },
    "value": {
     "cash": 1419.8662085186513,
-    "market_value": 90539.66189617527,
-    "nav_broker_view": 91959.52810469392,
-    "nav_economic": 98007.98810469393,
+    "market_value": 90552.5254401313,
+    "nav_broker_view": 91972.39164864995,
+    "nav_economic": 98020.85164864996,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 90539.66189617527,
-    "net_exposure": 90539.66189617527,
-    "unrealized": 285.90891482049153,
+    "gross_exposure": 90552.5254401313,
+    "net_exposure": 90552.5254401313,
+    "unrealized": 298.77245877653354,
     "realized": -8322.460810126571,
     "fees": 3.92,
     "dividends": 6048.46,
@@ -230,7 +230,7 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.91101207679,
-     "PDBC": -1324.8760100569189,
+     "PDBC": -1312.0124661008767,
      "VNQ": 1361.1172624289466,
      "SGOV": 182.8702920105198,
      "account": -3.92
@@ -238,25 +238,25 @@
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.91101207679,
-     "commodities": -1324.8760100569189,
+     "commodities": -1312.0124661008767,
      "real estate": 1361.1172624289466,
      "T-bills (cash fund)": 182.8702920105198,
      "broker fees (REG, CAT)": -3.92
     },
     "by_strategy": {
-     "core@v1": -1988.0918953060786
+     "core@v1": -1975.2283513500365
     },
     "fees": 3.92,
     "dividends": 6048.46,
-    "max_weight": 0.3413073518086297,
+    "max_weight": 0.34126256111309233,
     "weights": {
-     "PDBC": 0.28205615170878107,
-     "SGOV": 0.30043529744827313,
-     "VNQ": 0.3413073518086297
+     "PDBC": 0.282150369439959,
+     "SGOV": 0.30039587050400907,
+     "VNQ": 0.34126256111309233
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-25T02:31:53Z",
+   "broker_as_of": "2026-12-26T02:18:33Z",
    "broker_source": "state/reality/broker_long-term.json",
    "notes": [],
    "errors": []
@@ -416,7 +416,7 @@
     "weights": {},
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-25T02:31:54Z",
+   "broker_as_of": "2026-12-26T02:18:33Z",
    "broker_source": "state/reality/broker_day-trader.json",
    "notes": [],
    "errors": []

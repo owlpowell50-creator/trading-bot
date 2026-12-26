@@ -1,10 +1,10 @@
 {
- "fetched_at": "2026-12-24T02:34:58Z",
+ "fetched_at": "2026-12-26T02:18:33Z",
  "source": "TreasuryDirect securities web service (https://www.treasurydirect.gov/TA_WS/securities), public domain",
  "approval": "GRANT-0001",
  "days_back": 45,
- "announced": 22,
- "history_rows": 55,
+ "announced": 19,
+ "history_rows": 53,
  "truncated_at_250": [],
  "errors": [],
  "auctions": [
@@ -6773,8 +6773,18 @@
    "offeringAmount": "90000000000",
    "reopening": "Yes",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-22T11:05:50",
-   "pdfFilenameAnnouncement": "A_20261222_1.pdf"
+   "highDiscountRate": "4.165",
+   "highPrice": "99.676056",
+   "bidToCoverRatio": "2.89",
+   "competitiveAccepted": "82625529000",
+   "indirectBidderAccepted": "55672329000",
+   "directBidderAccepted": "4000000000",
+   "primaryDealerAccepted": "22953200000",
+   "totalAccepted": "96871217400",
+   "totalTendered": "266917757400",
+   "updatedTimestamp": "2026-12-24T10:03:23",
+   "pdfFilenameAnnouncement": "A_20261222_1.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261224_1.pdf"
   },
   {
    "cusip": "912797XA0",
@@ -6790,8 +6800,18 @@
    "offeringAmount": "95000000000",
    "reopening": "Yes",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-22T11:05:50",
-   "pdfFilenameAnnouncement": "A_20261222_2.pdf"
+   "highDiscountRate": "4.295",
+   "highPrice": "99.331889",
+   "bidToCoverRatio": "3.07",
+   "competitiveAccepted": "92456641000",
+   "indirectBidderAccepted": "65015541000",
+   "directBidderAccepted": "6220600000",
+   "primaryDealerAccepted": "21220500000",
+   "totalAccepted": "102253628700",
+   "totalTendered": "299035922700",
+   "updatedTimestamp": "2026-12-24T10:04:11",
+   "pdfFilenameAnnouncement": "A_20261222_2.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261224_2.pdf"
   },
   {
    "cusip": "912797WM5",
@@ -7078,21 +7098,9 @@
  "reaction_bars_sha256": {},
  "summary": {
   "auctions": 238,
-  "with_results": 230,
-  "upcoming_confirmed": 8,
+  "with_results": 232,
+  "upcoming_confirmed": 6,
   "next": [
-   {
-    "id": "UST-2026-12-24-912797WR4",
-    "at": "2026-12-24T15:00:00+00:00",
-    "term": "4-Week",
-    "kind": "Bill"
-   },
-   {
-    "id": "UST-2026-12-24-912797XA0",
-    "at": "2026-12-24T15:00:00+00:00",
-    "term": "8-Week",
-    "kind": "Bill"
-   },
    {
     "id": "UST-2026-12-28-912797XP7",
     "at": "2026-12-28T16:30:00+00:00",
