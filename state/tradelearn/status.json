@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-19T14:15:10Z",
+ "generated": "2026-12-26T14:56:32Z",
  "kpi": {
-  "other": 137,
-  "paper": 25,
+  "other": 160,
+  "paper": 26,
   "rule_breaks": 4,
-  "tests": 35,
-  "this_week": 0
+  "tests": 42,
+  "this_week": 14
  },
- "note": "2026-W51 Trade Lessons",
+ "note": "2026-W52 Trade Lessons",
  "proposals": [],
  "watch": [
   {
@@ -15,19 +15,10 @@
    "mean_rest": 0.696,
    "n": 10,
    "n_rest": 11,
-   "p": 0.012,
-   "p_holm": 0.42,
+   "p": 0.0102,
+   "p_holm": 0.4284,
    "test": "paper day-trader | regime trend = down"
-  },
-  {
-   "mean": -0.541,
-   "mean_rest": -0.207,
-   "n": 40,
-   "n_rest": 94,
-   "p": 0.0975,
-   "p_holm": 1.0,
-   "test": "counterfactual day-trader | news = news flagged"
   }
  ],
- "week": "2026-W51"
+ "week": "2026-W52"
 }
