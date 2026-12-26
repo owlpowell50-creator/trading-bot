@@ -1,13 +1,13 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2026-12-25
+date: 2026-12-26
 tags: [firm, projections, experimental]
 generated: firm/projections.py
 ---
 # Projections (paper books)
 
-Updated 2026-12-25 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
+Updated 2026-12-26 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
 
 > [!warning] These are ranges, not promises
 > Every book here failed the firm's research gate. Backtests are flattered by hindsight, so the middle case
@@ -18,13 +18,13 @@ Updated 2026-12-25 by the nightly firm run. The firm's 13-week review ends 2027-
 
 | Book | Value now | Live so far | End of the review (low / middle / high) | One year (low / middle / high) | Backtest a year → used |
 |---|---|---|---|---|---|
-| Theme account (all 5) | $107,583 | +7.6% in 6 days (too early for a pace) | $98,716 / $111,643 / $126,264 | $98,208 / $128,852 / $169,059 | +32% → +20% |
-| T1-musk-ecosystem | $21,820 | +9.1% in 6 days (too early for a pace) | $19,912 / $22,706 / $25,892 | $19,826 / $26,489 / $35,393 | +35% → +21% |
-| T2-ai-compute-power | $22,229 | +11.1% in 6 days (too early for a pace) | $20,586 / $23,184 / $26,110 | $20,992 / $27,287 / $35,470 | +38% → +23% |
-| T3-musk-plus-ai | $22,044 | +10.2% in 6 days (too early for a pace) | $20,421 / $22,956 / $25,806 | $20,743 / $26,855 / $34,767 | +36% → +22% |
-| T4-us-grid | $21,084 | +5.4% in 6 days (too early for a pace) | $19,585 / $21,785 / $24,232 | $19,546 / $24,722 / $31,268 | +27% → +17% |
-| T5-space | $20,634 | +3.2% in 6 days (too early for a pace) | $18,138 / $21,258 / $24,914 | $16,807 / $23,856 / $33,861 | +23% → +16% |
-| Long-term account (CORE) | $91,908 | +0.3% in 3 days (too early for a pace) | $89,433 / $93,546 / $97,849 | $90,704 / $100,166 / $110,615 | +10% → +9% |
+| Theme account (all 5) | $107,583 | +7.6% in 6 days (too early for a pace) | $98,748 / $111,588 / $126,097 | $98,208 / $128,852 / $169,059 | +32% → +20% |
+| T1-musk-ecosystem | $21,820 | +9.1% in 6 days (too early for a pace) | $19,919 / $22,694 / $25,856 | $19,826 / $26,489 / $35,393 | +35% → +21% |
+| T2-ai-compute-power | $22,229 | +11.1% in 6 days (too early for a pace) | $20,591 / $23,171 / $26,075 | $20,992 / $27,287 / $35,470 | +38% → +23% |
+| T3-musk-plus-ai | $22,044 | +10.2% in 6 days (too early for a pace) | $20,426 / $22,944 / $25,772 | $20,743 / $26,855 / $34,767 | +36% → +22% |
+| T4-us-grid | $21,084 | +5.4% in 6 days (too early for a pace) | $19,590 / $21,775 / $24,204 | $19,546 / $24,722 / $31,268 | +27% → +17% |
+| T5-space | $20,634 | +3.2% in 6 days (too early for a pace) | $18,150 / $21,250 / $24,878 | $16,807 / $23,856 / $33,861 | +23% → +16% |
+| Long-term account (CORE) | $91,908 | +0.3% in 3 days (too early for a pace) | $89,439 / $93,524 / $97,796 | $90,704 / $100,166 / $110,615 | +10% → +9% |
 
 For comparison, $100,000 in the S&P 500 on the same method: $95,932 / $111,467 / $129,517 in a year (backtest +15% a year → +11% used).
 

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "guard": "PASS",
  "needs_owner": [
   "Review the long-term account drawdown: -8.08% from peak (limit 8%), worst day -5.62%. It is in cash by your 4 Dec policy, so it takes no new risk. The 2%/8% kill switch covers the day trader; this account halts at the 25% in '02 - Risk Limits' (max_drawdown_halt). Decide whether the 8% limit should apply to this account too.",
@@ -7,14 +7,14 @@
  ],
  "messages": [
   {
-   "n": 70,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 80,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "GUARD",
    "to": "CIO",
    "type": "REPORT",
    "subject": "Paper guard PASS",
    "body": {
-    "at": "2026-12-25T01:39:25+00:00",
+    "at": "2026-12-26T01:32:25+00:00",
     "status": "PASS",
     "passed": [
      "firm.LIVE_TRADING is False",
@@ -27,12 +27,12 @@
     "keys_checked": 0
    },
    "ref": null,
-   "prev": "27c0055a78b8fca4d6262f20bf5e438b5ef276ec870c24bc323031705bab16c0",
-   "hash": "1a485723d84bf7df520b5a675a8d02fc5bb3f45c3530a9827378726bf0d29611"
+   "prev": "27340339e05fbd115c45b2f942ab7c788d393c26defcb5f807c7ed44d7c93aac",
+   "hash": "b9a3eede16ee7aeb6038fe3a7c7efdefbf019c6fdb18de5dcb49fdac8124183a"
   },
   {
-   "n": 71,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 81,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "DATA",
    "to": "CIO",
    "type": "REPORT",
@@ -54,12 +54,12 @@
     "newest_bar": "2026-12-24"
    },
    "ref": null,
-   "prev": "1a485723d84bf7df520b5a675a8d02fc5bb3f45c3530a9827378726bf0d29611",
-   "hash": "3dae0db7a700b19173a072f364a1bd5ee672c645a9506ea04e366af447ee780c"
+   "prev": "b9a3eede16ee7aeb6038fe3a7c7efdefbf019c6fdb18de5dcb49fdac8124183a",
+   "hash": "befb13731037abdff71d35b5d32589e0c28785a5cf7467588bf3a22cd49966f0"
   },
   {
-   "n": 72,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 82,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "RESEARCH",
    "to": "CIO",
    "type": "REPORT",
@@ -74,12 +74,12 @@
     "data_through": "2026-12-24"
    },
    "ref": null,
-   "prev": "3dae0db7a700b19173a072f364a1bd5ee672c645a9506ea04e366af447ee780c",
-   "hash": "e227a52d00547f732fdaa2ffe009b7146e6335f5ead0a36f94441f1b37b7db16"
+   "prev": "befb13731037abdff71d35b5d32589e0c28785a5cf7467588bf3a22cd49966f0",
+   "hash": "f5433d5a2839e9f0b110267fc43bbe22240783961ffe65631572f4f2f8fdc648"
   },
   {
-   "n": 73,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 83,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "SKEPTIC",
    "to": "CIO",
    "type": "REPORT",
@@ -188,12 +188,12 @@
     "cleared": []
    },
    "ref": null,
-   "prev": "e227a52d00547f732fdaa2ffe009b7146e6335f5ead0a36f94441f1b37b7db16",
-   "hash": "c6747f73366f5078b151eb390b0d9ab3255a0f7fa41ef031028f12f0a471bba2"
+   "prev": "f5433d5a2839e9f0b110267fc43bbe22240783961ffe65631572f4f2f8fdc648",
+   "hash": "a85a2eeefaea0e3ef281d8806fdaeacd981a880abf3444aca6474bd13dd23384"
   },
   {
-   "n": 74,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 84,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "EXECUTION",
    "to": "CIO",
    "type": "REPORT",
@@ -214,12 +214,12 @@
     }
    },
    "ref": null,
-   "prev": "c6747f73366f5078b151eb390b0d9ab3255a0f7fa41ef031028f12f0a471bba2",
-   "hash": "821ad81e50eef22a72e1e9961c285a4bf3d9669a5f0c5d069a55ce429c7cc929"
+   "prev": "a85a2eeefaea0e3ef281d8806fdaeacd981a880abf3444aca6474bd13dd23384",
+   "hash": "eef4e53fe6af9f9c3a5325e75c6a5ffd33dc17398d84f783749cf09edefa4ad3"
   },
   {
-   "n": 75,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 85,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "THEMES",
    "to": "CIO",
    "type": "ALERT",
@@ -250,12 +250,12 @@
     }
    },
    "ref": null,
-   "prev": "821ad81e50eef22a72e1e9961c285a4bf3d9669a5f0c5d069a55ce429c7cc929",
-   "hash": "8fcdf9ad4179db98d3eb3575a3ce44a52013c376aedabcfba9a66eb428334e6b"
+   "prev": "eef4e53fe6af9f9c3a5325e75c6a5ffd33dc17398d84f783749cf09edefa4ad3",
+   "hash": "1b43a0c8af2bb197bdc67eedc4bc86e3f592a259732360c5e53e9f1f54ad7e74"
   },
   {
-   "n": 76,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 86,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "RISK",
    "to": "OWNER",
    "type": "ALERT",
@@ -289,16 +289,16 @@
      "lights_on": 0,
      "lights": 2,
      "on": [],
-     "as_of": "2026-12-24T02:55:03+00:00"
+     "as_of": "2026-12-25T02:45:11+00:00"
     }
    },
    "ref": null,
-   "prev": "8fcdf9ad4179db98d3eb3575a3ce44a52013c376aedabcfba9a66eb428334e6b",
-   "hash": "46d2f163d88ae266d0b7e96fee7fdcb895eedad0c0a3ddf9f7e6fe3dec970036"
+   "prev": "1b43a0c8af2bb197bdc67eedc4bc86e3f592a259732360c5e53e9f1f54ad7e74",
+   "hash": "4b0ef6aefca182f777970d2311409f594ccc9c322bc4876a17c5e1fe2b37172a"
   },
   {
-   "n": 77,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 87,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "RISK",
    "to": "CIO",
    "type": "VETO",
@@ -307,12 +307,12 @@
     "current_drawdown": -0.08081806876046049
    },
    "ref": null,
-   "prev": "46d2f163d88ae266d0b7e96fee7fdcb895eedad0c0a3ddf9f7e6fe3dec970036",
-   "hash": "d5ebe74c13c502a59f370e69348d1dca9d9ae62e73e839a7d3ac57591819d381"
+   "prev": "4b0ef6aefca182f777970d2311409f594ccc9c322bc4876a17c5e1fe2b37172a",
+   "hash": "12f78025c5c212efe42b61c16ba030b6f3bdce4678db1144477f7dbb1ce7d86d"
   },
   {
-   "n": 78,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 88,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
@@ -323,12 +323,12 @@
     "note": "The family count is reported for reference only; it is not the bar."
    },
    "ref": null,
-   "prev": "d5ebe74c13c502a59f370e69348d1dca9d9ae62e73e839a7d3ac57591819d381",
-   "hash": "dad4166eda793b568f92170ea05e9435eb0e9dc2ad9576d5c04c6698cb3d2485"
+   "prev": "12f78025c5c212efe42b61c16ba030b6f3bdce4678db1144477f7dbb1ce7d86d",
+   "hash": "cb85181e06b704e0cb331b043b2ab8dda4afe31f60ba3baf89708a610f3d1b0e"
   },
   {
-   "n": 79,
-   "ts": "2026-12-25T01:39:25+00:00",
+   "n": 89,
+   "ts": "2026-12-26T01:32:25+00:00",
    "from": "CIO",
    "to": "OWNER",
    "type": "REPORT",
@@ -340,8 +340,8 @@
     ]
    },
    "ref": null,
-   "prev": "dad4166eda793b568f92170ea05e9435eb0e9dc2ad9576d5c04c6698cb3d2485",
-   "hash": "27340339e05fbd115c45b2f942ab7c788d393c26defcb5f807c7ed44d7c93aac"
+   "prev": "cb85181e06b704e0cb331b043b2ab8dda4afe31f60ba3baf89708a610f3d1b0e",
+   "hash": "96f9bc38d3f813d5ff1eef9c077541201c6baf3d2ba604883f00cab0d81f51e0"
   }
  ],
  "research": {
@@ -496,7 +496,7 @@
    "lights_on": 0,
    "lights": 2,
    "on": [],
-   "as_of": "2026-12-24T02:55:03+00:00"
+   "as_of": "2026-12-25T02:45:11+00:00"
   }
  },
  "execution": {
@@ -531,7 +531,7 @@
   },
   "ops_pass": false,
   "trading_days": 12,
-  "firm_runs": 7,
+  "firm_runs": 8,
   "finished": false
  }
 }
