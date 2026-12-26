@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-25T19:03:22+00:00",
+ "updated": "2026-12-26T01:21:20+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 298,
-   "newest": "2026-12-25T19:02:25+00:00",
-   "checked": "2026-12-25T19:03:22+00:00"
+   "items": 41,
+   "newest": "2026-12-26T01:01:50+00:00",
+   "checked": "2026-12-26T01:21:20+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-25T19:03:22+00:00"
+   "checked": "2026-12-26T01:21:20+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 0,
    "newest": null,
-   "checked": "2026-12-25T19:03:22+00:00"
+   "checked": "2026-12-26T01:21:20+00:00"
   }
  },
- "last_refresh": "2026-12-25T19:03:22+00:00",
+ "last_refresh": "2026-12-26T01:21:20+00:00",
  "totals": {
-  "processed": 26917,
-  "no_event_type": 11572,
-  "new_events": 13375,
+  "processed": 26958,
+  "no_event_type": 11595,
+  "new_events": 13388,
   "linked_follow_ups": 582,
   "duplicates_removed": 112,
-  "already_known": 1276,
-  "pruned": 4783
+  "already_known": 1281,
+  "pruned": 4978
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 8712,
- "material_events": 261,
+ "events_stored": 8530,
+ "material_events": 262,
  "materiality_counts": {
   "HIGH": 43,
-  "MEDIUM": 218,
-  "LOW": 8451,
+  "MEDIUM": 219,
+  "LOW": 8268,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261225-AVGO-geopolitics-or-trade-63feee",
- "assessments": 671,
+ "latest_material_event": "EV-20261225-MAR-enforcement-or-litigation-94661d",
+ "assessments": 672,
  "outcomes": 1157,
  "chain_intact": true,
  "interfaces": {

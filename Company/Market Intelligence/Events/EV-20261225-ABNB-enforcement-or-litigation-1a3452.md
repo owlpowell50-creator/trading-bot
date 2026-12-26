@@ -39,7 +39,7 @@ Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire. Classi
 
 ## AFFECTED MARKETS
 
-- Airbnb, Inc. (ABNB): CIK 1559720, Nasdaq, sector unmapped (SIC 7340) (SIC 7340 Services-To Dwellings & Other Buildings, approximate mapping)
+- [[Airbnb, Inc. (ABNB)|Airbnb, Inc. (ABNB)]]: CIK 1559720, Nasdaq, sector unmapped (SIC 7340) (SIC 7340 Services-To Dwellings & Other Buildings, approximate mapping)
 - Instruments: ABNB
 - Countries: —
 
@@ -116,4 +116,4 @@ Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire. Classi
 
 - 2026-12-25T19:03:22+00:00: materiality pending -> MEDIUM (analysis 2026-12-25T19:03:22+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Airbnb, Inc. (ABNB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Airbnb, Inc. (ABNB)]] · [[00 - Trading Opportunity Agent]]
