@@ -20,11 +20,11 @@
    "months": 118,
    "from": "2017-02-28",
    "to": "2026-11-30",
-   "cagr": 0.12416879892988564,
-   "sharpe_ann": 0.5683354422431652,
-   "oos_sharpe_ann": 0.7591632550795613,
-   "max_drawdown": 0.2138190997704691,
-   "corr_spy": 0.8247521670646114,
+   "cagr": 0.12416849031192134,
+   "sharpe_ann": 0.5683324431237747,
+   "oos_sharpe_ann": 0.7591611680871848,
+   "max_drawdown": 0.21382148188752093,
+   "corr_spy": 0.8247515025478255,
    "changes": 118,
    "holdings_now": [
     "SNDK",
@@ -78,8 +78,8 @@
     "EXPD",
     "HST"
    ],
-   "deflated_sharpe_family": 0.8704754019264309,
-   "deflated_sharpe": 0.14057380826586136,
+   "deflated_sharpe_family": 0.8701886315714726,
+   "deflated_sharpe": 0.1392660759972259,
    "gate": "FAIL: deflated_sharpe",
    "rule": "Top 50 S&P 500 members by 12-1 month return (12 months ago to 1 month ago), equal weight, monthly."
   },
@@ -87,11 +87,11 @@
    "months": 118,
    "from": "2017-02-28",
    "to": "2026-11-30",
-   "cagr": 0.09101099829654236,
-   "sharpe_ann": 0.5506665434308927,
-   "oos_sharpe_ann": 0.5204284769622199,
-   "max_drawdown": 0.20704929353185608,
-   "corr_spy": 0.6505793697659721,
+   "cagr": 0.09100998044314768,
+   "sharpe_ann": 0.550657455717523,
+   "oos_sharpe_ann": 0.5204294204155632,
+   "max_drawdown": 0.20705137081015101,
+   "corr_spy": 0.6505793737459912,
    "changes": 118,
    "holdings_now": [
     "BRK.B",
@@ -145,8 +145,8 @@
     "D",
     "PG"
    ],
-   "deflated_sharpe_family": 0.8477361704371467,
-   "deflated_sharpe": 0.13910339849998998,
+   "deflated_sharpe_family": 0.84742630439115,
+   "deflated_sharpe": 0.1378562241664512,
    "gate": "FAIL: deflated_sharpe",
    "rule": "Lowest 50 S&P 500 members by 252-day volatility of daily returns, equal weight, monthly."
   },
@@ -154,11 +154,11 @@
    "months": 118,
    "from": "2017-02-28",
    "to": "2026-11-30",
-   "cagr": 0.09354481982228746,
-   "sharpe_ann": 0.5556854331335248,
-   "oos_sharpe_ann": 0.7385619163799323,
-   "max_drawdown": 0.18903925352894124,
-   "corr_spy": 0.7336767173694397,
+   "cagr": 0.09393900836042879,
+   "sharpe_ann": 0.558182301560784,
+   "oos_sharpe_ann": 0.743814214496512,
+   "max_drawdown": 0.18895591531501266,
+   "corr_spy": 0.7351519737587245,
    "changes": 118,
    "holdings_now": [
     "JNJ",
@@ -176,8 +176,8 @@
     "PNC",
     "DGX",
     "SPG",
-    "NTRS",
     "FRT",
+    "NTRS",
     "ROST",
     "CVX",
     "AIZ",
@@ -197,23 +197,23 @@
     "BEN",
     "KIM",
     "EG",
-    "HLT",
     "REG",
+    "HLT",
     "MAR",
     "PNW",
     "CFG",
     "BDX",
     "AAPL",
-    "AME",
     "SNA",
+    "AME",
     "MRK",
-    "ED",
     "FITB",
+    "ED",
     "MET",
     "KEY"
    ],
-   "deflated_sharpe_family": 0.8508666754708383,
-   "deflated_sharpe": 0.14287151282979554,
+   "deflated_sharpe_family": 0.8522796224948789,
+   "deflated_sharpe": 0.14332327451029725,
    "gate": "FAIL: deflated_sharpe",
    "rule": "Top 50 by the average of the momentum rank and the low-volatility rank, equal weight, monthly."
   },
@@ -221,11 +221,11 @@
    "months": 118,
    "from": "2017-02-28",
    "to": "2026-11-30",
-   "cagr": 0.03721863884253085,
-   "sharpe_ann": 0.16068772447617977,
-   "oos_sharpe_ann": 0.38929249721513454,
-   "max_drawdown": 0.26953880213602655,
-   "corr_spy": 0.5894298783466473,
+   "cagr": 0.03721839505992208,
+   "sharpe_ann": 0.16068612334635438,
+   "oos_sharpe_ann": 0.3892919340747725,
+   "max_drawdown": 0.2695405043146194,
+   "corr_spy": 0.5894291977813885,
    "changes": 108,
    "holdings_now": [
     "SNDK",
@@ -279,8 +279,8 @@
     "EXPD",
     "HST"
    ],
-   "deflated_sharpe_family": 0.44030823506651207,
-   "deflated_sharpe": 0.010176042340822145,
+   "deflated_sharpe_family": 0.43978348759083696,
+   "deflated_sharpe": 0.010020782961903396,
    "gate": "FAIL: deflated_sharpe, max_drawdown",
    "rule": "E1 while SPY closes above its 10-month average at month end, else BIL."
   },
@@ -298,17 +298,17 @@
    "months": 118,
    "from": "2017-02-28",
    "to": "2026-11-30",
-   "cagr": 0.1155321063223671,
-   "sharpe_ann": 0.5911529362842302,
-   "oos_sharpe_ann": 0.9068378198842396,
-   "max_drawdown": 0.2760015901673035,
-   "corr_spy": 0.9207281061849744
+   "cagr": 0.11553212492309117,
+   "sharpe_ann": 0.591151645185683,
+   "oos_sharpe_ann": 0.906836680009565,
+   "max_drawdown": 0.2760025131962853,
+   "corr_spy": 0.9207281227959426
   }
  },
  "passed": [],
- "ran": "2026-12-22T22:17:32+00:00",
- "symbols_requested": 796,
- "symbols_with_data": 787,
+ "ran": "2026-12-26T15:27:02+00:00",
+ "symbols_requested": 798,
+ "symbols_with_data": 789,
  "sectors": {
   "family": "QF-SEC-1",
   "trials": 2,
@@ -393,7 +393,7 @@
      "XLK"
     ],
     "deflated_sharpe_family": 0.9360024994698986,
-    "deflated_sharpe": 0.241348655134138,
+    "deflated_sharpe": 0.24087036039164111,
     "gate": "FAIL: deflated_sharpe",
     "rule": "Monthly, at the last close of the month: every asset in the 11 SPDR sector ETFs plus IEF, TLT and GLD with 12 months of history gets a weight proportional to 1 / its 63-day volatility (weights sum to 100%); an asset whose close is not above its 10-month average hands its weight to BIL (cash). 10 bps cost per unit of turnover.",
     "weights_now": {
@@ -451,7 +451,7 @@
      "TSLA"
     ],
     "deflated_sharpe_family": 0.99330863988857,
-    "deflated_sharpe": 0.029936748110149347,
+    "deflated_sharpe": 0.0300786608145604,
     "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
     "rule": "Equal weight, monthly, names listed at the time: TSLA, SPCX, ALB, SQM, ON, NXPI, STM, HWM, ATI, SATS, TMUS, DELL, SMCI, NVDA."
    },
@@ -484,7 +484,7 @@
      "VST"
     ],
     "deflated_sharpe_family": 0.9992730612570061,
-    "deflated_sharpe": 0.11962232321824828,
+    "deflated_sharpe": 0.12003956110585684,
     "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
     "rule": "Equal weight, monthly, names listed at the time: NVDA, TSM, ASML, AMZN, ORCL, GOOGL, MSFT, AVGO, AMD, MU, CRWV, CEG, VST, TLN, NRG, D."
    },
@@ -529,7 +529,7 @@
      "VST"
     ],
     "deflated_sharpe_family": 0.9986942687649416,
-    "deflated_sharpe": 0.09083018149259198,
+    "deflated_sharpe": 0.09117085871066966,
     "gate": "FAIL: deflated_sharpe, min_changes",
     "rule": "Equal weight, monthly, names listed at the time: ALB, AMD, AMZN, ASML, ATI, AVGO, CEG, CRWV, D, DELL, GOOGL, HWM, MSFT, MU, NRG, NVDA, NXPI, ON, ORCL, SATS, SMCI, SPCX, SQM, STM, TLN, TMUS, TSLA, TSM, VST."
    },
@@ -557,7 +557,7 @@
      "VRT"
     ],
     "deflated_sharpe_family": 0.9849309652729504,
-    "deflated_sharpe": 0.016086758132531576,
+    "deflated_sharpe": 0.01616993680813522,
     "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
     "rule": "Equal weight, monthly, names listed at the time: ETN, GEV, HUBB, PWR, MYRG, MTZ, PRIM, VRT, NVT, AEP, NEE."
    },
@@ -584,7 +584,7 @@
      "VSAT"
     ],
     "deflated_sharpe_family": 0.8154017913598837,
-    "deflated_sharpe": 3.377853459363145e-05,
+    "deflated_sharpe": 3.411262690444783e-05,
     "gate": "FAIL: deflated_sharpe, max_drawdown, min_changes",
     "rule": "Equal weight, monthly, names listed at the time: SPCX, FLY, RKLB, ASTS, PL, LUNR, RDW, SATS, IRDM, VSAT, BKSY."
    },

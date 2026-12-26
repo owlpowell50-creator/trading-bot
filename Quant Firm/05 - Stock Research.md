@@ -15,9 +15,9 @@ Research only, paper only: nothing here places orders. Family **QF-EQ-1**, 4 rul
 
 | Rule | CAGR | Sharpe | Out-of-sample Sharpe | Worst drop | Deflated Sharpe (family / of record) | Gate |
 |---|---|---|---|---|---|---|
-| E1-momentum | +12.4% | 0.57 | 0.76 | 21.4% | 0.870 / 0.141 | FAIL: deflated_sharpe |
-| E2-low-vol | +9.1% | 0.55 | 0.52 | 20.7% | 0.848 / 0.139 | FAIL: deflated_sharpe |
-| E3-mom-lowvol | +9.4% | 0.56 | 0.74 | 18.9% | 0.851 / 0.143 | FAIL: deflated_sharpe |
+| E1-momentum | +12.4% | 0.57 | 0.76 | 21.4% | 0.870 / 0.139 | FAIL: deflated_sharpe |
+| E2-low-vol | +9.1% | 0.55 | 0.52 | 20.7% | 0.847 / 0.138 | FAIL: deflated_sharpe |
+| E3-mom-lowvol | +9.4% | 0.56 | 0.74 | 18.9% | 0.852 / 0.143 | FAIL: deflated_sharpe |
 | E4-momentum-trend | +3.7% | 0.16 | 0.39 | 27.0% | 0.440 / 0.010 | FAIL: deflated_sharpe, max_drawdown |
 | SPY | +14.3% | 0.79 | 1.15 | 23.9% | benchmark |  |
 | EW-members | +11.6% | 0.59 | 0.91 | 27.6% | benchmark |  |
