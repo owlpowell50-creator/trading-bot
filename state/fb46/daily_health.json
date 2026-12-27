@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-26T02:19:25+00:00",
- "since": "2026-12-25T02:32:51+00:00",
+ "checked": "2026-12-27T01:29:42+00:00",
+ "since": "2026-12-26T02:19:25+00:00",
  "attention": false,
  "summary": {
   "HEALTHY": 11,
@@ -17,7 +17,7 @@
   {
    "component": "Macro data (FRED)",
    "status": "DEGRADED",
-   "detail": "generated 2026-12-25T02:45 (1.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
+   "detail": "generated 2026-12-26T02:37 (1.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
    "evidence": "state/macro.json"
   },
   {
@@ -71,7 +71,7 @@
   {
    "component": "Scheduled jobs",
    "status": "DEGRADED",
-   "detail": "Heartbeat: FAILED (2026-12-25T03:07 schedule failure)",
+   "detail": "Heartbeat: DEGRADED (2026-12-26T03:01 schedule success)",
    "evidence": "job registry"
   },
   {
@@ -132,7 +132,7 @@
   },
   {
    "file": "state/fb46/health_log.jsonl",
-   "entries": 22,
+   "entries": 23,
    "intact": true,
    "detail": "intact"
   },
@@ -166,10 +166,10 @@
     "data_max_age_days": "4"
    }
   },
-  "checked": "2026-12-26T02:19:25+00:00"
+  "checked": "2026-12-27T01:29:42+00:00"
  },
  "gates": {
-  "since": "2026-12-25T02:32:51+00:00",
+  "since": "2026-12-26T02:19:25+00:00",
   "bots": {
    "day-trader": {
     "reviewed": 0,
@@ -335,7 +335,7 @@
    "name": "Estimated days",
    "file": "estimates.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-25T02:44 schedule success",
+   "last_run": "2026-12-26T02:36 schedule success",
    "next_run_utc": "2026-12-28 22:40",
    "owner": "claude-1"
   },
@@ -380,8 +380,8 @@
    "name": "FB46 daily health check",
    "file": "fb46_health.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-26T02:18 schedule in_progress",
-   "next_run_utc": "2026-12-26 22:13",
+   "last_run": "2026-12-27T01:28 schedule in_progress",
+   "next_run_utc": "2026-12-27 22:13",
    "owner": "claude-3"
   },
   {
@@ -461,8 +461,8 @@
    "name": "Quant Firm stock research",
    "file": "firm-equities.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-22T22:16 push success",
-   "next_run_utc": "2026-12-26 09:00",
+   "last_run": "2026-12-26T15:24 schedule success",
+   "next_run_utc": "2027-01-02 09:00",
    "owner": "claude-1"
   },
   {
@@ -488,8 +488,8 @@
    "name": "Front page",
    "file": "front_page.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-26T00:40 workflow_run success",
-   "next_run_utc": "2026-12-26 11:47",
+   "last_run": "2026-12-26T16:59 schedule success",
+   "next_run_utc": "2026-12-28 11:47",
    "owner": "claude-1"
   },
   {
@@ -506,7 +506,7 @@
    "name": "Go-live check",
    "file": "golive.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-25T02:44 schedule success",
+   "last_run": "2026-12-26T02:37 schedule success",
    "next_run_utc": "2026-12-28 22:40",
    "owner": "claude-1"
   },
@@ -523,8 +523,8 @@
    "id": "JOB-33",
    "name": "Heartbeat",
    "file": "heartbeat.yml",
-   "status": "FAILED",
-   "last_run": "2026-12-25T03:07 schedule failure",
+   "status": "DEGRADED",
+   "last_run": "2026-12-26T03:01 schedule success",
    "next_run_utc": "2026-12-28 23:20",
    "owner": "claude-1"
   },
@@ -578,7 +578,7 @@
    "name": "Macro data",
    "file": "macro.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-25T02:44 schedule success",
+   "last_run": "2026-12-26T02:37 schedule success",
    "next_run_utc": "2026-12-28 22:37",
    "owner": "claude-1"
   },
@@ -668,7 +668,7 @@
    "name": "Market regime",
    "file": "regime.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-25T02:41 schedule success",
+   "last_run": "2026-12-26T02:30 schedule success",
    "next_run_utc": "2026-12-28 22:30",
    "owner": "claude-1"
   },
@@ -767,7 +767,7 @@
    "name": "Titan",
    "file": "titan.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-25T02:46 schedule success",
+   "last_run": "2026-12-26T02:38 schedule success",
    "next_run_utc": "2026-12-28 22:47",
    "owner": "claude-1"
   },
@@ -775,9 +775,9 @@
    "id": "JOB-61",
    "name": "Trade lessons",
    "file": "trade_lessons.yml",
-   "status": "UNKNOWN",
-   "last_run": "no run in the last 100 on main",
-   "next_run_utc": "2026-12-26 08:20",
+   "status": "HEALTHY",
+   "last_run": "2026-12-26T14:55 schedule success",
+   "next_run_utc": "2027-01-02 08:20",
    "owner": "claude-1"
   },
   {
@@ -826,5 +826,5 @@
    "owner": "claude-1"
   }
  ],
- "actions_minutes_7d": 18864.2
+ "actions_minutes_7d": 18840.6
 }
