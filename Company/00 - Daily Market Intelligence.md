@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-25
+updated: 2026-12-28
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-25 · **Last successful refresh:** 2026-12-26 01:21 UTC (20:21 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-28 · **Last successful refresh:** 2026-12-28 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,34 +20,35 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 41 | 2026-12-26 01:01 UTC (20:01 New York) |
+| alpaca_news | working | 212 | 2026-12-28 13:02 UTC (08:02 New York) |
 | fed_press | working | 0 | — |
-| sec_8k | working | 0 | — |
+| sec_8k | working | 39 | 2026-12-28 13:30 UTC (08:30 New York) |
 
-Last run: 41 items processed, 13 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 251 items processed, 128 new events, 0 duplicate copies linked instead of re-reported, 4 follow-ups linked.
 
 ## Most important developments
 
-- **MEDIUM** [[EV-20261224-CAG-merger-or-acquisition-177ec5|Conagra Brands Enters Into Definitive Agreement to Divest Canadian Tomato Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 14:31 UTC)
-- **MEDIUM** [[EV-20261224-GM-results-e57556|General Motors Provides 2027 Financial Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-24 19:01 UTC)
-- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
-- **MEDIUM** [[EV-20261225-ABNB-enforcement-or-litigation-1a3452|Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-25 11:31 UTC)
-- **MEDIUM** [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-25 19:01 UTC)
-- **MEDIUM** [[EV-20261225-MAR-enforcement-or-litigation-94661d|Marriott International Sued Over Alleged Loss of $100,000 in Jewelry]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-26 00:01 UTC)
+- **MEDIUM** [[EV-20261226-ARES-enforcement-or-litigation-9b7719|Residents File Lawsuit Against Ares Management-Owned GLP Japan]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
+- **MEDIUM** [[EV-20261226-TENB-merger-or-acquisition-7fb22f|Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
+- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-28 13:01 UTC)
 
 ## Equities
 
-- **MEDIUM** [[EV-20261224-CAG-merger-or-acquisition-177ec5|Conagra Brands Enters Into Definitive Agreement to Divest Canadian Tomato Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-24 14:31 UTC)
-- **MEDIUM** [[EV-20261224-GM-results-e57556|General Motors Provides 2027 Financial Outlook]] (results; INSUFFICIENT EVIDENCE; 2026-12-24 19:01 UTC)
-- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
-- **MEDIUM** [[EV-20261225-ABNB-enforcement-or-litigation-1a3452|Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-25 11:31 UTC)
-- **MEDIUM** [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-25 19:01 UTC)
-- **MEDIUM** [[EV-20261225-MAR-enforcement-or-litigation-94661d|Marriott International Sued Over Alleged Loss of $100,000 in Jewelry]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-26 00:01 UTC)
+- **MEDIUM** [[EV-20261226-ARES-enforcement-or-litigation-9b7719|Residents File Lawsuit Against Ares Management-Owned GLP Japan]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
+- **MEDIUM** [[EV-20261226-TENB-merger-or-acquisition-7fb22f|Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
+- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-28 13:01 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
-- **MEDIUM** [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-25 19:01 UTC)
+- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 
 ## Credit
 
@@ -63,26 +64,24 @@ Last run: 41 items processed, 13 new events, 0 duplicate copies linked instead o
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-24 23:02 UTC)
-- **MEDIUM** [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-25 19:01 UTC)
+- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 
 ## Sector implications
 
-- Consumer Discretionary: GM
-- Consumer Staples: CAG
-- Information Technology: AVGO
-- Materials: MP
-- unmapped (SIC 7011): MAR
-- unmapped (SIC 7340): ABNB
+- Financials: ARES, NDAQ
+- Industrials: CCL, NCLH
+- Information Technology: AMD, TENB
 
 ## Trading implications
 
-- [[EV-20261224-CAG-merger-or-acquisition-177ec5|Conagra Brands Enters Into Definitive Agreement to Divest Canadian Tomato Busine]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261224-GM-results-e57556|General Motors Provides 2027 Financial Outlook]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261224-MP-geopolitics-or-trade-a00ab5|MP Materials and Other Rare Earth Miners Decline Following Trade Truce Extension]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261225-ABNB-enforcement-or-litigation-1a3452|Landlord Sues Airbnb for $22.5 Million Following Fatal Old Montreal Fire]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261225-MAR-enforcement-or-litigation-94661d|Marriott International Sued Over Alleged Loss of $100,000 in Jewelry]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261226-ARES-enforcement-or-litigation-9b7719|Residents File Lawsuit Against Ares Management-Owned GLP Japan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261226-TENB-merger-or-acquisition-7fb22f|Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restricti]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -131,4 +130,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-25]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-28]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

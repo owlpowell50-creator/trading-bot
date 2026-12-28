@@ -39,7 +39,7 @@ Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Classified
 
 ## AFFECTED MARKETS
 
-- MARRIOTT INTERNATIONAL INC /MD/ (MAR): CIK 1048286, Nasdaq, sector unmapped (SIC 7011) (SIC 7011 Hotels & Motels, approximate mapping)
+- [[MARRIOTT INTERNATIONAL INC MD (MAR)|MARRIOTT INTERNATIONAL INC /MD/ (MAR)]]: CIK 1048286, Nasdaq, sector unmapped (SIC 7011) (SIC 7011 Hotels & Motels, approximate mapping)
 - Instruments: MAR
 - Countries: —
 
@@ -116,4 +116,4 @@ Marriott International Sued Over Alleged Loss of $100,000 in Jewelry. Classified
 
 - 2026-12-26T01:21:20+00:00: materiality pending -> MEDIUM (analysis 2026-12-26T01:21:20+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MARRIOTT INTERNATIONAL INC MD (MAR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MARRIOTT INTERNATIONAL INC MD (MAR)]] · [[00 - Trading Opportunity Agent]]

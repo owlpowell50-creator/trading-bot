@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-26
+updated: 2026-12-28
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-26 01:21 UTC (20:21 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-28 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -19,10 +19,8 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-26 01
 
 ## News today on symbols the bots trade
 
-- NVDA: US President Signs Legislation Restricting AI Chip Exports to China (LOW)
-- NVDA: Reports Suggest Upcoming NVIDIA GeForce RTX 60 Series Launch (LOW)
-- META: Amazon in Negotiations with Meta Platforms Regarding AI Agent Integration (LOW)
-- AVGO: [[EV-20261225-AVGO-geopolitics-or-trade-63feee|Broadcom Stock Declines Amidst New U.S. Export Control Legislation]] (MEDIUM)
+- NVDA: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing (pending)
+- AMD: [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (pending)
 
 ## Results dates announced by companies (14)
 
