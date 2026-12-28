@@ -2,7 +2,7 @@
  "start": "2026-10-26",
  "capital": 25000.0,
  "equity": 25308.49,
- "last_day": "2026-12-23",
+ "last_day": "2026-12-27",
  "trades": [
   {
    "symbol": "SPY",
@@ -1778,6 +1778,13 @@
    "equity": 25308.49,
    "trades": 2,
    "pnl": 46.58
+  },
+  {
+   "date": "2026-12-24",
+   "equity": 25308.49,
+   "trades": 0,
+   "pnl": 0.0,
+   "note": "skipped - incomplete session data"
   }
  ],
  "stopped": false,
