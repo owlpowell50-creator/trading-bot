@@ -1,9 +1,13 @@
 {
- "date": "2026-12-25",
- "generated": "2026-12-25T18:49:38+00:00",
- "trading_day": false,
- "closed_reason": "US markets are closed today (exchange holiday or weekend, broker calendar).",
- "session": null,
+ "date": "2026-12-28",
+ "generated": "2026-12-28T13:31:14+00:00",
+ "trading_day": true,
+ "closed_reason": null,
+ "session": {
+  "date": "2026-12-28",
+  "open": "09:30",
+  "close": "16:00"
+ },
  "data_source": "Alpaca daily bars (SIP, adjusted)",
  "data_through": "2026-12-24",
  "trend": {
@@ -341,7 +345,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 463.57,
+    "at": "2026-12-28T13:30:05.572386567Z",
+    "gap": -0.0066
+   }
   },
   "NVDA": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -369,7 +377,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 138.96,
+    "at": "2026-12-28T13:29:23.935048788Z",
+    "gap": -0.0202
+   }
   },
   "AMZN": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -537,7 +549,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 394.95,
+    "at": "2026-12-28T13:30:51.139404999Z",
+    "gap": -0.0086
+   }
   },
   "NFLX": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -621,7 +637,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 47.17,
+    "at": "2026-12-28T13:19:55.747031548Z",
+    "gap": -0.0059
+   }
   },
   "XOM": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -933,31 +953,35 @@
   },
   "MU": {
    "traded": "day trader (skill pack watchlist, shadow)",
-   "close": 760.19,
+   "close": 760.04,
    "trends": {
     "short": {
      "label": "up",
-     "ret": 0.2643,
+     "ret": 0.2644,
      "band": 0.1377,
-     "sma": 744.0783,
+     "sma": 743.931,
      "above_sma": true
     },
     "medium": {
      "label": "sideways",
      "ret": -0.1684,
      "band": 0.2177,
-     "sma": 776.2409,
+     "sma": 776.088,
      "above_sma": false
     },
     "long": {
      "label": "sideways",
      "ret": 0.817,
      "band": 0.4354,
-     "sma": 809.8901,
+     "sma": 809.7304,
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 737.6,
+    "at": "2026-12-28T13:23:12.060560488Z",
+    "gap": -0.0295
+   }
   },
   "QCOM": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -3099,41 +3123,41 @@
    "sma200": 88.81
   },
   "MU": {
-   "close": 760.19,
+   "close": 760.04,
    "date": "2026-12-24",
-   "atr14": 55.61,
+   "atr14": 55.6,
    "resistance": [
     {
-     "price": 774.8,
+     "price": 774.65,
      "touches": 1,
      "last": "2026-12-03"
     },
     {
-     "price": 815.73,
+     "price": 815.57,
      "touches": 2,
      "last": "2026-11-11"
     }
    ],
    "support": [
     {
-     "price": 748.88,
+     "price": 748.74,
      "touches": 2,
      "last": "2026-11-19"
     },
     {
-     "price": 651.94,
+     "price": 651.81,
      "touches": 2,
      "last": "2026-12-07"
     }
    ],
-   "prior_high": 783.35,
-   "prior_low": 755.28,
-   "high_20d": 877.0,
-   "low_20d": 607.27,
-   "high_52w": 1254.61,
-   "low_52w": 276.94,
-   "sma50": 776.24,
-   "sma200": 809.89
+   "prior_high": 783.2,
+   "prior_low": 755.13,
+   "high_20d": 876.83,
+   "low_20d": 607.15,
+   "high_52w": 1254.36,
+   "low_52w": 276.88,
+   "sma50": 776.09,
+   "sma200": 809.73
   },
   "QCOM": {
    "close": 164.86,
@@ -3342,7 +3366,7 @@
    "ok": true,
    "events": [],
    "week": [],
-   "checked": "2026-12-25T01:27:24+00:00",
+   "checked": "2026-12-26T01:21:20+00:00",
    "stale": false
   },
   "earnings": {
@@ -3396,9 +3420,9 @@
     "atm_iv": {
      "expiry": "2027-01-04",
      "strike": 740.0,
-     "iv": 0.0938
+     "iv": 0.1154
     },
-    "naive_dealer_gamma_usd_per_1pct": 10878224990,
+    "naive_dealer_gamma_usd_per_1pct": 6198947055,
     "gamma_read": "positive (naive): hedging would tend to damp moves"
    },
    {
@@ -3423,9 +3447,9 @@
     "atm_iv": {
      "expiry": "2027-01-04",
      "strike": 681.0,
-     "iv": 0.1375
+     "iv": 0.1625
     },
-    "naive_dealer_gamma_usd_per_1pct": 3096818199,
+    "naive_dealer_gamma_usd_per_1pct": 1737448931,
     "gamma_read": "positive (naive): hedging would tend to damp moves"
    }
   ]
@@ -3632,9 +3656,9 @@
  "context_only": "Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation.",
  "headline": "SPY short up / medium sideways / long up; breadth 50% above 50-day; no high-impact release today",
  "home": {
-  "date": "2026-12-25",
-  "generated": "2026-12-25T18:49:38+00:00",
-  "trading_day": false,
+  "date": "2026-12-28",
+  "generated": "2026-12-28T13:31:14+00:00",
+  "trading_day": true,
   "headline": "SPY short up / medium sideways / long up; breadth 50% above 50-day; no high-impact release today",
   "regime": {
    "date": "2026-12-24",
@@ -3700,7 +3724,7 @@
     "below": 67.78
    }
   ],
-  "note": "Pre-Market/Briefing 2026-12-25.md",
+  "note": "Pre-Market/Briefing 2026-12-28.md",
   "context_only": "Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation."
  }
 }

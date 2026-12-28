@@ -2,19 +2,17 @@
 categories:
   - "[[Research]]"
 type: premarket-briefing-latest
-date: 2026-12-25
-generated: 2026-12-25T18:49:38+00:00
+date: 2026-12-28
+generated: 2026-12-28T13:31:14+00:00
 source: bot/premarket (workflow premarket.yml)
 tags:
   - premarket
   - briefing
 ---
-# Pre-market briefing (latest: 2026-12-25)
+# Pre-market briefing (latest: 2026-12-28)
 
 > [!info] Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation.
-> Built 2026-12-25T18:49:38+00:00 from daily bars through 2026-12-24 (Alpaca daily bars (SIP, adjusted)). Times are New York.
-
-> [!note] US markets are closed today (exchange holiday or weekend, broker calendar).
+> Built 2026-12-28T13:31:14+00:00 from daily bars through 2026-12-24 (Alpaca daily bars (SIP, adjusted)). Times are New York.
 
 **In one line:** SPY short up / medium sideways / long up; breadth 50% above 50-day; no high-impact release today
 
@@ -37,17 +35,17 @@ Rule: up / down when the move over the window is larger than half a typical move
 | SPY | day trader (ORB pair, shadow) | 740.23 | – | ▲ up | ▶ sideways | ▲ up |
 | QQQ | day trader (ORB pair, shadow) | 680.84 | – | ▲ up | ▶ sideways | ▶ sideways |
 | AAPL | day trader (skill pack watchlist, shadow) | 345.67 | – | ▶ sideways | ▶ sideways | ▲ up |
-| MSFT | day trader (skill pack watchlist, shadow) | 466.63 | – | ▶ sideways | ▼ down | ▲ up |
-| NVDA | day trader (skill pack watchlist, shadow) | 141.83 | – | ▶ sideways | ▼ down | ▶ sideways |
+| MSFT | day trader (skill pack watchlist, shadow) | 466.63 | 463.57 (-0.7%) | ▶ sideways | ▼ down | ▲ up |
+| NVDA | day trader (skill pack watchlist, shadow) | 141.83 | 138.96 (-2.0%) | ▶ sideways | ▼ down | ▶ sideways |
 | AMZN | day trader (skill pack watchlist, shadow) | 274.21 | – | ▲ up | ▶ sideways | ▲ up |
 | META | day trader (skill pack watchlist, shadow) | 736.89 | – | ▲ up | ▶ sideways | ▶ sideways |
 | GOOGL | day trader (skill pack watchlist, shadow) | 292.91 | – | ▲ up | ▶ sideways | ▶ sideways |
 | TSLA | day trader (skill pack watchlist, shadow) | 393.52 | – | ▶ sideways | ▶ sideways | ▶ sideways |
 | AMD | day trader (skill pack watchlist, shadow) | 481.10 | – | ▲ up | ▶ sideways | ▲ up |
-| AVGO | day trader (skill pack watchlist, shadow) | 398.38 | – | ▲ up | ▲ up | ▶ sideways |
+| AVGO | day trader (skill pack watchlist, shadow) | 398.38 | 394.95 (-0.9%) | ▲ up | ▲ up | ▶ sideways |
 | NFLX | day trader (skill pack watchlist, shadow) | 65.59 | – | ▲ up | ▶ sideways | ▼ down |
 | JPM | day trader (skill pack watchlist, shadow) | 311.50 | – | ▶ sideways | ▼ down | ▶ sideways |
-| BAC | day trader (skill pack watchlist, shadow) | 47.45 | – | ▶ sideways | ▼ down | ▶ sideways |
+| BAC | day trader (skill pack watchlist, shadow) | 47.45 | 47.17 (-0.6%) | ▶ sideways | ▼ down | ▶ sideways |
 | XOM | day trader (skill pack watchlist, shadow) | 160.16 | – | ▶ sideways | ▼ down | ▶ sideways |
 | COST | day trader (skill pack watchlist, shadow) | 1,051.81 | – | ▼ down | ▲ up | ▲ up |
 | WMT | day trader (skill pack watchlist, shadow) | 124.71 | – | ▶ sideways | ▲ up | ▶ sideways |
@@ -59,7 +57,7 @@ Rule: up / down when the move over the window is larger than half a typical move
 | CRM | day trader (skill pack watchlist, shadow) | 156.67 | – | ▼ down | ▼ down | ▼ down |
 | ADBE | day trader (skill pack watchlist, shadow) | 209.30 | – | ▼ down | ▼ down | ▼ down |
 | INTC | day trader (skill pack watchlist, shadow) | 57.07 | – | ▶ sideways | ▼ down | ▶ sideways |
-| MU | day trader (skill pack watchlist, shadow) | 760.19 | – | ▲ up | ▶ sideways | ▶ sideways |
+| MU | day trader (skill pack watchlist, shadow) | 760.04 | 737.60 (-2.9%) | ▲ up | ▶ sideways | ▶ sideways |
 | QCOM | day trader (skill pack watchlist, shadow) | 164.86 | – | ▶ sideways | ▶ sideways | ▶ sideways |
 | PLTR | day trader (skill pack watchlist, shadow) | 208.16 | – | ▲ up | ▶ sideways | ▲ up |
 | UBER | day trader (skill pack watchlist, shadow) | 61.67 | – | ▼ down | ▼ down | ▼ down |
@@ -132,7 +130,7 @@ Nearest swing resistance above and support below the last close (swings over 120
 | CRM | 156.67 | 160.80 (1), 167.41 (1) | 153.76 (2) | 157.03 / 154.45 | 152.72–199.83 | 200.90 / 194.84 |
 | ADBE | 209.30 | 212.12 (2), 216.95 (1) | 194.89 (1) | 210.44 / 206.50 | 194.89–237.00 | 230.80 / 240.44 |
 | INTC | 57.07 | 59.55 (2), 63.99 (2) | 51.39 (2), 49.16 (1) | 58.18 / 56.53 | 51.27–63.92 | 64.89 / 88.81 |
-| MU | 760.19 | 774.80 (1), 815.73 (2) | 748.88 (2), 651.94 (2) | 783.35 / 755.28 | 607.27–877.00 | 776.24 / 809.89 |
+| MU | 760.04 | 774.65 (1), 815.57 (2) | 748.74 (2), 651.81 (2) | 783.20 / 755.13 | 607.15–876.83 | 776.09 / 809.73 |
 | QCOM | 164.86 | 168.82 (5), 170.63 (1) | 164.06 (2), 159.31 (1) | 166.20 / 163.00 | 145.82–180.46 | 166.68 / 171.52 |
 | PLTR | 208.16 | 211.95 (2) | 202.63 (1), 194.73 (2) | 209.55 / 206.94 | 164.80–210.97 | 180.58 / 158.92 |
 | UBER | 61.67 | 63.67 (2), 65.41 (1) | 56.13 (1) | 61.73 / 61.24 | 56.13–67.76 | 65.55 / 71.14 |
@@ -150,9 +148,9 @@ Earnings coverage: only dates a company has announced and the news agent picked 
 
 VIX term structure: VIX 17.39 vs VIX3M 20.29 (ratio 0.857, normal (upward-sloping)), 2026-12-18.
 
-- **SPY** (close 740.23, open interest as of 2026-12-23, 3114 contracts within 35 days and 12% of the close): put/call OI 0.81; call wall 750.00, put wall 700.00; max pain 725.00 for 2026-12-28; ATM implied vol 9.4% (2027-01-04); dealer gamma positive (naive): hedging would tend to damp moves.
+- **SPY** (close 740.23, open interest as of 2026-12-23, 3114 contracts within 35 days and 12% of the close): put/call OI 0.81; call wall 750.00, put wall 700.00; max pain 725.00 for 2026-12-28; ATM implied vol 11.5% (2027-01-04); dealer gamma positive (naive): hedging would tend to damp moves.
 
-- **QQQ** (close 680.84, open interest as of 2026-12-23, 2806 contracts within 35 days and 12% of the close): put/call OI 0.95; call wall 700.00, put wall 600.00; max pain 669.00 for 2026-12-28; ATM implied vol 13.8% (2027-01-04); dealer gamma positive (naive): hedging would tend to damp moves.
+- **QQQ** (close 680.84, open interest as of 2026-12-23, 2806 contracts within 35 days and 12% of the close): put/call OI 0.95; call wall 700.00, put wall 600.00; max pain 669.00 for 2026-12-28; ATM implied vol 16.2% (2027-01-04); dealer gamma positive (naive): hedging would tend to damp moves.
 
 These describe where open interest sits. They are not forecasts and no rule uses them.
 
