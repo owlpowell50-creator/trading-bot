@@ -40,7 +40,7 @@ Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba.
 
 ## AFFECTED MARKETS
 
-- Norwegian Cruise Line Holdings Ltd. (NCLH): CIK 1513761, NYSE, sector Industrials (SIC 4400 Water Transportation, approximate mapping)
+- [[Norwegian Cruise Line Holdings Ltd. (NCLH)|Norwegian Cruise Line Holdings Ltd. (NCLH)]]: CIK 1513761, NYSE, sector Industrials (SIC 4400 Water Transportation, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: —
 
@@ -157,4 +157,4 @@ Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba.
 
 - 2026-12-28T13:30:58+00:00: materiality pending -> MEDIUM (analysis 2026-12-28T13:30:58+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Norwegian Cruise Line Holdings Ltd. (NCLH) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Norwegian Cruise Line Holdings Ltd. (NCLH)]] · [[00 - Trading Opportunity Agent]]

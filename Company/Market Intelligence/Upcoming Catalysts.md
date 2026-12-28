@@ -10,17 +10,24 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-28 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-28 23:01 UTC (18:01 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
 | 2026-12-30 10:00 | Metropolitan Area Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
+| 2027-01-05 10:00 | Job Openings and Labor Turnover Survey | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-07 08:30 | U.S. International Trade in Goods and Services, November 2026 | U.S. Bureau of Economic Analysis | scheduled release |
+| 2027-01-08 08:30 | Employment Situation | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 
 ## News today on symbols the bots trade
 
-- NVDA: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing (pending)
-- AMD: [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (pending)
+- NVDA: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing (LOW)
+- AMD: [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (MEDIUM)
+- UNH: Surgery Partners Determines UnitedHealth Group's Unsolicited Bid Likely to Lead to Superio (pending)
+- AVGO: President Trump Allows Legislation Restricting AI Chip Exports to China to Become Law (pending)
+- WMT: [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (pending)
+- UBER: Upcoming Bellwether Trial Set for Uber Passenger Sexual Assault Litigation (pending)
+- DIS: Reports Link Disney to Potential DAZN Partnership or Acquisition (pending)
 
 ## Results dates announced by companies (14)
 

@@ -26,7 +26,7 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-28 [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (MEDIUM, INSUFFICIENT EVIDENCE)
+- 2026-12-28 [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (LOW, NO ACTION)
 - 2026-12-18 [[EV-20261218-CCL-results-f2df0f|Carnival Corp Ltd.: 8-K Item 2.02 results of operations (earnings)]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-11 [[EV-20261211-CCL-enforcement-or-litigation-b7cd43|Carnival Corporation to Pay $10.1 Million Penalty for Pollution Violations]] (MEDIUM, BEARISH SCENARIO)
 

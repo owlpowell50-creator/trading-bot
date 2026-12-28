@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T13:30:58+00:00",
+ "generated": "2026-12-28T23:01:46+00:00",
  "for_session": "2026-12-28",
  "upcoming": [
   {
@@ -11,12 +11,28 @@
    "major": false
   },
   {
+   "at": "2027-01-05T15:00:00+00:00",
+   "at_ny": "2027-01-05T10:00:00-05:00",
+   "name": "Job Openings and Labor Turnover Survey",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "08:30 New York, before the open: gaps at the open are common",
+   "major": true
+  },
+  {
    "at": "2027-01-07T13:30:00+00:00",
    "at_ny": "2027-01-07T08:30:00-05:00",
    "name": "U.S. International Trade in Goods and Services, November 2026",
    "publisher": "U.S. Bureau of Economic Analysis",
    "note": "scheduled release",
    "major": false
+  },
+  {
+   "at": "2027-01-08T13:30:00+00:00",
+   "at_ny": "2027-01-08T08:30:00-05:00",
+   "name": "Employment Situation",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "08:30 New York, before the open: gaps at the open are common",
+   "major": true
   }
  ],
  "watch_news": [
@@ -25,7 +41,7 @@
    "event_id": "EV-20261228-NVDA-technology-or-product-36e422",
    "headline": "NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing",
    "category": "technology or product",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-28T11:32:00+00:00"
   },
   {
@@ -33,8 +49,48 @@
    "event_id": "EV-20261228-AMD-geopolitics-or-trade-0b7128",
    "headline": "AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions",
    "category": "geopolitics or trade",
-   "materiality": "pending",
+   "materiality": "MEDIUM",
    "published_at": "2026-12-28T12:31:42+00:00"
+  },
+  {
+   "symbol": "UNH",
+   "event_id": "EV-20261228-UNH-merger-or-acquisition-25a7b5",
+   "headline": "Surgery Partners Determines UnitedHealth Group's Unsolicited Bid Likely to Lead to Superior Proposal",
+   "category": "merger or acquisition",
+   "materiality": "pending",
+   "published_at": "2026-12-28T14:31:29+00:00"
+  },
+  {
+   "symbol": "AVGO",
+   "event_id": "EV-20261228-he21ea9-technology-or-product-296b20",
+   "headline": "President Trump Allows Legislation Restricting AI Chip Exports to China to Become Law",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-28T14:31:33+00:00"
+  },
+  {
+   "symbol": "WMT",
+   "event_id": "EV-20261228-WMT-enforcement-or-litigation-a9c2ba",
+   "headline": "Appellate Court Reinstates $6.2 Million Jury Award Against Walmart",
+   "category": "enforcement or litigation",
+   "materiality": "pending",
+   "published_at": "2026-12-28T21:31:39+00:00"
+  },
+  {
+   "symbol": "UBER",
+   "event_id": "EV-20261228-UBER-regulatory-or-legal-update-5308cb",
+   "headline": "Upcoming Bellwether Trial Set for Uber Passenger Sexual Assault Litigation",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-28T21:31:41+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261228-DIS-technology-or-product-a71fee",
+   "headline": "Reports Link Disney to Potential DAZN Partnership or Acquisition",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-28T22:31:52+00:00"
   }
  ],
  "company_dates": [

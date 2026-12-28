@@ -39,7 +39,7 @@ Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee. Classif
 
 ## AFFECTED MARKETS
 
-- Tenable Holdings, Inc. (TENB): CIK 1660280, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[Tenable Holdings, Inc. (TENB)|Tenable Holdings, Inc. (TENB)]]: CIK 1660280, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: TENB, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee. Classif
 
 - 2026-12-28T13:30:58+00:00: materiality pending -> MEDIUM (analysis 2026-12-28T13:30:58+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Tenable Holdings, Inc. (TENB) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Tenable Holdings, Inc. (TENB)]] · [[00 - Trading Opportunity Agent]]

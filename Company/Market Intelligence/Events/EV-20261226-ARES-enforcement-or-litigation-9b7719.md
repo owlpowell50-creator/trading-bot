@@ -39,7 +39,7 @@ Residents File Lawsuit Against Ares Management-Owned GLP Japan. Classified **INS
 
 ## AFFECTED MARKETS
 
-- Ares Management Corp (ARES): CIK 1176948, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Ares Management Corp (ARES)|Ares Management Corp (ARES)]]: CIK 1176948, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: ARES, XLF
 - Countries: Japan
 
@@ -126,4 +126,4 @@ Residents File Lawsuit Against Ares Management-Owned GLP Japan. Classified **INS
 
 - 2026-12-28T13:30:58+00:00: materiality pending -> MEDIUM (analysis 2026-12-28T13:30:58+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Ares Management Corp (ARES) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Ares Management Corp (ARES)]] · [[00 - Trading Opportunity Agent]]

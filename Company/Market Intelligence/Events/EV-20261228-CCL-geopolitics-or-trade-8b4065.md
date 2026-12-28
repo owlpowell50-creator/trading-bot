@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261228-CCL-geopolitics-or-trade-8b4065
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: geopolitics or trade
 published: 2026-12-28T12:31:53+00:00
 updated: 2026-12-28
@@ -20,17 +20,17 @@ tags:
 **EVENT:** Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba (geopolitics or trade)  
 **Publication timestamp:** 2026-12-28 12:31 UTC (07:31 New York)  
 **Event timestamp:** 2026-12-28 12:31 UTC (07:31 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/cruise-airline-stocks-fall-after-u-s-strike-against-cuba-ce7959dbde89f727)  
+**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/cruise-airline-stocks-fall-after-u-s-strike-against-cuba-ce7959dbde89f727) · [Fiscal.Ai](https://www.marketscreener.com/news/cruise-airline-stocks-fall-after-u-s-strike-against-cuba-2nd-update-ce7959dbd180fe21)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: geopolitics or trade ('Airstrikes', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: geopolitics or trade ('Airstrikes', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -1.43% (-0.6 standard deviations, CCL vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -46,7 +46,7 @@ Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba. Classifie
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** no price reaction measured
+- **Observed so far:** CCL -1.93% from the 2026-12-24 close to the 2026-12-28 close (1 session(s)); abnormal vs SPY -1.43% (-0.6 standard deviations)
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -60,59 +60,11 @@ Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba. Classifie
 
 ## PRICE MOVEMENT SCENARIOS
 
-### CCL
-
-- **Current verified price:** 30.51 (close of 2026-12-24; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 29.69 to 31.35 (+-2.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 28.71 to 32.43 (+-6.1%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 27.01 to 34.47 (+-12.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### GLD
-
-- **Current verified price:** 332.44 (close of 2026-12-24; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 326.98 to 337.99 (+-1.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 320.35 to 344.99 (+-3.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 308.70 to 358.00 (+-7.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### IEF
-
-- **Current verified price:** 90.73 (close of 2026-12-24; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 90.39 to 91.07 (+-0.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 89.96 to 91.50 (+-0.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 89.21 to 92.28 (+-1.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### SPY
-
-- **Current verified price:** 740.23 (close of 2026-12-24; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 729.74 to 750.87 (+-1.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 716.99 to 764.23 (+-3.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 694.47 to 789.00 (+-6.4%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLE
-
-- **Current verified price:** 62.08 (close of 2026-12-24; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 61.02 to 63.16 (+-1.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 59.73 to 64.52 (+-3.9%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 57.48 to 67.05 (+-7.7%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Security:** not applicable
 - **Potential direction:** none
 - **Time horizon:** not applicable
@@ -150,11 +102,14 @@ Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba. Classifie
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-28 12:31 UTC (07:31 New York): [Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba](https://www.marketscreener.com/news/cruise-airline-stocks-fall-after-u-s-strike-against-cuba-ce7959dbde89f727)
+- Fiscal.Ai, 2026-12-28 19:01 UTC (14:01 New York): [Carnival Corporation Responds to U.S. Military Strike Against Cuba](https://www.marketscreener.com/news/cruise-airline-stocks-fall-after-u-s-strike-against-cuba-2nd-update-ce7959dbd180fe21) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-28T13:30:58+00:00: materiality pending -> MEDIUM (analysis 2026-12-28T13:30:58+00:00)
+- 2026-12-28T23:01:46+00:00: materiality MEDIUM -> LOW (analysis 2026-12-28T23:01:46+00:00)
+- 2026-12-28T23:01:46+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Carnival Corp Ltd. (CCL)]] · [[00 - Trading Opportunity Agent]]

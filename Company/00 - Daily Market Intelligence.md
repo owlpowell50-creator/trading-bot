@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-28 · **Last successful refresh:** 2026-12-28 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-28 · **Last successful refresh:** 2026-12-28 23:01 UTC (18:01 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,35 +20,38 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 212 | 2026-12-28 13:02 UTC (08:02 New York) |
+| alpaca_news | working | 38 | 2026-12-28 22:33 UTC (17:33 New York) |
 | fed_press | working | 0 | — |
-| sec_8k | working | 39 | 2026-12-28 13:30 UTC (08:30 New York) |
+| sec_8k | working | 100 | 2026-12-28 22:29 UTC (17:29 New York) |
 
-Last run: 251 items processed, 128 new events, 0 duplicate copies linked instead of re-reported, 4 follow-ups linked.
+Last run: 138 items processed, 41 new events, 0 duplicate copies linked instead of re-reported, 4 follow-ups linked.
 
 ## Most important developments
 
-- **MEDIUM** [[EV-20261226-ARES-enforcement-or-litigation-9b7719|Residents File Lawsuit Against Ares Management-Owned GLP Japan]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
-- **MEDIUM** [[EV-20261226-TENB-merger-or-acquisition-7fb22f|Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-28 13:01 UTC)
+- **MEDIUM** [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with ACI Worldwide]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-28 14:32 UTC)
+- **MEDIUM** [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-28 21:31 UTC)
+- **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
+- **MEDIUM** [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
+- **MEDIUM** [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 22:32 UTC)
 
 ## Equities
 
-- **MEDIUM** [[EV-20261226-ARES-enforcement-or-litigation-9b7719|Residents File Lawsuit Against Ares Management-Owned GLP Japan]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
-- **MEDIUM** [[EV-20261226-TENB-merger-or-acquisition-7fb22f|Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-27 02:02 UTC)
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-28 13:01 UTC)
+- **MEDIUM** [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with ACI Worldwide]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-28 14:32 UTC)
+- **MEDIUM** [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-28 21:31 UTC)
+- **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
+- **MEDIUM** [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
+- **MEDIUM** [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 22:32 UTC)
 
 ## Fixed income
 
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 
 ## Credit
 
@@ -66,22 +69,24 @@ Last run: 251 items processed, 128 new events, 0 duplicate copies linked instead
 
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 
 ## Sector implications
 
-- Financials: ARES, NDAQ
-- Industrials: CCL, NCLH
-- Information Technology: AMD, TENB
+- Consumer Discretionary: GM, WMT
+- Financials: APO, MS, NDAQ
+- Industrials: NCLH
+- Information Technology: ACIW, AMD
 
 ## Trading implications
 
-- [[EV-20261226-ARES-enforcement-or-litigation-9b7719|Residents File Lawsuit Against Ares Management-Owned GLP Japan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261226-TENB-merger-or-acquisition-7fb22f|Tenable Holdings, Inc. Reported as Frontrunner to Acquire Startup Novee]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restricti]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-CCL-geopolitics-or-trade-8b4065|Carnival Corporation Shares Decline Following U.S. Airstrikes in Cuba]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varoni]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -100,7 +105,9 @@ Last run: 251 items processed, 128 new events, 0 duplicate copies linked instead
 ## Upcoming catalysts
 
 - 2026-12-30 10:00 New York: Metropolitan Area Employment and Unemployment (Monthly)
+- 2027-01-05 10:00 New York: Job Openings and Labor Turnover Survey
 - 2027-01-07 08:30 New York: U.S. International Trade in Goods and Services, November 2026
+- 2027-01-08 08:30 New York: Employment Situation
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns

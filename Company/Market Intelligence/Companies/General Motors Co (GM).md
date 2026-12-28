@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-28 [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (MEDIUM, BEARISH SCENARIO)
 - 2026-12-24 [[EV-20261224-GM-results-e57556|General Motors Provides 2027 Financial Outlook]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-22 [[EV-20261222-GM-index-change-467d81|General Motors Added to Nasdaq-100 Index]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
