@@ -12,27 +12,27 @@ tags:
 
 ## The skill pack's time machine
 
-Registered forecasts: 173; scored: 160 (a verdict needs 30). worse than the base rates.
+Registered forecasts: 184; scored: 173 (a verdict needs 30). worse than the base rates.
 
 | Forecast P(target first) | Forecasts | Mean forecast | Observed target first |
 |---|---|---|---|
-| 0.00-0.25 | 112 | 0.12 | 0.07 |
-| 0.25-0.30 | 28 | 0.28 | 0.21 |
-| 0.30-0.35 | 16 | 0.33 | 0.00 |
-| 0.35-0.40 | 4 | 0.37 | 0.25 |
+| 0.00-0.25 | 119 | 0.12 | 0.08 |
+| 0.25-0.30 | 31 | 0.28 | 0.19 |
+| 0.30-0.35 | 17 | 0.33 | 0.00 |
+| 0.35-0.40 | 6 | 0.37 | 0.17 |
 
-Brier score 0.5067 (base-rate reference 0.498), log loss 0.8905.
+Brier score 0.5154 (base-rate reference 0.5065), log loss 0.8977.
 
 ## Skipped candidates
 
-Replayed: 176; with an outcome: 173; skipped average -0.321R (95% range [-0.482, -0.16]) vs taken 0.4R over 2 trades. too few outcomes to judge the filter.
+Replayed: 190; with an outcome: 187; skipped average -0.308R (95% range [-0.465, -0.152]) vs taken 0.4R over 2 trades. too few outcomes to judge the filter.
 
 Each skipped candidate is replayed from the open of the bar after its decision with the same stop and target, flat at 15:55, on IEX 5-minute bars. A skip is judged against the rule that made it, not against what happened next.
 
 | Skip reason | Candidates | Average R if taken |
 |---|---|---|
-| news | 16 | +0.35 |
-| time machine | 157 | -0.39 |
+| news | 18 | +0.20 |
+| time machine | 169 | -0.36 |
 
 ## Long-term bot
 

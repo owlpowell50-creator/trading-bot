@@ -1,5 +1,5 @@
 {
- "journal_records": 851,
+ "journal_records": 909,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -29,16 +29,16 @@
  ],
  "scorecard": {
   "process": {
-   "trades_reviewed": 21,
+   "trades_reviewed": 23,
    "trades_with_a_mistake": 5,
    "mistakes_by_category": {
     "execution": 5,
     "risk": 2
    },
    "recurring_mistake_share": 0.57,
-   "rule_compliance": 0.76,
+   "rule_compliance": 0.78,
    "carried_overnight_before_27_nov": "4 of 14",
-   "carried_overnight_since_27_nov": "0 of 7",
+   "carried_overnight_since_27_nov": "0 of 9",
    "lessons_by_status": {
     "DISCOVERED": 0,
     "UNDER INVESTIGATION": 1,
@@ -55,29 +55,29 @@
    "challengers_evaluated": 4,
    "challengers_rejected": 4,
    "challengers_recommended": 0,
-   "forecasts_registered": 173,
-   "forecasts_scored": 160,
-   "skipped_candidates_replayed": 176
+   "forecasts_registered": 184,
+   "forecasts_scored": 173,
+   "skipped_candidates_replayed": 190
   },
   "performance": {
-   "day_trades": 21,
-   "avg_r": -0.028,
+   "day_trades": 23,
+   "avg_r": 0.003,
    "ci95": [
-    -0.69,
-    0.64
+    -0.6,
+    0.61
    ],
-   "win_rate": 0.52,
-   "pnl_usd": -1700.87,
+   "win_rate": 0.57,
+   "pnl_usd": -1463.69,
    "by_version": [
     {
      "group": "orb-pair@v1",
-     "n": 5,
-     "avg_r": -0.164,
+     "n": 7,
+     "avg_r": -0.023,
      "ci95": [
-      -1.18,
-      0.85
+      -0.68,
+      0.63
      ],
-     "win_rate": 0.6,
+     "win_rate": 0.71,
      "enough": false
     },
     {
@@ -103,58 +103,58 @@
      "enough": false
     }
    ],
-   "note": "21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
+   "note": "23 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
   },
   "forecasts": {
-   "registered": 173,
-   "scored": 160,
+   "registered": 184,
+   "scored": 173,
    "min_to_judge": 30,
-   "brier": 0.5067,
-   "brier_reference": 0.498,
-   "log_loss": 0.8905,
-   "skill_score": -0.017,
+   "brier": 0.5154,
+   "brier_reference": 0.5065,
+   "log_loss": 0.8977,
+   "skill_score": -0.018,
    "base_rates": {
-    "target": 0.094,
-    "stop": 0.656,
-    "neither": 0.25
+    "target": 0.098,
+    "stop": 0.647,
+    "neither": 0.254
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 112,
-     "mean_forecast": 0.116,
-     "observed_target_first": 0.071
+     "n": 119,
+     "mean_forecast": 0.122,
+     "observed_target_first": 0.084
     },
     {
      "p_target": "0.25-0.30",
-     "n": 28,
+     "n": 31,
      "mean_forecast": 0.275,
-     "observed_target_first": 0.214
+     "observed_target_first": 0.194
     },
     {
      "p_target": "0.30-0.35",
-     "n": 16,
+     "n": 17,
      "mean_forecast": 0.328,
      "observed_target_first": 0.0
     },
     {
      "p_target": "0.35-0.40",
-     "n": 4,
-     "mean_forecast": 0.371,
-     "observed_target_first": 0.25
+     "n": 6,
+     "mean_forecast": 0.37,
+     "observed_target_first": 0.167
     }
    ],
-   "p_not_better": 0.595,
+   "p_not_better": 0.602,
    "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 176,
-   "skipped_with_outcome": 173,
+   "skipped_replayed": 190,
+   "skipped_with_outcome": 187,
    "unknown": 3,
-   "skipped_avg_r": -0.321,
+   "skipped_avg_r": -0.308,
    "skipped_ci95": [
-    -0.482,
-    -0.16
+    -0.465,
+    -0.152
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -164,12 +164,12 @@
    ],
    "by_reason": {
     "news": {
-     "n": 16,
-     "avg_r": 0.349
+     "n": 18,
+     "avg_r": 0.199
     },
     "time machine": {
-     "n": 157,
-     "avg_r": -0.389
+     "n": 169,
+     "avg_r": -0.362
     }
    },
    "min_to_judge": 30,

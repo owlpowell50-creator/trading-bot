@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-28",
  "assumed_round_trip_bp": 2.0,
  "all": {
-  "n": 7,
-  "avg_entry_bp": 2.39,
+  "n": 9,
+  "avg_entry_bp": 1.93,
   "avg_stop_exit_bp": 1.82,
-  "avg_round_trip_bp": 3.17,
-  "avg_cost_r": 0.058
+  "avg_round_trip_bp": 2.54,
+  "avg_cost_r": 0.046
  },
  "new_rules": {
-  "n": 7,
-  "avg_entry_bp": 2.39,
+  "n": 9,
+  "avg_entry_bp": 1.93,
   "avg_stop_exit_bp": 1.82,
-  "avg_round_trip_bp": 3.17,
-  "avg_cost_r": 0.058
+  "avg_round_trip_bp": 2.54,
+  "avg_cost_r": 0.046
  },
- "verdict": "costs 3.17 bp a round trip: above the 2 bp assumed but within the double-cost test",
+ "verdict": "costs 2.54 bp a round trip: above the 2 bp assumed but within the double-cost test",
  "trades": [
   {
    "date": "2026-11-30",
@@ -85,6 +85,26 @@
    "entry_bp": 1.84,
    "exit_bp": 5.39,
    "cost_r": 0.177,
+   "new_rules": true
+  },
+  {
+   "date": "2026-12-28",
+   "symbol": "SPY",
+   "side": "LONG",
+   "how": "closed at the 15:55 flatten",
+   "entry_bp": -0.03,
+   "exit_bp": 0.0,
+   "cost_r": -0.001,
+   "new_rules": true
+  },
+  {
+   "date": "2026-12-28",
+   "symbol": "QQQ",
+   "side": "LONG",
+   "how": "closed at the 15:55 flatten",
+   "entry_bp": 0.64,
+   "exit_bp": 0.0,
+   "cost_r": 0.009,
    "new_rules": true
   }
  ],

@@ -10,10 +10,12 @@ tags:
 
 # Post-Trade Reviews
 
-21 completed trades reviewed (method RV1). Decision quality and outcome are judged separately; a loss inside the plan is a non-error outcome.
+23 completed trades reviewed (method RV1). Decision quality and outcome are judged separately; a loss inside the plan is a non-error outcome.
 
 | Date | Trade | Version | R | Grid | Classification |
 |---|---|---|---|---|---|
+| 2026-12-28 | SPY | orb-pair@v1 | +0.29 | sound decision / good outcome | non-error: ordinary randomness |
+| 2026-12-28 | QQQ | orb-pair@v1 | +0.37 | sound decision / good outcome | non-error: ordinary randomness |
 | 2026-12-04 | COST | skill-pack@v1 | -1.18 | sound decision, flawed execution / bad outcome | execution: slippage |
 | 2026-12-04 | SPY | orb-pair@v1 | +0.35 | sound decision / good outcome | non-error: ordinary randomness |
 | 2026-12-04 | QQQ | orb-pair@v1 | +0.17 | sound decision / good outcome | non-error: ordinary randomness |
@@ -37,6 +39,42 @@ tags:
 | 2026-11-17 | QQQ | orb@v0 | +1.16 | sound decision / good outcome | non-error: ordinary randomness |
 
 ## The 15 questions, latest trades
+
+> [!note]- 2026-12-28 SPY orb-pair@v1 +0.29R
+>
+> **1 original hypothesis:** orb-pair@v1: SPY and QQQ breaking out of their 09:30-09:45 range the same way, with each one's 20-day trend, start a move that reaches 3x the range more often than the far side of the range is hit.  
+> **2 information at the time:** stored: stop, target, risk, ORB decision log (opening ranges, breaks, trend line, plan); regime high vol / up / range / rates falling / calm; the fill time; the signal bar's time was not stored before 4 Dec 2026  
+> **3 entry supported by the strategy:** both broke up: yes; entered on the confirmation bar: yes; with the 20-day trend: yes; price beyond the stop: yes  
+> **4 position size appropriate:** risk $498 vs limit $500  
+> **5 risk understood:** stop and target stored  
+> **6 followed the original rules:** yes  
+> **7 execution realistic:** entry -0.03 bp, exit 0.0 bp (assumed 2 bp a round trip); paper fills are Alpaca's simulation, not exchange fills  
+> **8 what happened:** closed at the 15:55 flatten, +0.29R, $+144.96  
+> **9 did the prediction hold:** the version expects +0.027R a trade on average; a single trade cannot confirm or refute that  
+> **10 driven by the anticipated mechanism:** unresolved: neither level was reached by the close  
+> **11 affected by unrelated market moves:** the instrument is the market itself  
+> **12 broke its own rules:** no  
+> **13 avoidable analytical error:** none found in the stored records  
+> **14 consistent with normal uncertainty:** yes  
+> **15 investigate before changing the strategy:** nothing: one trade is not evidence for a change  
+
+> [!note]- 2026-12-28 QQQ orb-pair@v1 +0.37R
+>
+> **1 original hypothesis:** orb-pair@v1: SPY and QQQ breaking out of their 09:30-09:45 range the same way, with each one's 20-day trend, start a move that reaches 3x the range more often than the far side of the range is hit.  
+> **2 information at the time:** stored: stop, target, risk, ORB decision log (opening ranges, breaks, trend line, plan); regime high vol / up / range / rates falling / calm; the fill time; the signal bar's time was not stored before 4 Dec 2026  
+> **3 entry supported by the strategy:** both broke up: yes; entered on the confirmation bar: yes; with the 20-day trend: yes; price beyond the stop: yes  
+> **4 position size appropriate:** risk $250 vs limit $500  
+> **5 risk understood:** stop and target stored  
+> **6 followed the original rules:** yes  
+> **7 execution realistic:** entry 0.64 bp, exit 0.0 bp (assumed 2 bp a round trip); paper fills are Alpaca's simulation, not exchange fills  
+> **8 what happened:** closed at the 15:55 flatten, +0.37R, $+92.22  
+> **9 did the prediction hold:** the version expects +0.027R a trade on average; a single trade cannot confirm or refute that  
+> **10 driven by the anticipated mechanism:** unresolved: neither level was reached by the close  
+> **11 affected by unrelated market moves:** the instrument is the market itself  
+> **12 broke its own rules:** no  
+> **13 avoidable analytical error:** none found in the stored records  
+> **14 consistent with normal uncertainty:** yes  
+> **15 investigate before changing the strategy:** nothing: one trade is not evidence for a change  
 
 > [!note]- 2026-12-04 COST skill-pack@v1 -1.18R
 >
@@ -105,42 +143,6 @@ tags:
 > **9 did the prediction hold:** no validated expectation for this version  
 > **10 driven by the anticipated mechanism:** yes: the breakout ran to the target  
 > **11 affected by unrelated market moves:** not measured (intraday index moves were not stored)  
-> **12 broke its own rules:** no  
-> **13 avoidable analytical error:** none found in the stored records  
-> **14 consistent with normal uncertainty:** yes  
-> **15 investigate before changing the strategy:** nothing: one trade is not evidence for a change  
-
-> [!note]- 2026-12-03 QQQ orb-pair@v1 +0.72R
->
-> **1 original hypothesis:** orb-pair@v1: SPY and QQQ breaking out of their 09:30-09:45 range the same way, with each one's 20-day trend, start a move that reaches 3x the range more often than the far side of the range is hit.  
-> **2 information at the time:** stored: stop, target, risk; regime high vol / up / range / rates flat / calm; the fill time; the signal bar's time was not stored before 4 Dec 2026  
-> **3 entry supported by the strategy:** not verifiable from stored records (the signal bars were not stored before 4 Dec 2026)  
-> **4 position size appropriate:** risk $496 vs limit $500  
-> **5 risk understood:** stop and target stored  
-> **6 followed the original rules:** yes  
-> **7 execution realistic:** entry 2.26 bp, exit 0.0 bp (assumed 2 bp a round trip); paper fills are Alpaca's simulation, not exchange fills  
-> **8 what happened:** closed at the 15:55 flatten, +0.72R, $+355.74  
-> **9 did the prediction hold:** the version expects +0.027R a trade on average; a single trade cannot confirm or refute that  
-> **10 driven by the anticipated mechanism:** unresolved: neither level was reached by the close  
-> **11 affected by unrelated market moves:** the instrument is the market itself  
-> **12 broke its own rules:** no  
-> **13 avoidable analytical error:** none found in the stored records  
-> **14 consistent with normal uncertainty:** yes  
-> **15 investigate before changing the strategy:** nothing: one trade is not evidence for a change  
-
-> [!note]- 2026-11-30 SPY orb-pair@v1 -1.01R
->
-> **1 original hypothesis:** orb-pair@v1: SPY and QQQ breaking out of their 09:30-09:45 range the same way, with each one's 20-day trend, start a move that reaches 3x the range more often than the far side of the range is hit.  
-> **2 information at the time:** stored: stop, target, risk; regime high vol / down / range / rates flat / calm; the fill time; the signal bar's time was not stored before 4 Dec 2026  
-> **3 entry supported by the strategy:** not verifiable from stored records (the signal bars were not stored before 4 Dec 2026)  
-> **4 position size appropriate:** risk $497 vs limit $500  
-> **5 risk understood:** stop and target stored  
-> **6 followed the original rules:** yes  
-> **7 execution realistic:** entry 0.47 bp, exit 0.13 bp (assumed 2 bp a round trip); paper fills are Alpaca's simulation, not exchange fills  
-> **8 what happened:** stopped out, -1.01R, $-503.26  
-> **9 did the prediction hold:** the version expects +0.027R a trade on average; a single trade cannot confirm or refute that  
-> **10 driven by the anticipated mechanism:** no: the breakout failed and the stop was hit  
-> **11 affected by unrelated market moves:** the instrument is the market itself  
 > **12 broke its own rules:** no  
 > **13 avoidable analytical error:** none found in the stored records  
 > **14 consistent with normal uncertainty:** yes  

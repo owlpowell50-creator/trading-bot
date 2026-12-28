@@ -11,17 +11,17 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 851 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 909 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
-> 21 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
+> 23 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
 
 ## The two bots
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (CORE) | 2026-11-12 | **-2.20% counting the fund payouts the paper account never credited**; broker equity -8.25% on 2026-12-28 | -7.0% counting payouts; -8.6% broker (to 2026-12-23) | S&P 500 -2.86% to 2026-12-23 (price index) |
-| Day trader | 2026-11-17 | 21 closed trades, -$1,701, average -0.03R (95% range -0.69 to +0.64) | -3.2% | 52% winners |
+| Long-term (CORE) | 2026-11-12 | **-2.20% counting the fund payouts the paper account never credited**; broker equity -8.25% on 2026-12-28 | -7.0% counting payouts; -8.6% broker (to 2026-12-28) | S&P 500 -2.33% to 2026-12-28 (price index) |
+| Day trader | 2026-11-17 | 23 closed trades, -$1,464, average +0.00R (95% range -0.60 to +0.61) | -3.2% | 57% winners |
 
 ## Strategies: champions, trials and challengers
 
@@ -44,6 +44,8 @@ Challengers evaluated: 4 (4 rejected, 0 recommended to the owner). See [[Champio
 
 | Date | Trade | Version | R | Decision | Execution | Classification |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | SPY | orb-pair@v1 | +0.29 | sound | clean | non-error: ordinary randomness |
+| 2026-12-28 | QQQ | orb-pair@v1 | +0.37 | sound | clean | non-error: ordinary randomness |
 | 2026-12-04 | COST | skill-pack@v1 | -1.18 | sound | flawed | execution: slippage |
 | 2026-12-04 | SPY | orb-pair@v1 | +0.35 | sound | clean | non-error: ordinary randomness |
 | 2026-12-04 | QQQ | orb-pair@v1 | +0.17 | sound | clean | non-error: ordinary randomness |
@@ -52,8 +54,6 @@ Challengers evaluated: 4 (4 rejected, 0 recommended to the owner). See [[Champio
 | 2026-11-30 | SPY | orb-pair@v1 | -1.01 | sound | clean | non-error: valid thesis, unfavourable outcome |
 | 2026-11-30 | QQQ | orb-pair@v1 | -1.05 | sound | clean | non-error: valid thesis, unfavourable outcome |
 | 2026-11-25 | SPY | orb@v0 | +1.50 | sound | clean | non-error: ordinary randomness |
-| 2026-11-25 | QQQ | orb@v0 | +1.48 | sound | clean | non-error: ordinary randomness |
-| 2026-11-24 | SPY | orb@v0 | -3.60 | sound | flawed | execution: position carried overnight, risk: risk-limit violation |
 
 ## Open positions
 
@@ -62,9 +62,9 @@ Challengers evaluated: 4 (4 rejected, 0 recommended to the owner). See [[Champio
 
 ## Mistakes identified (from real records)
 
-- 5 of 21 trades had a recorded mistake; rule compliance 76%
+- 5 of 23 trades had a recorded mistake; rule compliance 78%
 - By category: execution 5, risk 2
-- Positions carried overnight: 4 of 14 trades before the 27 Nov close fixes, 0 of 7 since
+- Positions carried overnight: 4 of 14 trades before the 27 Nov close fixes, 0 of 9 since
 - Repeated mistakes: 57% of mistakes repeated an earlier kind
 
 ## Lessons
@@ -98,6 +98,7 @@ Improvements proposed: 3 · validated on paper: 2 · tested out of sample: 5 · 
 |---|---|---|---|
 | high vol / down / range / rates flat / calm | 8 | -0.73 | too few |
 | high vol / down / strong trend / rates flat / stress | 2 | -1.21 | too few |
+| high vol / up / range / rates falling / calm | 2 | +0.33 | too few |
 | high vol / up / range / rates flat / calm | 9 | +0.71 | too few |
 | high vol / up / range / rates rising / calm | 2 | +0.63 | too few |
 
@@ -107,7 +108,7 @@ Groups below 20 trades show no verdict. The regime classification is described i
 
 | Version | Trades | Average R | Winners | Enough to judge |
 |---|---|---|---|---|
-| orb-pair@v1 | 5 | -0.164 | 60% | no (needs 20) |
+| orb-pair@v1 | 7 | -0.023 | 71% | no (needs 20) |
 | orb@v0 | 14 | -0.040 | 50% | no (needs 20) |
 | skill-pack@v1 | 2 | +0.400 | 50% | no (needs 20) |
 
@@ -116,19 +117,19 @@ Groups below 20 trades show no verdict. The regime classification is described i
 | Cut | Group | Trades | Average R | Winners |
 |---|---|---|---|---|
 | symbol | COST | 1 | -1.18 | 0% |
-| symbol | QQQ | 10 | -0.10 | 50% |
-| symbol | SPY | 9 | -0.04 | 56% |
+| symbol | QQQ | 11 | -0.06 | 55% |
+| symbol | SPY | 10 | -0.01 | 60% |
 | symbol | V | 1 | +1.98 | 100% |
-| side | LONG | 11 | -0.42 | 36% |
+| side | LONG | 13 | -0.31 | 46% |
 | side | SHORT | 10 | +0.41 | 70% |
 | entry hour (UTC) | 14:00 | 7 | -0.14 | 57% |
-| entry hour (UTC) | 15:00 | 13 | +0.10 | 54% |
+| entry hour (UTC) | 15:00 | 15 | +0.14 | 60% |
 | entry hour (UTC) | 16:00 | 1 | -0.96 | 0% |
 
 ## Forecasts and skipped candidates
 
-- Time machine forecasts: 173 registered, 160 scored - worse than the base rates
-- Skipped skill-pack candidates replayed: 176 (173 with an outcome) - too few outcomes to judge the filter
+- Time machine forecasts: 184 registered, 173 scored - worse than the base rates
+- Skipped skill-pack candidates replayed: 190 (187 with an outcome) - too few outcomes to judge the filter
 - Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.
 
 Details: [[Forecasts and Missed Opportunities]]
@@ -152,19 +153,19 @@ Details: [[Forecasts and Missed Opportunities]]
 
 | Process | Value |
 |---|---|
-| trades reviewed | 21 |
+| trades reviewed | 23 |
 | trades with a mistake | 5 |
 | recurring mistake share | 0.57 |
-| rule compliance | 0.76 |
+| rule compliance | 0.78 |
 | carried overnight before 27 nov | 4 of 14 |
-| carried overnight since 27 nov | 0 of 7 |
+| carried overnight since 27 nov | 0 of 9 |
 | lessons total | 12 |
 | challengers evaluated | 4 |
 | challengers rejected | 4 |
 | challengers recommended | 0 |
-| forecasts registered | 173 |
-| forecasts scored | 160 |
-| skipped candidates replayed | 176 |
+| forecasts registered | 184 |
+| forecasts scored | 173 |
+| skipped candidates replayed | 190 |
 
 Process measures (mistakes, compliance, lessons) can improve without any change in returns; they are reported separately and neither is used to claim the other.
 
