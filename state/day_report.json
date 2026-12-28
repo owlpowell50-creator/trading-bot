@@ -1,28 +1,28 @@
 {
- "date": "2026-12-24",
- "generated": "2026-12-24T18:30:56Z",
+ "date": "2026-12-28",
+ "generated": "2026-12-28T21:30:59Z",
  "short": [
-  "**Did it run?** Yes. The long-term bot and the theme baskets ran. The day trader sits out half days.",
-  "**What changed?** 3 paper trades. The biggest: bought $1,000 of BKSY. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +1.8%. The S&P 500 did +0.8%.",
+  "**Did it run?** Yes, all three bots ran.",
+  "**What changed?** 19 paper trades. The biggest: sold $133,640 of SPY. The long-term bot -0.2%, the day trader +0.2% and the theme baskets +1.1%. The S&P 500 did -0.2%.",
   "**What needs you?** Nothing."
  ],
- "text": "- **Did it run?** Yes. The long-term bot and the theme baskets ran. The day trader sits out half days.\n- **What changed?** 3 paper trades. The biggest: bought $1,000 of BKSY. The long-term bot +0.1%, the day trader +0.0% and the theme baskets +1.8%. The S&P 500 did +0.8%.\n- **What needs you?** Nothing.\n\n**The accounts**\n- The long-term bot: +0.14% today, now $97,939 (-2.1% since it started). That counts $6,048 of fund payouts the paper broker doesn't pay; the broker shows $91,891.\n- The day trader: +0.00% today, now $98,281 (-1.7% since it started).\n- The theme baskets: +1.76% today, now $106,968 (+7.0% since it started).\n- S&P 500 (SPY): +0.76% today.\n\n**Trades, and why**\n- The theme baskets: bought $1,000 of BKSY, bought $1,000 of CEG, bought $1,000 of ATI.\n- The long-term bot follows its month-end ranking of 2026-11-30, which picks real estate, Treasury bills and commodities. No rebalance due (signal of 2026-11-30 already acted on).\n\n**Researched**\n- Market briefing at 7:31 AM: the market was volatile, with 41% of the funds and stocks it follows above their 50-day average.\n- 2 scans of 1,006 prices for ideas: 75 worth following, GEHC (long), COST (long), CMG (long), MA (long), TYL (long).\n\n**Watched**\n- Checked the accounts, prices, news and limits 21 times from 7:30 AM to 12:30 PM.\n- 10:15 AM: The day trader's morning session did not run.\n\n**Learned**\n- 3 learning trades opened in the theme account and 0 finished.\n- No new lesson from the learning trades today: no idea has enough trades yet to tell skill from luck.\n- The long-term account finished 0.6% behind the S&P 500: it holds other things than US stocks, so one day says little.",
- "trades": 3,
- "spy": 0.007624441781941105,
+ "text": "- **Did it run?** Yes, all three bots ran.\n- **What changed?** 19 paper trades. The biggest: sold $133,640 of SPY. The long-term bot -0.2%, the day trader +0.2% and the theme baskets +1.1%. The S&P 500 did -0.2%.\n- **What needs you?** Nothing.\n\n**The accounts**\n- The long-term bot: -0.21% today, now $97,832 (-2.2% since it started). That counts $6,048 of fund payouts the paper broker doesn't pay; the broker shows $91,783.\n- The day trader: +0.19% today, now $98,473 (-1.5% since it started).\n- The theme baskets: +1.14% today, now $106,552 (+6.6% since it started).\n- S&P 500 (SPY): -0.20% today.\n\n**Trades, and why**\n- The day trader: sold $133,640 of SPY, bought $133,495 of SPY, sold $35,971 of QQQ, bought $35,879 of QQQ, sold $7,156 of V, bought $7,138 of V and 10 more.\n- The theme baskets: bought $1,000 of VSAT, bought $1,000 of AVGO, bought $1,000 of NVDA.\n- The long-term bot follows its month-end ranking of 2026-11-30, which picks real estate, Treasury bills and commodities. No rebalance due (signal of 2026-11-30 already acted on).\n\n**Researched**\n- Market briefing at 7:31 AM: the market was volatile, with 50% of the funds and stocks it follows above their 50-day average.\n- 3 scans of 1,509 prices for ideas: 71 worth following, GEHC (long), TYL (long), COST (long), AES (long), VLTO (long).\n\n**Watched**\n- Checked the accounts, prices, news and limits 34 times from 7:30 AM to 3:30 PM.\n- 7:30 AM: SUPN looks like it moved to a new company number, so the research sets it aside until that is confirmed.\n\n**Learned**\n- 6 learning trades opened in the day trader's account and 6 finished: 2 won, -$46 in all. Best idea today: bet against the opening gap (MU, +$18).\n- 3 learning trades opened in the theme account and 0 finished.\n- No new lesson from the learning trades today: no idea has enough trades yet to tell skill from luck.\n- 15 trades added to the trade record, for Saturday's review of what wins and loses.",
+ "trades": 19,
+ "spy": -0.001959247648902873,
  "accounts": {
   "long-term": {
-   "equity": 91890.51,
-   "change": 0.001400219877350617,
+   "equity": 91783.16,
+   "change": -0.0020575243172227253,
    "trades": 0
   },
   "day-trader": {
-   "equity": 98281.36,
-   "change": 0.0,
-   "trades": 0
+   "equity": 98472.71,
+   "change": 0.0019469612549114501,
+   "trades": 16
   },
   "themes": {
-   "equity": 106967.87,
-   "change": 0.017628712093597176,
+   "equity": 106551.94,
+   "change": 0.011445092973711546,
    "trades": 3
   }
  },
