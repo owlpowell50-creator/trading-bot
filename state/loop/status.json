@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-25T12:22:26Z",
+ "generated": "2026-12-28T14:30:59Z",
  "cycle": {
-  "started": "2026-12-25T12:22:12Z",
-  "finished": "2026-12-25T12:22:26Z",
+  "started": "2026-12-28T14:30:45Z",
+  "finished": "2026-12-28T14:30:59Z",
   "tested": 0,
   "killed": 0,
   "patched": 0,
@@ -1196,9 +1196,9 @@
   ]
  },
  "memory": {
-  "rows": 384,
+  "rows": 385,
   "by_status": {
-   "dead": 229,
+   "dead": 230,
    "idea": 62,
    "inconclusive": 61,
    "lesson": 10,
@@ -1215,11 +1215,11 @@
  },
  "trials": {
   "global": {
-   "total": 247738,
-   "research_index": 246163,
+   "total": 247740,
+   "research_index": 246165,
    "evidence_registry": 1575,
    "by_unit": {
-    "variant": 2565,
+    "variant": 2567,
     "challenger": 3,
     "kernel": 5242,
     "track": 73,
@@ -2764,8 +2764,8 @@
   "frozen": "2026-12-12T17:36:45Z"
  },
  "overfit": {
-  "generated": "2026-12-25T12:55:40Z",
-  "tries": 247759,
+  "generated": "2026-12-28T15:04:22Z",
+  "tries": 247761,
   "verdicts": {
    "loop:asset_growth": {
     "version": 1,
@@ -2814,7 +2814,7 @@
    },
    "loop:ibs": {
     "version": 1,
-    "verdict": "not significant after 247759 tries",
+    "verdict": "not significant after 247761 tries",
     "passed": false
    },
    "loop:industry_lead": {
@@ -2854,7 +2854,7 @@
    },
    "loop:polaris_tactical": {
     "version": 4,
-    "verdict": "not significant after 247759 tries",
+    "verdict": "not significant after 247761 tries",
     "passed": false
    },
    "loop:risk_parity": {

@@ -12,7 +12,7 @@ generated: tools/loop/report.py (never edit by hand)
 
 > [!info] Research only. The loop tests ideas from published research and the owner's confirmed rules, writes post-mortems, patches losers as new versions and remembers everything. It proposes; it never trades, never changes a bot or a limit, and never marks an idea alive. Promotion needs Claude 3's and the Auditor's review and the owner's grant.
 
-Updated 2026-12-25T12:22:26Z. Agents online: **6/6**.
+Updated 2026-12-28T14:30:59Z. Agents online: **6/6**.
 
 | agent | online | detail |
 |---|---|---|
@@ -25,12 +25,12 @@ Updated 2026-12-25T12:22:26Z. Agents online: **6/6**.
 
 ## Experiment memory
 
-Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. Whole memory: 384 experiments and ideas from every registry, 258 failure records, 41 post-mortems.
+Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. Whole memory: 385 experiments and ideas from every registry, 258 failure records, 41 post-mortems.
 
 | source | rows | trials |
 |---|---|---|
 | loop | 47 | 1351 |
-| ledger | 104 | 88513 |
+| ledger | 105 | 88515 |
 | evidence | 55 | 1575 |
 | autopsy | 258 | - |
 | yearsim | 10 | 0 |
@@ -87,7 +87,7 @@ Loop experiments: tested 47, dead 42, survivors 0, inconclusive 5, promoted 0. W
 | loop:volmanaged | 3 | rejected | 6.1% | 0.64 | 0.54 | -12.5% | 0.647 at 60 | 0.404 at 378 | 0.74 | broad plateau | 0.71 |
 | pairs:cointegration | 1 | rejected | 2.3% | 0.40 | 0.54 | -8.9% | 0.068 at 840 | 0.049 at 1502 | 0.49 | None | - |
 
-Repository-wide trial count used for the deflated Sharpe ratio: 247738 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
+Repository-wide trial count used for the deflated Sharpe ratio: 247740 (complete). Pass bar: deflated Sharpe at least 0.95 at both counts, plus every other criterion of the evidence bar (tools/evidence).
 
 ## Parameter surfaces
 
@@ -133,13 +133,13 @@ Correlation of daily returns, every tested idea (information only):
 | asset_growth | 1.00 | 0.61 | 0.40 | 0.74 | 0.42 | 0.26 | 0.85 | 0.58 | 0.84 | 0.43 | 0.38 | 0.63 | 0.75 | 0.15 | 0.71 | 0.90 | 0.52 | 0.41 | 0.55 | 0.88 | 0.59 | -0.08 | 0.52 | 0.63 | 0.27 | 0.49 | 0.52 | 0.62 | 0.39 |
 | bll_ma | 0.61 | 1.00 | 0.63 | 0.54 | 0.61 | 0.38 | 0.64 | 0.40 | 0.69 | 0.36 | 0.55 | 0.51 | 0.54 | 0.33 | 0.59 | 0.59 | 0.70 | 0.75 | 0.43 | 0.57 | 0.84 | -0.17 | 0.85 | 0.65 | 0.45 | 0.17 | 0.27 | 0.70 | 0.71 |
 | country_mom | 0.40 | 0.63 | 1.00 | 0.52 | 0.45 | 0.36 | 0.40 | 0.29 | 0.46 | 0.27 | 0.38 | 0.42 | 0.35 | 0.25 | 0.42 | 0.36 | 0.58 | 0.59 | 0.38 | 0.36 | 0.61 | -0.16 | 0.60 | 0.55 | 0.44 | 0.06 | 0.15 | 0.50 | 0.59 |
-| country_reversal | 0.74 | 0.54 | 0.52 | 1.00 | 0.35 | 0.30 | 0.63 | 0.43 | 0.61 | 0.31 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.67 | 0.48 | 0.37 | 0.52 | 0.67 | 0.46 | -0.03 | 0.46 | 0.54 | 0.31 | 0.35 | 0.35 | 0.50 | 0.36 |
+| country_reversal | 0.74 | 0.54 | 0.52 | 1.00 | 0.35 | 0.30 | 0.63 | 0.43 | 0.61 | 0.30 | 0.37 | 0.55 | 0.54 | 0.16 | 0.54 | 0.67 | 0.48 | 0.37 | 0.52 | 0.67 | 0.46 | -0.03 | 0.46 | 0.54 | 0.31 | 0.35 | 0.35 | 0.50 | 0.36 |
 | credit_lead | 0.42 | 0.61 | 0.45 | 0.35 | 1.00 | 0.51 | 0.44 | 0.28 | 0.48 | 0.26 | 0.35 | 0.33 | 0.37 | 0.30 | 0.44 | 0.41 | 0.67 | 0.54 | 0.45 | 0.43 | 0.58 | -0.04 | 0.60 | 0.55 | 0.52 | 0.02 | 0.17 | 0.57 | 0.49 |
 | donchian | 0.26 | 0.38 | 0.36 | 0.30 | 0.51 | 1.00 | 0.25 | 0.20 | 0.30 | 0.12 | 0.25 | 0.25 | 0.27 | 0.46 | 0.24 | 0.26 | 0.54 | 0.36 | 0.73 | 0.23 | 0.35 | 0.22 | 0.36 | 0.53 | 0.72 | -0.06 | -0.00 | 0.40 | 0.33 |
 | gross_profit | 0.85 | 0.64 | 0.40 | 0.63 | 0.44 | 0.25 | 1.00 | 0.59 | 0.86 | 0.47 | 0.37 | 0.68 | 0.76 | 0.15 | 0.78 | 0.88 | 0.55 | 0.44 | 0.57 | 0.82 | 0.62 | -0.06 | 0.55 | 0.66 | 0.22 | 0.45 | 0.56 | 0.71 | 0.42 |
 | halloween | 0.58 | 0.40 | 0.29 | 0.43 | 0.28 | 0.20 | 0.59 | 1.00 | 0.57 | 0.45 | 0.21 | 0.64 | 0.52 | 0.08 | 0.73 | 0.59 | 0.36 | 0.27 | 0.43 | 0.60 | 0.37 | -0.12 | 0.35 | 0.44 | 0.14 | 0.43 | 0.57 | 0.56 | 0.31 |
 | high52 | 0.84 | 0.69 | 0.46 | 0.61 | 0.48 | 0.30 | 0.86 | 0.57 | 1.00 | 0.49 | 0.39 | 0.71 | 0.87 | 0.20 | 0.78 | 0.81 | 0.61 | 0.53 | 0.58 | 0.80 | 0.72 | -0.13 | 0.60 | 0.74 | 0.32 | 0.44 | 0.55 | 0.71 | 0.49 |
-| ibs | 0.43 | 0.36 | 0.27 | 0.31 | 0.26 | 0.12 | 0.47 | 0.45 | 0.49 | 1.00 | 0.19 | 0.58 | 0.43 | 0.07 | 0.67 | 0.42 | 0.32 | 0.29 | 0.34 | 0.42 | 0.39 | -0.12 | 0.34 | 0.38 | 0.15 | 0.17 | 0.60 | 0.54 | 0.32 |
+| ibs | 0.43 | 0.36 | 0.27 | 0.30 | 0.26 | 0.12 | 0.47 | 0.45 | 0.49 | 1.00 | 0.19 | 0.58 | 0.43 | 0.07 | 0.67 | 0.42 | 0.32 | 0.29 | 0.34 | 0.42 | 0.39 | -0.12 | 0.34 | 0.38 | 0.15 | 0.17 | 0.60 | 0.54 | 0.32 |
 | industry_lead | 0.38 | 0.55 | 0.38 | 0.37 | 0.35 | 0.25 | 0.37 | 0.21 | 0.39 | 0.19 | 1.00 | 0.28 | 0.31 | 0.40 | 0.33 | 0.37 | 0.41 | 0.66 | 0.24 | 0.35 | 0.50 | -0.08 | 0.53 | 0.35 | 0.31 | 0.05 | 0.08 | 0.40 | 0.68 |
 | intermediate_mom | 0.63 | 0.51 | 0.42 | 0.55 | 0.33 | 0.25 | 0.68 | 0.64 | 0.71 | 0.58 | 0.28 | 1.00 | 0.63 | 0.14 | 0.86 | 0.62 | 0.44 | 0.40 | 0.57 | 0.59 | 0.53 | -0.16 | 0.43 | 0.58 | 0.21 | 0.35 | 0.73 | 0.66 | 0.38 |
 | low_beta_sectors | 0.75 | 0.54 | 0.35 | 0.54 | 0.37 | 0.27 | 0.76 | 0.52 | 0.87 | 0.43 | 0.31 | 0.63 | 1.00 | 0.17 | 0.68 | 0.74 | 0.51 | 0.39 | 0.56 | 0.74 | 0.56 | -0.05 | 0.47 | 0.65 | 0.23 | 0.46 | 0.51 | 0.59 | 0.38 |
