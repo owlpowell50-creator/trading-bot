@@ -140,6 +140,13 @@
    "why": "Ariel (1987) and Lakonishok & Smidt (1988) found US stock returns concentrated in the first half of the month; added by the research desk 2026-12-25 because both queued ideas need intraday data",
    "kill_if": "per day held not above buy-and-hold and out-of-window days in both halves, the last 30% or at 2x costs; excess t < 2; worse in-window than out-of-window in 2 of 2008/2020/2022; trading days 4-9 not above buy-and-hold in both halves",
    "status": "H-105"
+  },
+  {
+   "idea": "Entry margin on the T-bill hurdle for CORE: a new asset must beat T-bills' 3/6/12-month score by 1 point to enter; a held asset stays while it beats T-bills at all",
+   "data": "daily",
+   "why": "Fewer whipsaw entries on razor-thin margins (US stocks sat 0.07-0.2 points from the hurdle on 24-28 Dec 2026)",
+   "kill_if": "Sharpe below CORE in either half, the last 30% or at double costs; worse by 2+ points in 2 of 2008/2020/2022; worst fall 2+ points deeper; picks differ at under 3% of month-ends",
+   "status": "H-106"
   }
  ]
 }
