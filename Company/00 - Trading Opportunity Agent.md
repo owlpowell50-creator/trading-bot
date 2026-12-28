@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/opportunity
-updated: 2026-12-26
+updated: 2026-12-28
 tags:
   - opportunity-agent
 ---
@@ -16,21 +16,21 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 3134 · hash chain intact |
+| Agent | operational · records 3206 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-24T19:00:32Z · `index:sp500` · swing · NO QUALIFYING SETUPS: staying in cash is the recommendation |
-| Data freshness | 0 of 503 securities had session 2026-12-24 |
+| Last completed scan | 2026-12-28T13:31:03Z · `index:sp500` · swing · NO QUALIFYING SETUPS: staying in cash is the recommendation |
+| Data freshness | 501 of 503 securities had session 2026-12-24 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
 
 ## Latest scan
 
-Universe `index:sp500` (503 securities) · setups found 75 · rejected 75 · research candidates 0 · qualified for paper 0
+Universe `index:sp500` (503 securities) · setups found 71 · rejected 71 · research candidates 0 · qualified for paper 0
 
 NO QUALIFYING SETUPS in the latest scan: staying in cash.
 
-Rejected, by first reason: price is fresh 75; reward-to-risk correct and above the threshold 74; no earnings in the holding window 74; levels valid 16; transaction costs reasonable 4; instrument identified 2
+Rejected, by first reason: no earnings in the holding window 70; reward-to-risk correct and above the threshold 69; transaction costs reasonable 4; levels valid 3; price is fresh 2; instrument identified 2
 
 ## Pending setups
 
