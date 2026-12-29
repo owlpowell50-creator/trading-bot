@@ -147,6 +147,13 @@
    "why": "Fewer whipsaw entries on razor-thin margins (US stocks sat 0.07-0.2 points from the hurdle on 24-28 Dec 2026)",
    "kill_if": "Sharpe below CORE in either half, the last 30% or at double costs; worse by 2+ points in 2 of 2008/2020/2022; worst fall 2+ points deeper; picks differ at under 3% of month-ends",
    "status": "H-106"
+  },
+  {
+   "idea": "January skip for CORE: do not act on the December month-end signal; keep December's holdings through January",
+   "data": "daily",
+   "why": "Momentum tends to reverse in January (Haug and Hirschey 2006; Daniel and Moskowitz 2016); added by the research desk 2026-12-29",
+   "kill_if": "below CORE's Sharpe in either half, the last 30% or at 2x costs; >2 pts worse in 2 of 2008/2020/2022; worst fall >2 pts deeper; January edge not positive in both halves",
+   "status": "H-107"
   }
  ]
 }

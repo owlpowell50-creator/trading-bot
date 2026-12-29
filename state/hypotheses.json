@@ -1353,6 +1353,19 @@
    "evidence": "Live settings (top 3, vol cap 22.3%, max 80%, 10% band, 10 bp), data 1997-05-30 to 2026-12-28, halves split 2012-03-12, last 30% from 2018-02-08. Sharpe over T-bills CORE vs margin 1.0pt: full 0.749 vs 0.746; first half 0.821 vs 0.841; second half 0.674 vs 0.646; last 30% 0.708 vs 0.700; full at 20 bp 0.705 vs 0.702. CAGR 9.90% vs 9.87%; worst fall -17.6% vs -19.0%; turnover 2.29 vs 2.25 a year. 2008 +20.3 vs +20.3%, 2020 +10.1 vs +10.1%, 2022 -6.9 vs -6.6%. Picks differ at 12 of 355 month-ends (3.4%). Variant 0.5pt: full 0.737, second half 0.651, last 30% 0.710, picks differ 1.7%.",
    "updated": "2026-12-28",
    "variants": 2
+  },
+  {
+   "id": "H-107",
+   "idea": "January skip for CORE: do not rebalance on the December month-end signal; keep December's holdings through January and resume with the January month-end signal (momentum tends to reverse in January)",
+   "key": "core december do end for holdings in january keep momentum month not rebalance resume reverse s signal skip tends through to",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-29",
+   "status": "testing",
+   "why": "Passed all 6 pre-registered kill tests (both halves, last 30%, 2x costs, worst years, worst fall, January mechanism in both halves), but the gain rests on 13 Januaries where picks differed (10 won, 3 lost) and January 2019 alone gives about two thirds of it. Survived, not proven; only the owner adopts rules.",
+   "evidence": "Live config from 1997-05-30 to 2026-12-29, 10 bp/unit, 10% band. Sharpe over T-bills CORE vs skip: full 0.749/0.778, first half 0.826/0.838, second half 0.668/0.717, last 30% 0.702/0.781, full at 20 bp 0.705/0.736. CAGR 9.89/10.23% (9.98% without its Jan-2019 edge). Worst fall -17.6/-17.6%. 2008 +20.3/+20.3, 2020 +10.1/+10.1, 2022 -6.9/-6.7%. Turnover 2.29/2.18 a year. January edge +0.12 pt (first half) / +0.59 pt (second half). V2 (skip Nov and Dec) no better than CORE: full 0.747. Research desk 2026-12-29.",
+   "updated": "2026-12-29",
+   "variants": 2
   }
  ]
 }
