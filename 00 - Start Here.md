@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 28 Dec 2026 at 7:19 PM Chicago time. Paper money only.
+The one page to open first. Written 28 Dec 2026 at 10:25 PM Chicago time. Paper money only.
 
 ## The latest day: 28 Dec 2026
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,832** | **-2.2%** | 28 Dec 2026 |
+| Long-term bot | **$97,835** | **-2.2%** | 28 Dec 2026 |
 | Day trader | **$98,473** | **-1.5%** | 28 Dec 2026 |
-| Theme baskets | **$106,552** | **+6.6%** | 28 Dec 2026 |
+| Theme baskets | **$106,711** | **+6.7%** | 28 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,783, or -8.2%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,786, or -8.2%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
@@ -42,7 +42,7 @@ The details: [[00 - Go-Live Check]]
 
 ## Which pages are up to date
 
-7 of 12 daily pages are up to date. The old ones carry a warning at the top.
+12 of 12 daily pages are up to date.
 
 | Page | What it's for | Last written |
 |---|---|---|
@@ -53,11 +53,11 @@ The details: [[00 - Go-Live Check]]
 | [[23 - Paper Performance]] | Each account against the stock market | 28 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 28 Dec 2026 |
 | [[16 - Bot Brain]] | What the day trader has learned | 28 Dec 2026 |
-| [[28 - Estimated Days]] | The days the bots missed, estimated | ⚠️ 26 Dec 2026 |
-| [[00 - Go-Live Check]] | The checks before any real money | ⚠️ 26 Dec 2026 |
-| [[00 - Firm Dashboard]] | The research firm's daily page | ⚠️ 26 Dec 2026 |
-| [[03 - Quarter Scorecard]] | The research firm's 13-week review | ⚠️ 26 Dec 2026 |
-| [[09 - Projections]] | Where each paper account could be in a year | ⚠️ 26 Dec 2026 |
+| [[28 - Estimated Days]] | The days the bots missed, estimated | 29 Dec 2026 |
+| [[00 - Go-Live Check]] | The checks before any real money | 29 Dec 2026 |
+| [[00 - Firm Dashboard]] | The research firm's daily page | 29 Dec 2026 |
+| [[03 - Quarter Scorecard]] | The research firm's 13-week review | 29 Dec 2026 |
+| [[09 - Projections]] | Where each paper account could be in a year | 29 Dec 2026 |
 
 Finished: [[06 - One-Month Trial]]. It no longer changes.
 
