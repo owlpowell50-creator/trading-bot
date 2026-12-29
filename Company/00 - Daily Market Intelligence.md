@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-28 · **Last successful refresh:** 2026-12-28 23:01 UTC (18:01 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-28 · **Last successful refresh:** 2026-12-29 03:46 UTC (22:46 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 38 | 2026-12-28 22:33 UTC (17:33 New York) |
+| alpaca_news | working | 73 | 2026-12-29 03:02 UTC (22:02 New York) |
 | fed_press | working | 0 | — |
 | sec_8k | working | 100 | 2026-12-28 22:29 UTC (17:29 New York) |
 
-Last run: 138 items processed, 41 new events, 0 duplicate copies linked instead of re-reported, 4 follow-ups linked.
+Last run: 173 items processed, 29 new events, 0 duplicate copies linked instead of re-reported, 2 follow-ups linked.
 
 ## Most important developments
 
@@ -36,6 +36,10 @@ Last run: 138 items processed, 41 new events, 0 duplicate copies linked instead 
 - **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
 - **MEDIUM** [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
 - **MEDIUM** [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 22:32 UTC)
+- **MEDIUM** [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
+- **MEDIUM** [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
+- **MEDIUM** [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
+- **MEDIUM** [[EV-20261228-IONQ-index-change-faea80|IonQ, Inc. to Join S&P MidCap 400]] (index change; INSUFFICIENT EVIDENCE; 2026-12-28 23:02 UTC)
 
 ## Equities
 
@@ -52,6 +56,7 @@ Last run: 138 items processed, 41 new events, 0 duplicate copies linked instead 
 
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
 
 ## Credit
 
@@ -69,13 +74,17 @@ Last run: 138 items processed, 41 new events, 0 duplicate copies linked instead 
 
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
+- **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
 
 ## Sector implications
 
 - Consumer Discretionary: GM, WMT
+- Energy: PSX
 - Financials: APO, MS, NDAQ
 - Industrials: NCLH
-- Information Technology: ACIW, AMD
+- Information Technology: ACIW, AMD, IONQ
+- Real Estate: ESS, UDR
+- Utilities: FE
 
 ## Trading implications
 
@@ -87,17 +96,20 @@ Last run: 138 items processed, 41 new events, 0 duplicate copies linked instead 
 - [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varoni]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
-- nothing that touches the long-term bot's holdings
+- [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]]: touches PDBC (context for the long-term bot; its momentum rule is unchanged)
 
 ## Portfolio risks
 
-- no material event touches the bots' current paper holdings
+- PDBC (Commodities): [[EV-20261228-PSX-commodity-supply-377bb8]] (MEDIUM)
 
 ## Alerts (last 7 days)
 
+- 2026-12-29 03:46 UTC: [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (portfolio)
 - 2026-12-24 13:30 UTC: [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit)
 - 2026-12-23 01:28 UTC: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit)
 - 2026-12-22 19:40 UTC: [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (sector)

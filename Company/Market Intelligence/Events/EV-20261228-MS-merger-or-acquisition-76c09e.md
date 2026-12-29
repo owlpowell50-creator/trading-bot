@@ -39,7 +39,7 @@ Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varoni
 
 ## AFFECTED MARKETS
 
-- MORGAN STANLEY (MS): CIK 895421, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
+- [[MORGAN STANLEY (MS)|MORGAN STANLEY (MS)]]: CIK 895421, NYSE, sector Financials (SIC 6211 Security Brokers, Dealers & Flotation Companies, approximate mapping)
 - Instruments: MS, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varoni
 
 - 2026-12-28T23:01:46+00:00: materiality pending -> MEDIUM (analysis 2026-12-28T23:01:46+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · MORGAN STANLEY (MS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[MORGAN STANLEY (MS)]] · [[00 - Trading Opportunity Agent]]

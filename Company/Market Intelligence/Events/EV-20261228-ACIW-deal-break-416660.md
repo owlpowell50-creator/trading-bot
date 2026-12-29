@@ -39,7 +39,7 @@ XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with
 
 ## AFFECTED MARKETS
 
-- ACI WORLDWIDE, INC. (ACIW): CIK 935036, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[ACI WORLDWIDE, INC. (ACIW)|ACI WORLDWIDE, INC. (ACIW)]]: CIK 935036, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: ACIW, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with
 
 - 2026-12-28T23:01:46+00:00: materiality pending -> MEDIUM (analysis 2026-12-28T23:01:46+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ACI WORLDWIDE, INC. (ACIW) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ACI WORLDWIDE, INC. (ACIW)]] · [[00 - Trading Opportunity Agent]]

@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-28
+updated: 2026-12-29
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-28 23:01 UTC (18:01 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-29 03:46 UTC (22:46 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -23,11 +23,11 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-28 23
 
 - NVDA: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing (LOW)
 - AMD: [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (MEDIUM)
-- UNH: Surgery Partners Determines UnitedHealth Group's Unsolicited Bid Likely to Lead to Superio (pending)
-- AVGO: President Trump Allows Legislation Restricting AI Chip Exports to China to Become Law (pending)
-- WMT: [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (pending)
-- UBER: Upcoming Bellwether Trial Set for Uber Passenger Sexual Assault Litigation (pending)
-- DIS: Reports Link Disney to Potential DAZN Partnership or Acquisition (pending)
+- UNH: Surgery Partners Determines UnitedHealth Group's Unsolicited Bid Likely to Lead to Superio (LOW)
+- AVGO: President Trump Allows Legislation Restricting AI Chip Exports to China to Become Law (LOW)
+- WMT: [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (MEDIUM)
+- UBER: Upcoming Bellwether Trial Set for Uber Passenger Sexual Assault Litigation (LOW)
+- DIS: Reports Link Disney to Potential DAZN Partnership or Acquisition (LOW)
 
 ## Results dates announced by companies (14)
 
