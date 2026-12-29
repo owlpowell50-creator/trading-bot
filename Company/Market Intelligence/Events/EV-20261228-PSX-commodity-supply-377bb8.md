@@ -41,7 +41,7 @@ Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan. Classified **INSUFFICI
 
 ## AFFECTED MARKETS
 
-- Phillips 66 (PSX): CIK 1534701, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
+- [[Phillips 66 (PSX)|Phillips 66 (PSX)]]: CIK 1534701, NYSE, sector Energy (SIC 2911 Petroleum Refining, approximate mapping)
 - Instruments: IYT, JETS, PDBC, TIP, USO, XLE
 - Countries: —
 
@@ -178,4 +178,4 @@ Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan. Classified **INSUFFICI
 
 - 2026-12-29T03:46:48+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T03:46:48+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Phillips 66 (PSX) · [[10 - Live Paper Account]] · [[Momentum across asset classes is the long-term bot's edge]] · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Phillips 66 (PSX)]] · [[10 - Live Paper Account]] · [[Momentum across asset classes is the long-term bot's edge]] · [[00 - Trading Opportunity Agent]]

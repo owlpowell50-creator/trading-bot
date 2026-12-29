@@ -39,7 +39,7 @@ UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation. Cla
 
 ## AFFECTED MARKETS
 
-- UDR, Inc. (UDR): CIK 74208, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
+- [[UDR, Inc. (UDR)|UDR, Inc. (UDR)]]: CIK 74208, NYSE, sector Real Estate (SIC 6798 Real Estate Investment Trusts, approximate mapping)
 - Instruments: UDR, XLRE
 - Countries: —
 
@@ -126,4 +126,4 @@ UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation. Cla
 
 - 2026-12-29T03:46:48+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T03:46:48+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · UDR, Inc. (UDR) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[UDR, Inc. (UDR)]] · [[00 - Trading Opportunity Agent]]

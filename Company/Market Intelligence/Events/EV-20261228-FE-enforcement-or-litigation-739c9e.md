@@ -39,7 +39,7 @@ Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement. Classifie
 
 ## AFFECTED MARKETS
 
-- FIRSTENERGY CORP (FE): CIK 1031296, NYSE, sector Utilities (SIC 4911 Electric Services, approximate mapping)
+- [[FIRSTENERGY CORP (FE)|FIRSTENERGY CORP (FE)]]: CIK 1031296, NYSE, sector Utilities (SIC 4911 Electric Services, approximate mapping)
 - Instruments: FE, XLU
 - Countries: —
 
@@ -126,4 +126,4 @@ Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement. Classifie
 
 - 2026-12-29T03:46:48+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T03:46:48+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · FIRSTENERGY CORP (FE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[FIRSTENERGY CORP (FE)]] · [[00 - Trading Opportunity Agent]]

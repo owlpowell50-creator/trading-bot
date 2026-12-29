@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-29 03:46 UTC (22:46 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-29 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -28,8 +28,12 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-29 03
 - WMT: [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (MEDIUM)
 - UBER: Upcoming Bellwether Trial Set for Uber Passenger Sexual Assault Litigation (LOW)
 - DIS: Reports Link Disney to Potential DAZN Partnership or Acquisition (LOW)
+- CRM: Salesforce CEO Marc Benioff Uses AI Agent to Unfollow Accounts on X (pending)
+- XOM: TD Cowen Adjusts Price Target on Exxon Mobil (pending)
+- UBER: [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (pending)
+- TSLA: Judge Closes Tesla-Musk SEC Settlement Fund (pending)
 
-## Results dates announced by companies (14)
+## Results dates announced by companies (15)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
@@ -43,6 +47,7 @@ Taken only from a company's own announcement on the news wire whose headline sta
 - 2027-01-19: Forestar Group Inc. (FOR), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14
 - 2027-01-22: REGIONS FINANCIAL CORP (RF), [announcement](https://www.businesswire.com/newsroom) published 2026-12-18
 - 2027-01-26: ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE), [announcement](https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027) published 2026-12-09
+- 2027-01-27: New Oriental Education & Technology Group Inc. (EDU), [announcement](https://www.morningstar.com/news/pr-newswire/20261229cn27269/new-oriental-to-report-second-quarter-2027-financial-results-on-january-27-2027) published 2026-12-29
 - 2027-01-28: Axos Financial, Inc. (AX), [announcement](https://www.businesswire.com/newsroom/industry/professional-services/banking) published 2026-12-22
 - 2027-02-02: BRISTOL MYERS SQUIBB CO (BMY), [announcement](https://www.businesswire.com/newsroom/industry/health/pharmaceutical) published 2026-12-17
 - 2027-02-02: INTERNATIONAL PAPER CO /NEW/ (IP), [announcement](https://www.morningstar.com/news/pr-newswire/20261215cl21147/international-paper-to-release-fourth-quarter-and-full-year-2026-earnings-on-february-2-2027) published 2026-12-15

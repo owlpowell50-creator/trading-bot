@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-UBER-analyst-action-ee10ee|Evercore Initiates Coverage of Uber Technologies with Buy Rating]] (LOW, NO ACTION)
+- 2026-12-29 [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

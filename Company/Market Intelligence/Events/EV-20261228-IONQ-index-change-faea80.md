@@ -39,7 +39,7 @@ IonQ, Inc. to Join S&P MidCap 400. Classified **INSUFFICIENT EVIDENCE**: no dire
 
 ## AFFECTED MARKETS
 
-- IonQ, Inc. (IONQ): CIK 1824920, NYSE, sector Information Technology (SIC 7373 Services-Computer Integrated Systems Design, approximate mapping)
+- [[IonQ, Inc. (IONQ)|IonQ, Inc. (IONQ)]]: CIK 1824920, NYSE, sector Information Technology (SIC 7373 Services-Computer Integrated Systems Design, approximate mapping)
 - Instruments: IONQ, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ IonQ, Inc. to Join S&P MidCap 400. Classified **INSUFFICIENT EVIDENCE**: no dire
 
 - 2026-12-29T03:46:48+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T03:46:48+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · IonQ, Inc. (IONQ) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[IonQ, Inc. (IONQ)]] · [[00 - Trading Opportunity Agent]]
