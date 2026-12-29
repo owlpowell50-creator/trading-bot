@@ -1,24 +1,24 @@
 {
- "timestamp": "2026-12-26T02:42:07Z",
- "as_of": "2026-12-24",
+ "timestamp": "2026-12-29T04:28:03Z",
+ "as_of": "2026-12-28",
  "measurements": {
-  "as_of": "2026-12-24",
-  "data_through": "2026-12-24",
+  "as_of": "2026-12-28",
+  "data_through": "2026-12-28",
   "trend": {
-   "spy_vs_200d": 0.0098,
-   "200d_slope_20d": 0.0061,
-   "ret_63d": -0.0375,
-   "drawdown_252d": -0.0471
+   "spy_vs_200d": 0.0052,
+   "200d_slope_20d": 0.0064,
+   "ret_63d": -0.0342,
+   "drawdown_252d": -0.0509
   },
   "volatility": {
-   "realised_20d": 0.2065,
+   "realised_20d": 0.2007,
    "percentile_252d": 0.882,
    "vix": 18.78
   },
   "rates": {
    "ten_year": 5.066,
    "change_63d_pp": 0.27,
-   "curve_10y_3m_pp": 0.731
+   "curve_10y_3m_pp": 0.736
   },
   "credit": {
    "hy_band": "below 5",
@@ -26,7 +26,7 @@
    "hy_date": "2026-12-16",
    "baa_label": "calm",
    "baa_month": "2026-11",
-   "hy_minus_treasuries_63d": -0.0447
+   "hy_minus_treasuries_63d": -0.0426
   },
   "liquidity": {
    "nfci": -0.433,
@@ -37,14 +37,14 @@
    "sahm_date": "2026-11-01"
   },
   "correlation": {
-   "avg_pairwise_63d": 0.286,
+   "avg_pairwise_63d": 0.304,
    "funds": 10
   },
   "breadth": {
    "share_above_200d": 0.5
   },
   "inflation": {
-   "commodities_126d": 0.0681
+   "commodities_126d": 0.054
   },
   "sector_stress": [
    "FSELX"
@@ -76,36 +76,36 @@
  },
  "change_points": [
   {
-   "week_of": "2021-12-08",
-   "vol_before": 0.097,
-   "vol_after": 0.211
+   "week_of": "2021-12-09",
+   "vol_before": 0.098,
+   "vol_after": 0.212
   },
   {
-   "week_of": "2023-04-18",
-   "vol_before": 0.199,
+   "week_of": "2023-04-12",
+   "vol_before": 0.203,
    "vol_after": 0.111
   },
   {
-   "week_of": "2026-10-27",
+   "week_of": "2026-10-28",
    "vol_before": 0.115,
-   "vol_after": 0.208
+   "vol_after": 0.214
   }
  ],
  "analogues": [
   {
    "date": "2000-02-29",
-   "distance": 0.71,
+   "distance": 0.65,
    "spy_next_63_sessions": 0.0395
   },
   {
    "date": "2025-03-31",
-   "distance": 1.11,
+   "distance": 1.05,
    "spy_next_63_sessions": 0.1074
   },
   {
-   "date": "2000-10-31",
-   "distance": 1.17,
-   "spy_next_63_sessions": -0.0322
+   "date": "2018-11-30",
+   "distance": 1.21,
+   "spy_next_63_sessions": 0.012
   }
  ],
  "uncertainty": [

@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-26T02:41:33Z",
+ "generated": "2026-12-29T04:27:29Z",
  "strategies": [
   {
    "strategy": "long-term bot",
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-12",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "observations": 21,
-   "status": "DISCREPANCY FOUND",
+   "observations": 22,
+   "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
      "item": "fill PDBC buy 2026-11-12: quantity",
@@ -313,10 +313,10 @@
      "source": "net of broker orders vs broker positions"
     },
     {
-     "item": "equity at the snapshot (2026-12-24T15:35)",
-     "claimed": 91908.22,
-     "reproduced": 91912.135791,
-     "difference": 3.915791,
+     "item": "equity at the snapshot (2026-12-28T15:35)",
+     "claimed": 91753.62,
+     "reproduced": 91757.537484,
+     "difference": 3.917484,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -358,12 +358,12 @@
     },
     {
      "item": "return since start",
-     "claimed": -0.0861,
-     "reproduced": -0.080918,
-     "difference": 0.005182,
+     "claimed": -0.0825,
+     "reproduced": -0.082464,
+     "difference": 3.6e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
-     "result": "DISCREPANCY",
+     "result": "MATCH",
      "source": "state/equity.csv"
     },
     {
@@ -378,12 +378,12 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0286,
-     "reproduced": -0.019399,
-     "difference": 0.009201,
+     "claimed": -0.0233,
+     "reproduced": -0.023334,
+     "difference": -3.4e-05,
      "tolerance": 0.005,
      "unit": "fraction",
-     "result": "DISCREPANCY",
+     "result": "MATCH",
      "source": "data/history.csv SPY adjclose vs the claim's index level"
     },
     {
@@ -397,29 +397,8 @@
      "source": "PDBC drop beyond DBC's move on the ex-date x shares held (an estimate: the fund's notice is not in the repo)"
     }
    ],
-   "matches": 31,
-   "discrepancies": [
-    {
-     "item": "return since start",
-     "claimed": -0.0861,
-     "reproduced": -0.080918,
-     "difference": 0.005182,
-     "tolerance": 0.0005,
-     "unit": "fraction",
-     "result": "DISCREPANCY",
-     "source": "state/equity.csv"
-    },
-    {
-     "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0286,
-     "reproduced": -0.019399,
-     "difference": 0.009201,
-     "tolerance": 0.005,
-     "unit": "fraction",
-     "result": "DISCREPANCY",
-     "source": "data/history.csv SPY adjclose vs the claim's index level"
-    }
-   ],
+   "matches": 33,
+   "discrepancies": [],
    "immaterial": [
     {
      "item": "cash after all fills",
@@ -433,10 +412,10 @@
      "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
-     "item": "equity at the snapshot (2026-12-24T15:35)",
-     "claimed": 91908.22,
-     "reproduced": 91912.135791,
-     "difference": 3.915791,
+     "item": "equity at the snapshot (2026-12-28T15:35)",
+     "claimed": 91753.62,
+     "reproduced": 91757.537484,
+     "difference": 3.917484,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -479,7 +458,7 @@
    ],
    "not_reproducible": 0,
    "limitations": [
-    "equity not reproducible on 18 of 21 days: no repo price file for IEFA, PDBC, SGOV, VOO"
+    "equity not reproducible on 19 of 22 days: no repo price file for IEFA, PDBC, SGOV, VOO"
    ],
    "reproduced": {
     "cash": 1423.79,
@@ -489,12 +468,12 @@
      "VNQ": 341.195909
     },
     "realized_pnl": -8314.92,
-    "unrealized_pnl_broker": 227.06,
-    "return": -0.0809,
+    "unrealized_pnl_broker": 72.46,
+    "return": -0.0825,
     "worst_fall": -0.0861,
-    "spy_total_return": -0.0194,
-    "turnover_x_avg_equity": 4.987,
-    "annualized_vol_daily": 0.2592,
+    "spy_total_return": -0.0233,
+    "turnover_x_avg_equity": 4.995,
+    "annualized_vol_daily": 0.2527,
     "distribution": {
      "ex_date": "2026-12-03",
      "pdbc_move": -0.2546,
@@ -504,7 +483,7 @@
      "implied_total": 5753.74
     }
    },
-   "statistical_uncertainty": "20 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "statistical_uncertainty": "21 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
    "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
   },
   {
@@ -512,10 +491,10 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-23"
+    "2026-12-28"
    ],
-   "observations": 21,
-   "status": "VERIFIED WITH LIMITATIONS",
+   "observations": 23,
+   "status": "DISCREPANCY FOUND",
    "checks": [
     {
      "item": "P&L 2026-11-17 SPY SHORT",
@@ -938,6 +917,46 @@
      "source": "P&L / planned risk"
     },
     {
+     "item": "P&L 2026-12-28 SPY LONG",
+     "claimed": 144.96,
+     "reproduced": 144.9629,
+     "difference": 0.0029,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-28 SPY",
+     "claimed": 0.29,
+     "reproduced": 0.29109,
+     "difference": 0.00109,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
+     "item": "P&L 2026-12-28 QQQ LONG",
+     "claimed": 92.22,
+     "reproduced": 92.22,
+     "difference": 0.0,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "MATCH",
+     "source": "(exit - entry) x qty x side"
+    },
+    {
+     "item": "R 2026-12-28 QQQ",
+     "claimed": 0.37,
+     "reproduced": 0.36888,
+     "difference": -0.00112,
+     "tolerance": 0.01,
+     "unit": "R",
+     "result": "MATCH",
+     "source": "P&L / planned risk"
+    },
+    {
      "item": "ledger vs broker 2026-11-17 SPY",
      "claimed": 91.57,
      "reproduced": 91.57,
@@ -1148,9 +1167,19 @@
      "source": "broker fills (reconcile round trip)"
     },
     {
+     "item": "broker round trip for 2026-12-28 SPY",
+     "result": "NOT REPRODUCIBLE",
+     "claimed": 144.96
+    },
+    {
+     "item": "broker round trip for 2026-12-28 QQQ",
+     "result": "NOT REPRODUCIBLE",
+     "claimed": 92.22
+    },
+    {
      "item": "scoreboard trades since 2026-11-30",
-     "claimed": 7,
-     "reproduced": 7,
+     "claimed": 9,
+     "reproduced": 9,
      "difference": 0,
      "tolerance": 0,
      "unit": "trades",
@@ -1159,9 +1188,9 @@
     },
     {
      "item": "scoreboard P&L since 2026-11-30",
-     "claimed": 58.21,
-     "reproduced": 58.21,
-     "difference": -0.0,
+     "claimed": 295.39,
+     "reproduced": 295.39,
+     "difference": 0.0,
      "tolerance": 0.02,
      "unit": "USD",
      "result": "MATCH",
@@ -1169,8 +1198,8 @@
     },
     {
      "item": "scoreboard total R since 2026-11-30",
-     "claimed": -0.02,
-     "reproduced": -0.02,
+     "claimed": 0.64,
+     "reproduced": 0.64,
      "difference": -0.0,
      "tolerance": 0.011,
      "unit": "R",
@@ -1179,8 +1208,8 @@
     },
     {
      "item": "scoreboard wins since 2026-11-30",
-     "claimed": 4,
-     "reproduced": 4,
+     "claimed": 6,
+     "reproduced": 6,
      "difference": 0,
      "tolerance": 0,
      "unit": "trades",
@@ -1200,29 +1229,54 @@
     {
      "item": "ledger total vs broker total",
      "claimed": -1700.87,
-     "reproduced": -1700.87,
-     "difference": -0.0,
+     "reproduced": -1463.69,
+     "difference": 237.18,
      "tolerance": 0.02,
      "unit": "USD",
-     "result": "MATCH",
+     "result": "DISCREPANCY",
      "source": "state/daytrade_live.json"
+    },
+    {
+     "item": "reconcile summary field ledger_pnl",
+     "claimed": -1700.87,
+     "reproduced": -1463.69,
+     "result": "DISCREPANCY",
+     "source": "the summary fields of state/daytrade_reconcile.json predate the 5 Dec ledger correction (its round trips already match)"
     }
    ],
-   "matches": 69,
-   "discrepancies": [],
+   "matches": 72,
+   "discrepancies": [
+    {
+     "item": "ledger total vs broker total",
+     "claimed": -1700.87,
+     "reproduced": -1463.69,
+     "difference": 237.18,
+     "tolerance": 0.02,
+     "unit": "USD",
+     "result": "DISCREPANCY",
+     "source": "state/daytrade_live.json"
+    },
+    {
+     "item": "reconcile summary field ledger_pnl",
+     "claimed": -1700.87,
+     "reproduced": -1463.69,
+     "result": "DISCREPANCY",
+     "source": "the summary fields of state/daytrade_reconcile.json predate the 5 Dec ledger correction (its round trips already match)"
+    }
+   ],
    "immaterial": [],
-   "not_reproducible": 0,
+   "not_reproducible": 2,
    "limitations": [
     "6 day(s) where the equity change differs from that day's closed trades by more than $5 (a trade recorded on another day, or a day missing from the equity list): 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-25"
    ],
    "reproduced": {
-    "trades": 21,
-    "ledger_pnl": -1700.87,
+    "trades": 23,
+    "ledger_pnl": -1463.69,
     "broker_pnl": -1700.87,
-    "mean_r": -0.0276,
+    "mean_r": 0.0035,
     "r_95pct_interval": [
-     -0.6504,
-     0.5952
+     -0.5655,
+     0.5725
     ],
     "unexplained_equity_change_usd": -17.77,
     "daily": [
@@ -1320,16 +1374,22 @@
       "date": "2026-12-23",
       "equity_change": 0.0,
       "trades_pnl_closed_that_day": 0.0
+     },
+     {
+      "date": "2026-12-28",
+      "equity_change": 191.35,
+      "trades_pnl_closed_that_day": 237.18,
+      "learning_lab_pnl": -45.83
      }
     ]
    },
-   "statistical_uncertainty": "21 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate)",
+   "statistical_uncertainty": "23 trades: the 95% interval of mean R spans zero widely; a verdict needs about 250 (scoreboard's own estimate)",
    "costs": "broker fill prices include slippage; Alpaca paper charges no commission"
   }
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-26T02:18:33Z",
+  "checked_at": "2026-12-29T04:12:58Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1349,11 +1409,11 @@
    },
    {
     "item": "day trader: account change, REALITY ledger vs Titan's trade P&L",
-    "claimed": -1718.64,
-    "reproduced": -1700.87,
-    "difference": 17.77,
+    "claimed": -1527.29,
+    "reproduced": -1463.69,
+    "difference": 63.6,
     "result": "EXPLAINED",
-    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them",
+    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them; -45.83 USD is the learning lab's, kept in its own record",
     "source": "state/reality/accounting.json"
    }
   ],
@@ -1402,15 +1462,12 @@
  },
  "demonstration": {
   "planted": [
-   "day-trader trade 2026-12-04 COST P&L +100",
+   "day-trader trade 2026-12-28 QQQ P&L +100",
    "long-term cash +500"
   ],
   "found": [
    "cash after all fills",
-   "return since start",
-   "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-   "P&L 2026-12-04 COST LONG",
-   "ledger vs broker 2026-12-04 COST",
+   "P&L 2026-12-28 QQQ LONG",
    "scoreboard P&L since 2026-11-30",
    "ledger total vs broker total",
    "reconcile summary field ledger_pnl"
