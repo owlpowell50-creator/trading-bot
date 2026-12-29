@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 28 Dec 2026 at 3:31 PM Chicago time. Paper money only.
+The one page to open first. Written 28 Dec 2026 at 7:19 PM Chicago time. Paper money only.
 
 ## The latest day: 28 Dec 2026
 
@@ -42,7 +42,7 @@ The details: [[00 - Go-Live Check]]
 
 ## Which pages are up to date
 
-12 of 12 daily pages are up to date.
+7 of 12 daily pages are up to date. The old ones carry a warning at the top.
 
 | Page | What it's for | Last written |
 |---|---|---|
@@ -53,11 +53,11 @@ The details: [[00 - Go-Live Check]]
 | [[23 - Paper Performance]] | Each account against the stock market | 28 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 28 Dec 2026 |
 | [[16 - Bot Brain]] | What the day trader has learned | 28 Dec 2026 |
-| [[28 - Estimated Days]] | The days the bots missed, estimated | 26 Dec 2026 |
-| [[00 - Go-Live Check]] | The checks before any real money | 26 Dec 2026 |
-| [[00 - Firm Dashboard]] | The research firm's daily page | 26 Dec 2026 |
-| [[03 - Quarter Scorecard]] | The research firm's 13-week review | 26 Dec 2026 |
-| [[09 - Projections]] | Where each paper account could be in a year | 26 Dec 2026 |
+| [[28 - Estimated Days]] | The days the bots missed, estimated | ⚠️ 26 Dec 2026 |
+| [[00 - Go-Live Check]] | The checks before any real money | ⚠️ 26 Dec 2026 |
+| [[00 - Firm Dashboard]] | The research firm's daily page | ⚠️ 26 Dec 2026 |
+| [[03 - Quarter Scorecard]] | The research firm's 13-week review | ⚠️ 26 Dec 2026 |
+| [[09 - Projections]] | Where each paper account could be in a year | ⚠️ 26 Dec 2026 |
 
 Finished: [[06 - One-Month Trial]]. It no longer changes.
 

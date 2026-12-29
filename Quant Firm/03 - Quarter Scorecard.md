@@ -6,6 +6,10 @@ tags: [firm, scorecard]
 ---
 # Quant Firm 13-week review
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 26 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 The firm's own 13-week review runs 2026-12-09 to 2027-03-10. It isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands. (In progress.) Benchmark: S&P 500 (SPY adjusted close).
 
 ## Part 1: Operations (pass / fail)

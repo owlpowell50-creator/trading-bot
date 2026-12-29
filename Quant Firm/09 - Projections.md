@@ -7,6 +7,10 @@ generated: firm/projections.py
 ---
 # Projections (paper books)
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 26 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 Updated 2026-12-26 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
 
 > [!warning] These are ranges, not promises

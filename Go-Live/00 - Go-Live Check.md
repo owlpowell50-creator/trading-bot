@@ -11,6 +11,10 @@ tags:
 
 # 00 - Go-Live Check
 
+<!-- old-page warning, written by tools/front_page.py -->
+> [!warning] Out of date. Last written 26 Dec 2026, so the numbers below are old.
+> Today's numbers are in [[00 - Start Here]].
+
 > [!important] The owner decides on real money after a full quarter of paper results.
 > No agent switches to real money, opens or connects a real-money account, or changes a risk limit. When every criterion passes and every threshold is approved, the evidence package is built and the check waits.
 
