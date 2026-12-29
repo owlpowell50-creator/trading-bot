@@ -2,7 +2,7 @@
 categories:
   - "[[Bot docs]]"
 type: desk
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [trading-desk, agents]
 ---
 
@@ -13,18 +13,18 @@ Six roles, one job each, each writing only its own outbox. Work moves between th
 > [!info] Paper only
 > No role places an order. The bots' own runs trade on the paper accounts, past the kill switch and the risk officer. Only Oliver approves a strategy.
 
-Queue: **intact** · 3 open of 5 tickets
+Queue: **intact** · 3 open of 6 tickets
 
 ## Who is doing what
 
 | role | held by | now | last output |
 |---|---|---|---|
-| Researcher | claude-1 | idle: nothing assigned | Catalogue 62 strategies, 31 tested; 0 shortlisted ideas untested; opened 0 ticket(s) (2026-12-28T13:46) |
-| Quant | claude-3 | working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16) | 47 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:polaris_tactical@v4:9568c90db3ef60e9 rejected (2026-12-28T13:46) |
-| Risk manager | workflow | idle: nothing assigned | Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0 (2026-12-28T13:46) |
-| Trader | workflow | idle: nothing assigned | Only approved paper strategies run: day-trader paper (orb-pair@v1, learning-lab@v1); long-term paper (core@v1); last long-term run 2026-12-24 with 0 fill(s) (2026-12-28T13:46) |
-| Analyst | claude-2 | idle: nothing assigned | 16 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 0, proposed 0 rule change(s) (2026-12-28T13:46) |
-| Auditor | workflow | idle: nothing assigned | Desk queue intact; chains intact; safety checks pass; audited 0 (2026-12-28T13:46) |
+| Researcher | claude-1 | idle: nothing assigned | Catalogue 62 strategies, 31 tested; 0 shortlisted ideas untested; opened 0 ticket(s) (2026-12-29T13:12) |
+| Quant | claude-3 | working RS-0001: Dash for cash (month-end liquidity needs) (grade B, shortlist #16) | 47 experiments in the loop's memory, 0 survivor(s); closed 0, 0 waiting for Claude 3; last loop:polaris_tactical@v4:9568c90db3ef60e9 rejected (2026-12-29T13:12) |
+| Risk manager | workflow | idle: nothing assigned | Limits locked and equal to the approved record; kill switch off; risk officer stop off; vetoed 0, passed 0 (2026-12-29T13:12) |
+| Trader | workflow | idle: nothing assigned | Only approved paper strategies run: day-trader paper (orb-pair@v1, learning-lab@v1); long-term paper (core@v1); last long-term run 2026-12-28 with 0 fill(s) (2026-12-29T13:12) |
+| Analyst | claude-2 | idle: nothing assigned | 16 rule breaks and 3 rules-followed losses on record; 258 losing trades in the autopsy log; reviewed 1, proposed 0 rule change(s) (2026-12-29T13:12) |
+| Auditor | workflow | idle: nothing assigned | Desk queue intact; chains intact; safety checks pass; audited 0 (2026-12-29T13:12) |
 
 ## Open tickets
 
@@ -38,6 +38,7 @@ Queue: **intact** · 3 open of 5 tickets
 
 | ticket | type | outcome | subject |
 |---|---|---|---|
+| TR-0002 | TRADE_REVIEW | done info | Day trader: 2 new paper trade(s) |
 | TR-0001 | TRADE_REVIEW | done info | Long-term paper run 2026-12-22: 3 fill(s) |
 | AN-0001 | RULE_CHANGE | done info | Rule broken in paper trading: Buy only in an uptrend (price above its 200-day average) |
 
