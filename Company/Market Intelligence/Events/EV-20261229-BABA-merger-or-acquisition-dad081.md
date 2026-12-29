@@ -39,7 +39,7 @@ Kingdom Holding Co. Divests Stake in Alibaba Group. Classified **INSUFFICIENT EV
 
 ## AFFECTED MARKETS
 
-- Alibaba Group Holding Ltd (BABA): CIK 1577552, NYSE, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
+- [[Alibaba Group Holding Ltd (BABA)|Alibaba Group Holding Ltd (BABA)]]: CIK 1577552, NYSE, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
 - Instruments: BABA
 - Countries: —
 
@@ -116,4 +116,4 @@ Kingdom Holding Co. Divests Stake in Alibaba Group. Classified **INSUFFICIENT EV
 
 - 2026-12-29T13:30:50+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T13:30:50+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Alibaba Group Holding Ltd (BABA) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Alibaba Group Holding Ltd (BABA)]] · [[00 - Trading Opportunity Agent]]

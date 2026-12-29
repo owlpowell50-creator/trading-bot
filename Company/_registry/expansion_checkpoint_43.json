@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-29T13:30:50+00:00",
+ "updated": "2026-12-29T20:29:43+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 206,
-   "newest": "2026-12-29T13:03:55+00:00",
-   "checked": "2026-12-29T13:30:50+00:00"
+   "items": 6,
+   "newest": "2026-12-29T20:02:04+00:00",
+   "checked": "2026-12-29T20:29:43+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 0,
-   "newest": null,
-   "checked": "2026-12-29T13:30:50+00:00"
+   "items": 1,
+   "newest": "2026-12-29T19:00:00+00:00",
+   "checked": "2026-12-29T20:29:43+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 54,
-   "newest": "2026-12-29T13:30:18+00:00",
-   "checked": "2026-12-29T13:30:50+00:00"
+   "items": 43,
+   "newest": "2026-12-29T20:16:25+00:00",
+   "checked": "2026-12-29T20:29:43+00:00"
   }
  },
- "last_refresh": "2026-12-29T13:30:50+00:00",
+ "last_refresh": "2026-12-29T20:29:43+00:00",
  "totals": {
-  "processed": 28288,
-  "no_event_type": 12036,
-  "new_events": 13896,
-  "linked_follow_ups": 595,
+  "processed": 28800,
+  "no_event_type": 12220,
+  "new_events": 14105,
+  "linked_follow_ups": 598,
   "duplicates_removed": 114,
-  "already_known": 1647,
-  "pruned": 6384
+  "already_known": 1763,
+  "pruned": 6951
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 7632,
- "material_events": 283,
+ "events_stored": 7274,
+ "material_events": 284,
  "materiality_counts": {
   "HIGH": 43,
-  "MEDIUM": 240,
-  "LOW": 7349,
+  "MEDIUM": 241,
+  "LOW": 6990,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261229-LYFT-merger-or-acquisition-00de7c",
- "assessments": 727,
- "outcomes": 1226,
+ "latest_material_event": "EV-20261229-CRML-geopolitics-or-trade-e81d57",
+ "assessments": 732,
+ "outcomes": 1282,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

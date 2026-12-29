@@ -39,7 +39,7 @@ JD.com in Discussions to Acquire Minority Stake in Magazine Luiza. Classified **
 
 ## AFFECTED MARKETS
 
-- JD.com, Inc. (JD): CIK 1549802, Nasdaq, sector Consumer Discretionary (SIC 5990 Retail-Retail Stores, NEC, approximate mapping)
+- [[JD.com, Inc. (JD)|JD.com, Inc. (JD)]]: CIK 1549802, Nasdaq, sector Consumer Discretionary (SIC 5990 Retail-Retail Stores, NEC, approximate mapping)
 - Instruments: JD, XLY
 - Countries: —
 
@@ -126,4 +126,4 @@ JD.com in Discussions to Acquire Minority Stake in Magazine Luiza. Classified **
 
 - 2026-12-29T13:30:50+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T13:30:50+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · JD.com, Inc. (JD) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[JD.com, Inc. (JD)]] · [[00 - Trading Opportunity Agent]]

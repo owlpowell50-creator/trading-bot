@@ -39,7 +39,7 @@ Kingdom Holding Company Divests Stake in Baidu, Inc.. Classified **INSUFFICIENT 
 
 ## AFFECTED MARKETS
 
-- Baidu, Inc. (BIDU): CIK 1329099, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[Baidu, Inc. (BIDU)|Baidu, Inc. (BIDU)]]: CIK 1329099, Nasdaq, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: BIDU, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Kingdom Holding Company Divests Stake in Baidu, Inc.. Classified **INSUFFICIENT 
 
 - 2026-12-29T13:30:50+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T13:30:50+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Baidu, Inc. (BIDU) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Baidu, Inc. (BIDU)]] · [[00 - Trading Opportunity Agent]]

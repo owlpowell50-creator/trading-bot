@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-29 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-29 20:29 UTC (15:29 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -21,19 +21,15 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-29 13
 
 ## News today on symbols the bots trade
 
-- NVDA: NVIDIA Reorganizes Engineering Group Focused on AI Chip Testing (LOW)
-- AMD: [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (MEDIUM)
-- UNH: Surgery Partners Determines UnitedHealth Group's Unsolicited Bid Likely to Lead to Superio (LOW)
-- AVGO: President Trump Allows Legislation Restricting AI Chip Exports to China to Become Law (LOW)
-- WMT: [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (MEDIUM)
-- UBER: Upcoming Bellwether Trial Set for Uber Passenger Sexual Assault Litigation (LOW)
-- DIS: Reports Link Disney to Potential DAZN Partnership or Acquisition (LOW)
-- CRM: Salesforce CEO Marc Benioff Uses AI Agent to Unfollow Accounts on X (pending)
-- XOM: TD Cowen Adjusts Price Target on Exxon Mobil (pending)
-- UBER: [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (pending)
-- TSLA: Judge Closes Tesla-Musk SEC Settlement Fund (pending)
+- CRM: Salesforce CEO Marc Benioff Uses AI Agent to Unfollow Accounts on X (LOW)
+- XOM: TD Cowen Adjusts Price Target on Exxon Mobil (LOW)
+- UBER: [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (MEDIUM)
+- TSLA: Judge Closes Tesla-Musk SEC Settlement Fund (LOW)
+- NVDA: Digi Power X Secures $21.4 Million Customer Deposit for NVIDIA GPU Deployment (pending)
+- COST: TRIP Calming Drinks Launches Nationally at Costco (pending)
+- QCOM: Qualcomm Faces New Export Restrictions Under Export Controls Modernization Act of 2026 (pending)
 
-## Results dates announced by companies (15)
+## Results dates announced by companies (16)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
@@ -43,6 +39,7 @@ Taken only from a company's own announcement on the news wire whose headline sta
 - 2027-01-06: CONAGRA BRANDS INC. (CAG), [announcement](https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027) published 2026-12-04
 - 2027-01-06: UNIFIRST CORP (UNF), [announcement](https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html) published 2026-12-16
 - 2027-01-07: Lamb Weston Holdings, Inc. (LW), [announcement](https://www.businesswire.com/newsroom/subject/earnings) published 2026-12-10
+- 2027-01-11: Limoneira CO (LMNR), [announcement](https://www.morningstar.com/news/business-wire) published 2026-12-29
 - 2027-01-19: HORTON D R INC /DE/ (DHI), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14
 - 2027-01-19: Forestar Group Inc. (FOR), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14
 - 2027-01-22: REGIONS FINANCIAL CORP (RF), [announcement](https://www.businesswire.com/newsroom) published 2026-12-18

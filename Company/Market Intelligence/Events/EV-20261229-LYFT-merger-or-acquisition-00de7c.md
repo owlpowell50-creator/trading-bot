@@ -39,7 +39,7 @@ Kingdom Holding Company Divests Stake in Lyft, Inc.. Classified **INSUFFICIENT E
 
 ## AFFECTED MARKETS
 
-- Lyft, Inc. (LYFT): CIK 1759509, Nasdaq, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
+- [[Lyft, Inc. (LYFT)|Lyft, Inc. (LYFT)]]: CIK 1759509, Nasdaq, sector unmapped (SIC 7389) (SIC 7389 Services-Business Services, NEC, approximate mapping)
 - Instruments: LYFT
 - Countries: —
 
@@ -116,4 +116,4 @@ Kingdom Holding Company Divests Stake in Lyft, Inc.. Classified **INSUFFICIENT E
 
 - 2026-12-29T13:30:50+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T13:30:50+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Lyft, Inc. (LYFT) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Lyft, Inc. (LYFT)]] · [[00 - Trading Opportunity Agent]]

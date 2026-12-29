@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-29 · **Last successful refresh:** 2026-12-29 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-29 · **Last successful refresh:** 2026-12-29 20:29 UTC (15:29 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 206 | 2026-12-29 13:03 UTC (08:03 New York) |
-| fed_press | working | 0 | — |
-| sec_8k | working | 54 | 2026-12-29 13:30 UTC (08:30 New York) |
+| alpaca_news | working | 6 | 2026-12-29 20:02 UTC (15:02 New York) |
+| fed_press | working | 1 | 2026-12-29 19:00 UTC (14:00 New York) |
+| sec_8k | working | 43 | 2026-12-29 20:16 UTC (15:16 New York) |
 
-Last run: 260 items processed, 109 new events, 1 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 50 items processed, 5 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
@@ -57,6 +57,7 @@ Last run: 260 items processed, 109 new events, 1 duplicate copies linked instead
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
+- **MEDIUM** [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-29 14:03 UTC)
 
 ## Credit
 
@@ -75,6 +76,7 @@ Last run: 260 items processed, 109 new events, 1 duplicate copies linked instead
 - **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
+- **MEDIUM** [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-29 14:03 UTC)
 
 ## Sector implications
 
@@ -83,6 +85,7 @@ Last run: 260 items processed, 109 new events, 1 duplicate copies linked instead
 - Financials: APO, MS, NDAQ
 - Industrials: NCLH
 - Information Technology: ACIW, AMD, BIDU, IONQ
+- Materials: CRML
 - Real Estate: ESS, UDR
 - Utilities: FE
 - unmapped (SIC 7389): BABA, LYFT, UBER
@@ -113,7 +116,6 @@ Last run: 260 items processed, 109 new events, 1 duplicate copies linked instead
 - 2026-12-29 03:46 UTC: [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (portfolio)
 - 2026-12-24 13:30 UTC: [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit)
 - 2026-12-23 01:28 UTC: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit)
-- 2026-12-22 19:40 UTC: [[EV-20261222-SNPS-geopolitics-or-trade-b79ed6|Synopsys Shares Decline Following Passage of Export Controls Modernization Act]] (sector)
 
 ## Upcoming catalysts
 
