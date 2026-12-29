@@ -2524,6 +2524,76 @@
 "13:00",
 "14:00"
 ]
+},
+{
+"at": "2026-12-29T21:45:00Z",
+"accounts": {
+"long-term": {
+"change": -0.0058,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"PDBC",
+-0.0112
+],
+[
+"VNQ",
+-0.0068
+],
+[
+"SGOV",
+0.0002
+]
+]
+},
+"day-trader": {
+"change": -0.0006,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 14,
+"last_trade": "2026-12-29T20:56:00Z",
+"moves": []
+},
+"themes": {
+"change": 0.0087,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 3,
+"last_trade": "2026-12-29T15:30:31Z",
+"moves": [
+[
+"MU",
+-0.0463
+],
+[
+"MTZ",
+-0.025
+],
+[
+"VRT",
+-0.0242
+]
+]
+}
+},
+"market": {
+"SPY": -0.0034,
+"QQQ": -0.0065
+},
+"news": {
+"AEP": 1
+},
+"flags": [],
+"started_today": [
+"10:00",
+"11:00",
+"12:00",
+"13:00",
+"14:00"
+]
 }
 ]
 }
