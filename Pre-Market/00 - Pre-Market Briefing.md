@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: premarket-briefing-latest
 date: 2026-12-29
-generated: 2026-12-29T13:31:01+00:00
+generated: 2026-12-29T20:07:57+00:00
 source: bot/premarket (workflow premarket.yml)
 tags:
   - premarket
@@ -12,7 +12,7 @@ tags:
 # Pre-market briefing (latest: 2026-12-29)
 
 > [!info] Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation.
-> Built 2026-12-29T13:31:01+00:00 from daily bars through 2026-12-28 (Alpaca daily bars (SIP, adjusted)). Times are New York.
+> Built 2026-12-29T20:07:57+00:00 from daily bars through 2026-12-28 (Alpaca daily bars (SIP, adjusted)). Times are New York.
 
 **In one line:** SPY short sideways / medium sideways / long up; breadth 45% above 50-day; no high-impact release today
 
@@ -24,46 +24,46 @@ Rule: up / down when the move over the window is larger than half a typical move
 
 | Symbol | Traded by | Close | Pre-market | Short | Medium | Long |
 |---|---|---|---|---|---|---|
-| VOO | long-term (US) | 679.22 | – | ▶ sideways | ▶ sideways | ▲ up |
-| IEFA | long-term (INTL) | 93.32 | – | ▶ sideways | ▶ sideways | ▶ sideways |
-| IEF | long-term (BONDS) | 90.72 | – | ▶ sideways | ▲ up | ▶ sideways |
-| TLT | long-term (LONGBONDS) | 79.67 | 79.41 (-0.3%) | ▶ sideways | ▶ sideways | ▶ sideways |
-| VNQ | long-term (REIT) | 98.08 | – | ▲ up | ▲ up | ▲ up |
-| GLDM | long-term (GOLD) | 71.05 | 71.07 (+0.0%) | ▶ sideways | ▼ down | ▼ down |
-| PDBC | long-term (COMMOD) | 10.67 | – | ▶ sideways | ▼ down | ▶ sideways |
-| SGOV | long-term (CASH) | 100.37 | – | ▲ up | ▲ up | ▲ up |
-| SPY | day trader (ORB pair, shadow) | 738.58 | – | ▶ sideways | ▶ sideways | ▲ up |
-| QQQ | day trader (ORB pair, shadow) | 678.67 | 677.54 (-0.2%) | ▶ sideways | ▶ sideways | ▶ sideways |
-| AAPL | day trader (skill pack watchlist, shadow) | 343.76 | – | ▶ sideways | ▶ sideways | ▲ up |
-| MSFT | day trader (skill pack watchlist, shadow) | 463.73 | – | ▶ sideways | ▼ down | ▲ up |
-| NVDA | day trader (skill pack watchlist, shadow) | 141.85 | – | ▶ sideways | ▼ down | ▶ sideways |
-| AMZN | day trader (skill pack watchlist, shadow) | 274.04 | 273.27 (-0.3%) | ▲ up | ▶ sideways | ▲ up |
-| META | day trader (skill pack watchlist, shadow) | 729.11 | – | ▲ up | ▶ sideways | ▶ sideways |
-| GOOGL | day trader (skill pack watchlist, shadow) | 290.16 | – | ▶ sideways | ▼ down | ▶ sideways |
-| TSLA | day trader (skill pack watchlist, shadow) | 385.83 | – | ▶ sideways | ▶ sideways | ▶ sideways |
-| AMD | day trader (skill pack watchlist, shadow) | 484.13 | – | ▲ up | ▶ sideways | ▲ up |
-| AVGO | day trader (skill pack watchlist, shadow) | 404.12 | – | ▲ up | ▲ up | ▶ sideways |
-| NFLX | day trader (skill pack watchlist, shadow) | 64.60 | – | ▲ up | ▶ sideways | ▼ down |
-| JPM | day trader (skill pack watchlist, shadow) | 311.42 | – | ▶ sideways | ▼ down | ▶ sideways |
-| BAC | day trader (skill pack watchlist, shadow) | 47.23 | – | ▶ sideways | ▼ down | ▶ sideways |
-| XOM | day trader (skill pack watchlist, shadow) | 161.40 | – | ▶ sideways | ▼ down | ▶ sideways |
-| COST | day trader (skill pack watchlist, shadow) | 1,053.08 | – | ▼ down | ▲ up | ▶ sideways |
-| WMT | day trader (skill pack watchlist, shadow) | 124.33 | – | ▶ sideways | ▶ sideways | ▶ sideways |
-| LLY | day trader (skill pack watchlist, shadow) | 1,346.24 | – | ▶ sideways | ▶ sideways | ▲ up |
-| UNH | day trader (skill pack watchlist, shadow) | 355.21 | – | ▶ sideways | ▼ down | ▶ sideways |
-| V | day trader (skill pack watchlist, shadow) | 447.08 | – | ▲ up | ▲ up | ▲ up |
-| MA | day trader (skill pack watchlist, shadow) | 682.01 | – | ▶ sideways | ▲ up | ▲ up |
-| ORCL | day trader (skill pack watchlist, shadow) | 117.71 | – | ▶ sideways | ▶ sideways | ▶ sideways |
-| CRM | day trader (skill pack watchlist, shadow) | 156.03 | – | ▼ down | ▼ down | ▼ down |
-| ADBE | day trader (skill pack watchlist, shadow) | 207.25 | – | ▼ down | ▼ down | ▼ down |
-| INTC | day trader (skill pack watchlist, shadow) | 58.44 | – | ▶ sideways | ▼ down | ▶ sideways |
-| MU | day trader (skill pack watchlist, shadow) | 746.26 | 744.40 (-0.2%) | ▶ sideways | ▶ sideways | ▶ sideways |
-| QCOM | day trader (skill pack watchlist, shadow) | 164.41 | – | ▶ sideways | ▶ sideways | ▶ sideways |
-| PLTR | day trader (skill pack watchlist, shadow) | 206.82 | – | ▲ up | ▶ sideways | ▲ up |
-| UBER | day trader (skill pack watchlist, shadow) | 60.86 | – | ▼ down | ▼ down | ▼ down |
-| DIS | day trader (skill pack watchlist, shadow) | 135.30 | – | ▲ up | ▲ up | ▲ up |
-| BA | day trader (skill pack watchlist, shadow) | 161.74 | – | ▶ sideways | ▼ down | ▼ down |
-| CAT | day trader (skill pack watchlist, shadow) | 586.31 | – | ▶ sideways | ▼ down | ▶ sideways |
+| VOO | long-term (US) | 679.22 | 676.67 (-0.4%) | ▶ sideways | ▶ sideways | ▲ up |
+| IEFA | long-term (INTL) | 93.32 | 93.04 (-0.3%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| IEF | long-term (BONDS) | 90.72 | 90.54 (-0.2%) | ▶ sideways | ▲ up | ▶ sideways |
+| TLT | long-term (LONGBONDS) | 79.67 | 79.42 (-0.3%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| VNQ | long-term (REIT) | 98.08 | 97.44 (-0.7%) | ▲ up | ▲ up | ▲ up |
+| GLDM | long-term (GOLD) | 71.05 | 70.02 (-1.5%) | ▶ sideways | ▼ down | ▼ down |
+| PDBC | long-term (COMMOD) | 10.67 | 10.55 (-1.1%) | ▶ sideways | ▼ down | ▶ sideways |
+| SGOV | long-term (CASH) | 100.37 | 100.39 (+0.0%) | ▲ up | ▲ up | ▲ up |
+| SPY | day trader (ORB pair, shadow) | 738.58 | 736.04 (-0.3%) | ▶ sideways | ▶ sideways | ▲ up |
+| QQQ | day trader (ORB pair, shadow) | 678.67 | 674.36 (-0.6%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| AAPL | day trader (skill pack watchlist, shadow) | 343.76 | 343.32 (-0.1%) | ▶ sideways | ▶ sideways | ▲ up |
+| MSFT | day trader (skill pack watchlist, shadow) | 463.73 | 461.40 (-0.5%) | ▶ sideways | ▼ down | ▲ up |
+| NVDA | day trader (skill pack watchlist, shadow) | 141.85 | 139.87 (-1.4%) | ▶ sideways | ▼ down | ▶ sideways |
+| AMZN | day trader (skill pack watchlist, shadow) | 274.04 | 273.58 (-0.2%) | ▲ up | ▶ sideways | ▲ up |
+| META | day trader (skill pack watchlist, shadow) | 729.11 | 722.42 (-0.9%) | ▲ up | ▶ sideways | ▶ sideways |
+| GOOGL | day trader (skill pack watchlist, shadow) | 290.16 | 285.62 (-1.6%) | ▶ sideways | ▼ down | ▶ sideways |
+| TSLA | day trader (skill pack watchlist, shadow) | 385.83 | 383.94 (-0.5%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| AMD | day trader (skill pack watchlist, shadow) | 484.13 | 477.33 (-1.4%) | ▲ up | ▶ sideways | ▲ up |
+| AVGO | day trader (skill pack watchlist, shadow) | 404.12 | 398.88 (-1.3%) | ▲ up | ▲ up | ▶ sideways |
+| NFLX | day trader (skill pack watchlist, shadow) | 64.60 | 63.23 (-2.1%) | ▲ up | ▶ sideways | ▼ down |
+| JPM | day trader (skill pack watchlist, shadow) | 311.42 | 311.38 (-0.0%) | ▶ sideways | ▼ down | ▶ sideways |
+| BAC | day trader (skill pack watchlist, shadow) | 47.23 | 47.23 (+0.0%) | ▶ sideways | ▼ down | ▶ sideways |
+| XOM | day trader (skill pack watchlist, shadow) | 161.40 | 163.11 (+1.1%) | ▶ sideways | ▼ down | ▶ sideways |
+| COST | day trader (skill pack watchlist, shadow) | 1,053.08 | 1,056.95 (+0.4%) | ▼ down | ▲ up | ▶ sideways |
+| WMT | day trader (skill pack watchlist, shadow) | 124.33 | 124.47 (+0.1%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| LLY | day trader (skill pack watchlist, shadow) | 1,346.24 | 1,351.99 (+0.4%) | ▶ sideways | ▶ sideways | ▲ up |
+| UNH | day trader (skill pack watchlist, shadow) | 355.21 | 354.54 (-0.2%) | ▶ sideways | ▼ down | ▶ sideways |
+| V | day trader (skill pack watchlist, shadow) | 447.08 | 446.94 (-0.0%) | ▲ up | ▲ up | ▲ up |
+| MA | day trader (skill pack watchlist, shadow) | 682.01 | 684.53 (+0.4%) | ▶ sideways | ▲ up | ▲ up |
+| ORCL | day trader (skill pack watchlist, shadow) | 117.71 | 115.35 (-2.0%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| CRM | day trader (skill pack watchlist, shadow) | 156.03 | 155.70 (-0.2%) | ▼ down | ▼ down | ▼ down |
+| ADBE | day trader (skill pack watchlist, shadow) | 207.25 | 204.84 (-1.2%) | ▼ down | ▼ down | ▼ down |
+| INTC | day trader (skill pack watchlist, shadow) | 58.44 | 57.59 (-1.5%) | ▶ sideways | ▼ down | ▶ sideways |
+| MU | day trader (skill pack watchlist, shadow) | 746.26 | 712.17 (-4.6%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| QCOM | day trader (skill pack watchlist, shadow) | 164.41 | 162.36 (-1.2%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| PLTR | day trader (skill pack watchlist, shadow) | 206.82 | 207.46 (+0.3%) | ▲ up | ▶ sideways | ▲ up |
+| UBER | day trader (skill pack watchlist, shadow) | 60.86 | 58.99 (-3.1%) | ▼ down | ▼ down | ▼ down |
+| DIS | day trader (skill pack watchlist, shadow) | 135.30 | 135.62 (+0.2%) | ▲ up | ▲ up | ▲ up |
+| BA | day trader (skill pack watchlist, shadow) | 161.74 | 161.03 (-0.4%) | ▶ sideways | ▼ down | ▼ down |
+| CAT | day trader (skill pack watchlist, shadow) | 586.31 | 585.59 (-0.1%) | ▶ sideways | ▼ down | ▶ sideways |
 
 ### Sectors and flows
 
@@ -150,9 +150,9 @@ Earnings coverage: only dates a company has announced and the news agent picked 
 
 VIX term structure: VIX 14.82 vs VIX3M 18.71 (ratio 0.792, normal (upward-sloping)), 2026-12-24.
 
-- **SPY** (close 738.58, open interest as of 2026-12-24, 3272 contracts within 35 days and 12% of the close): put/call OI 0.86; call wall 750.00, put wall 700.00; max pain 728.00 for 2026-12-29; ATM implied vol 10.4% (2027-01-05); dealer gamma positive (naive): hedging would tend to damp moves.
+- **SPY** (close 738.58, open interest as of 2026-12-24, 3272 contracts within 35 days and 12% of the close): put/call OI 0.86; call wall 750.00, put wall 700.00; max pain 728.00 for 2026-12-29; ATM implied vol 9.6% (2027-01-05); dealer gamma positive (naive): hedging would tend to damp moves.
 
-- **QQQ** (close 678.67, open interest as of 2026-12-24, 2844 contracts within 35 days and 12% of the close): put/call OI 0.98; call wall 700.00, put wall 600.00; max pain 670.00 for 2026-12-29; ATM implied vol 15.3% (2027-01-05); dealer gamma positive (naive): hedging would tend to damp moves.
+- **QQQ** (close 678.67, open interest as of 2026-12-24, 2844 contracts within 35 days and 12% of the close): put/call OI 0.98; call wall 700.00, put wall 600.00; max pain 670.00 for 2026-12-29; ATM implied vol 14.4% (2027-01-05); dealer gamma positive (naive): hedging would tend to damp moves.
 
 These describe where open interest sits. They are not forecasts and no rule uses them.
 
@@ -160,9 +160,9 @@ These describe where open interest sits. They are not forecasts and no rule uses
 
 > [!check] Risk layer: Orders allowed on paper only (mode alpaca-paper). Long-term: at most 80% in one ETF, no leverage, long only, halt at 25% drawdown. Day trader: at most 1% ($500) risked per order, stop for the day at 2% loss, halt at 8% drawdown.
 
-- **long-term** (mode paper; active: core@v1; shadow: none): core@v1 is a month-end rotation; its last signal (2026-11-30) targets REIT 37%, CASH 34%, COMMOD 30%. No new signal today; the next is computed after the close on 2026-12-31. The bot's daily run only re-checks drift and the stops.
+- **long-term** (mode paper; active: core@v1; shadow: none): core@v1 is a month-end rotation; its last signal (2026-11-30) targets REIT 36%, CASH 34%, COMMOD 30%. No new signal today; the next is computed after the close on 2026-12-31. The bot's daily run only re-checks drift and the stops.
 - **day-trader** (mode paper; active: orb-pair@v1, learning-lab@v1; shadow: skill-pack@v1): orb-pair@v1, learning-lab@v1 active; the opening-range setup forms from 09:30 to 09:45 New York and is not known before the open.
-- Long-term account drawdown at its last run (2026-12-28): -8.2% (halt at 25%).
+- Long-term account drawdown at its last run (2026-12-29): -8.4% (halt at 25%).
 
 Owner's standing strategy grants: GRANT-0002 PROMOTE_STRATEGY_TO_PAPER {"bot": "long-term", "active": ["core@v1"]}; GRANT-0004 PROMOTE_STRATEGY_TO_PAPER {"active": ["orb-pair@v1"], "bot": "day-trader"}; GRANT-0007 PROMOTE_STRATEGY_TO_PAPER {"bot": "day-trader", "active": ["learning-lab@v1", "orb-pair@v1"]}
 
