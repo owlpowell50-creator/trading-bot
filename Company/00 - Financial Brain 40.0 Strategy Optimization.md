@@ -24,7 +24,7 @@ Paper money only. This page answers one question for each bot: is its strategy t
 | Risk limits | unchanged: kill switch 2% day / 8% drawdown / 1% per order (bot/killswitch.py), $500 a trade, $5,000 a day, combined limit 10% below both bots' peak, flat by 15:55, fresh-data rule, owner's off switch |
 | Research status | 21 tracks compared on 2017-2026 (5-minute kernels, 29 trials for the luck adjustment); eligible: none; 5 Dec addendum: 3 pairs (statistical arbitrage) tracks, N = 32, eligible: none |
 | Paper record (orders actually filled) | 23 closed trades since 17 Nov 2026, -$1,464, average +0.00R: too few to judge |
-| Experimental (shadow) record since 7 Dec 2026 | orb-pair@v1: 2 entries, average +1.16R; skill-pack@v1: 2 entries, average -0.45R |
+| Experimental (shadow) record since 7 Dec 2026 | orb-pair@v1: 2 entries, average +1.16R; skill-pack@v1: 3 entries, average -0.63R |
 
 ### Validation evidence (walk-forward 2017-2026, same data and costs for every candidate)
 
@@ -81,7 +81,7 @@ Every pair x variant together: -2.88 bp a trade after costs; 14% of the 192 comb
 | Why | Owner's instruction to paper-trade the top-3 momentum rotation on the long-term account during the Quant Firm quarter. Experimental: CORE does not meet the FB40 standard (deflated Sharpe 0.855 for its family vs 0.95). Account was 8.19% below its peak when switched; its halt stays at 25%. |
 | Risk limits | unchanged: 25% drawdown halt, at most 80% in one fund, 10% no-trade band, owner's off switch |
 | Research status | 37 tracks on 1999-01-29 to 2026-12-01 (37 trials); eligible: none; 5 Dec addendum: 3 stock-factor tracks on 2017-01 to 2026-11, N = 40, eligible: none |
-| Paper record | **-2.34% counting the fund payouts the paper account never credited**; broker equity -8.39% on 2026-12-29 (since 12 Nov 2026; S&P 500 price index -2.33% to 2026-12-28) |
+| Paper record | **-2.34% counting the fund payouts the paper account never credited**; broker equity -8.39% on 2026-12-29 (since 12 Nov 2026; S&P 500 price index -2.62% to 2026-12-29) |
 | Experimental shadow NAV | core@v1: -0.14% since 2026-12-07 (1 days; simulated from closing prices) |
 | Investment theses | judged at each month-end from the account's own fills (3 judged so far) |
 
@@ -148,7 +148,7 @@ Rollback: `python -m bot.strategy_config rollback <day-trader|long-term> --why "
 
 | Component | Status | Detail |
 |---|---|---|
-| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-28; orders only to the paper endpoint (tested) |
+| Paper broker, day trader | OPERATIONAL | Alpaca paper account (separate keys, GitHub secrets); last session 2026-12-29; orders only to the paper endpoint (tested) |
 | Paper broker, long-term | OPERATIONAL | Alpaca paper account; last snapshot — |
 | Scheduler | OPERATIONAL | GitHub Actions: daily run, day-trader morning and close jobs, research jobs (a few runs arrive late) |
 | Intraday market data | OPERATIONAL in GitHub only | Alpaca IEX 5-minute bars and SIP daily bars need the data key, which exists only as a GitHub secret; this workspace cannot fetch them |
