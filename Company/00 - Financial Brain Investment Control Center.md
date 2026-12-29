@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Bot docs]]"
   - "[[Decisions]]"
-updated: 2026-12-26
+updated: 2026-12-29
 tags:
   - project-reality
   - control-center
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain Investment Control Center
 
-**Built** 2026-12-26 02:18 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
+**Built** 2026-12-29 04:14 UTC by `python -m bot.reality notes` from the bots' records. Paper only. See [[00 - PROJECT REALITY Command Center]] for how each part was verified.
 
 > [!important] What needs you
 > **Pending approvals: 3.** Nothing below changes a strategy, a limit, a service or starts the 30-day experiment without your written approval recorded in `state/reality/approvals.jsonl`.
@@ -24,11 +24,11 @@ tags:
 
 - **day-trader**: mode `paper`, active ['orb-pair@v1', 'learning-lab@v1'], shadow ['skill-pack@v1'] (since 2026-12-23T23:00)
 - **long-term**: mode `paper`, active ['core@v1'], shadow none (since 2026-12-09T03:37)
-- **long-term account**: NAV 91,972.39 at the broker, 98,020.85 counting the distribution Alpaca paper never credits; reconciliation failed: performance claims withheld against the broker as read 2026-12-26T02:18 UTC
+- **long-term account**: NAV 91,783.16 at the broker, 97,831.62 counting the distribution Alpaca paper never credits; reconciliation failed: performance claims withheld against the broker as read 2026-12-29T04:12 UTC
   - PDBC: 2,572.71 shares, average cost 10.92, 28% of NAV
   - SGOV: 293.37 shares, average cost 100.45, 30% of NAV
   - VNQ: 341.20 shares, average cost 95.81, 34% of NAV
-- **day-trader account**: NAV 98,281.36 at the broker; reconciled against the broker as read 2026-12-26T02:18 UTC
+- **day-trader account**: NAV 98,472.71 at the broker; reconciled against the broker as read 2026-12-29T04:12 UTC
 
 ## Readiness for a genuine forward test
 
@@ -38,7 +38,7 @@ tags:
 - ❌ Authorized strategy logic: no owner grant names the strategies for the experiment (all three are NOT VALIDATED by FB40; the bots run no-trade/cash)
 - ✅ Functioning risk controls: kill-switch limits {'MAX_DAILY_LOSS': 0.02, 'MAX_DRAWDOWN': 0.08, 'MAX_TRADE_RISK': 0.01} as approved; risk officer stop tripped: None
 - ❌ Accurate portfolio ledger: reconciliation failed
-- ✅ Persistent scheduler: 66 GitHub workflows tracked by FB46 health; failed: none; not run on main yet: 35
+- ✅ Persistent scheduler: 66 GitHub workflows tracked by FB46 health; failed: none; not run on main yet: 37
 - ✅ Immutable trade records: 17/17 hash-chained logs intact
 - ✅ Execution simulation: bot/reality/execution.py: 9 order states, market/limit/stop/stop-limit, partial fills, gaps; level 3 on 5-minute bars; tests in tests/test_reality.py
 - ❌ Independent performance verification: the ledger recomputes cash, positions and NAV from transactions and matches the broker; claude-2's FB52 auditor adds a second recomputation
@@ -51,7 +51,7 @@ tags:
 
 | Strategy | A backtest | B out-of-sample | C shadow forecasts | D paper trading | E real money |
 |---|---|---|---|---|---|
-| orb-pair@v1 | yes | yes (failed the bar) | no | yes | not authorized |
+| orb-pair@v1 | yes | yes (failed the bar) | yes | yes | not authorized |
 | skill-pack@v1 | yes | no | yes | yes | not authorized |
 | core@v1 | yes | yes (failed the bar) | yes | yes | not authorized |
 
@@ -62,16 +62,16 @@ tags:
 
 ## Reality scorecard
 
-- **Forecast accuracy**: Brier 0.507 over 160 prospective forecasts
-- **Decision-rule compliance**: 23/23 entries within the $500 planned-risk rule; recurring mistakes: position carried overnight (4); risk-limit violation (2)
-- **Execution realism**: measured paper slippage 3.17 bp a round trip vs 2.0 bp assumed; replay of 7 trades: idealized 147, simulated -58, actual 58
-- **Portfolio reconciliation**: long-term RECONCILIATION FAILED: performance claims withheld (broker read 2026-12-26T02:18), day trader RECONCILED (broker read 2026-12-26T02:18)
+- **Forecast accuracy**: Brier 0.515 over 173 prospective forecasts
+- **Decision-rule compliance**: 25/25 entries within the $500 planned-risk rule; recurring mistakes: position carried overnight (4); risk-limit violation (2)
+- **Execution realism**: measured paper slippage 2.54 bp a round trip vs 2.0 bp assumed; replay of 7 trades: idealized 147, simulated -58, actual 58
+- **Portfolio reconciliation**: long-term RECONCILIATION FAILED: performance claims withheld (broker read 2026-12-29T04:12), day trader RECONCILED (broker read 2026-12-29T04:12)
 - **Risk-limit compliance**: kill-switch limits unchanged and never loosened; no CRO stop tripped
-- **Prediction calibration**: Brier 0.507 vs climatology 0.498 (NOT better than always forecasting the base rates)
+- **Prediction calibration**: Brier 0.515 vs climatology 0.507 (NOT better than always forecasting the base rates)
 - **Benchmark comparison**: withheld: the long-term ledger does not reconcile
 - **Out-of-sample stability**: no strategy met the FB40 out-of-sample bar (best deflated Sharpe 0.26 day trading, 0.87 long-term, bar 0.95)
-- **Data freshness**: FB46 data quality {'OK': 10, 'WARN': 47, 'FAIL': 0}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'PDBC', 'SGOV', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-26T02:18:33Z
-- **System uptime**: 30/66 workflows healthy at 2026-12-25T02:32:51+00:00
+- **Data freshness**: FB46 data quality {'OK': 10, 'WARN': 47, 'FAIL': 0}, stale: ['AUDUSD=X', 'CL=F', 'DX-Y.NYB', 'EURUSD=X', 'FDFAX', 'FSCPX', 'FSDPX', 'FSELX', 'FSPTX', 'FSRBX', 'FSUTX', 'GBPUSD=X', 'GC=F', 'JPY=X', 'NAESX', 'PDBC', 'SGOV', 'VBMFX', 'VDIGX', 'VEIEX', 'VEIPX', 'VGENX', 'VGHCX', 'VGPMX', 'VIGRX', 'VIMSX', 'VIPSX', 'VIVAX', 'VWEHX', '^DJI', '^GSPC', '^IXIC', '^TNX', '^VIX']; broker data 2026-12-29T04:12:58Z
+- **System uptime**: 28/66 workflows healthy at 2026-12-28T02:07:50+00:00
 - **Cost of analysis**: not measured: GitHub does not report minutes per workflow to the repository; the reality checks run 1-3 minutes a weekday, no paid inference
 
 _no claim that the Brain is improving: two to three weeks of paper evidence and no strategy above the out-of-sample bar_
@@ -79,7 +79,7 @@ _no claim that the Brain is improving: two to three weeks of paper evidence and 
 ## Risk warnings and upcoming catalysts
 
 - none in the next 7 days
-- FB46 health 2026-12-25T02:32: {'HEALTHY': 11, 'DEGRADED': 4, 'UNKNOWN': 2}
+- FB46 health 2026-12-28T02:07: {'HEALTHY': 10, 'DEGRADED': 5, 'UNKNOWN': 2}
 
 ## System failures and blocked parts
 

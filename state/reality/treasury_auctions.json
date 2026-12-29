@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T02:18:33Z",
+ "fetched_at": "2026-12-29T04:12:59Z",
  "source": "TreasuryDirect securities web service (https://www.treasurydirect.gov/TA_WS/securities), public domain",
  "approval": "GRANT-0001",
  "days_back": 45,
@@ -6827,8 +6827,18 @@
    "offeringAmount": "95000000000",
    "reopening": "Yes",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-23T11:08:43",
-   "pdfFilenameAnnouncement": "A_20261223_2.pdf"
+   "highDiscountRate": "4.365",
+   "highPrice": "98.896625",
+   "bidToCoverRatio": "2.92",
+   "competitiveAccepted": "91256670500",
+   "indirectBidderAccepted": "54861710500",
+   "directBidderAccepted": "8237430000",
+   "primaryDealerAccepted": "28157530000",
+   "totalAccepted": "103867645800",
+   "totalTendered": "286002838400",
+   "updatedTimestamp": "2026-12-28T13:03:34",
+   "pdfFilenameAnnouncement": "A_20261223_2.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261228_3.pdf"
   },
   {
    "cusip": "912797XP7",
@@ -6844,8 +6854,18 @@
    "offeringAmount": "82000000000",
    "reopening": "No",
    "cashManagementBillCMB": "No",
-   "updatedTimestamp": "2026-12-23T11:08:43",
-   "pdfFilenameAnnouncement": "A_20261223_3.pdf"
+   "highDiscountRate": "4.510",
+   "highPrice": "97.719944",
+   "bidToCoverRatio": "3.02",
+   "competitiveAccepted": "79687164000",
+   "indirectBidderAccepted": "47235074000",
+   "directBidderAccepted": "8358700000",
+   "primaryDealerAccepted": "24093390000",
+   "totalAccepted": "89654442200",
+   "totalTendered": "254973798200",
+   "updatedTimestamp": "2026-12-28T11:33:59",
+   "pdfFilenameAnnouncement": "A_20261223_3.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261228_2.pdf"
   },
   {
    "cusip": "91282CSC6",
@@ -6862,8 +6882,20 @@
    "reopening": "No",
    "floatingRate": "No",
    "tips": "No",
-   "updatedTimestamp": "2026-12-23T11:08:43",
-   "pdfFilenameAnnouncement": "A_20261223_4.pdf"
+   "highYield": "4.864",
+   "highPrice": "99.785216",
+   "interestRate": "4.750",
+   "bidToCoverRatio": "2.47",
+   "competitiveAccepted": "68149201000",
+   "indirectBidderAccepted": "38168501000",
+   "directBidderAccepted": "23264100000",
+   "primaryDealerAccepted": "6716600000",
+   "totalAccepted": "75797138600",
+   "totalTendered": "177494538600",
+   "allocationPercentage": "82.00",
+   "updatedTimestamp": "2026-12-28T11:33:21",
+   "pdfFilenameAnnouncement": "A_20261223_4.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261228_1.pdf"
   },
   {
    "cusip": "91282CSD4",
@@ -6880,8 +6912,20 @@
    "reopening": "No",
    "floatingRate": "No",
    "tips": "No",
-   "updatedTimestamp": "2026-12-23T11:12:43",
-   "pdfFilenameAnnouncement": "A_20261223_5.pdf"
+   "highYield": "4.888",
+   "highPrice": "99.942947",
+   "interestRate": "4.875",
+   "bidToCoverRatio": "2.26",
+   "competitiveAccepted": "69768603000",
+   "indirectBidderAccepted": "42821863000",
+   "directBidderAccepted": "20086897500",
+   "primaryDealerAccepted": "6859842500",
+   "totalAccepted": "76895650300",
+   "totalTendered": "165067535300",
+   "allocationPercentage": "49.19",
+   "updatedTimestamp": "2026-12-28T13:04:14",
+   "pdfFilenameAnnouncement": "A_20261223_5.pdf",
+   "pdfFilenameCompetitiveResults": "R_20261228_4.pdf"
   },
   {
    "cusip": "912797WB9",
@@ -7098,33 +7142,9 @@
  "reaction_bars_sha256": {},
  "summary": {
   "auctions": 238,
-  "with_results": 232,
-  "upcoming_confirmed": 6,
+  "with_results": 236,
+  "upcoming_confirmed": 2,
   "next": [
-   {
-    "id": "UST-2026-12-28-912797XP7",
-    "at": "2026-12-28T16:30:00+00:00",
-    "term": "26-Week",
-    "kind": "Bill"
-   },
-   {
-    "id": "UST-2026-12-28-91282CSC6",
-    "at": "2026-12-28T16:30:00+00:00",
-    "term": "2-Year",
-    "kind": "Note"
-   },
-   {
-    "id": "UST-2026-12-28-912797WM5",
-    "at": "2026-12-28T18:00:00+00:00",
-    "term": "13-Week",
-    "kind": "Bill"
-   },
-   {
-    "id": "UST-2026-12-28-91282CSD4",
-    "at": "2026-12-28T18:00:00+00:00",
-    "term": "5-Year",
-    "kind": "Note"
-   },
    {
     "id": "UST-2026-12-29-912797WB9",
     "at": "2026-12-29T16:30:00+00:00",
