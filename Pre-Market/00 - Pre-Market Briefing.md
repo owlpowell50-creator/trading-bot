@@ -2,21 +2,21 @@
 categories:
   - "[[Research]]"
 type: premarket-briefing-latest
-date: 2026-12-28
-generated: 2026-12-28T22:59:34+00:00
+date: 2026-12-29
+generated: 2026-12-29T13:31:01+00:00
 source: bot/premarket (workflow premarket.yml)
 tags:
   - premarket
   - briefing
 ---
-# Pre-market briefing (latest: 2026-12-28)
+# Pre-market briefing (latest: 2026-12-29)
 
 > [!info] Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation.
-> Built 2026-12-28T22:59:34+00:00 from daily bars through 2026-12-24 (Alpaca daily bars (SIP, adjusted)). Times are New York.
+> Built 2026-12-29T13:31:01+00:00 from daily bars through 2026-12-28 (Alpaca daily bars (SIP, adjusted)). Times are New York.
 
-**In one line:** SPY short up / medium sideways / long up; breadth 50% above 50-day; no high-impact release today
+**In one line:** SPY short sideways / medium sideways / long up; breadth 45% above 50-day; no high-impact release today
 
-**Market regime:** volatile (as of 2026-12-24, hmm; A description of the market at the last close, from the HMM (filtered: no later data). It is not a trading signal; no bot reads it to trade. Regime switching is a strategy change: version gate and the owner's approval first.)
+**Market regime:** volatile (as of 2026-12-28, hmm; A description of the market at the last close, from the HMM (filtered: no later data). It is not a trading signal; no bot reads it to trade. Regime switching is a strategy change: version gate and the owner's approval first.)
 
 ## 1. Trend
 
@@ -24,46 +24,46 @@ Rule: up / down when the move over the window is larger than half a typical move
 
 | Symbol | Traded by | Close | Pre-market | Short | Medium | Long |
 |---|---|---|---|---|---|---|
-| VOO | long-term (US) | 680.68 | 679.12 (-0.2%) | ▲ up | ▶ sideways | ▲ up |
-| IEFA | long-term (INTL) | 93.70 | 93.28 (-0.4%) | ▶ sideways | ▶ sideways | ▶ sideways |
-| IEF | long-term (BONDS) | 90.73 | 90.71 (-0.0%) | ▶ sideways | ▲ up | ▶ sideways |
-| TLT | long-term (LONGBONDS) | 79.67 | 79.69 (+0.0%) | ▼ down | ▶ sideways | ▼ down |
-| VNQ | long-term (REIT) | 98.04 | 98.08 (+0.0%) | ▲ up | ▲ up | ▲ up |
-| GLDM | long-term (GOLD) | 71.79 | 71.05 (-1.0%) | ▶ sideways | ▼ down | ▼ down |
-| PDBC | long-term (COMMOD) | 10.75 | 10.68 (-0.7%) | ▶ sideways | ▼ down | ▶ sideways |
-| SGOV | long-term (CASH) | 100.37 | 100.38 (+0.0%) | ▲ up | ▲ up | ▲ up |
-| SPY | day trader (ORB pair, shadow) | 740.23 | 738.73 (-0.2%) | ▲ up | ▶ sideways | ▲ up |
-| QQQ | day trader (ORB pair, shadow) | 680.84 | 678.80 (-0.3%) | ▲ up | ▶ sideways | ▶ sideways |
-| AAPL | day trader (skill pack watchlist, shadow) | 345.67 | 343.81 (-0.5%) | ▶ sideways | ▶ sideways | ▲ up |
-| MSFT | day trader (skill pack watchlist, shadow) | 466.63 | 463.73 (-0.6%) | ▶ sideways | ▼ down | ▲ up |
-| NVDA | day trader (skill pack watchlist, shadow) | 141.83 | 141.60 (-0.2%) | ▶ sideways | ▼ down | ▶ sideways |
-| AMZN | day trader (skill pack watchlist, shadow) | 274.21 | 274.00 (-0.1%) | ▲ up | ▶ sideways | ▲ up |
-| META | day trader (skill pack watchlist, shadow) | 736.89 | 728.46 (-1.1%) | ▲ up | ▶ sideways | ▶ sideways |
-| GOOGL | day trader (skill pack watchlist, shadow) | 292.91 | 290.14 (-0.9%) | ▲ up | ▶ sideways | ▶ sideways |
-| TSLA | day trader (skill pack watchlist, shadow) | 393.52 | 385.35 (-2.1%) | ▶ sideways | ▶ sideways | ▶ sideways |
-| AMD | day trader (skill pack watchlist, shadow) | 481.10 | 482.34 (+0.3%) | ▲ up | ▶ sideways | ▲ up |
-| AVGO | day trader (skill pack watchlist, shadow) | 398.38 | 404.24 (+1.5%) | ▲ up | ▲ up | ▶ sideways |
-| NFLX | day trader (skill pack watchlist, shadow) | 65.59 | 64.59 (-1.5%) | ▲ up | ▶ sideways | ▼ down |
-| JPM | day trader (skill pack watchlist, shadow) | 311.50 | 311.44 (-0.0%) | ▶ sideways | ▼ down | ▶ sideways |
-| BAC | day trader (skill pack watchlist, shadow) | 47.45 | 47.21 (-0.5%) | ▶ sideways | ▼ down | ▶ sideways |
-| XOM | day trader (skill pack watchlist, shadow) | 160.16 | 161.39 (+0.8%) | ▶ sideways | ▼ down | ▶ sideways |
-| COST | day trader (skill pack watchlist, shadow) | 1,051.81 | 1,052.81 (+0.1%) | ▼ down | ▲ up | ▲ up |
-| WMT | day trader (skill pack watchlist, shadow) | 124.71 | 124.31 (-0.3%) | ▶ sideways | ▲ up | ▶ sideways |
-| LLY | day trader (skill pack watchlist, shadow) | 1,349.81 | 1,345.73 (-0.3%) | ▶ sideways | ▶ sideways | ▲ up |
-| UNH | day trader (skill pack watchlist, shadow) | 350.35 | 355.14 (+1.4%) | ▶ sideways | ▼ down | ▶ sideways |
-| V | day trader (skill pack watchlist, shadow) | 447.41 | 446.94 (-0.1%) | ▲ up | ▲ up | ▲ up |
-| MA | day trader (skill pack watchlist, shadow) | 685.49 | 681.93 (-0.5%) | ▲ up | ▲ up | ▲ up |
-| ORCL | day trader (skill pack watchlist, shadow) | 120.04 | 117.67 (-2.0%) | ▲ up | ▶ sideways | ▶ sideways |
-| CRM | day trader (skill pack watchlist, shadow) | 156.67 | 156.02 (-0.4%) | ▼ down | ▼ down | ▼ down |
-| ADBE | day trader (skill pack watchlist, shadow) | 209.30 | 207.26 (-1.0%) | ▼ down | ▼ down | ▼ down |
-| INTC | day trader (skill pack watchlist, shadow) | 57.07 | 58.39 (+2.3%) | ▶ sideways | ▼ down | ▶ sideways |
-| MU | day trader (skill pack watchlist, shadow) | 760.04 | 744.82 (-2.0%) | ▲ up | ▶ sideways | ▶ sideways |
-| QCOM | day trader (skill pack watchlist, shadow) | 164.86 | 164.55 (-0.2%) | ▶ sideways | ▶ sideways | ▶ sideways |
-| PLTR | day trader (skill pack watchlist, shadow) | 208.16 | 206.89 (-0.6%) | ▲ up | ▶ sideways | ▲ up |
-| UBER | day trader (skill pack watchlist, shadow) | 61.67 | 60.86 (-1.3%) | ▼ down | ▼ down | ▼ down |
-| DIS | day trader (skill pack watchlist, shadow) | 136.27 | 135.27 (-0.7%) | ▲ up | ▲ up | ▲ up |
-| BA | day trader (skill pack watchlist, shadow) | 162.22 | 161.72 (-0.3%) | ▶ sideways | ▼ down | ▼ down |
-| CAT | day trader (skill pack watchlist, shadow) | 588.78 | 586.21 (-0.4%) | ▲ up | ▼ down | ▶ sideways |
+| VOO | long-term (US) | 679.22 | – | ▶ sideways | ▶ sideways | ▲ up |
+| IEFA | long-term (INTL) | 93.32 | – | ▶ sideways | ▶ sideways | ▶ sideways |
+| IEF | long-term (BONDS) | 90.72 | – | ▶ sideways | ▲ up | ▶ sideways |
+| TLT | long-term (LONGBONDS) | 79.67 | 79.41 (-0.3%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| VNQ | long-term (REIT) | 98.08 | – | ▲ up | ▲ up | ▲ up |
+| GLDM | long-term (GOLD) | 71.05 | 71.07 (+0.0%) | ▶ sideways | ▼ down | ▼ down |
+| PDBC | long-term (COMMOD) | 10.67 | – | ▶ sideways | ▼ down | ▶ sideways |
+| SGOV | long-term (CASH) | 100.37 | – | ▲ up | ▲ up | ▲ up |
+| SPY | day trader (ORB pair, shadow) | 738.58 | – | ▶ sideways | ▶ sideways | ▲ up |
+| QQQ | day trader (ORB pair, shadow) | 678.67 | 677.54 (-0.2%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| AAPL | day trader (skill pack watchlist, shadow) | 343.76 | – | ▶ sideways | ▶ sideways | ▲ up |
+| MSFT | day trader (skill pack watchlist, shadow) | 463.73 | – | ▶ sideways | ▼ down | ▲ up |
+| NVDA | day trader (skill pack watchlist, shadow) | 141.85 | – | ▶ sideways | ▼ down | ▶ sideways |
+| AMZN | day trader (skill pack watchlist, shadow) | 274.04 | 273.27 (-0.3%) | ▲ up | ▶ sideways | ▲ up |
+| META | day trader (skill pack watchlist, shadow) | 729.11 | – | ▲ up | ▶ sideways | ▶ sideways |
+| GOOGL | day trader (skill pack watchlist, shadow) | 290.16 | – | ▶ sideways | ▼ down | ▶ sideways |
+| TSLA | day trader (skill pack watchlist, shadow) | 385.83 | – | ▶ sideways | ▶ sideways | ▶ sideways |
+| AMD | day trader (skill pack watchlist, shadow) | 484.13 | – | ▲ up | ▶ sideways | ▲ up |
+| AVGO | day trader (skill pack watchlist, shadow) | 404.12 | – | ▲ up | ▲ up | ▶ sideways |
+| NFLX | day trader (skill pack watchlist, shadow) | 64.60 | – | ▲ up | ▶ sideways | ▼ down |
+| JPM | day trader (skill pack watchlist, shadow) | 311.42 | – | ▶ sideways | ▼ down | ▶ sideways |
+| BAC | day trader (skill pack watchlist, shadow) | 47.23 | – | ▶ sideways | ▼ down | ▶ sideways |
+| XOM | day trader (skill pack watchlist, shadow) | 161.40 | – | ▶ sideways | ▼ down | ▶ sideways |
+| COST | day trader (skill pack watchlist, shadow) | 1,053.08 | – | ▼ down | ▲ up | ▶ sideways |
+| WMT | day trader (skill pack watchlist, shadow) | 124.33 | – | ▶ sideways | ▶ sideways | ▶ sideways |
+| LLY | day trader (skill pack watchlist, shadow) | 1,346.24 | – | ▶ sideways | ▶ sideways | ▲ up |
+| UNH | day trader (skill pack watchlist, shadow) | 355.21 | – | ▶ sideways | ▼ down | ▶ sideways |
+| V | day trader (skill pack watchlist, shadow) | 447.08 | – | ▲ up | ▲ up | ▲ up |
+| MA | day trader (skill pack watchlist, shadow) | 682.01 | – | ▶ sideways | ▲ up | ▲ up |
+| ORCL | day trader (skill pack watchlist, shadow) | 117.71 | – | ▶ sideways | ▶ sideways | ▶ sideways |
+| CRM | day trader (skill pack watchlist, shadow) | 156.03 | – | ▼ down | ▼ down | ▼ down |
+| ADBE | day trader (skill pack watchlist, shadow) | 207.25 | – | ▼ down | ▼ down | ▼ down |
+| INTC | day trader (skill pack watchlist, shadow) | 58.44 | – | ▶ sideways | ▼ down | ▶ sideways |
+| MU | day trader (skill pack watchlist, shadow) | 746.26 | 744.40 (-0.2%) | ▶ sideways | ▶ sideways | ▶ sideways |
+| QCOM | day trader (skill pack watchlist, shadow) | 164.41 | – | ▶ sideways | ▶ sideways | ▶ sideways |
+| PLTR | day trader (skill pack watchlist, shadow) | 206.82 | – | ▲ up | ▶ sideways | ▲ up |
+| UBER | day trader (skill pack watchlist, shadow) | 60.86 | – | ▼ down | ▼ down | ▼ down |
+| DIS | day trader (skill pack watchlist, shadow) | 135.30 | – | ▲ up | ▲ up | ▲ up |
+| BA | day trader (skill pack watchlist, shadow) | 161.74 | – | ▶ sideways | ▼ down | ▼ down |
+| CAT | day trader (skill pack watchlist, shadow) | 586.31 | – | ▶ sideways | ▼ down | ▶ sideways |
 
 ### Sectors and flows
 
@@ -71,25 +71,25 @@ Ranked by 20-day return against SPY. *Flow* is a price-and-volume proxy, not fun
 
 | ETF | Sector | 1 day | 5 days | 20 days | vs SPY 20d | Flow (5d) | Volume vs avg | Trend 20d |
 |---|---|---|---|---|---|---|---|---|
-| XLC | Communication services | +1.2% | +6.6% | +12.4% | +8.8% | +4.5 | 0.83x | ▲ up |
-| XLK | Technology | +0.4% | +1.4% | +7.7% | +4.1% | +1.8 | 0.68x | ▲ up |
-| XLI | Industrials | +0.7% | +4.0% | +4.5% | +0.8% | +2.4 | 0.74x | ▲ up |
-| XLRE | Real estate | +1.2% | +3.2% | +4.0% | +0.4% | +4.2 | 0.81x | ▲ up |
-| XLE | Energy | +0.9% | +6.5% | +2.6% | -1.0% | +4.2 | 0.88x | ▶ sideways |
-| XLY | Consumer discretionary | +0.5% | +3.4% | +1.5% | -2.1% | +3.6 | 0.71x | ▶ sideways |
-| XLU | Utilities | +0.8% | +3.1% | +1.0% | -2.6% | +3.1 | 0.61x | ▶ sideways |
-| XLF | Financials | +1.0% | +3.8% | -0.3% | -4.0% | +3.8 | 0.76x | ▶ sideways |
-| XLV | Health care | +1.0% | +2.5% | -0.8% | -4.4% | +3.7 | 0.74x | ▶ sideways |
-| XLB | Materials | +0.9% | +3.5% | -2.1% | -5.7% | +3.6 | 0.75x | ▶ sideways |
-| XLP | Consumer staples | +0.7% | +2.1% | -2.6% | -6.2% | +1.6 | 0.68x | ▼ down |
+| XLC | Communication services | -0.9% | +3.0% | +9.2% | +7.5% | +2.8 | 0.79x | ▲ up |
+| XLK | Technology | -0.1% | -0.4% | +4.7% | +2.9% | +0.2 | 0.56x | ▶ sideways |
+| XLRE | Real estate | +0.0% | +3.0% | +3.4% | +1.6% | +3.2 | 0.62x | ▲ up |
+| XLI | Industrials | +0.0% | +2.6% | +2.8% | +1.1% | +1.2 | 0.59x | ▶ sideways |
+| XLE | Energy | +0.4% | +4.4% | +1.7% | -0.0% | +3.4 | 0.69x | ▶ sideways |
+| XLU | Utilities | -0.1% | +2.4% | +0.6% | -1.1% | +1.7 | 0.50x | ▶ sideways |
+| XLY | Consumer discretionary | -0.4% | +0.9% | -1.0% | -2.7% | +1.7 | 0.55x | ▶ sideways |
+| XLV | Health care | -0.1% | +2.3% | -1.1% | -2.9% | +2.0 | 0.59x | ▶ sideways |
+| XLF | Financials | -0.2% | +2.3% | -1.7% | -3.4% | +2.0 | 0.60x | ▶ sideways |
+| XLP | Consumer staples | +0.3% | +1.2% | -2.7% | -4.4% | +0.8 | 0.52x | ▶ sideways |
+| XLB | Materials | +0.3% | +2.7% | -3.6% | -5.3% | +3.0 | 0.62x | ▶ sideways |
 
 ### Breadth
 
 Basket: the 64 ETFs and stocks in this briefing (not the whole market). mixed: the basket is split around its 50-day averages; equal-weight S&P lagging cap-weight over 20 days.
 
-- Above 20 / 50 / 200-day average: 75% / 50% / 48%
-- Last session: 54 up, 10 down; at a 52-week high 4, low 0
-- Equal-weight minus cap-weight S&P 500 (RSP − SPY), 20 days: -2.3%
+- Above 20 / 50 / 200-day average: 73% / 45% / 48%
+- Last session: 13 up, 48 down; at a 52-week high 1, low 0
+- Equal-weight minus cap-weight S&P 500 (RSP − SPY), 20 days: -1.7%
 
 ## 2. Key levels
 
@@ -97,50 +97,52 @@ Nearest swing resistance above and support below the last close (swings over 120
 
 | Symbol | Close | Resistance (touches) | Support (touches) | Prior high / low | 20-day range | SMA 50 / 200 |
 |---|---|---|---|---|---|---|
-| VOO | 680.68 | 686.12 (3), 693.86 (4) | 679.36 (1), 674.54 (2) | 680.83 / 677.02 | 630.21–680.83 | 677.13 / 673.69 |
-| IEFA | 93.70 | 94.56 (7), 94.98 (2) | 93.51 (1), 88.52 (2) | 93.78 / 93.17 | 88.39–94.31 | 93.74 / 94.79 |
-| IEF | 90.73 | 90.81 (3), 91.16 (3) | 90.45 (1), 89.98 (1) | 90.78 / 90.68 | 89.98–91.88 | 90.51 / 91.13 |
-| TLT | 79.67 | 80.09 (2), 80.48 (3) | 79.63 (3), 79.23 (2) | 79.86 / 79.67 | 79.30–82.08 | 80.28 / 81.39 |
-| VNQ | 98.04 | 99.38 (1), 100.09 (1) | 97.99 (1), 97.60 (3) | 98.04 / 97.04 | 93.02–98.04 | 94.15 / 93.49 |
-| GLDM | 71.79 | 76.36 (2), 78.70 (3) | 67.78 (1) | 72.14 / 71.69 | 70.54–76.17 | 75.91 / 84.23 |
-| PDBC | 10.75 | 10.90 (1), 11.00 (1) | 10.62 (1), 10.50 (1) | 10.80 / 10.74 | 10.45–11.18 | 11.36 / 11.15 |
-| SGOV | 100.37 | none in 120 sessions | none in 120 sessions | 100.37 / 100.36 | 100.04–100.37 | 99.96 / 98.87 |
-| SPY | 740.23 | 746.32 (3), 754.74 (4) | 738.91 (1), 733.78 (2) | 740.47 / 736.27 | 685.53–740.47 | 736.45 / 732.85 |
-| QQQ | 680.84 | 684.85 (1), 698.66 (5) | 674.80 (2), 657.79 (2) | 683.49 / 678.54 | 625.25–683.49 | 671.76 / 686.63 |
-| AAPL | 345.67 | 347.89 (1), 351.31 (2) | 343.88 (4), 339.50 (2) | 345.83 / 342.60 | 323.20–359.50 | 345.58 / 311.94 |
-| MSFT | 466.63 | 476.58 (2), 487.21 (3) | 446.13 (1), 418.67 (1) | 466.88 / 462.58 | 418.67–500.46 | 495.15 / 449.08 |
-| NVDA | 141.83 | 147.25 (2), 159.72 (1) | 124.30 (1), 118.25 (1) | 143.57 / 139.88 | 118.25–159.72 | 167.02 / 197.56 |
-| AMZN | 274.21 | 274.67 (2), 287.20 (1) | 267.28 (2), 265.15 (3) | 275.60 / 273.15 | 245.56–275.60 | 257.70 / 250.89 |
-| META | 736.89 | 747.03 (1), 774.95 (2) | 711.89 (2), 685.02 (1) | 744.64 / 729.51 | 620.33–744.64 | 648.50 / 628.70 |
-| GOOGL | 292.91 | 296.05 (3), 303.09 (2) | 276.78 (2), 260.76 (2) | 293.52 / 290.90 | 259.00–301.45 | 292.46 / 333.46 |
-| TSLA | 393.52 | 405.30 (2), 414.23 (1) | 386.48 (3), 366.50 (1) | 399.50 / 393.00 | 343.60–430.50 | 382.97 / 378.92 |
-| AMD | 481.10 | 488.07 (3), 511.86 (3) | 461.71 (2), 446.00 (3) | 492.17 / 478.03 | 398.59–515.64 | 485.44 / 458.08 |
-| AVGO | 398.38 | 400.06 (2), 431.15 (1) | 380.14 (1), 373.27 (2) | 401.18 / 396.32 | 300.20–403.00 | 337.55 / 368.02 |
-| NFLX | 65.59 | 67.02 (2), 70.11 (1) | 64.82 (2), 62.71 (1) | 65.75 / 64.82 | 57.93–65.75 | 62.39 / 76.97 |
-| JPM | 311.50 | 324.96 (4), 331.10 (3) | 309.18 (1), 288.09 (1) | 312.15 / 309.92 | 288.09–329.91 | 324.47 / 324.28 |
-| BAC | 47.45 | 48.93 (3), 49.67 (1) | 46.56 (1), 43.55 (1) | 47.49 / 46.99 | 43.55–49.02 | 48.47 / 53.58 |
-| XOM | 160.16 | 164.25 (2), 166.81 (2) | 159.81 (3), 157.44 (4) | 160.24 / 159.27 | 145.68–166.03 | 165.56 / 156.09 |
-| COST | 1,051.81 | 1,052.78 (2), 1,071.22 (1) | 994.57 (2), 979.36 (1) | 1,053.09 / 1,047.38 | 997.06–1,118.45 | 1,036.23 / 961.08 |
-| WMT | 124.71 | 126.54 (1), 129.59 (1) | 122.91 (2), 121.65 (2) | 124.82 / 123.36 | 118.28–132.90 | 124.33 / 118.39 |
-| LLY | 1,349.81 | 1,415.00 (1), 1,450.14 (3) | 1,341.46 (1), 1,325.61 (2) | 1,351.11 / 1,332.50 | 1,285.35–1,451.26 | 1,361.67 / 1,155.72 |
-| UNH | 350.35 | 353.85 (1), 361.97 (2) | 325.25 (1), 317.09 (1) | 353.63 / 346.00 | 325.25–370.14 | 374.62 / 371.57 |
-| V | 447.41 | none in 120 sessions | 441.45 (2), 430.99 (1) | 447.54 / 442.02 | 412.56–447.54 | 420.82 / 360.87 |
-| MA | 685.49 | none in 120 sessions | 682.08 (2), 668.31 (1) | 685.49 / 675.03 | 631.25–685.49 | 649.18 / 559.47 |
-| ORCL | 120.04 | 122.76 (1), 127.24 (3) | 118.70 (1), 113.23 (2) | 120.81 / 118.90 | 92.27–126.00 | 116.85 / 147.31 |
-| CRM | 156.67 | 160.80 (1), 167.41 (1) | 153.76 (2) | 157.03 / 154.45 | 152.72–199.83 | 200.90 / 194.84 |
-| ADBE | 209.30 | 212.12 (2), 216.95 (1) | 194.89 (1) | 210.44 / 206.50 | 194.89–237.00 | 230.80 / 240.44 |
-| INTC | 57.07 | 59.55 (2), 63.99 (2) | 51.39 (2), 49.16 (1) | 58.18 / 56.53 | 51.27–63.92 | 64.89 / 88.81 |
-| MU | 760.04 | 774.65 (1), 815.57 (2) | 748.74 (2), 651.81 (2) | 783.20 / 755.13 | 607.15–876.83 | 776.09 / 809.73 |
-| QCOM | 164.86 | 168.82 (5), 170.63 (1) | 164.06 (2), 159.31 (1) | 166.20 / 163.00 | 145.82–180.46 | 166.68 / 171.52 |
-| PLTR | 208.16 | 211.95 (2) | 202.63 (1), 194.73 (2) | 209.55 / 206.94 | 164.80–210.97 | 180.58 / 158.92 |
-| UBER | 61.67 | 63.67 (2), 65.41 (1) | 56.13 (1) | 61.73 / 61.24 | 56.13–67.76 | 65.55 / 71.14 |
-| DIS | 136.27 | none in 120 sessions | 133.11 (2), 123.01 (2) | 136.63 / 135.25 | 123.59–136.63 | 121.02 / 105.87 |
-| BA | 162.22 | 165.01 (1), 168.89 (1) | 155.56 (1), 147.97 (1) | 162.25 / 160.92 | 147.97–177.80 | 169.48 / 203.48 |
-| CAT | 588.78 | 609.12 (2), 702.34 (1) | 550.81 (1), 528.00 (1) | 591.45 / 584.40 | 528.00–604.67 | 601.37 / 781.12 |
+| VOO | 679.22 | 679.36 (1), 686.12 (3) | 674.54 (2), 668.95 (2) | 679.57 / 675.60 | 630.21–680.83 | 676.56 / 674.06 |
+| IEFA | 93.32 | 93.51 (1), 94.56 (7) | 88.52 (2) | 93.33 / 92.69 | 88.39–94.31 | 93.69 / 94.82 |
+| IEF | 90.72 | 90.81 (3), 91.16 (3) | 90.45 (1), 89.98 (1) | 90.86 / 90.60 | 89.98–91.88 | 90.54 / 91.12 |
+| TLT | 79.67 | 80.09 (2), 80.48 (3) | 79.63 (3), 79.23 (2) | 79.88 / 79.49 | 79.30–82.08 | 80.29 / 81.37 |
+| VNQ | 98.08 | 99.38 (1), 100.09 (1) | 97.99 (1), 97.60 (3) | 98.27 / 97.86 | 93.02–98.27 | 94.30 / 93.53 |
+| GLDM | 71.05 | 76.36 (2), 78.70 (3) | 67.78 (1) | 71.15 / 70.85 | 70.54–76.17 | 75.68 / 84.09 |
+| PDBC | 10.67 | 10.91 (2), 11.00 (1) | 10.62 (1), 10.50 (1) | 10.70 / 10.62 | 10.45–11.18 | 11.33 / 11.15 |
+| SGOV | 100.37 | none in 120 sessions | none in 120 sessions | 100.38 / 100.37 | 100.05–100.38 | 99.97 / 98.88 |
+| SPY | 738.58 | 738.91 (1), 746.32 (3) | 733.78 (2), 727.63 (2) | 739.12 / 734.78 | 685.53–740.47 | 735.83 / 733.25 |
+| QQQ | 678.67 | 684.85 (1), 698.66 (5) | 674.80 (2), 657.79 (2) | 679.38 / 672.19 | 625.25–683.49 | 670.80 / 687.05 |
+| AAPL | 343.76 | 343.88 (4), 347.89 (1) | 339.50 (2), 335.20 (2) | 347.99 / 342.70 | 323.20–359.44 | 345.62 / 312.38 |
+| MSFT | 463.73 | 476.58 (2), 487.21 (3) | 446.13 (1), 418.67 (1) | 467.08 / 461.62 | 418.67–495.90 | 493.65 / 449.40 |
+| NVDA | 141.85 | 147.25 (2), 159.72 (1) | 124.30 (1), 118.25 (1) | 142.29 / 137.71 | 118.25–159.72 | 165.52 / 197.36 |
+| AMZN | 274.04 | 274.67 (2), 287.20 (1) | 267.28 (2), 265.15 (3) | 274.95 / 271.90 | 245.56–275.60 | 258.08 / 251.21 |
+| META | 729.11 | 747.03 (1), 774.95 (2) | 711.89 (2), 685.02 (1) | 733.00 / 722.00 | 621.33–744.64 | 648.36 / 629.17 |
+| GOOGL | 290.16 | 296.05 (3), 303.09 (2) | 276.78 (2), 260.76 (2) | 291.13 / 287.11 | 259.00–301.45 | 291.28 / 333.39 |
+| TSLA | 385.83 | 386.48 (3), 405.30 (2) | 366.50 (1), 354.05 (1) | 391.25 / 379.78 | 343.60–430.50 | 383.44 / 378.87 |
+| AMD | 484.13 | 488.07 (3), 509.12 (2) | 462.14 (3), 446.00 (3) | 486.53 / 467.79 | 402.69–515.64 | 483.88 / 459.51 |
+| AVGO | 404.12 | 431.15 (1) | 400.06 (2), 380.14 (1) | 404.65 / 393.62 | 300.20–404.65 | 338.76 / 368.37 |
+| NFLX | 64.60 | 64.82 (2), 67.02 (2) | 62.71 (1), 61.65 (2) | 65.47 / 63.91 | 57.93–65.75 | 62.23 / 76.82 |
+| JPM | 311.42 | 324.96 (4), 330.15 (2) | 309.18 (1), 288.09 (1) | 311.82 / 309.75 | 288.09–329.91 | 323.99 / 324.45 |
+| BAC | 47.23 | 48.93 (3), 49.67 (1) | 46.56 (1), 43.55 (1) | 47.33 / 47.03 | 43.55–49.02 | 48.39 / 53.58 |
+| XOM | 161.40 | 164.25 (2), 166.81 (2) | 159.81 (3), 157.44 (4) | 161.56 / 160.40 | 145.68–166.03 | 165.32 / 156.14 |
+| COST | 1,053.08 | 1,071.22 (1), 1,097.13 (2) | 1,052.78 (2), 994.57 (2) | 1,059.75 / 1,052.45 | 997.06–1,118.45 | 1,038.29 / 961.49 |
+| WMT | 124.33 | 126.54 (1), 129.59 (1) | 122.91 (2), 121.65 (2) | 125.61 / 124.12 | 118.28–132.74 | 124.46 / 118.39 |
+| LLY | 1,346.24 | 1,415.00 (1), 1,450.14 (3) | 1,341.46 (1), 1,325.61 (2) | 1,353.25 / 1,340.07 | 1,285.35–1,451.26 | 1,363.59 / 1,157.58 |
+| UNH | 355.21 | 361.97 (2), 370.67 (2) | 353.85 (1), 325.25 (1) | 355.39 / 349.75 | 325.25–370.14 | 373.64 / 371.99 |
+| V | 447.08 | none in 120 sessions | 441.45 (2), 430.99 (1) | 448.63 / 445.95 | 412.56–448.63 | 421.78 / 361.58 |
+| MA | 682.01 | 682.08 (2) | 668.31 (1), 657.15 (1) | 686.00 / 680.76 | 631.25–686.00 | 650.49 / 560.40 |
+| ORCL | 117.71 | 118.70 (1), 122.76 (1) | 113.23 (2), 109.21 (1) | 117.85 / 115.45 | 92.27–126.00 | 116.52 / 147.11 |
+| CRM | 156.03 | 160.80 (1), 167.41 (1) | 153.42 (3) | 156.06 / 153.90 | 152.72–197.34 | 199.10 / 194.64 |
+| ADBE | 207.25 | 212.12 (2), 216.95 (1) | 194.89 (1) | 208.76 / 206.25 | 194.89–232.80 | 229.91 / 240.13 |
+| INTC | 58.44 | 59.55 (2), 63.99 (2) | 51.39 (2), 49.16 (1) | 58.74 / 55.91 | 51.27–63.92 | 64.15 / 88.87 |
+| MU | 746.26 | 748.74 (2), 774.65 (1) | 651.81 (2), 548.02 (1) | 752.88 / 725.32 | 653.75–876.83 | 772.39 / 811.44 |
+| QCOM | 164.41 | 168.82 (5), 170.63 (1) | 164.06 (2), 159.31 (1) | 164.83 / 161.50 | 145.82–180.46 | 166.42 / 171.69 |
+| PLTR | 206.82 | 211.95 (2) | 202.63 (1), 193.89 (3) | 207.65 / 203.05 | 168.29–210.97 | 180.71 / 159.18 |
+| UBER | 60.86 | 63.67 (2), 65.41 (1) | 56.13 (1) | 61.19 / 60.28 | 56.13–67.09 | 65.34 / 71.08 |
+| DIS | 135.30 | none in 120 sessions | 133.11 (2), 123.01 (2) | 136.02 / 134.84 | 123.59–136.63 | 121.53 / 106.06 |
+| BA | 161.74 | 165.01 (1), 168.89 (1) | 155.56 (1), 147.97 (1) | 162.05 / 160.22 | 147.97–177.80 | 168.94 / 203.26 |
+| CAT | 586.31 | 604.67 (1), 613.57 (1) | 550.81 (1), 528.00 (1) | 587.79 / 582.50 | 528.00–604.67 | 598.42 / 780.57 |
 
 ## 3. Today's events
 
 No scheduled economic release, index event or announced earnings for a traded symbol today.
+
+**Rest of the week (medium and high impact):** Tue 05 10:00 Job Openings and Labor Turnover Survey (medium)
 
 Earnings coverage: only dates a company has announced and the news agent picked up; a traded stock with no row may still report this week. Index dates marked *estimated by rule* follow the provider's published rule and should be confirmed with the provider.
 
@@ -148,9 +150,9 @@ Earnings coverage: only dates a company has announced and the news agent picked 
 
 VIX term structure: VIX 14.82 vs VIX3M 18.71 (ratio 0.792, normal (upward-sloping)), 2026-12-24.
 
-- **SPY** (close 740.23, open interest as of 2026-12-23, 3114 contracts within 35 days and 12% of the close): put/call OI 0.81; call wall 750.00, put wall 700.00; max pain 725.00 for 2026-12-28; ATM implied vol 9.4% (2027-01-04); dealer gamma positive (naive): hedging would tend to damp moves.
+- **SPY** (close 738.58, open interest as of 2026-12-24, 3272 contracts within 35 days and 12% of the close): put/call OI 0.86; call wall 750.00, put wall 700.00; max pain 728.00 for 2026-12-29; ATM implied vol 10.4% (2027-01-05); dealer gamma positive (naive): hedging would tend to damp moves.
 
-- **QQQ** (close 680.84, open interest as of 2026-12-23, 2806 contracts within 35 days and 12% of the close): put/call OI 0.95; call wall 700.00, put wall 600.00; max pain 669.00 for 2026-12-28; ATM implied vol 13.6% (2027-01-04); dealer gamma positive (naive): hedging would tend to damp moves.
+- **QQQ** (close 678.67, open interest as of 2026-12-24, 2844 contracts within 35 days and 12% of the close): put/call OI 0.98; call wall 700.00, put wall 600.00; max pain 670.00 for 2026-12-29; ATM implied vol 15.3% (2027-01-05); dealer gamma positive (naive): hedging would tend to damp moves.
 
 These describe where open interest sits. They are not forecasts and no rule uses them.
 
@@ -172,16 +174,16 @@ Sent to the owner as a GitHub Issue assigned to him (the existing alert channel;
 
 | Symbol | Above (kind, distance) | Below (kind, distance) |
 |---|---|---|
-| VOO | 686.12 (swing resistance, +0.8%) | 679.36 (swing support, -0.2%) |
-| IEFA | 94.56 (swing resistance, +0.9%) | 93.51 (swing support, -0.2%) |
+| VOO | 679.36 (swing resistance, +0.0%) | 674.54 (swing support, -0.7%) |
+| IEFA | 93.51 (swing resistance, +0.2%) | 88.52 (swing support, -5.1%) |
 | IEF | 90.81 (swing resistance, +0.1%) | 90.45 (swing support, -0.3%) |
 | TLT | 80.09 (swing resistance, +0.5%) | 79.63 (swing support, -0.1%) |
-| VNQ | 99.38 (swing resistance, +1.4%) | 97.99 (swing support, -0.1%) |
-| GLDM | 76.36 (swing resistance, +6.4%) | 67.78 (swing support, -5.6%) |
-| PDBC | 10.90 (swing resistance, +1.4%) | 10.62 (swing support, -1.2%) |
-| SGOV | 100.37 (20-day high, +0.0%) | 100.04 (20-day low, -0.3%) |
-| SPY | 746.32 (swing resistance, +0.8%) | 738.91 (swing support, -0.2%) |
-| QQQ | 684.85 (swing resistance, +0.6%) | 674.80 (swing support, -0.9%) |
+| VNQ | 99.38 (swing resistance, +1.3%) | 97.99 (swing support, -0.1%) |
+| GLDM | 76.36 (swing resistance, +7.5%) | 67.78 (swing support, -4.6%) |
+| PDBC | 10.91 (swing resistance, +2.2%) | 10.62 (swing support, -0.5%) |
+| SGOV | 100.38 (20-day high, +0.0%) | 100.05 (20-day low, -0.3%) |
+| SPY | 738.91 (swing resistance, +0.0%) | 733.78 (swing support, -0.7%) |
+| QQQ | 684.85 (swing resistance, +0.9%) | 674.80 (swing support, -0.6%) |
 
 ---
 Every briefing is kept in the Pre-Market folder; the latest is [[00 - Pre-Market Briefing]]. How it works: PLAYBOOK section 32. Context only. This briefing never trades, never changes a strategy, a risk limit, a stop or a switch, and is not a recommendation.
