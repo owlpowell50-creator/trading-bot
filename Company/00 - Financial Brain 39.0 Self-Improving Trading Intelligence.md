@@ -3,7 +3,7 @@ type: overview
 categories:
   - "[[Bot docs]]"
   - "[[Research]]"
-updated: 2026-12-28
+updated: 2026-12-29
 tags:
   - financial-brain-39
   - learning
