@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T04:03:27Z",
+ "generated": "2026-12-30T02:19:05Z",
  "rule": "measurement only: never changes a limit, never trades, chooses nothing",
  "counts": {
   "entities": 33,
@@ -20,37 +20,37 @@
    "kind": "bot",
    "period": "live paper account",
    "from": "2026-11-12",
-   "to": "2026-12-28",
-   "days": 22,
-   "vol_annual": 0.163543,
+   "to": "2026-12-29",
+   "days": 23,
+   "vol_annual": 0.159791,
    "var95": {
-    "historical": 0.02041,
-    "parametric": 0.017796,
-    "monte_carlo": 0.017904
+    "historical": 0.019944,
+    "parametric": 0.017434,
+    "monte_carlo": 0.01754
    },
    "var99": {
-    "historical": 0.0225,
-    "parametric": 0.024668,
-    "monte_carlo": 0.025132
+    "historical": 0.022479,
+    "parametric": 0.024151,
+    "monte_carlo": 0.024605
    },
    "cvar95": {
     "historical": 0.021904,
-    "parametric": 0.022015,
-    "monte_carlo": 0.022508
+    "parametric": 0.021558,
+    "monte_carlo": 0.02204
    },
    "cvar99": {
     "historical": 0.022931,
-    "parametric": 0.028067,
-    "monte_carlo": 0.029225
+    "parametric": 0.027474,
+    "monte_carlo": 0.028607
    },
    "max_dd": 0.070317,
    "dd_peak": "start of the record",
    "dd_low": "2026-11-25",
    "dd_recovered": null,
-   "current_dd": 0.021979,
-   "beta": 0.415113,
-   "alpha_annual": -0.373979,
-   "alpha_t": -1.030114,
+   "current_dd": 0.02343,
+   "beta": 0.4159,
+   "alpha_annual": -0.376504,
+   "alpha_t": -1.090485,
    "rolling_beta_126": null,
    "low_confidence": true,
    "flags": [
@@ -58,16 +58,16 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.415113,
+     "current": 0.4159,
      "band": [
-      -0.197469,
-      1.031854
+      -0.19796,
+      1.036885
      ],
      "extremes": [
-      -0.700591,
-      1.393229
+      -0.721087,
+      1.332225
      ],
-     "window_days": 22,
+     "window_days": 23,
      "low_confidence": true,
      "why": null
     },
@@ -77,14 +77,14 @@
      "direction": null,
      "current": 0.021904,
      "band": [
-      0.004006,
-      0.023727
+      0.004149,
+      0.023973
      ],
      "extremes": [
-      0.000374,
+      0.001564,
       0.03231
      ],
-     "window_days": 22,
+     "window_days": 23,
      "low_confidence": true,
      "why": null
     },
@@ -94,14 +94,14 @@
      "direction": "higher",
      "current": 0.070317,
      "band": [
-      0.00674,
-      0.060883
+      0.007097,
+      0.061409
      ],
      "extremes": [
-      0.00056,
-      0.096841
+      0.002117,
+      0.122804
      ],
-     "window_days": 22,
+     "window_days": 23,
      "low_confidence": true,
      "why": null
     }
@@ -114,37 +114,37 @@
    "kind": "bot",
    "period": "live paper account",
    "from": "2026-11-17",
-   "to": "2026-12-28",
-   "days": 20,
-   "vol_annual": 0.07578,
+   "to": "2026-12-29",
+   "days": 21,
+   "vol_annual": 0.073862,
    "var95": {
-    "historical": 0.007981,
-    "parametric": 0.008584,
-    "monte_carlo": 0.008415
+    "historical": 0.007812,
+    "parametric": 0.008382,
+    "monte_carlo": 0.008238
    },
    "var99": {
-    "historical": 0.010547,
-    "parametric": 0.011805,
-    "monte_carlo": 0.0121
+    "historical": 0.010513,
+    "parametric": 0.011521,
+    "monte_carlo": 0.01187
    },
    "cvar95": {
-    "historical": 0.011188,
-    "parametric": 0.01056,
-    "monte_carlo": 0.010785
+    "historical": 0.009501,
+    "parametric": 0.010308,
+    "monte_carlo": 0.01054
    },
    "cvar99": {
     "historical": 0.011188,
-    "parametric": 0.013402,
-    "monte_carlo": 0.014503
+    "parametric": 0.013079,
+    "monte_carlo": 0.014298
    },
    "max_dd": 0.031767,
    "dd_peak": "2026-11-19",
    "dd_low": "2026-12-02",
    "dd_recovered": null,
-   "current_dd": 0.021763,
-   "beta": -0.036387,
-   "alpha_annual": -0.189529,
-   "alpha_t": -0.694877,
+   "current_dd": 0.022403,
+   "beta": -0.035645,
+   "alpha_annual": -0.18813,
+   "alpha_t": -0.725769,
    "rolling_beta_126": null,
    "low_confidence": true,
    "flags": [
@@ -152,16 +152,16 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": -0.036387,
+     "current": -0.035645,
      "band": [
-      -0.093838,
-      0.110131
+      -0.09325,
+      0.100262
      ],
      "extremes": [
-      -0.148575,
-      0.130139
+      -0.098544,
+      0.121577
      ],
-     "window_days": 20,
+     "window_days": 21,
      "low_confidence": true,
      "why": null
     },
@@ -169,16 +169,16 @@
      "measure": "cvar95",
      "status": "beyond extremes",
      "direction": "higher",
-     "current": 0.011188,
+     "current": 0.009501,
      "band": [
-      0.00163,
-      0.003813
+      0.001607,
+      0.003325
      ],
      "extremes": [
-      0.001605,
-      0.003813
+      0.001511,
+      0.003517
      ],
-     "window_days": 20,
+     "window_days": 21,
      "low_confidence": true,
      "why": null
     },
@@ -189,13 +189,13 @@
      "current": 0.031767,
      "band": [
       0.002202,
-      0.015639
+      0.016107
      ],
      "extremes": [
       0.001853,
-      0.017134
+      0.017869
      ],
-     "window_days": 20,
+     "window_days": 21,
      "low_confidence": true,
      "why": null
     }
@@ -289,37 +289,37 @@
    "kind": "portfolio",
    "period": "both live paper accounts",
    "from": "2026-11-18",
-   "to": "2026-12-28",
-   "days": 14,
-   "vol_annual": 0.119187,
+   "to": "2026-12-29",
+   "days": 15,
+   "vol_annual": 0.114883,
    "var95": {
-    "historical": 0.011416,
-    "parametric": 0.012675,
-    "monte_carlo": 0.012696
+    "historical": 0.011315,
+    "parametric": 0.012278,
+    "monte_carlo": 0.012298
    },
    "var99": {
-    "historical": 0.012461,
-    "parametric": 0.017714,
-    "monte_carlo": 0.018279
+    "historical": 0.012441,
+    "parametric": 0.017138,
+    "monte_carlo": 0.017683
    },
    "cvar95": {
     "historical": 0.012723,
-    "parametric": 0.015768,
-    "monte_carlo": 0.016145
+    "parametric": 0.015261,
+    "monte_carlo": 0.015625
    },
    "cvar99": {
     "historical": 0.012723,
-    "parametric": 0.02021,
-    "monte_carlo": 0.021307
+    "parametric": 0.019545,
+    "monte_carlo": 0.020603
    },
    "max_dd": 0.031361,
    "dd_peak": "start of the record",
    "dd_low": "2026-11-25",
    "dd_recovered": null,
-   "current_dd": 0.005675,
-   "beta": 0.229977,
-   "alpha_annual": -0.145646,
-   "alpha_t": -0.346527,
+   "current_dd": 0.006736,
+   "beta": 0.230662,
+   "alpha_annual": -0.156308,
+   "alpha_t": -0.401635,
    "rolling_beta_126": null,
    "low_confidence": true,
    "flags": [
@@ -327,12 +327,12 @@
      "measure": "beta",
      "status": "not judged",
      "direction": null,
-     "current": 0.229977,
+     "current": 0.230662,
      "band": null,
      "extremes": null,
-     "window_days": 14,
+     "window_days": 15,
      "low_confidence": true,
-     "why": "only 14 live days (needs 15)"
+     "why": "no backtest range"
     },
     {
      "measure": "cvar95",
@@ -341,9 +341,9 @@
      "current": 0.012723,
      "band": null,
      "extremes": null,
-     "window_days": 14,
+     "window_days": 15,
      "low_confidence": true,
-     "why": "only 14 live days (needs 15)"
+     "why": "no backtest range"
     },
     {
      "measure": "drawdown",
@@ -352,9 +352,9 @@
      "current": 0.031361,
      "band": null,
      "extremes": null,
-     "window_days": 14,
+     "window_days": 15,
      "low_confidence": true,
-     "why": "only 14 live days (needs 15)"
+     "why": "no backtest range"
     }
    ],
    "flag": "not judged"
@@ -365,41 +365,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.150247,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.14997,
    "var95": {
-    "historical": 0.014876,
-    "parametric": 0.014769,
-    "monte_carlo": 0.014285
+    "historical": 0.01487,
+    "parametric": 0.014743,
+    "monte_carlo": 0.014264
    },
    "var99": {
-    "historical": 0.021759,
-    "parametric": 0.021104,
-    "monte_carlo": 0.023079
+    "historical": 0.021746,
+    "parametric": 0.021066,
+    "monte_carlo": 0.023052
    },
    "cvar95": {
     "historical": 0.020078,
-    "parametric": 0.018658,
-    "monte_carlo": 0.019892
+    "parametric": 0.018625,
+    "monte_carlo": 0.019832
    },
    "cvar99": {
     "historical": 0.031645,
-    "parametric": 0.024238,
-    "monte_carlo": 0.028936
+    "parametric": 0.024195,
+    "monte_carlo": 0.028803
    },
    "max_dd": 0.08884,
    "dd_peak": "2026-11-04",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
    "current_dd": 0.06507,
-   "beta": 0.765677,
-   "alpha_annual": 0.111714,
-   "alpha_t": 1.247241,
+   "beta": 0.766018,
+   "alpha_annual": 0.110858,
+   "alpha_t": 1.242686,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.6734
+     "2026-12-29",
+     0.679
     ]
    ],
    "low_confidence": false,
@@ -408,14 +408,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.673428,
+     "current": 0.679004,
      "band": [
-      -0.004031,
-      1.123857
+      -0.004027,
+      1.123852
      ],
      "extremes": [
       -0.033797,
-      1.17346
+      1.173464
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -427,11 +427,11 @@
      "direction": null,
      "current": 0.020473,
      "band": [
-      0.000758,
+      0.000764,
       0.056499
      ],
      "extremes": [
-      0.000291,
+      0.000341,
       0.05896
      ],
      "window_days": 252,
@@ -444,7 +444,7 @@
      "direction": null,
      "current": 0.08884,
      "band": [
-      0.001308,
+      0.001307,
       0.394996
      ],
      "extremes": [
@@ -464,41 +464,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.106588,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.106391,
    "var95": {
-    "historical": 0.011712,
-    "parametric": 0.011096,
-    "monte_carlo": 0.010616
+    "historical": 0.011703,
+    "parametric": 0.011075,
+    "monte_carlo": 0.010589
    },
    "var99": {
-    "historical": 0.018053,
-    "parametric": 0.015611,
-    "monte_carlo": 0.017505
+    "historical": 0.018011,
+    "parametric": 0.015581,
+    "monte_carlo": 0.017468
    },
    "cvar95": {
     "historical": 0.017107,
-    "parametric": 0.013867,
-    "monte_carlo": 0.01494
+    "parametric": 0.01384,
+    "monte_carlo": 0.014912
    },
    "cvar99": {
     "historical": 0.028766,
-    "parametric": 0.017848,
-    "monte_carlo": 0.022625
+    "parametric": 0.017814,
+    "monte_carlo": 0.02259
    },
    "max_dd": 0.093615,
    "dd_peak": "2026-10-06",
    "dd_low": "2026-11-23",
    "dd_recovered": null,
-   "current_dd": 0.09013,
-   "beta": 0.579898,
-   "alpha_annual": -0.078416,
-   "alpha_t": -1.420215,
+   "current_dd": 0.089993,
+   "beta": 0.580163,
+   "alpha_annual": -0.078324,
+   "alpha_t": -1.424609,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.5034
+     "2026-12-29",
+     0.5024
     ]
    ],
    "low_confidence": false,
@@ -507,10 +507,10 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.503419,
+     "current": 0.502364,
      "band": [
-      -0.003949,
-      0.851904
+      -0.003947,
+      0.851903
      ],
      "extremes": [
       -0.033797,
@@ -526,7 +526,7 @@
      "direction": null,
      "current": 0.017514,
      "band": [
-      0.002628,
+      0.002629,
       0.025831
      ],
      "extremes": [
@@ -544,11 +544,11 @@
      "current": 0.093615,
      "band": [
       0.007726,
-      0.166369
+      0.166368
      ],
      "extremes": [
       0.00174,
-      0.166753
+      0.166752
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -563,41 +563,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.234757,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.234322,
    "var95": {
-    "historical": 0.013796,
-    "parametric": 0.023442,
-    "monte_carlo": 0.021591
+    "historical": 0.013758,
+    "parametric": 0.0234,
+    "monte_carlo": 0.021545
    },
    "var99": {
-    "historical": 0.044366,
-    "parametric": 0.033234,
-    "monte_carlo": 0.039052
+    "historical": 0.044348,
+    "parametric": 0.033175,
+    "monte_carlo": 0.038981
    },
    "cvar95": {
     "historical": 0.032616,
-    "parametric": 0.029458,
-    "monte_carlo": 0.032534
+    "parametric": 0.029405,
+    "monte_carlo": 0.032474
    },
    "cvar99": {
     "historical": 0.075399,
-    "parametric": 0.038067,
-    "monte_carlo": 0.051697
+    "parametric": 0.037999,
+    "monte_carlo": 0.051608
    },
    "max_dd": 0.247558,
    "dd_peak": "2026-08-17",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.133738,
-   "beta": 0.934988,
-   "alpha_annual": 0.090196,
-   "alpha_t": 0.50627,
+   "current_dd": 0.133651,
+   "beta": 0.935406,
+   "alpha_annual": 0.089414,
+   "alpha_t": 0.503811,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     1.3818
+     "2026-12-29",
+     1.3883
     ]
    ],
    "low_confidence": false,
@@ -606,14 +606,14 @@
      "measure": "beta",
      "status": "outside",
      "direction": "higher",
-     "current": 1.381818,
+     "current": 1.388286,
      "band": [
-      -0.000753,
-      1.230726
+      -0.000752,
+      1.230719
      ],
      "extremes": [
-      -0.025537,
-      1.503908
+      -0.025535,
+      1.503889
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -629,7 +629,7 @@
       0.029859
      ],
      "extremes": [
-      0.002628,
+      0.002629,
       0.034074
      ],
      "window_days": 252,
@@ -662,41 +662,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.179203,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.178871,
    "var95": {
-    "historical": 0.017519,
-    "parametric": 0.018057,
-    "monte_carlo": 0.017817
+    "historical": 0.017487,
+    "parametric": 0.018025,
+    "monte_carlo": 0.017821
    },
    "var99": {
-    "historical": 0.029473,
-    "parametric": 0.025582,
-    "monte_carlo": 0.027249
+    "historical": 0.029469,
+    "parametric": 0.025536,
+    "monte_carlo": 0.027353
    },
    "cvar95": {
     "historical": 0.025822,
-    "parametric": 0.022678,
-    "monte_carlo": 0.02367
+    "parametric": 0.022637,
+    "monte_carlo": 0.023708
    },
    "cvar99": {
     "historical": 0.033549,
-    "parametric": 0.029303,
-    "monte_carlo": 0.032376
+    "parametric": 0.02925,
+    "monte_carlo": 0.032414
    },
    "max_dd": 0.121122,
    "dd_peak": "2026-08-25",
    "dd_low": "2026-12-15",
    "dd_recovered": null,
-   "current_dd": 0.076431,
-   "beta": 0.942606,
-   "alpha_annual": 0.013195,
-   "alpha_t": 0.130779,
+   "current_dd": 0.076427,
+   "beta": 0.943029,
+   "alpha_annual": 0.012604,
+   "alpha_t": 0.12544,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.7891
+     "2026-12-29",
+     0.7904
     ]
    ],
    "low_confidence": false,
@@ -705,14 +705,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.789085,
+     "current": 0.790389,
      "band": [
-      -0.004031,
-      1.371282
+      -0.004027,
+      1.371288
      ],
      "extremes": [
       -0.033797,
-      1.904095
+      1.904091
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -724,11 +724,11 @@
      "direction": null,
      "current": 0.026436,
      "band": [
-      0.000275,
+      0.000339,
       0.05217
      ],
      "extremes": [
-      0.000227,
+      0.000226,
       0.056149
      ],
      "window_days": 252,
@@ -742,11 +742,11 @@
      "current": 0.121122,
      "band": [
       0.000654,
-      0.349234
+      0.349233
      ],
      "extremes": [
       0.000436,
-      0.349234
+      0.349233
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -761,41 +761,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.10919,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.108934,
    "var95": {
-    "historical": 0.011283,
-    "parametric": 0.011298,
-    "monte_carlo": 0.010933
+    "historical": 0.011271,
+    "parametric": 0.01127,
+    "monte_carlo": 0.0109
    },
    "var99": {
-    "historical": 0.017765,
-    "parametric": 0.015921,
-    "monte_carlo": 0.018277
+    "historical": 0.017717,
+    "parametric": 0.015883,
+    "monte_carlo": 0.018253
    },
    "cvar95": {
     "historical": 0.016999,
-    "parametric": 0.014135,
-    "monte_carlo": 0.01559
+    "parametric": 0.014101,
+    "monte_carlo": 0.015565
    },
    "cvar99": {
     "historical": 0.028904,
-    "parametric": 0.018213,
-    "monte_carlo": 0.023813
+    "parametric": 0.018168,
+    "monte_carlo": 0.023796
    },
    "max_dd": 0.102223,
    "dd_peak": "2026-10-06",
    "dd_low": "2026-12-03",
    "dd_recovered": null,
-   "current_dd": 0.100949,
-   "beta": 0.577982,
-   "alpha_annual": -0.061422,
-   "alpha_t": -1.017557,
+   "current_dd": 0.100501,
+   "beta": 0.577755,
+   "alpha_annual": -0.061025,
+   "alpha_t": -1.014965,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.4694
+     "2026-12-29",
+     0.4673
     ]
    ],
    "low_confidence": false,
@@ -804,13 +804,13 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.469425,
+     "current": 0.467325,
      "band": [
-      -0.149626,
-      0.830292
+      -0.149622,
+      0.830291
      ],
      "extremes": [
-      -0.211878,
+      -0.211877,
       0.842034
      ],
      "window_days": 126,
@@ -841,7 +841,7 @@
      "current": 0.102223,
      "band": [
       0.029246,
-      0.221546
+      0.221545
      ],
      "extremes": [
       0.021308,
@@ -860,41 +860,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.050138,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.050082,
    "var95": {
-    "historical": 0.00512,
-    "parametric": 0.005116,
-    "monte_carlo": 0.004978
+    "historical": 0.005113,
+    "parametric": 0.005118,
+    "monte_carlo": 0.004981
    },
    "var99": {
-    "historical": 0.008404,
+    "historical": 0.008399,
     "parametric": 0.007255,
     "monte_carlo": 0.008008
    },
    "cvar95": {
     "historical": 0.007587,
-    "parametric": 0.006428,
-    "monte_carlo": 0.006898
+    "parametric": 0.006429,
+    "monte_carlo": 0.0069
    },
    "cvar99": {
     "historical": 0.012067,
-    "parametric": 0.008317,
-    "monte_carlo": 0.010025
+    "parametric": 0.008315,
+    "monte_carlo": 0.010021
    },
    "max_dd": 0.03956,
    "dd_peak": "2026-02-27",
    "dd_low": "2026-11-17",
    "dd_recovered": null,
-   "current_dd": 0.027946,
-   "beta": 0.111826,
-   "alpha_annual": 0.007256,
-   "alpha_t": 0.159367,
+   "current_dd": 0.02997,
+   "beta": 0.112033,
+   "alpha_annual": 0.005213,
+   "alpha_t": 0.114847,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.0609
+     "2026-12-29",
+     0.0639
     ]
    ],
    "low_confidence": false,
@@ -903,14 +903,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.060899,
+     "current": 0.063907,
      "band": [
-      -0.034091,
-      0.352481
+      -0.034092,
+      0.352482
      ],
      "extremes": [
       -0.079055,
-      0.466988
+      0.466987
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -927,7 +927,7 @@
      ],
      "extremes": [
       0.00413,
-      0.013513
+      0.013512
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -943,7 +943,7 @@
       0.101781
      ],
      "extremes": [
-      0.023318,
+      0.023317,
       0.14293
      ],
      "window_days": 252,
@@ -959,41 +959,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.169332,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.169019,
    "var95": {
-    "historical": 0.015857,
-    "parametric": 0.017126,
-    "monte_carlo": 0.016587
+    "historical": 0.015756,
+    "parametric": 0.017095,
+    "monte_carlo": 0.016534
    },
    "var99": {
-    "historical": 0.028487,
-    "parametric": 0.024245,
-    "monte_carlo": 0.027114
+    "historical": 0.028441,
+    "parametric": 0.024201,
+    "monte_carlo": 0.02707
    },
    "cvar95": {
     "historical": 0.023574,
-    "parametric": 0.021497,
-    "monte_carlo": 0.023448
+    "parametric": 0.021458,
+    "monte_carlo": 0.023418
    },
    "cvar99": {
     "historical": 0.036116,
-    "parametric": 0.027766,
-    "monte_carlo": 0.034707
+    "parametric": 0.027715,
+    "monte_carlo": 0.034658
    },
    "max_dd": 0.136794,
    "dd_peak": "2026-06-30",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
    "current_dd": 0.104651,
-   "beta": 0.974461,
-   "alpha_annual": -0.010415,
-   "alpha_t": -0.138373,
+   "beta": 0.9749,
+   "alpha_annual": -0.010942,
+   "alpha_t": -0.146036,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.8711
+     "2026-12-29",
+     0.869
     ]
    ],
    "low_confidence": false,
@@ -1002,14 +1002,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.871091,
+     "current": 0.869034,
      "band": [
-      -0.004031,
-      1.120783
+      -0.004027,
+      1.120786
      ],
      "extremes": [
       -0.033797,
-      1.162604
+      1.162608
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1021,11 +1021,11 @@
      "direction": null,
      "current": 0.024095,
      "band": [
-      0.001577,
+      0.001543,
       0.053729
      ],
      "extremes": [
-      0.000526,
+      0.000539,
       0.056785
      ],
      "window_days": 252,
@@ -1038,7 +1038,7 @@
      "direction": null,
      "current": 0.136794,
      "band": [
-      0.004614,
+      0.004615,
       0.332127
      ],
      "extremes": [
@@ -1058,41 +1058,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.103231,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.103007,
    "var95": {
-    "historical": 0.010226,
-    "parametric": 0.010462,
-    "monte_carlo": 0.009897
+    "historical": 0.010205,
+    "parametric": 0.010437,
+    "monte_carlo": 0.009874
    },
    "var99": {
-    "historical": 0.018459,
-    "parametric": 0.014837,
-    "monte_carlo": 0.016981
+    "historical": 0.01839,
+    "parametric": 0.014804,
+    "monte_carlo": 0.016947
    },
    "cvar95": {
     "historical": 0.016528,
-    "parametric": 0.013147,
-    "monte_carlo": 0.014244
+    "parametric": 0.013117,
+    "monte_carlo": 0.014212
    },
    "cvar99": {
     "historical": 0.029117,
-    "parametric": 0.017006,
-    "monte_carlo": 0.021883
+    "parametric": 0.016968,
+    "monte_carlo": 0.021837
    },
    "max_dd": 0.080977,
    "dd_peak": "2026-11-04",
    "dd_low": "2026-12-15",
    "dd_recovered": null,
-   "current_dd": 0.027471,
-   "beta": 0.56095,
-   "alpha_annual": -0.002979,
-   "alpha_t": -0.054935,
+   "current_dd": 0.02699,
+   "beta": 0.560845,
+   "alpha_annual": -0.002802,
+   "alpha_t": -0.051879,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.5746
+     "2026-12-29",
+     0.5767
     ]
    ],
    "low_confidence": false,
@@ -1101,14 +1101,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.574594,
+     "current": 0.576722,
      "band": [
-      0.015583,
-      0.772809
+      0.015585,
+      0.77281
      ],
      "extremes": [
-      -0.020544,
-      0.813809
+      -0.020542,
+      0.81381
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1157,41 +1157,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.129517,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.129277,
    "var95": {
-    "historical": 0.012697,
-    "parametric": 0.013057,
-    "monte_carlo": 0.012575
+    "historical": 0.012678,
+    "parametric": 0.013033,
+    "monte_carlo": 0.012548
    },
    "var99": {
-    "historical": 0.023345,
-    "parametric": 0.018529,
-    "monte_carlo": 0.019866
+    "historical": 0.023329,
+    "parametric": 0.018495,
+    "monte_carlo": 0.01984
    },
    "cvar95": {
     "historical": 0.019499,
-    "parametric": 0.016416,
-    "monte_carlo": 0.017271
+    "parametric": 0.016386,
+    "monte_carlo": 0.017253
    },
    "cvar99": {
     "historical": 0.026873,
-    "parametric": 0.021239,
-    "monte_carlo": 0.025015
+    "parametric": 0.0212,
+    "monte_carlo": 0.024985
    },
    "max_dd": 0.090476,
    "dd_peak": "2026-08-19",
    "dd_low": "2026-12-16",
    "dd_recovered": null,
    "current_dd": 0.055113,
-   "beta": 0.477909,
-   "alpha_annual": 0.032625,
-   "alpha_t": 0.317096,
+   "beta": 0.478123,
+   "alpha_annual": 0.032227,
+   "alpha_t": 0.314427,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.3796
+     "2026-12-29",
+     0.3751
     ]
    ],
    "low_confidence": false,
@@ -1200,14 +1200,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.379618,
+     "current": 0.375052,
      "band": [
-      -0.003949,
-      1.023184
+      -0.003947,
+      1.023172
      ],
      "extremes": [
       -0.033797,
-      1.059438
+      1.059423
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1219,7 +1219,7 @@
      "direction": null,
      "current": 0.020007,
      "band": [
-      0.002628,
+      0.002629,
       0.046816
      ],
      "extremes": [
@@ -1256,41 +1256,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.102358,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.102169,
    "var95": {
-    "historical": 0.010083,
-    "parametric": 0.010478,
-    "monte_carlo": 0.00984
+    "historical": 0.010079,
+    "parametric": 0.010458,
+    "monte_carlo": 0.009819
    },
    "var99": {
-    "historical": 0.015771,
-    "parametric": 0.014816,
-    "monte_carlo": 0.016552
+    "historical": 0.015763,
+    "parametric": 0.014789,
+    "monte_carlo": 0.016525
    },
    "cvar95": {
     "historical": 0.015865,
-    "parametric": 0.01314,
-    "monte_carlo": 0.014346
+    "parametric": 0.013115,
+    "monte_carlo": 0.014319
    },
    "cvar99": {
     "historical": 0.026784,
-    "parametric": 0.016966,
-    "monte_carlo": 0.022431
+    "parametric": 0.016935,
+    "monte_carlo": 0.022392
    },
    "max_dd": 0.093143,
    "dd_peak": "2026-06-15",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.048291,
-   "beta": 0.549126,
-   "alpha_annual": -0.028793,
-   "alpha_t": -0.519384,
+   "current_dd": 0.048149,
+   "beta": 0.549375,
+   "alpha_annual": -0.028866,
+   "alpha_t": -0.522897,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.6113
+     "2026-12-29",
+     0.6145
     ]
    ],
    "low_confidence": false,
@@ -1299,14 +1299,14 @@
      "measure": "beta",
      "status": "outside",
      "direction": "higher",
-     "current": 0.611341,
+     "current": 0.614537,
      "band": [
-      0.219255,
-      0.482858
+      0.219258,
+      0.482852
      ],
      "extremes": [
-      0.00265,
-      0.633138
+      0.002648,
+      0.63313
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1339,7 +1339,7 @@
       0.214813
      ],
      "extremes": [
-      0.01536,
+      0.015359,
       0.217706
      ],
      "window_days": 252,
@@ -1355,41 +1355,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.061273,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.061159,
    "var95": {
-    "historical": 0.005684,
-    "parametric": 0.006119,
-    "monte_carlo": 0.005664
+    "historical": 0.005679,
+    "parametric": 0.006108,
+    "monte_carlo": 0.005652
    },
    "var99": {
-    "historical": 0.013101,
-    "parametric": 0.00873,
-    "monte_carlo": 0.009772
+    "historical": 0.013086,
+    "parametric": 0.008714,
+    "monte_carlo": 0.009754
    },
    "cvar95": {
     "historical": 0.010425,
-    "parametric": 0.007721,
-    "monte_carlo": 0.008285
+    "parametric": 0.007707,
+    "monte_carlo": 0.008269
    },
    "cvar99": {
     "historical": 0.017072,
-    "parametric": 0.010026,
-    "monte_carlo": 0.013123
+    "parametric": 0.010007,
+    "monte_carlo": 0.0131
    },
    "max_dd": 0.036159,
    "dd_peak": "2026-06-02",
    "dd_low": "2026-06-10",
    "dd_recovered": "2026-09-21",
-   "current_dd": 0.018323,
-   "beta": 0.19433,
-   "alpha_annual": 0.036437,
-   "alpha_t": 0.705447,
+   "current_dd": 0.018176,
+   "beta": 0.194418,
+   "alpha_annual": 0.036329,
+   "alpha_t": 0.706017,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.1104
+     "2026-12-29",
+     0.1077
     ]
    ],
    "low_confidence": false,
@@ -1398,14 +1398,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.110387,
+     "current": 0.10771,
      "band": [
-      -0.004031,
-      0.628417
+      -0.004027,
+      0.628416
      ],
      "extremes": [
       -0.033797,
-      0.738933
+      0.738931
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1417,11 +1417,11 @@
      "direction": null,
      "current": 0.010785,
      "band": [
-      0.001185,
+      0.001186,
       0.01331
      ],
      "extremes": [
-      0.000198,
+      0.000191,
       0.015537
      ],
      "window_days": 252,
@@ -1454,41 +1454,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.267038,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.266543,
    "var95": {
-    "historical": 0.027664,
-    "parametric": 0.027093,
-    "monte_carlo": 0.026296
+    "historical": 0.027657,
+    "parametric": 0.027044,
+    "monte_carlo": 0.026217
    },
    "var99": {
-    "historical": 0.049964,
-    "parametric": 0.038183,
-    "monte_carlo": 0.041808
+    "historical": 0.049955,
+    "parametric": 0.038114,
+    "monte_carlo": 0.041727
    },
    "cvar95": {
     "historical": 0.038686,
-    "parametric": 0.033908,
-    "monte_carlo": 0.036011
+    "parametric": 0.033846,
+    "monte_carlo": 0.035912
    },
    "cvar99": {
     "historical": 0.054985,
-    "parametric": 0.04365,
-    "monte_carlo": 0.051901
+    "parametric": 0.043571,
+    "monte_carlo": 0.051793
    },
    "max_dd": 0.215295,
    "dd_peak": "2026-10-05",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.166859,
-   "beta": 1.358362,
-   "alpha_annual": -0.043218,
-   "alpha_t": -0.271651,
+   "current_dd": 0.166858,
+   "beta": 1.358973,
+   "alpha_annual": -0.043846,
+   "alpha_t": -0.276718,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     1.216
+     "2026-12-29",
+     1.2144
     ]
    ],
    "low_confidence": false,
@@ -1497,14 +1497,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 1.215962,
+     "current": 1.214441,
      "band": [
-      0.646444,
+      0.646445,
       1.231885
      ],
      "extremes": [
-      -0.034,
-      1.383993
+      -0.034001,
+      1.383992
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1534,7 +1534,7 @@
      "current": 0.215295,
      "band": [
       0.05433,
-      0.404118
+      0.404117
      ],
      "extremes": [
       0.00174,
@@ -1553,41 +1553,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.127036,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.126801,
    "var95": {
-    "historical": 0.013085,
-    "parametric": 0.012685,
-    "monte_carlo": 0.012786
+    "historical": 0.013065,
+    "parametric": 0.012662,
+    "monte_carlo": 0.012766
    },
    "var99": {
-    "historical": 0.016658,
-    "parametric": 0.018054,
-    "monte_carlo": 0.018479
+    "historical": 0.016654,
+    "parametric": 0.018022,
+    "monte_carlo": 0.018504
    },
    "cvar95": {
     "historical": 0.016101,
-    "parametric": 0.015981,
-    "monte_carlo": 0.016317
+    "parametric": 0.015952,
+    "monte_carlo": 0.016339
    },
    "cvar99": {
     "historical": 0.020796,
-    "parametric": 0.020714,
-    "monte_carlo": 0.021621
+    "parametric": 0.020676,
+    "monte_carlo": 0.021719
    },
    "max_dd": 0.083127,
    "dd_peak": "2026-02-27",
    "dd_low": "2026-03-20",
    "dd_recovered": "2026-08-19",
-   "current_dd": 0.018221,
-   "beta": 0.166303,
-   "alpha_annual": 0.092298,
-   "alpha_t": 0.765462,
+   "current_dd": 0.018215,
+   "beta": 0.166376,
+   "alpha_annual": 0.091866,
+   "alpha_t": 0.764715,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.1821
+     "2026-12-29",
+     0.1905
     ]
    ],
    "low_confidence": false,
@@ -1596,14 +1596,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.182071,
+     "current": 0.190479,
      "band": [
-      -0.004025,
-      0.85118
+      -0.004021,
+      0.851182
      ],
      "extremes": [
       -0.033797,
-      0.906854
+      0.906848
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1615,7 +1615,7 @@
      "direction": null,
      "current": 0.01632,
      "band": [
-      0.002628,
+      0.002629,
       0.045246
      ],
      "extremes": [
@@ -1652,41 +1652,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.023677,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.023634,
    "var95": {
-    "historical": 0.002518,
-    "parametric": 0.002405,
-    "monte_carlo": 0.002281
+    "historical": 0.002517,
+    "parametric": 0.0024,
+    "monte_carlo": 0.00228
    },
    "var99": {
-    "historical": 0.005255,
-    "parametric": 0.003418,
-    "monte_carlo": 0.003825
+    "historical": 0.005247,
+    "parametric": 0.003412,
+    "monte_carlo": 0.003819
    },
    "cvar95": {
     "historical": 0.004036,
-    "parametric": 0.003026,
-    "monte_carlo": 0.003247
+    "parametric": 0.00302,
+    "monte_carlo": 0.003245
    },
    "cvar99": {
     "historical": 0.006415,
-    "parametric": 0.003922,
-    "monte_carlo": 0.004849
+    "parametric": 0.003914,
+    "monte_carlo": 0.004847
    },
    "max_dd": 0.027788,
    "dd_peak": "2026-02-25",
    "dd_low": "2026-03-26",
    "dd_recovered": "2026-09-03",
    "current_dd": 0.0,
-   "beta": 0.072478,
-   "alpha_annual": 0.004838,
-   "alpha_t": 0.239616,
+   "beta": 0.072512,
+   "alpha_annual": 0.004918,
+   "alpha_t": 0.244492,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.0132
+     "2026-12-29",
+     0.0125
     ]
    ],
    "low_confidence": false,
@@ -1695,14 +1695,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.013185,
+     "current": 0.012501,
      "band": [
-      -0.055714,
-      0.28702
+      -0.055715,
+      0.287022
      ],
      "extremes": [
-      -0.080036,
-      0.35869
+      -0.080034,
+      0.358692
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1715,7 +1715,7 @@
      "current": 0.004037,
      "band": [
       0.003056,
-      0.00827
+      0.008269
      ],
      "extremes": [
       0.002552,
@@ -1731,12 +1731,12 @@
      "direction": null,
      "current": 0.027788,
      "band": [
-      0.015638,
+      0.015639,
       0.05819
      ],
      "extremes": [
       0.012575,
-      0.060799
+      0.0608
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -1751,41 +1751,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.119614,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.119365,
    "var95": {
-    "historical": 0.012358,
-    "parametric": 0.012405,
-    "monte_carlo": 0.011901
+    "historical": 0.012357,
+    "parametric": 0.012377,
+    "monte_carlo": 0.011873
    },
    "var99": {
-    "historical": 0.021495,
-    "parametric": 0.017463,
-    "monte_carlo": 0.020164
+    "historical": 0.021471,
+    "parametric": 0.017425,
+    "monte_carlo": 0.020088
    },
    "cvar95": {
     "historical": 0.018023,
-    "parametric": 0.015509,
-    "monte_carlo": 0.017223
+    "parametric": 0.015475,
+    "monte_carlo": 0.017182
    },
    "cvar99": {
     "historical": 0.029004,
-    "parametric": 0.019968,
-    "monte_carlo": 0.026878
+    "parametric": 0.019925,
+    "monte_carlo": 0.026827
    },
    "max_dd": 0.09407,
    "dd_peak": "2026-01-27",
    "dd_low": "2026-12-15",
    "dd_recovered": null,
-   "current_dd": 0.041537,
-   "beta": 0.735334,
-   "alpha_annual": -0.08535,
-   "alpha_t": -2.380636,
+   "current_dd": 0.041064,
+   "beta": 0.735311,
+   "alpha_annual": -0.084972,
+   "alpha_t": -2.3788,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.746
+     "2026-12-29",
+     0.7457
     ]
    ],
    "low_confidence": false,
@@ -1794,14 +1794,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.746038,
+     "current": 0.745701,
      "band": [
-      0.674316,
+      0.674317,
       0.882655
      ],
      "extremes": [
-      0.443243,
-      0.896916
+      0.443244,
+      0.896915
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1850,41 +1850,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.125264,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.125033,
    "var95": {
-    "historical": 0.010698,
-    "parametric": 0.012318,
-    "monte_carlo": 0.012107
+    "historical": 0.010677,
+    "parametric": 0.012296,
+    "monte_carlo": 0.012055
    },
    "var99": {
-    "historical": 0.019627,
-    "parametric": 0.017615,
-    "monte_carlo": 0.019256
+    "historical": 0.019593,
+    "parametric": 0.017584,
+    "monte_carlo": 0.019209
    },
    "cvar95": {
     "historical": 0.017533,
-    "parametric": 0.015569,
-    "monte_carlo": 0.016809
+    "parametric": 0.015541,
+    "monte_carlo": 0.016727
    },
    "cvar99": {
     "historical": 0.028928,
-    "parametric": 0.020238,
-    "monte_carlo": 0.024884
+    "parametric": 0.020202,
+    "monte_carlo": 0.024653
    },
    "max_dd": 0.079928,
    "dd_peak": "2026-11-04",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.059699,
-   "beta": 0.60082,
-   "alpha_annual": 0.097981,
-   "alpha_t": 1.204523,
+   "current_dd": 0.059695,
+   "beta": 0.601088,
+   "alpha_annual": 0.097275,
+   "alpha_t": 1.200573,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.5382
+     "2026-12-29",
+     0.5383
     ]
    ],
    "low_confidence": false,
@@ -1893,14 +1893,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.538182,
+     "current": 0.538341,
      "band": [
-      -0.004031,
-      1.007171
+      -0.004027,
+      1.00716
      ],
      "extremes": [
       -0.033797,
-      1.148112
+      1.148087
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -1912,11 +1912,11 @@
      "direction": null,
      "current": 0.018042,
      "band": [
-      0.000467,
+      0.00047,
       0.052831
      ],
      "extremes": [
-      0.000227,
+      0.000226,
       0.053817
      ],
      "window_days": 252,
@@ -1929,7 +1929,7 @@
      "direction": null,
      "current": 0.079928,
      "band": [
-      0.000871,
+      0.000872,
       0.348367
      ],
      "extremes": [
@@ -1949,40 +1949,40 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.102848,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.102646,
    "var95": {
-    "historical": 0.01055,
-    "parametric": 0.010537,
-    "monte_carlo": 0.010198
+    "historical": 0.010534,
+    "parametric": 0.010515,
+    "monte_carlo": 0.010169
    },
    "var99": {
-    "historical": 0.018956,
-    "parametric": 0.014896,
-    "monte_carlo": 0.01613
+    "historical": 0.018935,
+    "parametric": 0.014866,
+    "monte_carlo": 0.016086
    },
    "cvar95": {
     "historical": 0.01471,
-    "parametric": 0.013212,
-    "monte_carlo": 0.013887
+    "parametric": 0.013185,
+    "monte_carlo": 0.013844
    },
    "cvar99": {
     "historical": 0.022023,
-    "parametric": 0.017056,
-    "monte_carlo": 0.020044
+    "parametric": 0.017022,
+    "monte_carlo": 0.019966
    },
    "max_dd": 0.080421,
    "dd_peak": "2026-02-25",
    "dd_low": "2026-03-27",
    "dd_recovered": "2026-08-04",
-   "current_dd": 0.043238,
-   "beta": 0.58606,
-   "alpha_annual": -0.034576,
-   "alpha_t": -0.733878,
+   "current_dd": 0.042894,
+   "beta": 0.586103,
+   "alpha_annual": -0.034435,
+   "alpha_t": -0.733573,
    "rolling_beta_126": [
     [
-     "2026-12-28",
+     "2026-12-29",
      0.5143
     ]
    ],
@@ -1992,14 +1992,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.514252,
+     "current": 0.514319,
      "band": [
       -0.062162,
-      0.701007
+      0.701011
      ],
      "extremes": [
-      -0.28968,
-      0.769359
+      -0.289679,
+      0.769357
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2028,11 +2028,11 @@
      "direction": null,
      "current": 0.080421,
      "band": [
-      0.02788,
+      0.027879,
       0.130907
      ],
      "extremes": [
-      0.017721,
+      0.01772,
       0.131955
      ],
      "window_days": 252,
@@ -2048,41 +2048,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.0759,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.07576,
    "var95": {
-    "historical": 0.008563,
-    "parametric": 0.007941,
-    "monte_carlo": 0.007534
+    "historical": 0.008558,
+    "parametric": 0.007925,
+    "monte_carlo": 0.007525
    },
    "var99": {
-    "historical": 0.014997,
-    "parametric": 0.011168,
-    "monte_carlo": 0.012456
+    "historical": 0.014966,
+    "parametric": 0.011147,
+    "monte_carlo": 0.01248
    },
    "cvar95": {
     "historical": 0.012438,
-    "parametric": 0.009921,
-    "monte_carlo": 0.010517
+    "parametric": 0.009902,
+    "monte_carlo": 0.010513
    },
    "cvar99": {
     "historical": 0.017975,
-    "parametric": 0.012769,
-    "monte_carlo": 0.015572
+    "parametric": 0.012745,
+    "monte_carlo": 0.015587
    },
    "max_dd": 0.065484,
    "dd_peak": "2026-01-12",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.044202,
-   "beta": 0.362223,
-   "alpha_annual": -0.058922,
-   "alpha_t": -1.190461,
+   "current_dd": 0.044059,
+   "beta": 0.362389,
+   "alpha_annual": -0.058775,
+   "alpha_t": -1.192229,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.298
+     "2026-12-29",
+     0.2973
     ]
    ],
    "low_confidence": false,
@@ -2091,14 +2091,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.297965,
+     "current": 0.297334,
      "band": [
       -0.00188,
-      0.831264
+      0.831265
      ],
      "extremes": [
       -0.033797,
-      0.872991
+      0.872993
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2127,7 +2127,7 @@
      "direction": null,
      "current": 0.065484,
      "band": [
-      0.012847,
+      0.012848,
       0.105064
      ],
      "extremes": [
@@ -2147,41 +2147,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.065139,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.065062,
    "var95": {
-    "historical": 0.007032,
-    "parametric": 0.006543,
-    "monte_carlo": 0.006535
+    "historical": 0.00703,
+    "parametric": 0.006544,
+    "monte_carlo": 0.006536
    },
    "var99": {
-    "historical": 0.011291,
-    "parametric": 0.009318,
-    "monte_carlo": 0.009792
+    "historical": 0.011284,
+    "parametric": 0.009315,
+    "monte_carlo": 0.00979
    },
    "cvar95": {
     "historical": 0.009556,
-    "parametric": 0.008245,
-    "monte_carlo": 0.008663
+    "parametric": 0.008244,
+    "monte_carlo": 0.008661
    },
    "cvar99": {
     "historical": 0.01329,
-    "parametric": 0.010694,
-    "monte_carlo": 0.011872
+    "parametric": 0.01069,
+    "monte_carlo": 0.011867
    },
    "max_dd": 0.049303,
    "dd_peak": "2026-08-25",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.037181,
-   "beta": 0.267589,
-   "alpha_annual": 0.023072,
-   "alpha_t": 0.473911,
+   "current_dd": 0.039338,
+   "beta": 0.267684,
+   "alpha_annual": 0.020751,
+   "alpha_t": 0.427356,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.2008
+     "2026-12-29",
+     0.2039
     ]
    ],
    "low_confidence": false,
@@ -2190,14 +2190,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.200797,
+     "current": 0.203863,
      "band": [
-      0.062489,
-      0.420103
+      0.06249,
+      0.420098
      ],
      "extremes": [
-      -0.085843,
-      0.473697
+      -0.08585,
+      0.473688
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2246,41 +2246,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.127778,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.127542,
    "var95": {
-    "historical": 0.011426,
-    "parametric": 0.012867,
-    "monte_carlo": 0.012336
+    "historical": 0.01142,
+    "parametric": 0.012844,
+    "monte_carlo": 0.012282
    },
    "var99": {
-    "historical": 0.022223,
-    "parametric": 0.018267,
-    "monte_carlo": 0.020158
+    "historical": 0.02218,
+    "parametric": 0.018234,
+    "monte_carlo": 0.020065
    },
    "cvar95": {
     "historical": 0.018656,
-    "parametric": 0.016182,
-    "monte_carlo": 0.017354
+    "parametric": 0.016153,
+    "monte_carlo": 0.017279
    },
    "cvar99": {
     "historical": 0.028788,
-    "parametric": 0.020941,
-    "monte_carlo": 0.026238
+    "parametric": 0.020904,
+    "monte_carlo": 0.026063
    },
    "max_dd": 0.084755,
    "dd_peak": "2026-11-04",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
    "current_dd": 0.027062,
-   "beta": 0.683704,
-   "alpha_annual": 0.015719,
-   "alpha_t": 0.225943,
+   "beta": 0.684011,
+   "alpha_annual": 0.015265,
+   "alpha_t": 0.220326,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.7319
+     "2026-12-29",
+     0.7352
     ]
    ],
    "low_confidence": false,
@@ -2289,14 +2289,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.731874,
+     "current": 0.735228,
      "band": [
-      -0.004282,
-      1.022463
+      -0.004278,
+      1.022466
      ],
      "extremes": [
       -0.033797,
-      1.058266
+      1.058271
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2308,11 +2308,11 @@
      "direction": null,
      "current": 0.019205,
      "band": [
-      0.000254,
+      0.000268,
       0.050808
      ],
      "extremes": [
-      0.000227,
+      0.000226,
       0.052139
      ],
      "window_days": 252,
@@ -2345,41 +2345,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.119844,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.119623,
    "var95": {
-    "historical": 0.013299,
-    "parametric": 0.011939,
-    "monte_carlo": 0.011466
+    "historical": 0.01327,
+    "parametric": 0.011918,
+    "monte_carlo": 0.01146
    },
    "var99": {
-    "historical": 0.020703,
-    "parametric": 0.017009,
-    "monte_carlo": 0.017698
+    "historical": 0.020675,
+    "parametric": 0.016979,
+    "monte_carlo": 0.017758
    },
    "cvar95": {
     "historical": 0.018278,
-    "parametric": 0.015051,
-    "monte_carlo": 0.015509
+    "parametric": 0.015024,
+    "monte_carlo": 0.015496
    },
    "cvar99": {
     "historical": 0.025612,
-    "parametric": 0.019521,
-    "monte_carlo": 0.022382
+    "parametric": 0.019486,
+    "monte_carlo": 0.022402
    },
    "max_dd": 0.091239,
    "dd_peak": "2026-10-29",
    "dd_low": "2026-12-15",
    "dd_recovered": null,
    "current_dd": 0.04727,
-   "beta": 0.499398,
-   "alpha_annual": 0.062052,
-   "alpha_t": 0.700996,
+   "beta": 0.499621,
+   "alpha_annual": 0.061534,
+   "alpha_t": 0.697821,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.415
+     "2026-12-29",
+     0.4119
     ]
    ],
    "low_confidence": false,
@@ -2388,14 +2388,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.415016,
+     "current": 0.411927,
      "band": [
-      -0.003949,
-      1.160068
+      -0.003947,
+      1.160072
      ],
      "extremes": [
       -0.033797,
-      1.307792
+      1.307799
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2407,7 +2407,7 @@
      "direction": null,
      "current": 0.01864,
      "band": [
-      0.002628,
+      0.002629,
       0.02931
      ],
      "extremes": [
@@ -2444,41 +2444,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.04158,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.041532,
    "var95": {
-    "historical": 0.004132,
-    "parametric": 0.004344,
+    "historical": 0.004131,
+    "parametric": 0.004346,
     "monte_carlo": 0.004357
    },
    "var99": {
-    "historical": 0.006847,
+    "historical": 0.006845,
     "parametric": 0.00612,
-    "monte_carlo": 0.006387
+    "monte_carlo": 0.006389
    },
    "cvar95": {
     "historical": 0.005835,
-    "parametric": 0.005433,
-    "monte_carlo": 0.005672
+    "parametric": 0.005434,
+    "monte_carlo": 0.005673
    },
    "cvar99": {
     "historical": 0.007479,
-    "parametric": 0.007001,
+    "parametric": 0.007,
     "monte_carlo": 0.007615
    },
    "max_dd": 0.050435,
    "dd_peak": "2026-02-27",
    "dd_low": "2026-10-05",
    "dd_recovered": null,
-   "current_dd": 0.025189,
-   "beta": 0.024252,
-   "alpha_annual": -0.012776,
-   "alpha_t": -0.318578,
+   "current_dd": 0.027114,
+   "beta": 0.024437,
+   "alpha_annual": -0.014597,
+   "alpha_t": -0.365096,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     -0.0367
+     "2026-12-29",
+     -0.0346
     ]
    ],
    "low_confidence": false,
@@ -2487,14 +2487,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": -0.036713,
+     "current": -0.034564,
      "band": [
-      -0.140334,
-      0.034391
+      -0.140335,
+      0.034392
      ],
      "extremes": [
-      -0.258983,
-      0.068703
+      -0.258974,
+      0.068707
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2524,11 +2524,11 @@
      "current": 0.050435,
      "band": [
       0.002815,
-      0.101784
+      0.101785
      ],
      "extremes": [
       0.00127,
-      0.129443
+      0.129444
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -2543,41 +2543,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.091033,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.090864,
    "var95": {
-    "historical": 0.009321,
-    "parametric": 0.009212,
-    "monte_carlo": 0.008698
+    "historical": 0.00929,
+    "parametric": 0.009195,
+    "monte_carlo": 0.008668
    },
    "var99": {
-    "historical": 0.015071,
-    "parametric": 0.013077,
-    "monte_carlo": 0.014475
+    "historical": 0.015048,
+    "parametric": 0.013053,
+    "monte_carlo": 0.014426
    },
    "cvar95": {
     "historical": 0.014126,
-    "parametric": 0.011584,
-    "monte_carlo": 0.012476
+    "parametric": 0.011562,
+    "monte_carlo": 0.012419
    },
    "cvar99": {
     "historical": 0.024474,
-    "parametric": 0.014993,
-    "monte_carlo": 0.019073
+    "parametric": 0.014965,
+    "monte_carlo": 0.018955
    },
    "max_dd": 0.047596,
    "dd_peak": "2026-10-06",
    "dd_low": "2026-11-05",
    "dd_recovered": null,
-   "current_dd": 0.040775,
-   "beta": 0.423801,
-   "alpha_annual": 0.008324,
-   "alpha_t": 0.136761,
+   "current_dd": 0.040631,
+   "beta": 0.423993,
+   "alpha_annual": 0.008187,
+   "alpha_t": 0.135038,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.3435
+     "2026-12-29",
+     0.3419
     ]
    ],
    "low_confidence": false,
@@ -2586,14 +2586,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.343506,
+     "current": 0.341908,
      "band": [
-      -0.004031,
-      0.83432
+      -0.004027,
+      0.834319
      ],
      "extremes": [
       -0.033797,
-      0.849897
+      0.849898
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2605,7 +2605,7 @@
      "direction": null,
      "current": 0.014473,
      "band": [
-      0.002628,
+      0.002629,
       0.019108
      ],
      "extremes": [
@@ -2623,7 +2623,7 @@
      "current": 0.047596,
      "band": [
       0.007726,
-      0.105112
+      0.105111
      ],
      "extremes": [
       0.00174,
@@ -2642,41 +2642,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.054217,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.054117,
    "var95": {
-    "historical": 0.005421,
-    "parametric": 0.00544,
-    "monte_carlo": 0.0052
+    "historical": 0.005403,
+    "parametric": 0.00543,
+    "monte_carlo": 0.005192
    },
    "var99": {
-    "historical": 0.009965,
-    "parametric": 0.007752,
-    "monte_carlo": 0.00842
+    "historical": 0.009961,
+    "parametric": 0.007738,
+    "monte_carlo": 0.008402
    },
    "cvar95": {
     "historical": 0.008697,
-    "parametric": 0.006859,
-    "monte_carlo": 0.007273
+    "parametric": 0.006846,
+    "monte_carlo": 0.007258
    },
    "cvar99": {
     "historical": 0.013483,
-    "parametric": 0.0089,
-    "monte_carlo": 0.010867
+    "parametric": 0.008884,
+    "monte_carlo": 0.010839
    },
-   "max_dd": 0.041493,
+   "max_dd": 0.041494,
    "dd_peak": "2026-02-27",
    "dd_low": "2026-03-20",
    "dd_recovered": "2026-08-12",
-   "current_dd": 0.020147,
-   "beta": 0.240406,
-   "alpha_annual": 0.019508,
-   "alpha_t": 0.511645,
+   "current_dd": 0.020151,
+   "beta": 0.240502,
+   "alpha_annual": 0.019294,
+   "alpha_t": 0.507974,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.1807
+     "2026-12-29",
+     0.1824
     ]
    ],
    "low_confidence": false,
@@ -2685,13 +2685,13 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.180719,
+     "current": 0.182384,
      "band": [
-      -0.016197,
-      0.372917
+      -0.016198,
+      0.37291
      ],
      "extremes": [
-      -0.051917,
+      -0.051918,
       0.414714
      ],
      "window_days": 126,
@@ -2719,7 +2719,7 @@
      "measure": "drawdown",
      "status": "inside",
      "direction": null,
-     "current": 0.041493,
+     "current": 0.041494,
      "band": [
       0.012362,
       0.088973
@@ -2741,41 +2741,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.086429,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.086269,
    "var95": {
-    "historical": 0.009214,
-    "parametric": 0.00892,
-    "monte_carlo": 0.00854
+    "historical": 0.009207,
+    "parametric": 0.008903,
+    "monte_carlo": 0.008526
    },
    "var99": {
-    "historical": 0.017098,
-    "parametric": 0.01259,
-    "monte_carlo": 0.013229
+    "historical": 0.017096,
+    "parametric": 0.012566,
+    "monte_carlo": 0.013211
    },
    "cvar95": {
     "historical": 0.013942,
-    "parametric": 0.011172,
-    "monte_carlo": 0.011544
+    "parametric": 0.011151,
+    "monte_carlo": 0.011534
    },
    "cvar99": {
     "historical": 0.019204,
-    "parametric": 0.01441,
-    "monte_carlo": 0.016395
+    "parametric": 0.014383,
+    "monte_carlo": 0.016392
    },
    "max_dd": 0.113105,
    "dd_peak": "2026-08-14",
    "dd_low": "2026-11-24",
    "dd_recovered": null,
-   "current_dd": 0.105748,
-   "beta": 0.259804,
-   "alpha_annual": -0.022155,
-   "alpha_t": -0.299582,
+   "current_dd": 0.105614,
+   "beta": 0.259922,
+   "alpha_annual": -0.022084,
+   "alpha_t": -0.299751,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.1515
+     "2026-12-29",
+     0.1532
     ]
    ],
    "low_confidence": false,
@@ -2784,14 +2784,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.151505,
+     "current": 0.153172,
      "band": [
-      -0.082857,
-      0.660755
+      -0.082855,
+      0.660753
      ],
      "extremes": [
-      -0.236148,
-      0.794238
+      -0.236144,
+      0.794244
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -2840,9 +2840,9 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.001971,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.001969,
    "var95": {
     "historical": -0.0,
     "parametric": 5.9e-05,
@@ -2850,8 +2850,8 @@
    },
    "var99": {
     "historical": 0.000109,
-    "parametric": 0.000144,
-    "monte_carlo": 0.000155
+    "parametric": 0.000143,
+    "monte_carlo": 0.000154
    },
    "cvar95": {
     "historical": 1.2e-05,
@@ -2859,21 +2859,21 @@
     "monte_carlo": 0.000117
    },
    "cvar99": {
-    "historical": 0.00011,
-    "parametric": 0.000186,
-    "monte_carlo": 0.000201
+    "historical": 0.000109,
+    "parametric": 0.000185,
+    "monte_carlo": 0.0002
    },
    "max_dd": 0.00011,
-   "dd_peak": "2026-06-01",
-   "dd_low": "2026-06-02",
-   "dd_recovered": "2026-06-03",
+   "dd_peak": "2026-07-02",
+   "dd_low": "2026-07-06",
+   "dd_recovered": "2026-07-07",
    "current_dd": 0.0,
-   "beta": -0.000778,
-   "alpha_annual": 0.036686,
-   "alpha_t": 19.250982,
+   "beta": -0.000777,
+   "alpha_annual": 0.03669,
+   "alpha_t": 19.307542,
    "rolling_beta_126": [
     [
-     "2026-12-28",
+     "2026-12-29",
      0.0002
     ]
    ],
@@ -2883,10 +2883,10 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.000163,
+     "current": 0.000241,
      "band": [
-      -0.004712,
-      0.231881
+      -0.004713,
+      0.231887
      ],
      "extremes": [
       -0.033797,
@@ -2920,11 +2920,11 @@
      "current": 0.00011,
      "band": [
       0.000109,
-      0.226377
+      0.226376
      ],
      "extremes": [
       0.000109,
-      0.226377
+      0.226376
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -2939,41 +2939,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.085271,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.085114,
    "var95": {
-    "historical": 0.004357,
-    "parametric": 0.00815,
-    "monte_carlo": 0.007623
+    "historical": 0.004312,
+    "parametric": 0.008135,
+    "monte_carlo": 0.007609
    },
    "var99": {
-    "historical": 0.013713,
-    "parametric": 0.011774,
-    "monte_carlo": 0.013574
+    "historical": 0.013705,
+    "parametric": 0.011753,
+    "monte_carlo": 0.013552
    },
    "cvar95": {
     "historical": 0.011773,
-    "parametric": 0.010373,
-    "monte_carlo": 0.011516
+    "parametric": 0.010355,
+    "monte_carlo": 0.011497
    },
    "cvar99": {
     "historical": 0.019629,
-    "parametric": 0.013571,
-    "monte_carlo": 0.018502
+    "parametric": 0.013547,
+    "monte_carlo": 0.018471
    },
    "max_dd": 0.053229,
    "dd_peak": "2026-11-11",
    "dd_low": "2026-11-20",
    "dd_recovered": "2026-12-01",
-   "current_dd": 0.000205,
-   "beta": 0.388031,
-   "alpha_annual": 0.131014,
-   "alpha_t": 2.213582,
+   "current_dd": 5.5e-05,
+   "beta": 0.388203,
+   "alpha_annual": 0.130445,
+   "alpha_t": 2.212532,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.4184
+     "2026-12-29",
+     0.4176
     ]
    ],
    "low_confidence": false,
@@ -2982,13 +2982,13 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.418363,
+     "current": 0.417627,
      "band": [
-      -0.001865,
+      -0.001868,
       0.662611
      ],
      "extremes": [
-      -0.009692,
+      -0.009684,
       0.727272
      ],
      "window_days": 126,
@@ -3038,40 +3038,40 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.128921,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.128653,
    "var95": {
-    "historical": 0.012521,
-    "parametric": 0.012973,
-    "monte_carlo": 0.012502
+    "historical": 0.01252,
+    "parametric": 0.012945,
+    "monte_carlo": 0.012485
    },
    "var99": {
-    "historical": 0.022527,
-    "parametric": 0.01842,
-    "monte_carlo": 0.020519
+    "historical": 0.022499,
+    "parametric": 0.018381,
+    "monte_carlo": 0.020478
    },
    "cvar95": {
     "historical": 0.018439,
-    "parametric": 0.016317,
-    "monte_carlo": 0.017745
+    "parametric": 0.016282,
+    "monte_carlo": 0.017716
    },
    "cvar99": {
     "historical": 0.030631,
-    "parametric": 0.021118,
-    "monte_carlo": 0.026538
+    "parametric": 0.021073,
+    "monte_carlo": 0.026521
    },
    "max_dd": 0.097004,
    "dd_peak": "2026-10-06",
    "dd_low": "2026-12-15",
    "dd_recovered": null,
-   "current_dd": 0.041609,
-   "beta": 0.833774,
-   "alpha_annual": 0.004412,
-   "alpha_t": 3.960678,
+   "current_dd": 0.041118,
+   "beta": 0.833772,
+   "alpha_annual": 0.004421,
+   "alpha_t": 3.98332,
    "rolling_beta_126": [
     [
-     "2026-12-28",
+     "2026-12-29",
      0.8362
     ]
    ],
@@ -3081,14 +3081,14 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.836203,
+     "current": 0.836198,
      "band": [
-      0.182745,
-      0.879991
+      0.182747,
+      0.87999
      ],
      "extremes": [
       0.07067,
-      0.889506
+      0.889507
      ],
      "window_days": 126,
      "low_confidence": false,
@@ -3101,11 +3101,11 @@
      "current": 0.018893,
      "band": [
       0.01176,
-      0.029821
+      0.02982
      ],
      "extremes": [
       0.007998,
-      0.032006
+      0.032005
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -3137,41 +3137,41 @@
    "kind": "strategy",
    "period": "replay since Dec 2025 (learning only)",
    "from": "2025-12-01",
-   "to": "2026-12-28",
-   "days": 270,
-   "vol_annual": 0.095384,
+   "to": "2026-12-29",
+   "days": 271,
+   "vol_annual": 0.095207,
    "var95": {
-    "historical": 0.009159,
-    "parametric": 0.009757,
-    "monte_carlo": 0.009282
+    "historical": 0.009126,
+    "parametric": 0.009739,
+    "monte_carlo": 0.009263
    },
    "var99": {
-    "historical": 0.017703,
-    "parametric": 0.013804,
-    "monte_carlo": 0.015653
+    "historical": 0.017659,
+    "parametric": 0.013778,
+    "monte_carlo": 0.015623
    },
    "cvar95": {
     "historical": 0.015855,
-    "parametric": 0.01224,
-    "monte_carlo": 0.013304
+    "parametric": 0.012217,
+    "monte_carlo": 0.013279
    },
    "cvar99": {
     "historical": 0.028222,
-    "parametric": 0.01581,
-    "monte_carlo": 0.020714
+    "parametric": 0.01578,
+    "monte_carlo": 0.020678
    },
    "max_dd": 0.090969,
    "dd_peak": "2026-10-06",
    "dd_low": "2026-11-20",
    "dd_recovered": null,
-   "current_dd": 0.044223,
-   "beta": 0.475494,
-   "alpha_annual": -0.021202,
-   "alpha_t": -0.36122,
+   "current_dd": 0.04408,
+   "beta": 0.47571,
+   "alpha_annual": -0.021261,
+   "alpha_t": -0.363684,
    "rolling_beta_126": [
     [
-     "2026-12-28",
-     0.5164
+     "2026-12-29",
+     0.5155
     ]
    ],
    "low_confidence": false,
@@ -3180,10 +3180,10 @@
      "measure": "beta",
      "status": "inside",
      "direction": null,
-     "current": 0.516354,
+     "current": 0.51551,
      "band": [
       -0.00163,
-      0.814151
+      0.814152
      ],
      "extremes": [
       -0.033797,
@@ -3204,7 +3204,7 @@
      ],
      "extremes": [
       0.000215,
-      0.021815
+      0.021814
      ],
      "window_days": 252,
      "low_confidence": false,
@@ -3221,7 +3221,7 @@
      ],
      "extremes": [
       0.000328,
-      0.122674
+      0.122677
      ],
      "window_days": 252,
      "low_confidence": false,
