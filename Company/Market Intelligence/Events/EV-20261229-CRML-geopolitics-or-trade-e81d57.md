@@ -40,7 +40,7 @@ Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns. Cla
 
 ## AFFECTED MARKETS
 
-- Critical Metals Corp. (CRML): CIK 1951089, Nasdaq, sector Materials (SIC 1000 Metal Mining, approximate mapping)
+- [[Critical Metals Corp. (CRML)|Critical Metals Corp. (CRML)]]: CIK 1951089, Nasdaq, sector Materials (SIC 1000 Metal Mining, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: China
 
@@ -157,4 +157,4 @@ Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns. Cla
 
 - 2026-12-29T20:29:43+00:00: materiality pending -> MEDIUM (analysis 2026-12-29T20:29:43+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Critical Metals Corp. (CRML) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Critical Metals Corp. (CRML)]] · [[00 - Trading Opportunity Agent]]

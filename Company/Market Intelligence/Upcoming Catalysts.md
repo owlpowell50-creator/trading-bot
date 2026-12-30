@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-29
+updated: 2026-12-30
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-29 20:29 UTC (15:29 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-30 01:56 UTC (20:56 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -25,9 +25,11 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-29 20
 - XOM: TD Cowen Adjusts Price Target on Exxon Mobil (LOW)
 - UBER: [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (MEDIUM)
 - TSLA: Judge Closes Tesla-Musk SEC Settlement Fund (LOW)
-- NVDA: Digi Power X Secures $21.4 Million Customer Deposit for NVIDIA GPU Deployment (pending)
-- COST: TRIP Calming Drinks Launches Nationally at Costco (pending)
-- QCOM: Qualcomm Faces New Export Restrictions Under Export Controls Modernization Act of 2026 (pending)
+- NVDA: Digi Power X Secures $21.4 Million Customer Deposit for NVIDIA GPU Deployment (LOW)
+- COST: TRIP Calming Drinks Launches Nationally at Costco (LOW)
+- QCOM: Qualcomm Faces New Export Restrictions Under Export Controls Modernization Act of 2026 (LOW)
+- PLTR: [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir]] (pending)
+- AAPL: Yorkville Ives Reiterates Outperform Rating on Apple (pending)
 
 ## Results dates announced by companies (16)
 

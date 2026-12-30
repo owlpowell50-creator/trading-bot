@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-29 · **Last successful refresh:** 2026-12-29 20:29 UTC (15:29 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-29 · **Last successful refresh:** 2026-12-30 01:56 UTC (20:56 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,17 +20,14 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 6 | 2026-12-29 20:02 UTC (15:02 New York) |
+| alpaca_news | working | 89 | 2026-12-30 01:02 UTC (20:02 New York) |
 | fed_press | working | 1 | 2026-12-29 19:00 UTC (14:00 New York) |
-| sec_8k | working | 43 | 2026-12-29 20:16 UTC (15:16 New York) |
+| sec_8k | working | 100 | 2026-12-29 22:30 UTC (17:30 New York) |
 
-Last run: 50 items processed, 5 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
+Last run: 190 items processed, 70 new events, 0 duplicate copies linked instead of re-reported, 1 follow-ups linked.
 
 ## Most important developments
 
-- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-28 13:01 UTC)
 - **MEDIUM** [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with ACI Worldwide]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-28 14:32 UTC)
 - **MEDIUM** [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-28 21:31 UTC)
 - **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
@@ -40,24 +37,26 @@ Last run: 50 items processed, 5 new events, 0 duplicate copies linked instead of
 - **MEDIUM** [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
 - **MEDIUM** [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
 - **MEDIUM** [[EV-20261228-IONQ-index-change-faea80|IonQ, Inc. to Join S&P MidCap 400]] (index change; INSUFFICIENT EVIDENCE; 2026-12-28 23:02 UTC)
+- **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
+- **MEDIUM** [[EV-20261229-BABA-merger-or-acquisition-dad081|Kingdom Holding Co. Divests Stake in Alibaba Group]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 09:31 UTC)
+- **MEDIUM** [[EV-20261229-BIDU-merger-or-acquisition-8bfeb9|Kingdom Holding Company Divests Stake in Baidu, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 10:01 UTC)
 
 ## Equities
 
-- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]] (delisting notice; INSUFFICIENT EVIDENCE; 2026-12-28 13:01 UTC)
 - **MEDIUM** [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with ACI Worldwide]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-28 14:32 UTC)
 - **MEDIUM** [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-28 21:31 UTC)
 - **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
 - **MEDIUM** [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
 - **MEDIUM** [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 22:32 UTC)
+- **MEDIUM** [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
+- **MEDIUM** [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
+- **MEDIUM** [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
 - **MEDIUM** [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-29 14:03 UTC)
+- **MEDIUM** [[EV-20261229-AEP-geopolitics-or-trade-1de93b|Michigan Public Service Commission Approves New Tariff Provisions for Indiana Michigan Power]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-29 21:32 UTC)
 
 ## Credit
 
@@ -73,28 +72,23 @@ Last run: 50 items processed, 5 new events, 0 duplicate copies linked instead of
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
-- **MEDIUM** [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-28 12:31 UTC)
 - **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
 - **MEDIUM** [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-29 14:03 UTC)
+- **MEDIUM** [[EV-20261229-AEP-geopolitics-or-trade-1de93b|Michigan Public Service Commission Approves New Tariff Provisions for Indiana Michigan Power]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-29 21:32 UTC)
 
 ## Sector implications
 
 - Consumer Discretionary: GM, JD, WMT
 - Energy: PSX
-- Financials: APO, MS, NDAQ
-- Industrials: NCLH
-- Information Technology: ACIW, AMD, BIDU, IONQ
+- Financials: APO, MC, MS
+- Information Technology: ACIW, BIDU, IONQ, PLTR
 - Materials: CRML
 - Real Estate: ESS, UDR
-- Utilities: FE
+- Utilities: AEP, FE
 - unmapped (SIC 7389): BABA, LYFT, UBER
 
 ## Trading implications
 
-- [[EV-20261228-AMD-geopolitics-or-trade-0b7128|AMD Shares Decline Following President Trump's Decision on Chip Export Restricti]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-NCLH-geopolitics-or-trade-e66d42|Norwegian Cruise Line Holdings Shares Decline Following U.S. Airstrikes in Cuba]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-NDAQ-delisting-notice-b0c16c|Nasdaq Issues Non-Compliance Notice to ECARX Holdings Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varoni]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
@@ -102,6 +96,9 @@ Last run: 50 items processed, 5 new events, 0 duplicate copies linked instead of
 - [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 - [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 - [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Li]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20261228-IONQ-index-change-faea80|IonQ, Inc. to Join S&P MidCap 400]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -115,7 +112,6 @@ Last run: 50 items processed, 5 new events, 0 duplicate copies linked instead of
 
 - 2026-12-29 03:46 UTC: [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (portfolio)
 - 2026-12-24 13:30 UTC: [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit)
-- 2026-12-23 01:28 UTC: [[EV-20261222-NVDA-credit-rating-ab379e|S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook]] (credit)
 
 ## Upcoming catalysts
 
