@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "generated": "2026-12-30T13:31:09+00:00",
+ "generated": "2026-12-30T19:42:03+00:00",
  "trading_day": true,
  "closed_reason": null,
  "session": {
@@ -37,7 +37,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 668.56,
+    "at": "2026-12-30T19:41:42.605526705Z",
+    "gap": -0.0123
+   }
   },
   "IEFA": {
    "traded": "long-term (INTL)",
@@ -65,7 +69,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 92.63,
+    "at": "2026-12-30T19:41:02.874322305Z",
+    "gap": -0.0047
+   }
   },
   "IEF": {
    "traded": "long-term (BONDS)",
@@ -93,7 +101,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 90.6,
+    "at": "2026-12-30T19:40:46.791861557Z",
+    "gap": 0.001
+   }
   },
   "TLT": {
    "traded": "long-term (LONGBONDS)",
@@ -121,7 +133,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 79.27,
+    "at": "2026-12-30T19:41:36.470901732Z",
+    "gap": -0.0023
+   }
   },
   "VNQ": {
    "traded": "long-term (REIT)",
@@ -149,7 +165,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 96.28,
+    "at": "2026-12-30T19:39:50.047563176Z",
+    "gap": -0.0119
+   }
   },
   "GLDM": {
    "traded": "long-term (GOLD)",
@@ -177,7 +197,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 69.665,
+    "at": "2026-12-30T19:38:43.075647912Z",
+    "gap": -0.0049
+   }
   },
   "PDBC": {
    "traded": "long-term (COMMOD)",
@@ -205,7 +229,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 10.41,
+    "at": "2026-12-30T19:41:42.776127388Z",
+    "gap": -0.0123
+   }
   },
   "SGOV": {
    "traded": "long-term (CASH)",
@@ -233,7 +261,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 100.405,
+    "at": "2026-12-30T19:26:25.426949561Z",
+    "gap": 0.0001
+   }
   },
   "SPY": {
    "traded": "day trader (ORB pair, shadow)",
@@ -261,7 +293,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 726.96,
+    "at": "2026-12-30T19:41:57.258826977Z",
+    "gap": -0.0126
+   }
   },
   "QQQ": {
    "traded": "day trader (ORB pair, shadow)",
@@ -290,9 +326,9 @@
     }
    },
    "premarket": {
-    "price": 678.17,
-    "at": "2026-12-30T13:29:43.293131574Z",
-    "gap": 0.0051
+    "price": 665.78,
+    "at": "2026-12-30T19:41:37.149702427Z",
+    "gap": -0.0132
    }
   },
   "AAPL": {
@@ -321,7 +357,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 338.41,
+    "at": "2026-12-30T19:41:50.013371038Z",
+    "gap": -0.0145
+   }
   },
   "MSFT": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -349,7 +389,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 457.88,
+    "at": "2026-12-30T19:41:50.295460219Z",
+    "gap": -0.0086
+   }
   },
   "NVDA": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -377,7 +421,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 135.265,
+    "at": "2026-12-30T19:41:59.489490329Z",
+    "gap": -0.0346
+   }
   },
   "AMZN": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -405,7 +453,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 270.205,
+    "at": "2026-12-30T19:41:57.436049494Z",
+    "gap": -0.0138
+   }
   },
   "META": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -433,7 +485,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 699.43,
+    "at": "2026-12-30T19:41:56.720748271Z",
+    "gap": -0.0314
+   }
   },
   "GOOGL": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -461,7 +517,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 279.96,
+    "at": "2026-12-30T19:41:55.763046637Z",
+    "gap": -0.0196
+   }
   },
   "TSLA": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -489,7 +549,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 382.795,
+    "at": "2026-12-30T19:41:49.942086874Z",
+    "gap": -0.0038
+   }
   },
   "AMD": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -517,7 +581,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 469.185,
+    "at": "2026-12-30T19:42:00.590560486Z",
+    "gap": -0.0163
+   }
   },
   "AVGO": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -545,7 +613,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 390.79,
+    "at": "2026-12-30T19:41:54.276547546Z",
+    "gap": -0.0181
+   }
   },
   "NFLX": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -573,7 +645,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 62.42,
+    "at": "2026-12-30T19:41:53.396977035Z",
+    "gap": -0.0097
+   }
   },
   "JPM": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -601,7 +677,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 307.9,
+    "at": "2026-12-30T19:41:38.17615593Z",
+    "gap": -0.0106
+   }
   },
   "BAC": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -629,7 +709,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 46.685,
+    "at": "2026-12-30T19:41:08.661104324Z",
+    "gap": -0.0107
+   }
   },
   "XOM": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -657,7 +741,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 161.91,
+    "at": "2026-12-30T19:41:45.072193164Z",
+    "gap": -0.0057
+   }
   },
   "COST": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -685,7 +773,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 1051.2,
+    "at": "2026-12-30T19:41:38.69187032Z",
+    "gap": -0.0053
+   }
   },
   "WMT": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -713,7 +805,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 123.33,
+    "at": "2026-12-30T19:41:17.083350778Z",
+    "gap": -0.0103
+   }
   },
   "LLY": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -742,9 +838,9 @@
     }
    },
    "premarket": {
-    "price": 1347.26,
-    "at": "2026-12-30T13:06:22.088860561Z",
-    "gap": -0.0023
+    "price": 1341.49,
+    "at": "2026-12-30T19:41:53.791227531Z",
+    "gap": -0.0066
    }
   },
   "UNH": {
@@ -773,7 +869,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 349.875,
+    "at": "2026-12-30T19:41:22.928841192Z",
+    "gap": -0.0112
+   }
   },
   "V": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -801,7 +901,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 442.945,
+    "at": "2026-12-30T19:41:51.534351987Z",
+    "gap": -0.0088
+   }
   },
   "MA": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -829,7 +933,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 676.27,
+    "at": "2026-12-30T19:40:56.601323162Z",
+    "gap": -0.0101
+   }
   },
   "ORCL": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -857,7 +965,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 112.035,
+    "at": "2026-12-30T19:41:50.729232238Z",
+    "gap": -0.028
+   }
   },
   "CRM": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -885,7 +997,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 153.04,
+    "at": "2026-12-30T19:41:16.644396153Z",
+    "gap": -0.0208
+   }
   },
   "ADBE": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -913,7 +1029,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 201.31,
+    "at": "2026-12-30T19:41:47.766677286Z",
+    "gap": -0.0184
+   }
   },
   "INTC": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -941,7 +1061,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 56.24,
+    "at": "2026-12-30T19:41:58.37766769Z",
+    "gap": -0.0219
+   }
   },
   "MU": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -970,9 +1094,9 @@
     }
    },
    "premarket": {
-    "price": 718.56,
-    "at": "2026-12-30T13:03:45.273223189Z",
-    "gap": 0.0087
+    "price": 694.77,
+    "at": "2026-12-30T19:41:55.036142925Z",
+    "gap": -0.0247
    }
   },
   "QCOM": {
@@ -1001,7 +1125,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 159.54,
+    "at": "2026-12-30T19:41:45.383601246Z",
+    "gap": -0.0217
+   }
   },
   "PLTR": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -1029,7 +1157,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 208.88,
+    "at": "2026-12-30T19:41:43.310407554Z",
+    "gap": 0.0017
+   }
   },
   "UBER": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -1058,9 +1190,9 @@
     }
    },
    "premarket": {
-    "price": 59.01,
-    "at": "2026-12-30T13:10:01.103521665Z",
-    "gap": 0.0025
+    "price": 58.045,
+    "at": "2026-12-30T19:41:50.460825896Z",
+    "gap": -0.0138
    }
   },
   "DIS": {
@@ -1089,7 +1221,11 @@
      "above_sma": true
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 134.68,
+    "at": "2026-12-30T19:40:53.609471787Z",
+    "gap": -0.0061
+   }
   },
   "BA": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -1117,7 +1253,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 160.94,
+    "at": "2026-12-30T19:40:47.454352648Z",
+    "gap": 0.0004
+   }
   },
   "CAT": {
    "traded": "day trader (skill pack watchlist, shadow)",
@@ -1145,7 +1285,11 @@
      "above_sma": false
     }
    },
-   "premarket": null
+   "premarket": {
+    "price": 571.6,
+    "at": "2026-12-30T19:41:55.627466026Z",
+    "gap": -0.0212
+   }
   },
   "XLB": {
    "traded": null,
@@ -3375,7 +3519,7 @@
      "url": "https://www.bls.gov/schedule/"
     }
    ],
-   "checked": "2026-12-30T01:56:35+00:00",
+   "checked": "2026-12-30T13:31:01+00:00",
    "stale": false
   },
   "earnings": {
@@ -3456,10 +3600,10 @@
     "atm_iv": {
      "expiry": "2027-01-06",
      "strike": 736.0,
-     "iv": 0.1064
+     "iv": 0.1081
     },
-    "naive_dealer_gamma_usd_per_1pct": 7068880272,
-    "gamma_read": "positive (naive): hedging would tend to damp moves"
+    "naive_dealer_gamma_usd_per_1pct": -3183431795,
+    "gamma_read": "negative (naive): hedging would tend to amplify moves"
    },
    {
     "underlying": "QQQ",
@@ -3483,10 +3627,10 @@
     "atm_iv": {
      "expiry": "2027-01-06",
      "strike": 675.0,
-     "iv": 0.1608
+     "iv": 0.1658
     },
-    "naive_dealer_gamma_usd_per_1pct": 2265411756,
-    "gamma_read": "positive (naive): hedging would tend to damp moves"
+    "naive_dealer_gamma_usd_per_1pct": -688498473,
+    "gamma_read": "negative (naive): hedging would tend to amplify moves"
    }
   ]
  },
@@ -3563,7 +3707,7 @@
   "stopped": false,
   "reasons": [],
   "notes": [
-   "Long-term account drawdown at its last run (2026-12-29): -8.4% (halt at 25%)."
+   "Long-term account drawdown at its last run (2026-12-30): -9.2% (halt at 25%)."
   ],
   "limits": {
    "MAX_DAILY_LOSS": 0.02,
@@ -3693,7 +3837,7 @@
  "headline": "SPY short sideways / medium sideways / long up; breadth 44% above 50-day; no high-impact release today",
  "home": {
   "date": "2026-12-30",
-  "generated": "2026-12-30T13:31:09+00:00",
+  "generated": "2026-12-30T19:42:03+00:00",
   "trading_day": true,
   "headline": "SPY short sideways / medium sideways / long up; breadth 44% above 50-day; no high-impact release today",
   "regime": {
