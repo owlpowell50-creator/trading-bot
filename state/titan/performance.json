@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-29T04:27:29Z",
+ "generated": "2026-12-30T03:04:26Z",
  "strategies": [
   {
    "strategy": "long-term bot",
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-12",
-    "2026-12-28"
+    "2026-12-29"
    ],
-   "observations": 22,
+   "observations": 23,
    "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
@@ -313,10 +313,10 @@
      "source": "net of broker orders vs broker positions"
     },
     {
-     "item": "equity at the snapshot (2026-12-28T15:35)",
-     "claimed": 91753.62,
-     "reproduced": 91757.537484,
-     "difference": 3.917484,
+     "item": "equity at the snapshot (2026-12-29T15:33)",
+     "claimed": 91606.77,
+     "reproduced": 91610.690654,
+     "difference": 3.920654,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -358,9 +358,9 @@
     },
     {
      "item": "return since start",
-     "claimed": -0.0825,
-     "reproduced": -0.082464,
-     "difference": 3.6e-05,
+     "claimed": -0.0839,
+     "reproduced": -0.083915,
+     "difference": -1.5e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
      "result": "MATCH",
@@ -378,9 +378,9 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0233,
-     "reproduced": -0.023334,
-     "difference": -3.4e-05,
+     "claimed": -0.0262,
+     "reproduced": -0.022765,
+     "difference": 0.003435,
      "tolerance": 0.005,
      "unit": "fraction",
      "result": "MATCH",
@@ -412,10 +412,10 @@
      "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
-     "item": "equity at the snapshot (2026-12-28T15:35)",
-     "claimed": 91753.62,
-     "reproduced": 91757.537484,
-     "difference": 3.917484,
+     "item": "equity at the snapshot (2026-12-29T15:33)",
+     "claimed": 91606.77,
+     "reproduced": 91610.690654,
+     "difference": 3.920654,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -458,7 +458,7 @@
    ],
    "not_reproducible": 0,
    "limitations": [
-    "equity not reproducible on 19 of 22 days: no repo price file for IEFA, PDBC, SGOV, VOO"
+    "equity not reproducible on 20 of 23 days: no repo price file for IEFA, PDBC, SGOV, VOO"
    ],
    "reproduced": {
     "cash": 1423.79,
@@ -468,12 +468,12 @@
      "VNQ": 341.195909
     },
     "realized_pnl": -8314.92,
-    "unrealized_pnl_broker": 72.46,
-    "return": -0.0825,
+    "unrealized_pnl_broker": -74.38,
+    "return": -0.0839,
     "worst_fall": -0.0861,
-    "spy_total_return": -0.0233,
-    "turnover_x_avg_equity": 4.995,
-    "annualized_vol_daily": 0.2527,
+    "spy_total_return": -0.0228,
+    "turnover_x_avg_equity": 5.002,
+    "annualized_vol_daily": 0.2468,
     "distribution": {
      "ex_date": "2026-12-03",
      "pdbc_move": -0.2546,
@@ -483,7 +483,7 @@
      "implied_total": 5753.74
     }
    },
-   "statistical_uncertainty": "21 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "statistical_uncertainty": "22 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
    "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
   },
   {
@@ -491,7 +491,7 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-28"
+    "2026-12-29"
    ],
    "observations": 23,
    "status": "DISCREPANCY FOUND",
@@ -1278,7 +1278,7 @@
      -0.5655,
      0.5725
     ],
-    "unexplained_equity_change_usd": -17.77,
+    "unexplained_equity_change_usd": -21.78,
     "daily": [
      {
       "date": "2026-11-17",
@@ -1380,6 +1380,12 @@
       "equity_change": 191.35,
       "trades_pnl_closed_that_day": 237.18,
       "learning_lab_pnl": -45.83
+     },
+     {
+      "date": "2026-12-29",
+      "equity_change": -64.41,
+      "trades_pnl_closed_that_day": 0.0,
+      "learning_lab_pnl": -60.4
      }
     ]
    },
@@ -1389,7 +1395,7 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-29T04:12:58Z",
+  "checked_at": "2026-12-30T02:40:06Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1409,18 +1415,18 @@
    },
    {
     "item": "day trader: account change, REALITY ledger vs Titan's trade P&L",
-    "claimed": -1527.29,
+    "claimed": -1591.7,
     "reproduced": -1463.69,
-    "difference": 63.6,
+    "difference": 128.01,
     "result": "EXPLAINED",
-    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them; -45.83 USD is the learning lab's, kept in its own record",
+    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them; -106.23 USD is the learning lab's, kept in its own record",
     "source": "state/reality/accounting.json"
    }
   ],
   "reality_status": {
    "long-term": "WITHHELD",
    "long-term (broker history)": "WITHHELD",
-   "day-trader": "RECONCILED",
+   "day-trader": "WITHHELD",
    "day-trader (broker history)": "RECONCILED"
   }
  },
