@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 29 Dec 2026 at 3:31 PM Chicago time. Paper money only.
+The one page to open first. Written 29 Dec 2026 at 8:58 PM Chicago time. Paper money only.
 
 ## The latest day: 29 Dec 2026
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,297** | **-2.7%** | 29 Dec 2026 |
+| Long-term bot | **$97,185** | **-2.8%** | 29 Dec 2026 |
 | Day trader | **$98,408** | **-1.6%** | 29 Dec 2026 |
-| Theme baskets | **$105,584** | **+5.6%** | 29 Dec 2026 |
+| Theme baskets | **$105,717** | **+5.7%** | 29 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,249, or -8.8%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,136, or -8.9%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
@@ -53,11 +53,11 @@ The details: [[00 - Go-Live Check]]
 | [[23 - Paper Performance]] | Each account against the stock market | 29 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 29 Dec 2026 |
 | [[16 - Bot Brain]] | What the day trader has learned | 29 Dec 2026 |
-| [[28 - Estimated Days]] | The days the bots missed, estimated | 29 Dec 2026 |
+| [[28 - Estimated Days]] | The days the bots missed, estimated | 30 Dec 2026 |
 | [[00 - Go-Live Check]] | The checks before any real money | 29 Dec 2026 |
-| [[00 - Firm Dashboard]] | The research firm's daily page | 29 Dec 2026 |
-| [[03 - Quarter Scorecard]] | The research firm's 13-week review | 29 Dec 2026 |
-| [[09 - Projections]] | Where each paper account could be in a year | 29 Dec 2026 |
+| [[00 - Firm Dashboard]] | The research firm's daily page | 30 Dec 2026 |
+| [[03 - Quarter Scorecard]] | The research firm's 13-week review | 30 Dec 2026 |
+| [[09 - Projections]] | Where each paper account could be in a year | 30 Dec 2026 |
 
 Finished: [[06 - One-Month Trial]]. It no longer changes.
 
