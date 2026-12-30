@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T04:14:44Z",
+ "built": "2026-12-30T02:42:47Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -34071,7 +34071,7 @@
    "kind": "earnings announcement",
    "major": false,
    "symbol": "AVXL",
-   "status": "confirmed",
+   "status": "historical",
    "basis": "the company's own press release giving the date (time of day not stated)",
    "links": {
     "bots": [],
@@ -34088,9 +34088,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797WB9",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-29T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -34099,7 +34099,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261229_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.24,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.84,
+    "indirect_share": 0.675569209209769,
+    "direct_share": 0.021445691501647886,
+    "dealer_share": 0.3029850992885831,
+    "allocation_pct": null,
+    "offering_amount": 90000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.008333333333333304,
+    "indirect_share_vs_baseline": 0.07846432268449877,
+    "demand": "weaker than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-29-91282CSE2",
@@ -34108,9 +34125,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "91282CSE2",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-29T18:15:00+00:00",
    "links": {
     "instruments": [
@@ -34123,7 +34140,31 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261229_2.pdf",
+   "result": {
+    "high_yield_pct": 4.985,
+    "high_discount_rate_pct": null,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.3,
+    "indirect_share": 0.5052513061466263,
+    "direct_share": 0.3401052423499287,
+    "dealer_share": 0.154643451503445,
+    "allocation_pct": 88.76,
+    "offering_amount": 44000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.16666666666666696,
+    "indirect_share_vs_baseline": -0.09748756920696877,
+    "demand": "weaker than recent auctions"
+   },
+   "reaction": {
+    "symbol": "IEF",
+    "return": -0.000364459660942118,
+    "spy": -0.0006929912764629398,
+    "window": "last 1-minute bar ending at or before the competitive close -> bar ending 30 minutes after"
+   },
+   "reaction_note": "the fund fell after weaker demand (same direction as the demand reading)"
   },
   {
    "id": "MACRO-2026-12-30T15:00-8adbc1",
@@ -34141,6 +34182,66 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-2026-12-30-912797XU6",
+   "at": "2026-12-30T16:30:00+00:00",
+   "name": "Treasury 17-Week Bill auction",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797XU6",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-30T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
+   "id": "UST-2026-12-31-912797WS2",
+   "at": "2026-12-31T15:00:00+00:00",
+   "name": "Treasury 4-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797WS2",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-31T15:15:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+  },
+  {
+   "id": "UST-2026-12-31-912797XB8",
+   "at": "2026-12-31T15:00:00+00:00",
+   "name": "Treasury 8-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797XB8",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2026-12-31T15:15:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
    "id": "UST-projected-3-Year-2027-01-04",
@@ -34342,6 +34443,25 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "CO-LMNR-2027-01-11",
+   "at": "2027-01-11T12:00:00+00:00",
+   "date_only": true,
+   "name": "Limoneira CO results",
+   "publisher": "Limoneira CO",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "LMNR",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261229-LMNR-earnings-date-8fab15"
+    ]
+   },
+   "url": "https://www.morningstar.com/news/business-wire"
   },
   {
    "id": "MACRO-2027-01-13T13:30-9d5e0a",
@@ -34576,6 +34696,25 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "CO-EDU-2027-01-27",
+   "at": "2027-01-27T12:00:00+00:00",
+   "date_only": true,
+   "name": "New Oriental Education & Technology Group Inc. results",
+   "publisher": "New Oriental Education & Technology Group Inc.",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "EDU",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261229-EDU-earnings-date-12584a"
+    ]
+   },
+   "url": "https://www.morningstar.com/news/pr-newswire/20261229cn27269/new-oriental-to-report-second-quarter-2027-financial-results-on-january-27-2027"
   },
   {
    "id": "MACRO-2027-01-27T15:00-7e74e6",
@@ -38144,8 +38283,8 @@
   }
  ],
  "counts": {
-  "historical": 1668,
-  "confirmed": 214,
+  "historical": 1671,
+  "confirmed": 216,
   "tentative": 11,
   "scheduled": 0
  },

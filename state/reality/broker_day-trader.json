@@ -1,12 +1,12 @@
 {
- "fetched_at": "2026-12-29T04:12:57Z",
+ "fetched_at": "2026-12-30T02:40:05Z",
  "account": {
   "status": "ACTIVE",
   "currency": "USD",
-  "cash": "98472.71",
-  "equity": "98472.71",
-  "last_equity": "98281.36",
-  "portfolio_value": "98472.71",
+  "cash": "98408.3",
+  "equity": "98408.3",
+  "last_equity": "98468.7",
+  "portfolio_value": "98408.3",
   "long_market_value": "0",
   "short_market_value": "0",
   "created_at": "2026-11-16T22:02:38.081649Z"
@@ -2169,6 +2169,28 @@
    }
   },
   {
+   "at": "2026-12-28T21:00:00Z",
+   "source_id": "20261228000000000::2ee226aa-53af-412c-8f71-89def6103908",
+   "meta": {
+    "activity_type": "FEE",
+    "description": "CAT fee for proceed of 26 trades on 2026-12-28"
+   },
+   "type": "FEE",
+   "symbol": null,
+   "amount": 0.01
+  },
+  {
+   "at": "2026-12-28T21:00:00Z",
+   "source_id": "20261228000000000::4726c1f5-edc2-4c67-9c2b-bbbc25f5c362",
+   "meta": {
+    "activity_type": "FEE",
+    "description": "REG fee for proceed of $193997.77 on 2026-12-28"
+   },
+   "type": "FEE",
+   "symbol": null,
+   "amount": 4.0
+  },
+  {
    "type": "FILL",
    "at": "2026-12-28T15:00:18.182261Z",
    "symbol": "AAPL",
@@ -2583,14 +2605,638 @@
     "fill_type": "fill",
     "broker_side": "sell"
    }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:25.92007Z",
+   "symbol": "MU",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 730.25,
+   "fee": 0.0,
+   "source_id": "20261229100025920::dd71f3d1-11b4-49c5-a1c4-0b32e8c82cfd",
+   "broker_fill_id": "20261229100025920::dd71f3d1-11b4-49c5-a1c4-0b32e8c82cfd",
+   "meta": {
+    "order_id": "c5cde174-07d1-4380-8ba1-8accaaac8bf9",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:26.181646Z",
+   "symbol": "QCOM",
+   "side": "buy",
+   "qty": 18.0,
+   "price": 163.85,
+   "fee": 0.0,
+   "source_id": "20261229100026181::b31ee2fc-70f1-4d40-af9e-b175f590c229",
+   "broker_fill_id": "20261229100026181::b31ee2fc-70f1-4d40-af9e-b175f590c229",
+   "meta": {
+    "order_id": "afad7ed7-333a-4c41-9247-3b647622b9c0",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:27.186687Z",
+   "symbol": "ADBE",
+   "side": "sell",
+   "qty": 14.0,
+   "price": 204.97,
+   "fee": 0.0,
+   "source_id": "20261229100027186::975f751b-9c28-4311-9a5a-9e7d8d110b24",
+   "broker_fill_id": "20261229100027186::975f751b-9c28-4311-9a5a-9e7d8d110b24",
+   "meta": {
+    "order_id": "1792ae6b-cfc7-4f6d-9714-5b28bfdc5665",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:27.386047Z",
+   "symbol": "DIS",
+   "side": "sell",
+   "qty": 11.0,
+   "price": 135.59,
+   "fee": 0.0,
+   "source_id": "20261229100027386::4f830630-ad3a-4ead-a59e-489f3d7f58a1",
+   "broker_fill_id": "20261229100027386::4f830630-ad3a-4ead-a59e-489f3d7f58a1",
+   "meta": {
+    "order_id": "f80c5860-85f5-4e11-9d4c-b15357614bab",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:27.849864Z",
+   "symbol": "MU",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 730.15,
+   "fee": 0.0,
+   "source_id": "20261229100027849::08c89888-04eb-4b4d-baaa-4ad347893c59",
+   "broker_fill_id": "20261229100027849::08c89888-04eb-4b4d-baaa-4ad347893c59",
+   "meta": {
+    "order_id": "c5cde174-07d1-4380-8ba1-8accaaac8bf9",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:29.01901Z",
+   "symbol": "ADBE",
+   "side": "sell",
+   "qty": 2.0,
+   "price": 204.98,
+   "fee": 0.0,
+   "source_id": "20261229100029019::e0550db4-b5b4-436b-a7ff-65d6ef4c9476",
+   "broker_fill_id": "20261229100029019::e0550db4-b5b4-436b-a7ff-65d6ef4c9476",
+   "meta": {
+    "order_id": "1792ae6b-cfc7-4f6d-9714-5b28bfdc5665",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:29.189002Z",
+   "symbol": "DIS",
+   "side": "sell",
+   "qty": 28.0,
+   "price": 135.58,
+   "fee": 0.0,
+   "source_id": "20261229100029189::56b302c9-35bd-4bfb-9de9-068aa28ec262",
+   "broker_fill_id": "20261229100029189::56b302c9-35bd-4bfb-9de9-068aa28ec262",
+   "meta": {
+    "order_id": "f80c5860-85f5-4e11-9d4c-b15357614bab",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:30.008137Z",
+   "symbol": "ADBE",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 204.98,
+   "fee": 0.0,
+   "source_id": "20261229100030008::242c1acd-9100-4dce-a1f3-7a616c84e6f1",
+   "broker_fill_id": "20261229100030008::242c1acd-9100-4dce-a1f3-7a616c84e6f1",
+   "meta": {
+    "order_id": "1792ae6b-cfc7-4f6d-9714-5b28bfdc5665",
+    "fill_type": "fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:30.160545Z",
+   "symbol": "DIS",
+   "side": "sell",
+   "qty": 8.0,
+   "price": 135.58,
+   "fee": 0.0,
+   "source_id": "20261229100030160::37d951db-0f9c-403d-a3d1-2b87205ca3e7",
+   "broker_fill_id": "20261229100030160::37d951db-0f9c-403d-a3d1-2b87205ca3e7",
+   "meta": {
+    "order_id": "f80c5860-85f5-4e11-9d4c-b15357614bab",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T15:00:30.869924Z",
+   "symbol": "DIS",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 135.58,
+   "fee": 0.0,
+   "source_id": "20261229100030869::ba55ead0-9b19-4cb8-86dc-f90fb2225652",
+   "broker_fill_id": "20261229100030869::ba55ead0-9b19-4cb8-86dc-f90fb2225652",
+   "meta": {
+    "order_id": "f80c5860-85f5-4e11-9d4c-b15357614bab",
+    "fill_type": "fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:27.000525Z",
+   "symbol": "WMT",
+   "side": "buy",
+   "qty": 28.0,
+   "price": 124.45,
+   "fee": 0.0,
+   "source_id": "20261229142027000::46769780-583b-4e65-92fc-dcc8fb29ca47",
+   "broker_fill_id": "20261229142027000::46769780-583b-4e65-92fc-dcc8fb29ca47",
+   "meta": {
+    "order_id": "3ee4f046-07f6-4565-9a6e-fc03ac1f1c55",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:27.026884Z",
+   "symbol": "UBER",
+   "side": "sell",
+   "qty": 19.0,
+   "price": 59.13,
+   "fee": 0.0,
+   "source_id": "20261229142027026::2e931d22-6230-4dab-bf9d-e4488729f86d",
+   "broker_fill_id": "20261229142027026::2e931d22-6230-4dab-bf9d-e4488729f86d",
+   "meta": {
+    "order_id": "362170bb-64cb-4605-b43e-b6172547c264",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:27.269058Z",
+   "symbol": "NFLX",
+   "side": "buy",
+   "qty": 68.0,
+   "price": 63.4,
+   "fee": 0.0,
+   "source_id": "20261229142027269::081fe2da-a9c8-4a6f-a5cf-270e47e7cfd9",
+   "broker_fill_id": "20261229142027269::081fe2da-a9c8-4a6f-a5cf-270e47e7cfd9",
+   "meta": {
+    "order_id": "d465c1a0-1061-4521-a523-127d0af68a42",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:27.710978Z",
+   "symbol": "WMT",
+   "side": "buy",
+   "qty": 6.0,
+   "price": 124.45,
+   "fee": 0.0,
+   "source_id": "20261229142027710::eab7c274-e10a-4ba8-a888-dba72bc84c7a",
+   "broker_fill_id": "20261229142027710::eab7c274-e10a-4ba8-a888-dba72bc84c7a",
+   "meta": {
+    "order_id": "3ee4f046-07f6-4565-9a6e-fc03ac1f1c55",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:27.733905Z",
+   "symbol": "UBER",
+   "side": "sell",
+   "qty": 22.0,
+   "price": 59.13,
+   "fee": 0.0,
+   "source_id": "20261229142027733::075e761a-5b29-41fa-b187-9a6bbd4d172b",
+   "broker_fill_id": "20261229142027733::075e761a-5b29-41fa-b187-9a6bbd4d172b",
+   "meta": {
+    "order_id": "362170bb-64cb-4605-b43e-b6172547c264",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:28.599466Z",
+   "symbol": "WMT",
+   "side": "buy",
+   "qty": 5.0,
+   "price": 124.45,
+   "fee": 0.0,
+   "source_id": "20261229142028599::40d9ff7b-7b2d-44ec-b91b-e4b50fa87055",
+   "broker_fill_id": "20261229142028599::40d9ff7b-7b2d-44ec-b91b-e4b50fa87055",
+   "meta": {
+    "order_id": "3ee4f046-07f6-4565-9a6e-fc03ac1f1c55",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:28.623114Z",
+   "symbol": "UBER",
+   "side": "sell",
+   "qty": 34.0,
+   "price": 59.13,
+   "fee": 0.0,
+   "source_id": "20261229142028623::84c61c60-29b9-4bb5-85b2-7a44566fadb9",
+   "broker_fill_id": "20261229142028623::84c61c60-29b9-4bb5-85b2-7a44566fadb9",
+   "meta": {
+    "order_id": "362170bb-64cb-4605-b43e-b6172547c264",
+    "fill_type": "partial_fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:29.182324Z",
+   "symbol": "WMT",
+   "side": "buy",
+   "qty": 4.0,
+   "price": 124.45,
+   "fee": 0.0,
+   "source_id": "20261229142029182::4cd8145b-541a-4b39-bb8d-754c38f19446",
+   "broker_fill_id": "20261229142029182::4cd8145b-541a-4b39-bb8d-754c38f19446",
+   "meta": {
+    "order_id": "3ee4f046-07f6-4565-9a6e-fc03ac1f1c55",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:29.206167Z",
+   "symbol": "UBER",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 59.13,
+   "fee": 0.0,
+   "source_id": "20261229142029206::14191724-0072-4d8f-a0b4-641fecaa48ae",
+   "broker_fill_id": "20261229142029206::14191724-0072-4d8f-a0b4-641fecaa48ae",
+   "meta": {
+    "order_id": "362170bb-64cb-4605-b43e-b6172547c264",
+    "fill_type": "fill",
+    "broker_side": "sell_short"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T19:20:29.763322Z",
+   "symbol": "WMT",
+   "side": "buy",
+   "qty": 10.0,
+   "price": 124.45,
+   "fee": 0.0,
+   "source_id": "20261229142029763::11a40b50-4f91-4d5c-8475-1cd3dc9c3d27",
+   "broker_fill_id": "20261229142029763::11a40b50-4f91-4d5c-8475-1cd3dc9c3d27",
+   "meta": {
+    "order_id": "3ee4f046-07f6-4565-9a6e-fc03ac1f1c55",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:50:37.013068Z",
+   "symbol": "MU",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 710.57,
+   "fee": 0.0,
+   "source_id": "20261229155037013::1198ede5-9311-4b31-8ff9-6ebb50d41a6a",
+   "broker_fill_id": "20261229155037013::1198ede5-9311-4b31-8ff9-6ebb50d41a6a",
+   "meta": {
+    "order_id": "868bdd60-dce5-4bc2-a842-bc38a400d3c7",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:50:39.346791Z",
+   "symbol": "MU",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 710.85,
+   "fee": 0.0,
+   "source_id": "20261229155039346::7657585c-8c57-4fb1-b3ce-bb623fc09c94",
+   "broker_fill_id": "20261229155039346::7657585c-8c57-4fb1-b3ce-bb623fc09c94",
+   "meta": {
+    "order_id": "868bdd60-dce5-4bc2-a842-bc38a400d3c7",
+    "fill_type": "fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:46.948712Z",
+   "symbol": "ADBE",
+   "side": "buy",
+   "qty": 15.0,
+   "price": 204.74,
+   "fee": 0.0,
+   "source_id": "20261229155546948::4d8e7796-76f5-49d4-a643-2d3aa329bd9f",
+   "broker_fill_id": "20261229155546948::4d8e7796-76f5-49d4-a643-2d3aa329bd9f",
+   "meta": {
+    "order_id": "b72ef92f-301b-4480-9487-8374b2c0f19e",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:47.564308Z",
+   "symbol": "QCOM",
+   "side": "sell",
+   "qty": 12.0,
+   "price": 162.71,
+   "fee": 0.0,
+   "source_id": "20261229155547564::ac36ce43-38b1-4e4d-a8bb-fdac3d5f7b0c",
+   "broker_fill_id": "20261229155547564::ac36ce43-38b1-4e4d-a8bb-fdac3d5f7b0c",
+   "meta": {
+    "order_id": "1de61a0c-efd7-4644-8af6-87955e670b7e",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:47.667636Z",
+   "symbol": "UBER",
+   "side": "buy",
+   "qty": 15.0,
+   "price": 58.98,
+   "fee": 0.0,
+   "source_id": "20261229155547667::75044620-8330-4d4e-9f60-3b5560332648",
+   "broker_fill_id": "20261229155547667::75044620-8330-4d4e-9f60-3b5560332648",
+   "meta": {
+    "order_id": "aa6b314d-b19f-4556-82e9-e1edea18f68c",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:47.724849Z",
+   "symbol": "DIS",
+   "side": "buy",
+   "qty": 9.0,
+   "price": 135.54,
+   "fee": 0.0,
+   "source_id": "20261229155547724::17d58dfe-39f2-4de7-869d-8dfb6f6863af",
+   "broker_fill_id": "20261229155547724::17d58dfe-39f2-4de7-869d-8dfb6f6863af",
+   "meta": {
+    "order_id": "fc0abc30-b9f2-4461-9787-653f405674ce",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:48.070001Z",
+   "symbol": "WMT",
+   "side": "sell",
+   "qty": 14.0,
+   "price": 124.57,
+   "fee": 0.0,
+   "source_id": "20261229155548070::5a0cbdfe-0423-4cd8-838c-4553c1b76d8d",
+   "broker_fill_id": "20261229155548070::5a0cbdfe-0423-4cd8-838c-4553c1b76d8d",
+   "meta": {
+    "order_id": "26dea438-ec10-4e75-ac5a-abd2235f49d0",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:49.272006Z",
+   "symbol": "NFLX",
+   "side": "sell",
+   "qty": 64.0,
+   "price": 63.05,
+   "fee": 0.0,
+   "source_id": "20261229155549272::07365956-8b32-4c33-856b-387d5288e25d",
+   "broker_fill_id": "20261229155549272::07365956-8b32-4c33-856b-387d5288e25d",
+   "meta": {
+    "order_id": "9e026911-6774-4066-9183-d5f6afed85e7",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:49.505107Z",
+   "symbol": "NFLX",
+   "side": "sell",
+   "qty": 4.0,
+   "price": 63.05,
+   "fee": 0.0,
+   "source_id": "20261229155549505::0ffa935f-93c9-492d-bebc-a5ab2f60bebc",
+   "broker_fill_id": "20261229155549505::0ffa935f-93c9-492d-bebc-a5ab2f60bebc",
+   "meta": {
+    "order_id": "9e026911-6774-4066-9183-d5f6afed85e7",
+    "fill_type": "fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:49.667661Z",
+   "symbol": "ADBE",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 204.75,
+   "fee": 0.0,
+   "source_id": "20261229155549667::d72bedd7-10d5-4f75-ac6f-5ef883e116d8",
+   "broker_fill_id": "20261229155549667::d72bedd7-10d5-4f75-ac6f-5ef883e116d8",
+   "meta": {
+    "order_id": "b72ef92f-301b-4480-9487-8374b2c0f19e",
+    "fill_type": "partial_fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:50.346141Z",
+   "symbol": "QCOM",
+   "side": "sell",
+   "qty": 6.0,
+   "price": 162.72,
+   "fee": 0.0,
+   "source_id": "20261229155550346::0885fe55-d882-4472-9670-b383b3ba8715",
+   "broker_fill_id": "20261229155550346::0885fe55-d882-4472-9670-b383b3ba8715",
+   "meta": {
+    "order_id": "1de61a0c-efd7-4644-8af6-87955e670b7e",
+    "fill_type": "fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:50.438935Z",
+   "symbol": "UBER",
+   "side": "buy",
+   "qty": 61.0,
+   "price": 58.99,
+   "fee": 0.0,
+   "source_id": "20261229155550438::242cf7df-e757-4d11-839a-a3b186f20626",
+   "broker_fill_id": "20261229155550438::242cf7df-e757-4d11-839a-a3b186f20626",
+   "meta": {
+    "order_id": "aa6b314d-b19f-4556-82e9-e1edea18f68c",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:50.494583Z",
+   "symbol": "DIS",
+   "side": "buy",
+   "qty": 39.0,
+   "price": 135.54,
+   "fee": 0.0,
+   "source_id": "20261229155550494::cd7f83be-7ed2-4d38-a068-2da366e9beb3",
+   "broker_fill_id": "20261229155550494::cd7f83be-7ed2-4d38-a068-2da366e9beb3",
+   "meta": {
+    "order_id": "fc0abc30-b9f2-4461-9787-653f405674ce",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:50.821507Z",
+   "symbol": "WMT",
+   "side": "sell",
+   "qty": 8.0,
+   "price": 124.57,
+   "fee": 0.0,
+   "source_id": "20261229155550821::3e17ed9c-64e4-4ffb-854b-1656e4998876",
+   "broker_fill_id": "20261229155550821::3e17ed9c-64e4-4ffb-854b-1656e4998876",
+   "meta": {
+    "order_id": "26dea438-ec10-4e75-ac5a-abd2235f49d0",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:52.958094Z",
+   "symbol": "WMT",
+   "side": "sell",
+   "qty": 27.0,
+   "price": 124.56,
+   "fee": 0.0,
+   "source_id": "20261229155552958::c094c260-f6a5-4b21-aed9-802130eb420e",
+   "broker_fill_id": "20261229155552958::c094c260-f6a5-4b21-aed9-802130eb420e",
+   "meta": {
+    "order_id": "26dea438-ec10-4e75-ac5a-abd2235f49d0",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:54.129768Z",
+   "symbol": "ADBE",
+   "side": "buy",
+   "qty": 1.0,
+   "price": 204.73,
+   "fee": 0.0,
+   "source_id": "20261229155554129::59280737-5255-4935-b91d-9e527286665a",
+   "broker_fill_id": "20261229155554129::59280737-5255-4935-b91d-9e527286665a",
+   "meta": {
+    "order_id": "b72ef92f-301b-4480-9487-8374b2c0f19e",
+    "fill_type": "fill",
+    "broker_side": "buy"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:55.45978Z",
+   "symbol": "WMT",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 124.56,
+   "fee": 0.0,
+   "source_id": "20261229155555459::8c3f0566-5da0-468c-b5da-5b0dca93c7f7",
+   "broker_fill_id": "20261229155555459::8c3f0566-5da0-468c-b5da-5b0dca93c7f7",
+   "meta": {
+    "order_id": "26dea438-ec10-4e75-ac5a-abd2235f49d0",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:55:57.122763Z",
+   "symbol": "WMT",
+   "side": "sell",
+   "qty": 2.0,
+   "price": 124.57,
+   "fee": 0.0,
+   "source_id": "20261229155557122::d7ad1bfc-29d7-404e-ad38-2d67d852cf89",
+   "broker_fill_id": "20261229155557122::d7ad1bfc-29d7-404e-ad38-2d67d852cf89",
+   "meta": {
+    "order_id": "26dea438-ec10-4e75-ac5a-abd2235f49d0",
+    "fill_type": "partial_fill",
+    "broker_side": "sell"
+   }
+  },
+  {
+   "type": "FILL",
+   "at": "2026-12-29T20:56:00.011134Z",
+   "symbol": "WMT",
+   "side": "sell",
+   "qty": 1.0,
+   "price": 124.57,
+   "fee": 0.0,
+   "source_id": "20261229155600011::a8800ddd-99e6-45de-af4d-17e7a6f873f3",
+   "broker_fill_id": "20261229155600011::a8800ddd-99e6-45de-af4d-17e7a6f873f3",
+   "meta": {
+    "order_id": "26dea438-ec10-4e75-ac5a-abd2235f49d0",
+    "fill_type": "fill",
+    "broker_side": "sell"
+   }
   }
  ],
  "unmapped": [],
  "activity_counts": {
   "JNLC": 1,
-  "FEE": 19,
-  "FILL": 147
+  "FEE": 21,
+  "FILL": 186
  },
- "activities": 167,
+ "activities": 208,
  "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)"
 }

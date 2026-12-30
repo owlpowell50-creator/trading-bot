@@ -1,6 +1,44 @@
 {
- "built": "2026-12-29T04:14:44Z",
+ "built": "2026-12-30T02:42:47Z",
  "window_days": 7,
- "upcoming": [],
+ "upcoming": [
+  {
+   "id": "MACRO-2027-01-05T15:00-107b8e",
+   "at": "2027-01-05T15:00:00+00:00",
+   "name": "Job Openings and Labor Turnover Survey",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "kind": "economic release",
+   "major": true,
+   "status": "confirmed",
+   "basis": "official release calendar (iCalendar)",
+   "links": {
+    "bots": [
+     "day trader",
+     "long-term"
+    ],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-projected-10-Year-2027-01-05",
+   "at": "2027-01-05T18:00:00+00:00",
+   "date_only": true,
+   "name": "Treasury 10-Year auction (projected)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": true,
+   "status": "tentative",
+   "basis": "last 10-Year auction 2026-12-08 + median gap of the last 6 (28 days); a projection, not Treasury's schedule",
+   "links": {
+    "instruments": [
+     "IEF"
+    ],
+    "bots": []
+   }
+  }
+ ],
  "note": "information for the bots' operators and the risk officer; not a trading rule or a restriction"
 }
