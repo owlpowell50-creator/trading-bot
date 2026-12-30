@@ -882,6 +882,87 @@
 "started_today": [
 "10:00"
 ]
+},
+{
+"at": "2026-12-30T16:45:01Z",
+"accounts": {
+"long-term": {
+"change": -0.0067,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"PDBC",
+-0.0109
+],
+[
+"VNQ",
+-0.0095
+],
+[
+"SGOV",
+0.0001
+]
+]
+},
+"day-trader": {
+"change": -0.0008,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 5,
+"last_trade": "2026-12-30T15:36:43Z",
+"moves": [
+[
+"PLTR",
+0.0171
+],
+[
+"UNH",
+-0.0074
+],
+[
+"V",
+-0.0022
+]
+]
+},
+"themes": {
+"change": 0.0043,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 6,
+"last_trade": "2026-12-30T15:30:54Z",
+"moves": [
+[
+"ASTS",
+-0.0744
+],
+[
+"CRWV",
+-0.0386
+],
+[
+"CEG",
+-0.0323
+]
+]
+}
+},
+"market": {
+"SPY": -0.0061,
+"QQQ": -0.0052
+},
+"news": {
+"STM": 1
+},
+"flags": [
+"ASTS in the theme baskets moved -7% today"
+],
+"started_today": [
+"10:00"
+]
 }
 ]
 }
