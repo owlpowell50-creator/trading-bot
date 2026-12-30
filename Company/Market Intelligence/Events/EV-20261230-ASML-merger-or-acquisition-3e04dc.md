@@ -39,7 +39,7 @@ SK Hynix to Purchase DUV Lithography Equipment from ASML for 9.31 Trillion KRW. 
 
 ## AFFECTED MARKETS
 
-- ASML HOLDING NV (ASML): CIK 937966, Nasdaq, sector Industrials (SIC 3559 Special Industry Machinery, NEC, approximate mapping)
+- [[ASML HOLDING NV (ASML)|ASML HOLDING NV (ASML)]]: CIK 937966, Nasdaq, sector Industrials (SIC 3559 Special Industry Machinery, NEC, approximate mapping)
 - Instruments: ASML, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ SK Hynix to Purchase DUV Lithography Equipment from ASML for 9.31 Trillion KRW. 
 
 - 2026-12-30T13:31:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-30T13:31:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · ASML HOLDING NV (ASML) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[ASML HOLDING NV (ASML)]] · [[00 - Trading Opportunity Agent]]

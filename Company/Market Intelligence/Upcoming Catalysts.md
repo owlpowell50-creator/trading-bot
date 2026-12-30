@@ -10,11 +10,10 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-30 13:31 UTC (08:31 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-30 19:56 UTC (14:56 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
-| 2026-12-30 10:00 | Metropolitan Area Employment and Unemployment (Monthly) | U.S. Bureau of Labor Statistics | scheduled release |
 | 2027-01-05 10:00 | Job Openings and Labor Turnover Survey | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-07 08:30 | U.S. International Trade in Goods and Services, November 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2027-01-08 08:30 | Employment Situation | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
@@ -32,13 +31,15 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-30 13
 - QCOM: Qualcomm Faces New Export Restrictions Under Export Controls Modernization Act of 2026 (LOW)
 - PLTR: [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir]] (MEDIUM)
 - AAPL: Yorkville Ives Reiterates Outperform Rating on Apple (LOW)
-- COST: Federal Court Injunction Impacts Perpetual Stock Contracts Including Costco (pending)
-- ORCL: Oracle Arranges Up to $15.7 Billion Loan From Broadcom for OpenAI AI Chips (pending)
-- NVDA: Itau BBA Adjusts Price Target on NVIDIA Corporation (pending)
-- BAC: Citigroup Adjusts Price Target on Bank of America (pending)
-- UBER: Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95 (pending)
+- COST: Federal Court Injunction Impacts Perpetual Stock Contracts Including Costco (LOW)
+- ORCL: Oracle Arranges Up to $15.7 Billion Loan From Broadcom for OpenAI AI Chips (LOW)
+- NVDA: Itau BBA Adjusts Price Target on NVIDIA Corporation (LOW)
+- BAC: Citigroup Adjusts Price Target on Bank of America (LOW)
+- UBER: Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95 (LOW)
+- MSFT: Oracle Secures Financing for OpenAI AI Chips (pending)
+- INTC: Intel CEO Hints at Potential Acquisition of Startup Chip Firm (pending)
 
-## Results dates announced by companies (15)
+## Results dates announced by companies (17)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
@@ -53,7 +54,9 @@ Taken only from a company's own announcement on the news wire whose headline sta
 - 2027-01-22: REGIONS FINANCIAL CORP (RF), [announcement](https://www.businesswire.com/newsroom) published 2026-12-18
 - 2027-01-26: ALEXANDRIA REAL ESTATE EQUITIES, INC. (ARE), [announcement](https://www.morningstar.com/news/pr-newswire/20261209ny15084/alexandria-real-estate-equities-inc-to-hold-its-fourth-quarter-and-year-end-2026-operating-and-financial-results-conference-call-and-webcast-on-january-26-2027) published 2026-12-09
 - 2027-01-27: New Oriental Education & Technology Group Inc. (EDU), [announcement](https://www.morningstar.com/news/pr-newswire/20261229cn27269/new-oriental-to-report-second-quarter-2027-financial-results-on-january-27-2027) published 2026-12-29
+- 2027-01-27: Synchrony Financial (SYF), [announcement](https://www.prnewswire.com/news-releases/synchrony-to-announce-fourth-quarter-2026-financial-results-on-january-27-2027-302972813.html) published 2026-12-30
 - 2027-01-28: Axos Financial, Inc. (AX), [announcement](https://www.businesswire.com/newsroom/industry/professional-services/banking) published 2026-12-22
+- 2027-01-28: MCCORMICK & CO INC (MKC), [announcement](https://www.morningstar.com/news/pr-newswire/20261230ph27625/mccormick-company-to-report-2026-fourth-quarter-financial-results-on-january-28-2027) published 2026-12-30
 - 2027-02-02: BRISTOL MYERS SQUIBB CO (BMY), [announcement](https://www.businesswire.com/newsroom/industry/health/pharmaceutical) published 2026-12-17
 - 2027-02-02: INTERNATIONAL PAPER CO /NEW/ (IP), [announcement](https://www.morningstar.com/news/pr-newswire/20261215cl21147/international-paper-to-release-fourth-quarter-and-full-year-2026-earnings-on-february-2-2027) published 2026-12-15
 - 2027-02-02: Marathon Petroleum Corp (MPC), [announcement](https://www.prnewswire.com/news-releases/energy-latest-news/oil-energy-list/) published 2026-12-17

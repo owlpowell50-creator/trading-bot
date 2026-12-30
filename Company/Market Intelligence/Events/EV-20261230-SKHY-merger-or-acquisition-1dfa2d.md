@@ -39,7 +39,7 @@ SK Hynix to Purchase Nearly $7 Billion in DUV Lithography Equipment from ASML. C
 
 ## AFFECTED MARKETS
 
-- SK hynix Inc. (SKHY): CIK 2120882, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
+- [[SK hynix Inc. (SKHY)|SK hynix Inc. (SKHY)]]: CIK 2120882, Nasdaq, sector Information Technology (SIC 3674 Semiconductors & Related Devices, approximate mapping)
 - Instruments: SKHY, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ SK Hynix to Purchase Nearly $7 Billion in DUV Lithography Equipment from ASML. C
 
 - 2026-12-30T13:31:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-30T13:31:01+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SK hynix Inc. (SKHY) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SK hynix Inc. (SKHY)]] · [[00 - Trading Opportunity Agent]]

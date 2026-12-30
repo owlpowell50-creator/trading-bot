@@ -3,8 +3,8 @@ type: market-intelligence-event
 categories:
   - "[[Research]]"
 event_id: EV-20261230-STLA-merger-or-acquisition-a8253d
-materiality: MEDIUM
-classification: INSUFFICIENT EVIDENCE
+materiality: LOW
+classification: NO ACTION
 category: merger or acquisition
 published: 2026-12-30T08:32:02+00:00
 updated: 2026-12-30
@@ -20,17 +20,17 @@ tags:
 **EVENT:** Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI (merger or acquisition)  
 **Publication timestamp:** 2026-12-30 08:32 UTC (03:32 New York)  
 **Event timestamp:** 2026-12-30 08:32 UTC (03:32 New York): the article's publication time (the source does not state the event time; it is an upper bound)  
-**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/stellantis-to-sell-49-stake-in-battery-manufacturing-jv-to-samsung-sdi-ce7959d8df8cf72c)  
+**Sources:** [Fiscal.Ai](https://www.marketscreener.com/news/stellantis-to-sell-49-stake-in-battery-manufacturing-jv-to-samsung-sdi-ce7959d8df8cf72c) · [Fiscal.Ai](https://www.marketscreener.com/news/stellantis-to-sell-49-stake-in-battery-manufacturing-jv-to-samsung-sdi-ce7959d8df8cf72c)  
 **Verification status:** licensed news wire (Benzinga via Alpaca); not confirmed by a primary source yet  
 **New information:** yes: first report of this event in the agent's records  
-**Materiality:** MEDIUM. event type: merger or acquisition ('to Sell', base MEDIUM); source: licensed news wire (Benzinga)
+**Materiality:** LOW. event type: merger or acquisition ('to Sell', base MEDIUM); source: licensed news wire (Benzinga); observed abnormal move -0.49% (-0.2 standard deviations, STLA vs SPY); downgraded from MEDIUM: the price barely reacted (under 1 standard deviation over 1 session(s)), so the market did not treat it as material
 
 > [!info] Research only
 > A classification is not a trading signal and no order is placed from this note. Mechanisms below are hypotheses to check; observed numbers are marked observed.
 
 ## EXECUTIVE SUMMARY
 
-Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI. Classified **INSUFFICIENT EVIDENCE**: no direction in the text and no clear price reaction. The text gives no clear direction.
+Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI. Classified **NO ACTION**: materiality LOW. The text gives no clear direction.
 
 ## WHY IT MATTERS
 
@@ -45,7 +45,7 @@ Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI. Cl
 
 ## SHORT-TERM IMPLICATIONS
 
-- **Observed so far:** no price reaction measured
+- **Observed so far:** STLA -2.10% from the 2026-12-29 close to the 2026-12-30 close (1 session(s)); abnormal vs SPY -0.49% (-0.2 standard deviations)
 - **Intraday / next session:** no comparable sample
 - **Next week:** no comparable sample
 - **Next month:** not estimated: no validated model links this kind of news to one-month returns
@@ -59,29 +59,11 @@ Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI. Cl
 
 ## PRICE MOVEMENT SCENARIOS
 
-### STLA
-
-- **Current verified price:** 3.10 (close of 2026-12-29; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 2.98 to 3.22 (+-3.8%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 2.84 to 3.38 (+-8.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 2.61 to 3.68 (+-17.2%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
-
-### XLY
-
-- **Current verified price:** 118.42 (close of 2026-12-29; Alpaca daily bar, SIP, split and dividend adjusted)
-- **Observed post-event move:** not measured (no company-specific reaction for this instrument)
-- **Event scenarios:** PRICE RANGE NOT ESTIMABLE: no comparable-event sample for this kind of event
-- **Volatility band, next session:** 116.68 to 120.19 (+-1.5%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one week:** 114.56 to 122.41 (+-3.3%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Volatility band, one month:** 110.83 to 126.53 (+-6.6%; one standard deviation of recent daily moves, scaled by time: noise, not a forecast)
-- **Uncertainty:** small samples, changing regimes and selection of comparable events; the band is not a trading range and the scenarios are illustrations, not calibrated forecasts
+PRICE RANGE NOT ESTIMABLE: the event is below MEDIUM materiality or has no instrument with verified prices.
 
 ## TRADING IMPLICATIONS
 
-- **Classification:** INSUFFICIENT EVIDENCE
+- **Classification:** NO ACTION
 - **Security:** not applicable
 - **Potential direction:** none
 - **Time horizon:** not applicable
@@ -119,11 +101,14 @@ Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI. Cl
 ## SOURCES AND CALCULATIONS
 
 - Fiscal.Ai, 2026-12-30 08:32 UTC (03:32 New York): [Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI](https://www.marketscreener.com/news/stellantis-to-sell-49-stake-in-battery-manufacturing-jv-to-samsung-sdi-ce7959d8df8cf72c)
+- Fiscal.Ai, 2026-12-30 17:02 UTC (12:02 New York): [Stellantis to Sell 49% Stake in Battery Manufacturing JV to Samsung SDI](https://www.marketscreener.com/news/stellantis-to-sell-49-stake-in-battery-manufacturing-jv-to-samsung-sdi-ce7959d8df8cf72c) (follow-up or related article)
 - Prices: Alpaca daily bars (SIP, adjusted); abnormal returns from a market model against SPY (sessions -250 to -30)
 - Code: `bot/news/analysis.py`, `bot/news/market.py`; assessment memory: `state/news/assessments.jsonl`
 
 ## Revisions
 
 - 2026-12-30T13:31:01+00:00: materiality pending -> MEDIUM (analysis 2026-12-30T13:31:01+00:00)
+- 2026-12-30T19:56:09+00:00: materiality MEDIUM -> LOW (analysis 2026-12-30T19:56:09+00:00)
+- 2026-12-30T19:56:09+00:00: classification INSUFFICIENT EVIDENCE -> NO ACTION (re-analysis with newer prices or articles)
 
 Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Stellantis N.V. (STLA)]] · [[00 - Trading Opportunity Agent]]
