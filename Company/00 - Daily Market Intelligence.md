@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-29
+updated: 2026-12-30
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,10 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-29 · **Last successful refresh:** 2026-12-30 01:56 UTC (20:56 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-30 · **Last successful refresh:** 2026-12-30 13:31 UTC (08:31 New York) · **Window:** events first reported in the 36 hours before it
+
+> [!warning] Not every source answered
+> fed_press: Federal Reserve RSS: HTTP 404. Coverage below is incomplete for those sources.
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,37 +23,37 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 89 | 2026-12-30 01:02 UTC (20:02 New York) |
-| fed_press | working | 1 | 2026-12-29 19:00 UTC (14:00 New York) |
-| sec_8k | working | 100 | 2026-12-29 22:30 UTC (17:30 New York) |
+| alpaca_news | working | 181 | 2026-12-30 13:02 UTC (08:02 New York) |
+| fed_press | FAILED | — | — |
+| sec_8k | working | 97 | 2026-12-30 13:30 UTC (08:30 New York) |
 
-Last run: 190 items processed, 70 new events, 0 duplicate copies linked instead of re-reported, 1 follow-ups linked.
+Last run: 278 items processed, 100 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
-- **MEDIUM** [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with ACI Worldwide]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-28 14:32 UTC)
-- **MEDIUM** [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-28 21:31 UTC)
-- **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
-- **MEDIUM** [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
-- **MEDIUM** [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 22:32 UTC)
-- **MEDIUM** [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
-- **MEDIUM** [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
-- **MEDIUM** [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
-- **MEDIUM** [[EV-20261228-IONQ-index-change-faea80|IonQ, Inc. to Join S&P MidCap 400]] (index change; INSUFFICIENT EVIDENCE; 2026-12-28 23:02 UTC)
 - **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
 - **MEDIUM** [[EV-20261229-BABA-merger-or-acquisition-dad081|Kingdom Holding Co. Divests Stake in Alibaba Group]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 09:31 UTC)
 - **MEDIUM** [[EV-20261229-BIDU-merger-or-acquisition-8bfeb9|Kingdom Holding Company Divests Stake in Baidu, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 10:01 UTC)
+- **MEDIUM** [[EV-20261229-JD-merger-or-acquisition-50ea8b|JD.com in Discussions to Acquire Minority Stake in Magazine Luiza]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 10:05 UTC)
+- **MEDIUM** [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 11:32 UTC)
+- **MEDIUM** [[EV-20261229-LYFT-merger-or-acquisition-00de7c|Kingdom Holding Company Divests Stake in Lyft, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 12:32 UTC)
+- **MEDIUM** [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-29 14:03 UTC)
+- **MEDIUM** [[EV-20261229-AEP-geopolitics-or-trade-1de93b|Michigan Public Service Commission Approves New Tariff Provisions for Indiana Michigan Power]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-29 21:32 UTC)
+- **MEDIUM** [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 22:31 UTC)
+- **MEDIUM** [[EV-20261229-MC-merger-or-acquisition-0198a3|Moelis & Company Serves as Financial Advisor to Entrust in Acquisition of PlainID]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 23:01 UTC)
+- **MEDIUM** [[EV-20261230-STLA-merger-or-acquisition-a8253d|Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-30 08:32 UTC)
+- **MEDIUM** [[EV-20261230-SKHY-merger-or-acquisition-1dfa2d|SK Hynix to Purchase Nearly $7 Billion in DUV Lithography Equipment from ASML]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-30 10:01 UTC)
 
 ## Equities
 
-- **MEDIUM** [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with ACI Worldwide]] (deal break; INSUFFICIENT EVIDENCE; 2026-12-28 14:32 UTC)
-- **MEDIUM** [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-28 21:31 UTC)
-- **MEDIUM** [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varonis]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
-- **MEDIUM** [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-28 22:31 UTC)
-- **MEDIUM** [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 22:32 UTC)
-- **MEDIUM** [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
-- **MEDIUM** [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
-- **MEDIUM** [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Litigation]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-28 23:01 UTC)
+- **MEDIUM** [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (commodity supply; INSUFFICIENT EVIDENCE; 2026-12-29 03:01 UTC)
+- **MEDIUM** [[EV-20261229-BABA-merger-or-acquisition-dad081|Kingdom Holding Co. Divests Stake in Alibaba Group]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 09:31 UTC)
+- **MEDIUM** [[EV-20261229-BIDU-merger-or-acquisition-8bfeb9|Kingdom Holding Company Divests Stake in Baidu, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 10:01 UTC)
+- **MEDIUM** [[EV-20261229-JD-merger-or-acquisition-50ea8b|JD.com in Discussions to Acquire Minority Stake in Magazine Luiza]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 10:05 UTC)
+- **MEDIUM** [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 11:32 UTC)
+- **MEDIUM** [[EV-20261229-LYFT-merger-or-acquisition-00de7c|Kingdom Holding Company Divests Stake in Lyft, Inc.]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-29 12:32 UTC)
+- **MEDIUM** [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]] (geopolitics or trade; ALREADY REFLECTED IN PRICE; 2026-12-29 14:03 UTC)
+- **MEDIUM** [[EV-20261229-AEP-geopolitics-or-trade-1de93b|Michigan Public Service Commission Approves New Tariff Provisions for Indiana Michigan Power]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-29 21:32 UTC)
 
 ## Fixed income
 
@@ -78,27 +81,27 @@ Last run: 190 items processed, 70 new events, 0 duplicate copies linked instead 
 
 ## Sector implications
 
-- Consumer Discretionary: GM, JD, WMT
+- Consumer Discretionary: JD, STLA
 - Energy: PSX
-- Financials: APO, MC, MS
-- Information Technology: ACIW, BIDU, IONQ, PLTR
+- Financials: MC
+- Industrials: ASML
+- Information Technology: BIDU, PLTR, SKHY
 - Materials: CRML
-- Real Estate: ESS, UDR
-- Utilities: AEP, FE
+- Utilities: AEP
 - unmapped (SIC 7389): BABA, LYFT, UBER
 
 ## Trading implications
 
-- [[EV-20261228-ACIW-deal-break-416660|XPLR Infrastructure Reports $58 Million Termination Fee in Merger Agreement with]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-WMT-enforcement-or-litigation-a9c2ba|Appellate Court Reinstates $6.2 Million Jury Award Against Walmart]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-MS-merger-or-acquisition-76c09e|Morgan Stanley Served as Financial Advisor in Proofpoint's Acquisition of Varoni]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-APO-merger-or-acquisition-540902|Apollo Funds to Acquire Minority Stake in KAEFER]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261228-GM-enforcement-or-litigation-ef1ac1|General Motors Reaches $52.5 Million Settlement with Texas Attorney General]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261228-FE-enforcement-or-litigation-739c9e|Former FirstEnergy Manager Sues Over Alleged Secret No-Hire Agreement]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261228-UDR-enforcement-or-litigation-5f5ed2|UDR, Inc. Agrees to $50 Million Settlement in RealPage Antitrust Litigation]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261228-ESS-enforcement-or-litigation-2afd10|Essex Property Trust Agrees to $36.5 Million Settlement in RealPage Antitrust Li]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261228-IONQ-index-change-faea80|IonQ, Inc. to Join S&P MidCap 400]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-BABA-merger-or-acquisition-dad081|Kingdom Holding Co. Divests Stake in Alibaba Group]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-BIDU-merger-or-acquisition-8bfeb9|Kingdom Holding Company Divests Stake in Baidu, Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-JD-merger-or-acquisition-50ea8b|JD.com in Discussions to Acquire Minority Stake in Magazine Luiza]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-LYFT-merger-or-acquisition-00de7c|Kingdom Holding Company Divests Stake in Lyft, Inc.]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-CRML-geopolitics-or-trade-e81d57|Critical Metals Corp. Shares Rise Amidst Rare Earth Export Control Concerns]]: ALREADY REFLECTED IN PRICE, NOT QUALIFIED (research only)
+- [[EV-20261229-AEP-geopolitics-or-trade-1de93b|Michigan Public Service Commission Approves New Tariff Provisions for Indiana Mi]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Pa]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261229-MC-merger-or-acquisition-0198a3|Moelis & Company Serves as Financial Advisor to Entrust in Acquisition of PlainI]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -119,6 +122,8 @@ Last run: 190 items processed, 70 new events, 0 duplicate copies linked instead 
 - 2027-01-05 10:00 New York: Job Openings and Labor Turnover Survey
 - 2027-01-07 08:30 New York: U.S. International Trade in Goods and Services, November 2026
 - 2027-01-08 08:30 New York: Employment Situation
+- 2027-01-13 08:30 New York: Consumer Price Index
+- 2027-01-13 08:30 New York: Real Earnings
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns
@@ -148,4 +153,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-29]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-30]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

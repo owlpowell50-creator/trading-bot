@@ -40,7 +40,7 @@ Michigan Public Service Commission Approves New Tariff Provisions for Indiana Mi
 
 ## AFFECTED MARKETS
 
-- AMERICAN ELECTRIC POWER CO INC (AEP): CIK 4904, Nasdaq, sector Utilities (SIC 4911 Electric Services, approximate mapping)
+- [[AMERICAN ELECTRIC POWER CO INC (AEP)|AMERICAN ELECTRIC POWER CO INC (AEP)]]: CIK 4904, Nasdaq, sector Utilities (SIC 4911 Electric Services, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: —
 
@@ -157,4 +157,4 @@ Michigan Public Service Commission Approves New Tariff Provisions for Indiana Mi
 
 - 2026-12-30T01:56:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-30T01:56:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · AMERICAN ELECTRIC POWER CO INC (AEP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[AMERICAN ELECTRIC POWER CO INC (AEP)]] · [[00 - Trading Opportunity Agent]]

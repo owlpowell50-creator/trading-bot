@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-30 [[EV-20261230-STLA-merger-or-acquisition-a8253d|Stellantis to Sell 49% Stake in StarPlus Energy Joint Venture to Samsung SDI]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-23 [[EV-20261223-STLA-merger-or-acquisition-05f7d9|Stellantis Divests Stake in Argentine Copper Project]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

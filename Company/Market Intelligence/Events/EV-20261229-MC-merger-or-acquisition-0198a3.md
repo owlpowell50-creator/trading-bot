@@ -39,7 +39,7 @@ Moelis & Company Serves as Financial Advisor to Entrust in Acquisition of PlainI
 
 ## AFFECTED MARKETS
 
-- Moelis & Co (MC): CIK 1596967, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
+- [[Moelis & Co (MC)|Moelis & Co (MC)]]: CIK 1596967, NYSE, sector Financials (SIC 6282 Investment Advice, approximate mapping)
 - Instruments: MC, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Moelis & Company Serves as Financial Advisor to Entrust in Acquisition of PlainI
 
 - 2026-12-30T01:56:35+00:00: materiality pending -> MEDIUM (analysis 2026-12-30T01:56:35+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Moelis & Co (MC) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Moelis & Co (MC)]] · [[00 - Trading Opportunity Agent]]

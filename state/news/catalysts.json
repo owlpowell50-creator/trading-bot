@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T01:56:35+00:00",
- "for_session": "2026-12-29",
+ "generated": "2026-12-30T13:31:01+00:00",
+ "for_session": "2026-12-30",
  "upcoming": [
   {
    "at": "2026-12-30T15:00:00+00:00",
@@ -30,6 +30,22 @@
    "at": "2027-01-08T13:30:00+00:00",
    "at_ny": "2027-01-08T08:30:00-05:00",
    "name": "Employment Situation",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "08:30 New York, before the open: gaps at the open are common",
+   "major": true
+  },
+  {
+   "at": "2027-01-13T13:30:00+00:00",
+   "at_ny": "2027-01-13T08:30:00-05:00",
+   "name": "Consumer Price Index",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "08:30 New York, before the open: gaps at the open are common",
+   "major": true
+  },
+  {
+   "at": "2027-01-13T13:30:00+00:00",
+   "at_ny": "2027-01-13T08:30:00-05:00",
+   "name": "Real Earnings",
    "publisher": "U.S. Bureau of Labor Statistics",
    "note": "08:30 New York, before the open: gaps at the open are common",
    "major": true
@@ -97,7 +113,7 @@
    "event_id": "EV-20261229-PLTR-merger-or-acquisition-2c21e6",
    "headline": "Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir",
    "category": "merger or acquisition",
-   "materiality": "pending",
+   "materiality": "MEDIUM",
    "published_at": "2026-12-29T22:31:58+00:00"
   },
   {
@@ -105,22 +121,51 @@
    "event_id": "EV-20261229-AAPL-analyst-action-255e49",
    "headline": "Yorkville Ives Reiterates Outperform Rating on Apple",
    "category": "analyst action",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-30T01:01:19+00:00"
+  },
+  {
+   "symbol": "COST",
+   "event_id": "EV-20261229-COST-regulatory-or-legal-update-5a475f",
+   "headline": "Federal Court Injunction Impacts Perpetual Stock Contracts Including Costco",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-30T03:01:39+00:00"
+  },
+  {
+   "symbol": "ORCL",
+   "event_id": "EV-20261230-ORCL-technology-or-product-605c91",
+   "headline": "Oracle Arranges Up to $15.7 Billion Loan From Broadcom for OpenAI AI Chips",
+   "category": "technology or product",
+   "materiality": "pending",
+   "published_at": "2026-12-30T11:31:39+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261230-NVDA-analyst-action-c86440",
+   "headline": "Itau BBA Adjusts Price Target on NVIDIA Corporation",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-30T11:32:11+00:00"
+  },
+  {
+   "symbol": "BAC",
+   "event_id": "EV-20261230-BAC-analyst-action-472307",
+   "headline": "Citigroup Adjusts Price Target on Bank of America",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-30T11:32:17+00:00"
+  },
+  {
+   "symbol": "UBER",
+   "event_id": "EV-20261230-UBER-analyst-action-776d6b",
+   "headline": "Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95",
+   "category": "analyst action",
+   "materiality": "pending",
+   "published_at": "2026-12-30T11:32:19+00:00"
   }
  ],
  "company_dates": [
-  {
-   "date": "2026-12-29",
-   "symbol": "AVXL",
-   "name": "ANAVEX LIFE SCIENCES CORP.",
-   "event_id": "EV-20261223-AVXL-earnings-date-f3ceb2",
-   "headline": "Anavex Life Sciences to Report Fiscal Fourth Quarter and Full Year 2026 Results on December 29, 2026",
-   "url": "https://www.morningstar.com/news/globe-newswire/9900959/anavex-life-sciences-to-report-fiscal-fourth-quarter-and-full-year-2026-results-and-host-conference-call-on-tuesday-december-29-2026",
-   "published_at": "2026-12-23T14:03:36+00:00",
-   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
-   "bots_symbol": false
-  },
   {
    "date": "2027-01-05",
    "symbol": "ANGO",

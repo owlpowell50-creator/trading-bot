@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-30 01:56 UTC (20:56 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-30 13:31 UTC (08:31 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -18,6 +18,8 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-30 01
 | 2027-01-05 10:00 | Job Openings and Labor Turnover Survey | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-07 08:30 | U.S. International Trade in Goods and Services, November 2026 | U.S. Bureau of Economic Analysis | scheduled release |
 | 2027-01-08 08:30 | Employment Situation | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
+| 2027-01-13 08:30 | Consumer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
+| 2027-01-13 08:30 | Real Earnings | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 
 ## News today on symbols the bots trade
 
@@ -28,14 +30,18 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-30 01
 - NVDA: Digi Power X Secures $21.4 Million Customer Deposit for NVIDIA GPU Deployment (LOW)
 - COST: TRIP Calming Drinks Launches Nationally at Costco (LOW)
 - QCOM: Qualcomm Faces New Export Restrictions Under Export Controls Modernization Act of 2026 (LOW)
-- PLTR: [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir]] (pending)
-- AAPL: Yorkville Ives Reiterates Outperform Rating on Apple (pending)
+- PLTR: [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir]] (MEDIUM)
+- AAPL: Yorkville Ives Reiterates Outperform Rating on Apple (LOW)
+- COST: Federal Court Injunction Impacts Perpetual Stock Contracts Including Costco (pending)
+- ORCL: Oracle Arranges Up to $15.7 Billion Loan From Broadcom for OpenAI AI Chips (pending)
+- NVDA: Itau BBA Adjusts Price Target on NVIDIA Corporation (pending)
+- BAC: Citigroup Adjusts Price Target on Bank of America (pending)
+- UBER: Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95 (pending)
 
-## Results dates announced by companies (16)
+## Results dates announced by companies (15)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
-- 2026-12-29: ANAVEX LIFE SCIENCES CORP. (AVXL), [announcement](https://www.morningstar.com/news/globe-newswire/9900959/anavex-life-sciences-to-report-fiscal-fourth-quarter-and-full-year-2026-results-and-host-conference-call-on-tuesday-december-29-2026) published 2026-12-23
 - 2027-01-05: ANGIODYNAMICS INC (ANGO), [announcement](https://www.businesswire.com/newsroom) published 2026-12-14
 - 2027-01-06: AAR CORP (AIR), [announcement](https://news.futunn.com/en/post/1007584714/aar-to-announce-second-quarter-fiscal-year-2027-results-on) published 2026-12-16
 - 2027-01-06: CONAGRA BRANDS INC. (CAG), [announcement](https://www.morningstar.com/news/pr-newswire/20261204la11155/conagra-brands-to-release-fiscal-2027-second-quarter-earnings-on-january-6-2027) published 2026-12-04
