@@ -454,6 +454,10 @@
   {
    "date": "2026-12-29",
    "equity": 98408.3
+  },
+  {
+   "date": "2026-12-30",
+   "equity": 98319.61
   }
  ],
  "start": "2026-11-17",
@@ -4248,7 +4252,7 @@
   }
  ],
  "last_morning": "2026-12-30",
- "last_close": "2026-12-29",
+ "last_close": "2026-12-30",
  "orb_log": [
   {
    "date": "2026-12-08",
@@ -5270,6 +5274,78 @@
      "last_close": 734.45
     },
     "sma20": 658.4465
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "time": "14:20:00",
+   "symbol": "SPY",
+   "decision": "skip",
+   "why": "confirmation at 10:30 already passed",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      735.82,
+      736.86
+     ],
+     "break": {
+      "bar": "10:25",
+      "side": "sell"
+     },
+     "last_bar": "14:15",
+     "last_close": 728.18
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      675.02,
+      677.37
+     ],
+     "break": {
+      "bar": "10:30",
+      "side": "sell"
+     },
+     "last_bar": "14:15",
+     "last_close": 667.3
+    },
+    "sma20": null
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "time": "14:20:00",
+   "symbol": "QQQ",
+   "decision": "skip",
+   "why": "confirmation at 10:30 already passed",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      675.02,
+      677.37
+     ],
+     "break": {
+      "bar": "10:30",
+      "side": "sell"
+     },
+     "last_bar": "14:15",
+     "last_close": 667.3
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      735.82,
+      736.86
+     ],
+     "break": {
+      "bar": "10:25",
+      "side": "sell"
+     },
+     "last_bar": "14:15",
+     "last_close": 728.18
+    },
+    "sma20": null
    }
   }
  ]

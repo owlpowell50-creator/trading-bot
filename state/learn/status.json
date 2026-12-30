@@ -1,5 +1,5 @@
 {
- "journal_records": 960,
+ "journal_records": 1002,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -55,9 +55,9 @@
    "challengers_evaluated": 4,
    "challengers_rejected": 4,
    "challengers_recommended": 0,
-   "forecasts_registered": 195,
-   "forecasts_scored": 184,
-   "skipped_candidates_replayed": 202
+   "forecasts_registered": 202,
+   "forecasts_scored": 195,
+   "skipped_candidates_replayed": 214
   },
   "performance": {
    "day_trades": 23,
@@ -106,42 +106,42 @@
    "note": "23 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
   },
   "forecasts": {
-   "registered": 195,
-   "scored": 184,
+   "registered": 202,
+   "scored": 195,
    "min_to_judge": 30,
-   "brier": 0.5312,
-   "brier_reference": 0.5111,
-   "log_loss": 0.9742,
-   "skill_score": -0.039,
+   "brier": 0.5139,
+   "brier_reference": 0.499,
+   "log_loss": 0.9419,
+   "skill_score": -0.03,
    "base_rates": {
-    "target": 0.098,
-    "stop": 0.641,
-    "neither": 0.261
+    "target": 0.097,
+    "stop": 0.656,
+    "neither": 0.246
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 120,
-     "mean_forecast": 0.123,
-     "observed_target_first": 0.092
+     "n": 122,
+     "mean_forecast": 0.125,
+     "observed_target_first": 0.09
     },
     {
      "p_target": "0.25-0.30",
-     "n": 37,
+     "n": 41,
      "mean_forecast": 0.274,
-     "observed_target_first": 0.162
+     "observed_target_first": 0.146
     },
     {
      "p_target": "0.30-0.35",
-     "n": 20,
-     "mean_forecast": 0.327,
+     "n": 23,
+     "mean_forecast": 0.325,
      "observed_target_first": 0.0
     },
     {
      "p_target": "0.35-0.40",
-     "n": 6,
-     "mean_forecast": 0.37,
-     "observed_target_first": 0.167
+     "n": 8,
+     "mean_forecast": 0.369,
+     "observed_target_first": 0.25
     },
     {
      "p_target": "0.40-1.00",
@@ -150,17 +150,17 @@
      "observed_target_first": 0.0
     }
    ],
-   "p_not_better": 0.752,
+   "p_not_better": 0.695,
    "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 202,
-   "skipped_with_outcome": 199,
+   "skipped_replayed": 214,
+   "skipped_with_outcome": 211,
    "unknown": 3,
-   "skipped_avg_r": -0.291,
+   "skipped_avg_r": -0.317,
    "skipped_ci95": [
-    -0.444,
-    -0.139
+    -0.464,
+    -0.17
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -170,12 +170,12 @@
    ],
    "by_reason": {
     "news": {
-     "n": 20,
-     "avg_r": 0.207
+     "n": 21,
+     "avg_r": 0.15
     },
     "time machine": {
-     "n": 179,
-     "avg_r": -0.347
+     "n": 190,
+     "avg_r": -0.369
     }
    },
    "min_to_judge": 30,

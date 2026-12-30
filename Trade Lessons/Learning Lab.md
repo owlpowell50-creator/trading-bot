@@ -2,7 +2,7 @@
 categories:
   - "[[Trades]]"
 type: learning-lab
-updated: 2026-12-29
+updated: 2026-12-30
 tags:
   - trading-bot
   - learning
@@ -17,18 +17,18 @@ Small trades made to learn from, kept apart from the long-term bot, the SPY/QQQ 
 
 ## The day trader's learning trades
 
-On. 13 finished trades, -$106 in all.
+On. 20 finished trades, -$194 in all.
 
 | Idea | Trades | Won | Average result | Total | What it does now |
 |---|---|---|---|---|---|
 | Bet against the opening gap | 1 | 1 | +0.42x risk | +$18 | Still being measured (1 of 20) |
 | Follow the opening gap | 1 | 0 | -0.67x risk | -$32 | Still being measured (1 of 20) |
-| Follow a break of the opening range | 2 | 0 | -0.33x risk | -$32 | Still being measured (2 of 20) |
-| Follow the strongest mover against the market | 2 | 1 | -0.35x risk | -$31 | Still being measured (2 of 20) |
-| Bet on a stretched price coming back | 2 | 1 | -0.01x risk | +$0 | Still being measured (2 of 20) |
-| Coin flip (the yardstick) | 3 | 2 | -0.14x risk | -$16 | Stays the same, to compare with |
-| Follow the day's big move into the close | 1 | 1 | +0.22x risk | +$11 | Still being measured (1 of 20) |
-| Bet against the day's big move into the close | 1 | 0 | -0.48x risk | -$24 | Still being measured (1 of 20) |
+| Follow a break of the opening range | 3 | 1 | +0.01x risk | +$2 | Still being measured (3 of 20) |
+| Follow the strongest mover against the market | 3 | 1 | -0.60x risk | -$84 | Still being measured (3 of 20) |
+| Bet on a stretched price coming back | 3 | 1 | -0.34x risk | -$50 | Still being measured (3 of 20) |
+| Coin flip (the yardstick) | 5 | 3 | -0.19x risk | -$41 | Stays the same, to compare with |
+| Follow the day's big move into the close | 2 | 1 | -0.15x risk | -$12 | Still being measured (2 of 20) |
+| Bet against the day's big move into the close | 2 | 1 | +0.07x risk | +$6 | Still being measured (2 of 20) |
 
 **Lessons in use**
 
@@ -38,6 +38,13 @@ On. 13 finished trades, -$106 in all.
 
 | Day | Trade | Why | Expected | What happened |
 |---|---|---|---|---|
+| 2026-12-30 | Bought GOOGL | No reason, on purpose: a random pick of GOOGL and a coin flip for up. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$22, +0.4 times the risk. |
+| 2026-12-30 | Bought AAPL | AAPL is down 1.4% today, a big day for it. The idea: some of it is given back before the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$29, +0.6 times the risk. |
+| 2026-12-30 | Shorted META | META is down 2.9% today, a big day for it. The idea: the move carries on into the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$23, -0.5 times the risk. |
+| 2026-12-30 | Bought ORCL | No reason, on purpose: a random pick of ORCL and a coin flip for up. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It hit its stop: -$47, -1.0 times the risk. |
+| 2026-12-30 | Bought V | V is 0.4% below the average price paid today, the most stretched of the stocks watched. The idea: it comes back towards that average. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It hit its stop: -$49, -1.0 times the risk. |
+| 2026-12-30 | Bought PLTR | PLTR is 2.2% ahead of the market since the open, the biggest difference of the stocks watched. The idea: today's strength or weakness lasts. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It hit its stop: -$53, -1.1 times the risk. |
+| 2026-12-30 | Shorted UNH | UNH just closed below its first 15 minutes' range for the first time today. The idea: a first break keeps going. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$33, +0.7 times the risk. |
 | 2026-12-29 | Bought NFLX | NFLX is down 1.9% today, a big day for it. The idea: some of it is given back before the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$24, -0.5 times the risk. |
 | 2026-12-29 | Shorted UBER | UBER is down 2.9% today, a big day for it. The idea: the move carries on into the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$11, +0.2 times the risk. |
 | 2026-12-29 | Bought WMT | No reason, on purpose: a random pick of WMT and a coin flip for up. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$6, +0.1 times the risk. |
@@ -54,16 +61,24 @@ On. 13 finished trades, -$106 in all.
 
 ## The theme account's learning trades (held 3 days)
 
-On. 0 finished trades, +$0 in all.
+On. 3 finished trades, -$80 in all.
 
 | Idea | Trades | Won | Average result | Total | What it does now |
 |---|---|---|---|---|---|
-| Buy yesterday's hardest fall | 0 | | | | Still being measured (0 of 20) |
-| Buy the month's strongest | 0 | | | | Still being measured (0 of 20) |
-| Coin flip (the yardstick) | 0 | | | | Stays the same, to compare with |
+| Buy yesterday's hardest fall | 1 | 0 | -0.33x risk | -$52 | Still being measured (1 of 20) |
+| Buy the month's strongest | 1 | 0 | -0.00x risk | +$0 | Still being measured (1 of 20) |
+| Coin flip (the yardstick) | 1 | 0 | -0.37x risk | -$28 | Stays the same, to compare with |
 
 **Lessons in use**
 
 - None yet. Nothing changes until an idea has enough trades behind it.
+
+**Latest trades**
+
+| Day | Trade | Why | Expected | What happened |
+|---|---|---|---|---|
+| 2026-12-24 | Bought CEG | No reason, on purpose: a random pick of CEG. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | Its three days were up: -$28, -0.4 times the risk. |
+| 2026-12-24 | Bought ATI | ATI rose 31% in 20 sessions, the biggest climb for its usual size among the basket names. The idea: it carries on for three more days. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | Its three days were up: +$0, -0.0 times the risk. |
+| 2026-12-24 | Bought BKSY | BKSY fell 4.5% yesterday, the hardest fall for its usual size among the basket names. The idea: part of it comes back within three days. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | Its three days were up: -$52, -0.3 times the risk. |
 
 Back to [[00 - Trade Lessons]]
