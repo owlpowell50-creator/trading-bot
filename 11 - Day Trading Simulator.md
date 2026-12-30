@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-29
+updated: 2026-12-30
 tags:
   - type/day-trading-simulator
   - department/trading
@@ -24,14 +24,16 @@ tags:
 | | |
 |---|---|
 | Started with | $25,000.00 on 2026-10-26 |
-| **Equity now** | **$25,313.04** (+1.25%) |
-| Days processed through | 2026-12-28 |
+| **Equity now** | **$25,332.53** (+1.33%) |
+| Days processed through | 2026-12-29 |
 | Instruments | SPY, QQQ |
 
 ## Ledger
 
 | # | Date | Sym | Dir | Range | Entry (time) | Stop | Target | Exit (time) | Shares | P&L $ | R | Exit reason |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 84 | 2026-12-29 | QQQ | 🔴 Short | 676.46–679.31 | 675.84 (12:10) | 679.31 | 671.56 | 674.27 (15:55) | 7 | +11.02 | +0.45 | Time (15:55) |
+| 83 | 2026-12-29 | SPY | 🔴 Short | 737.64–738.63 | 736.86 (10:15) | 738.63 | 735.37 | 735.44 (13:30) | 6 | +8.47 | +0.80 | Target |
 | 82 | 2026-12-28 | QQQ | 🟢 Long | 672.20–676.11 | 677.11 (10:15) | 672.20 | 682.97 | 677.60 (15:55) | 7 | +3.46 | +0.10 | Time (15:55) |
 | 81 | 2026-12-28 | SPY | 🟢 Long | 734.79–737.30 | 737.61 (10:15) | 734.79 | 741.38 | 737.80 (15:55) | 6 | +1.09 | +0.06 | Time (15:55) |
 | 80 | 2026-12-23 | QQQ | 🟢 Long | 666.41–672.91 | 672.49 (10:05) | 666.41 | 682.24 | 676.92 (15:55) | 7 | +31.05 | +0.73 | Time (15:55) |
@@ -119,23 +121,24 @@ tags:
 
 | Metric | Target | Actual |
 |---|---|---|
-| Trades logged | 100+ | 82 |
-| Expectancy (R) | > 0.15 | -0.01 |
-| Win rate | > 40% | 46% |
-| Average win : average loss | > 1.5 | 1.48 |
-| Profit factor | > 1.3 | 1.28 |
+| Trades logged | 100+ | 84 |
+| Expectancy (R) | > 0.15 | +0.01 |
+| Win rate | > 40% | 48% |
+| Average win : average loss | > 1.5 | 1.43 |
+| Profit factor | > 1.3 | 1.30 |
 | Max drawdown | < 10% | -0.69% |
 | Rule violations | 0 | 0 (rules are applied by code) |
-| Days processed / days with a trade | — | 42 / 42 |
-| Equity | — | $25,313.04 |
+| Days processed / days with a trade | — | 43 / 43 |
+| Equity | — | $25,332.53 |
 
 > [!important] Sample size
-> 82 trades. Under 30 is noise; under 100 is a hint. Judge it at 100.
+> 84 trades. Under 30 is noise; under 100 is a hint. Judge it at 100.
 
 ## Equity by day
 
 | Date | Trades | Day P&L | Equity |
 |---|---|---|---|
+| 2026-12-29 | 2 | +19.49 | $25,332.53 |
 | 2026-12-28 | 2 | +4.55 | $25,313.04 |
 | 2026-12-24 | 0 | +0.00 | $25,308.49 | skipped - incomplete session data
 | 2026-12-23 | 2 | +46.58 | $25,308.49 |

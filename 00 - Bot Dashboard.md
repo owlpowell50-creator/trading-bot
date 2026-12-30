@@ -5,7 +5,7 @@ department_color: "#22C55E"
 cssclasses:
   - dept-trading
 generated: trading-bot
-updated: 2026-12-29
+updated: 2026-12-30
 tags:
   - type/dashboard
   - department/trading
@@ -17,23 +17,23 @@ tags:
 
 Every account at a glance, and whether this page is current: [[00 - Start Here]]
 
-> [!info] 🤖 Bot is ACTIVE — last run 2026-12-29 at 15:33: **HOLD**
+> [!info] 🤖 Bot is ACTIVE — last run 2026-12-30 at 15:35: **HOLD**
 > No rebalance due (signal of 2026-11-30 already acted on).
 > Next scheduled rebalance: **2027-01-01** (first trading day of the month). Every other weekday it checks prices and risk, and writes a journal.
 
-**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `PAPER: core@v1 (experimental: not validated)` · **Data through:** 2026-12-29
+**Mode:** `alpaca-paper` · **Region:** `us` · **Strategy:** `PAPER: core@v1 (experimental: not validated)` · **Data through:** 2026-12-30
 
 ## Account
 
 | | |
 |---|---|
-| **Worth now, fund payouts counted** | **97,657** |
-| **Return since start** | **-2.3%** |
+| **Worth now, fund payouts counted** | **96,875** |
+| **Return since start** | **-3.1%** |
 | Started with | 100,000 |
-| The broker's own figure | 91,609, or -8.4% |
+| The broker's own figure | 90,826, or -9.2% |
 | Fund payouts it never credited | +6,048 (`state/distributions.json`) |
 | Peak (counting payouts) | 99,989 |
-| Drawdown | -2.3% counting payouts · broker -8.4% (the halt at -25% uses the broker figure) |
+| Drawdown | -3.1% counting payouts · broker -9.2% (the halt at -25% uses the broker figure) |
 
 > [!info] Why two figures
 > Alpaca's paper accounts do not pay fund dividends: a fund's price drops on its ex-date but the cash never arrives. A real account would get it, so the figure counting payouts is the fair score. Risk limits keep the broker's own, lower figure ([[L-003]]).
@@ -43,20 +43,21 @@ Every account at a glance, and whether this page is current: [[00 - Start Here]]
 | Asset | Weight | Instrument |
 |---|---|---|
 | US real estate | 36.4% | VNQ (US-listed) |
-| Cash (T-bills) | 33.7% | SGOV (US-listed) |
-| Commodities | 29.9% | PDBC (US-listed) |
+| Cash (T-bills) | 34.0% | SGOV (US-listed) |
+| Commodities | 29.6% | PDBC (US-listed) |
 
 ```mermaid
 pie showData title What the bot holds now
     "US real estate (VNQ)" : 36.4
-    "Cash (T-bills) (SGOV)" : 33.7
-    "Commodities (PDBC)" : 29.9
+    "Cash (T-bills) (SGOV)" : 34.0
+    "Commodities (PDBC)" : 29.6
 ```
 
 ## Recent runs
 
 | Date | Status | Equity |
 |---|---|---|
+| [[2026-12-30]] | HOLD | 90,826 |
 | [[2026-12-29]] | HOLD | 91,609 |
 | [[2026-12-28]] | HOLD | 91,754 |
 | [[2026-12-24]] | HOLD | 91,908 |
@@ -68,16 +69,15 @@ pie showData title What the bot holds now
 | [[2026-12-03]] | HOLD | 91,728 |
 | [[2026-12-01]] | TRADED | 97,192 |
 | [[2026-11-30]] | HOLD | 96,242 |
-| [[2026-11-27]] | HOLD | 95,944 |
 
 ## Equity
 ```mermaid
 xychart-beta
     title "Paper account value"
-    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04", "12-07", "12-08", "12-22", "12-23", "12-24", "12-28", "12-29"]
-    y-axis "Value" 90529 --> 100849
-    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 97475.0, 97697.9, 97540.0, 97544.3, 97677.9, 97437.2, 97956.7, 97802.1, 97657.0]
-    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 91728.1, 91951.0, 91793.2, 91797.4, 91629.4, 91388.8, 91908.2, 91753.6, 91608.5]
+    x-axis ["11-12", "11-13", "11-16", "11-17", "11-18", "11-19", "11-20", "11-23", "11-24", "11-25", "11-26", "11-27", "11-30", "12-01", "12-03", "12-04", "12-07", "12-08", "12-22", "12-23", "12-24", "12-28", "12-29", "12-30"]
+    y-axis "Value" 89910 --> 100905
+    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 97475.0, 97697.9, 97540.0, 97544.3, 97677.9, 97437.2, 97956.7, 97802.1, 97657.0, 96874.9]
+    line [99989.1, 99470.6, 99230.9, 97159.3, 96244.1, 95888.9, 93690.1, 95020.8, 94050.6, 92968.3, 94848.3, 95944.1, 96242.1, 97191.6, 91728.1, 91951.0, 91793.2, 91797.4, 91629.4, 91388.8, 91908.2, 91753.6, 91608.5, 90826.5]
 ```
 *Lines: first = **Counting payouts** · second = **Broker's figure***
 
