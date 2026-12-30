@@ -1,13 +1,13 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2026-12-29
+date: 2026-12-30
 tags: [firm, projections, experimental]
 generated: firm/projections.py
 ---
 # Projections (paper books)
 
-Updated 2026-12-29 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
+Updated 2026-12-30 by the nightly firm run. The firm's 13-week review ends 2027-03-10. That isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
 
 > [!warning] These are ranges, not promises
 > Every book here failed the firm's research gate. Backtests are flattered by hindsight, so the middle case
@@ -18,13 +18,13 @@ Updated 2026-12-29 by the nightly firm run. The firm's 13-week review ends 2027-
 
 | Book | Value now | Live so far | End of the review (low / middle / high) | One year (low / middle / high) | Backtest a year → used |
 |---|---|---|---|---|---|
-| Theme account (all 5) | $105,955 | +6.0% in 7 days (too early for a pace) | $97,353 / $109,737 / $123,695 | $96,722 / $126,903 / $166,501 | +32% → +20% |
-| T1-musk-ecosystem | $21,495 | +7.5% in 7 days (too early for a pace) | $19,644 / $22,321 / $25,363 | $19,531 / $26,096 / $34,867 | +35% → +21% |
-| T2-ai-compute-power | $21,969 | +9.8% in 7 days (too early for a pace) | $20,366 / $22,862 / $25,665 | $20,747 / $26,969 / $35,056 | +38% → +23% |
-| T3-musk-plus-ai | $21,759 | +8.8% in 7 days (too early for a pace) | $20,177 / $22,610 / $25,337 | $20,475 / $26,507 / $34,317 | +36% → +22% |
-| T4-us-grid | $21,117 | +5.6% in 7 days (too early for a pace) | $19,638 / $21,781 / $24,157 | $19,577 / $24,760 / $31,317 | +27% → +17% |
-| T5-space | $19,922 | -0.4% in 7 days (too early for a pace) | $17,560 / $20,492 / $23,914 | $16,228 / $23,033 / $32,693 | +23% → +16% |
-| Long-term account (CORE) | $91,754 | +0.1% in 4 days (too early for a pace) | $89,307 / $93,301 / $97,474 | $90,551 / $99,998 / $110,430 | +10% → +9% |
+| Theme account (all 5) | $107,006 | +7.0% in 8 days (too early for a pace) | $98,353 / $110,770 / $124,755 | $97,681 / $128,161 / $168,152 | +32% → +20% |
+| T1-musk-ecosystem | $21,594 | +8.0% in 8 days (too early for a pace) | $19,742 / $22,412 / $25,443 | $19,621 / $26,216 / $35,027 | +35% → +21% |
+| T2-ai-compute-power | $22,132 | +10.7% in 8 days (too early for a pace) | $20,522 / $23,019 / $25,820 | $20,901 / $27,169 / $35,317 | +38% → +23% |
+| T3-musk-plus-ai | $21,884 | +9.4% in 8 days (too early for a pace) | $20,299 / $22,728 / $25,448 | $20,593 / $26,660 / $34,515 | +36% → +22% |
+| T4-us-grid | $21,036 | +5.2% in 8 days (too early for a pace) | $19,568 / $21,687 / $24,036 | $19,501 / $24,665 / $31,196 | +27% → +17% |
+| T5-space | $20,527 | +2.6% in 8 days (too early for a pace) | $18,106 / $21,106 / $24,603 | $16,720 / $23,733 / $33,686 | +23% → +16% |
+| Long-term account (CORE) | $91,609 | -0.0% in 5 days (too early for a pace) | $89,172 / $93,132 / $97,267 | $90,407 / $99,840 / $110,257 | +10% → +9% |
 
 For comparison, $100,000 in the S&P 500 on the same method: $95,932 / $111,467 / $129,517 in a year (backtest +15% a year → +11% used).
 
@@ -32,16 +32,16 @@ For comparison, $100,000 in the S&P 500 on the same method: $95,932 / $111,467 /
 
 ```chart
 type: line
-labels: ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-28', '+1m', '+2m', '+3m', '+4m', '+5m', '+6m']
+labels: ['2026-12-09', '2026-12-10', '2026-12-11', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-28', '2026-12-29', '+1m', '+2m', '+3m', '+4m', '+5m', '+6m']
 series:
   - title: Actual
-    data: [100000, 97608, 96984, 106250, 105886, 107583, 105955, null, null, null, null, null, null]
+    data: [100000, 97608, 96984, 106250, 105886, 107583, 105955, 107006, null, null, null, null, null, null]
   - title: Middle case
-    data: [null, null, null, null, null, null, 105955, 107560, 109189, 110843, 112522, 114226, 115957]
+    data: [null, null, null, null, null, null, null, 107006, 108627, 110272, 111943, 113638, 115360, 117107]
   - title: Low case
-    data: [null, null, null, null, null, null, 105955, 99449, 97730, 96769, 96193, 95859, 95696]
+    data: [null, null, null, null, null, null, null, 107006, 100436, 98700, 97729, 97147, 96810, 96646]
   - title: High case
-    data: [null, null, null, null, null, null, 105955, 116332, 121992, 126964, 131624, 136113, 140506]
+    data: [null, null, null, null, null, null, null, 107006, 117486, 123202, 128224, 132929, 137464, 141900]
 tension: 0.2
 width: 100%
 labelColors: true
