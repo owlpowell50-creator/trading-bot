@@ -10,15 +10,15 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 30 Dec 2026 at 3:30 PM Chicago time. Paper money only.
+The one page to open first. Written 30 Dec 2026 at 3:31 PM Chicago time. Paper money only.
 
-## The latest day: 29 Dec 2026
+## The latest day: 30 Dec 2026
 
 - **Did it run?** Yes, all three bots ran.
-- **What changed?** 17 paper trades. The biggest: sold $6,602 of WMT. The long-term bot -0.6%, the day trader -0.1% and the theme baskets +0.9%. The S&P 500 did -0.3%.
+- **What changed?** 20 paper trades. The biggest: bought $8,024 of V. The long-term bot -0.8%, the day trader -0.1% and the theme baskets +0.5%. The S&P 500 did -0.9%.
 - **What needs you?** Nothing.
 
-The full report: [[Report 2026-12-29]]
+The full report: [[Report 2026-12-30]]
 
 ## The three paper accounts
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$97,185** | **-2.8%** | 29 Dec 2026 |
-| Day trader | **$98,408** | **-1.6%** | 29 Dec 2026 |
-| Theme baskets | **$105,717** | **+5.7%** | 29 Dec 2026 |
+| Long-term bot | **$96,595** | **-3.4%** | 30 Dec 2026 |
+| Day trader | **$98,320** | **-1.7%** | 30 Dec 2026 |
+| Theme baskets | **$104,156** | **+4.2%** | 30 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $91,136, or -8.9%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $90,546, or -9.5%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
