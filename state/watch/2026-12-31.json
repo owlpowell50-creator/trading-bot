@@ -1589,6 +1589,88 @@
 "11:00",
 "12:00"
 ]
+},
+{
+"at": "2026-12-31T18:45:38Z",
+"accounts": {
+"long-term": {
+"change": 0.0031,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"PDBC",
+0.0254
+],
+[
+"VNQ",
+-0.0126
+],
+[
+"SGOV",
+0.0005
+]
+]
+},
+"day-trader": {
+"change": -0.0004,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 5,
+"last_trade": "2026-12-31T16:05:14Z",
+"moves": [
+[
+"MU",
+-0.0275
+],
+[
+"QCOM",
+-0.021
+],
+[
+"XOM",
+0.0062
+]
+]
+},
+"themes": {
+"change": -0.001,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": "2026-12-30T15:30:54Z",
+"moves": [
+[
+"CRWV",
+-0.0494
+],
+[
+"LUNR",
+-0.0442
+],
+[
+"RKLB",
+-0.0404
+]
+]
+}
+},
+"market": {
+"SPY": -0.0124,
+"QQQ": -0.0156
+},
+"news": {},
+"flags": [
+"SUPN looks like it moved to a new company number, so the research sets it aside until that is confirmed",
+"PBT looks like it moved to a new company number, so the research sets it aside until that is confirmed"
+],
+"started_today": [
+"10:00",
+"11:00",
+"12:00"
+]
 }
 ]
 }
