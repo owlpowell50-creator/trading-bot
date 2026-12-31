@@ -464,65 +464,6 @@
  "start_equity": 100000.0,
  "skill_log": [
   {
-   "symbol": "COST",
-   "time": "9:50 AM",
-   "price": 1097.51,
-   "or_high": 1096.78,
-   "or_low": 1089.82,
-   "stop": 1093.3,
-   "target": 1105.93,
-   "news": [],
-   "verdict": "Close to break-even: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 36 % (target first 33.9 % vs stop first 59.3 %).",
-   "p_target": 0.339,
-   "p_stop": 0.5929,
-   "avg_r": 0.123,
-   "sessions": 44,
-   "hist_trades": 28,
-   "hist_avg_r": 0.219,
-   "skip": "time machine: close to break-even",
-   "date": "2026-11-23"
-  },
-  {
-   "symbol": "V",
-   "time": "9:50 AM",
-   "price": 410.12,
-   "or_high": 410.01,
-   "or_low": 404.7,
-   "stop": 407.36,
-   "target": 415.64,
-   "news": [],
-   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 14.9 % vs stop first 41.9 %).",
-   "p_target": 0.1495,
-   "p_stop": 0.4194,
-   "avg_r": 0.06,
-   "sessions": 44,
-   "hist_trades": 24,
-   "hist_avg_r": 0.22,
-   "skip": "time machine: leans toward the stop",
-   "date": "2026-11-23"
-  },
-  {
-   "symbol": "MA",
-   "time": "9:50 AM",
-   "price": 636.0,
-   "or_high": 634.68,
-   "or_low": 630.0,
-   "stop": 632.34,
-   "target": 643.32,
-   "news": [
-    "analyst"
-   ],
-   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 19.0 % vs stop first 52.9 %).",
-   "p_target": 0.1901,
-   "p_stop": 0.5295,
-   "avg_r": -0.029,
-   "sessions": 44,
-   "hist_trades": 25,
-   "hist_avg_r": -0.122,
-   "skip": "time machine: leans toward the stop",
-   "date": "2026-11-23"
-  },
-  {
    "symbol": "ADBE",
    "time": "9:50 AM",
    "price": 220.78,
@@ -4249,9 +4190,66 @@
    "hist_avg_r": -0.115,
    "skip": "time machine: leans toward the stop",
    "date": "2026-12-30"
+  },
+  {
+   "symbol": "AVGO",
+   "time": "10:00 AM",
+   "price": 391.18,
+   "or_high": 391.11,
+   "or_low": 388.35,
+   "stop": 389.73,
+   "target": 394.08,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 26 % (target first 25.6 % vs stop first 74.4 %).",
+   "p_target": 0.2559,
+   "p_stop": 0.7441,
+   "avg_r": -0.232,
+   "sessions": 42,
+   "hist_trades": 23,
+   "hist_avg_r": 0.08,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-31"
+  },
+  {
+   "symbol": "MU",
+   "time": "10:00 AM",
+   "price": 695.61,
+   "or_high": 695.15,
+   "or_low": 685.58,
+   "stop": 690.37,
+   "target": 706.09,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 27 % (target first 26.6 % vs stop first 73.4 %).",
+   "p_target": 0.2663,
+   "p_stop": 0.7337,
+   "avg_r": -0.201,
+   "sessions": 42,
+   "hist_trades": 23,
+   "hist_avg_r": -0.051,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-31"
+  },
+  {
+   "symbol": "QCOM",
+   "time": "10:00 AM",
+   "price": 160.07,
+   "or_high": 160.02,
+   "or_low": 158.56,
+   "stop": 159.29,
+   "target": 161.63,
+   "news": [],
+   "verdict": "Leans toward the stop: at 2R the target has to come first in 33 % of the replays that hit one side; it did in 25 % (target first 24.8 % vs stop first 75.2 %).",
+   "p_target": 0.2481,
+   "p_stop": 0.7519,
+   "avg_r": -0.256,
+   "sessions": 40,
+   "hist_trades": 24,
+   "hist_avg_r": -0.517,
+   "skip": "time machine: leans toward the stop",
+   "date": "2026-12-31"
   }
  ],
- "last_morning": "2026-12-30",
+ "last_morning": "2026-12-31",
  "last_close": "2026-12-30",
  "orb_log": [
   {
@@ -5346,6 +5344,78 @@
      "last_close": 728.18
     },
     "sma20": null
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "time": "10:25:11",
+   "symbol": "SPY",
+   "decision": "skip",
+   "why": "breakout down is against the 20-day trend (price 724.59 vs average 721.26)",
+   "evidence": {
+    "mine": {
+     "symbol": "SPY",
+     "range": [
+      725.26,
+      729.16
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "sell"
+     },
+     "last_bar": "10:20",
+     "last_close": 724.59
+    },
+    "other": {
+     "symbol": "QQQ",
+     "range": [
+      664.69,
+      669.18
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "sell"
+     },
+     "last_bar": "10:20",
+     "last_close": 663.485
+    },
+    "sma20": 721.2625
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "time": "10:25:11",
+   "symbol": "QQQ",
+   "decision": "skip",
+   "why": "breakout down is against the 20-day trend (price 663.49 vs average 658.49)",
+   "evidence": {
+    "mine": {
+     "symbol": "QQQ",
+     "range": [
+      664.69,
+      669.18
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "sell"
+     },
+     "last_bar": "10:20",
+     "last_close": 663.485
+    },
+    "other": {
+     "symbol": "SPY",
+     "range": [
+      725.26,
+      729.16
+     ],
+     "break": {
+      "bar": "10:20",
+      "side": "sell"
+     },
+     "last_bar": "10:20",
+     "last_close": 724.59
+    },
+    "sma20": 658.486
    }
   }
  ]
