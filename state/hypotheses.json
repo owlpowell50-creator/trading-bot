@@ -1379,6 +1379,19 @@
    "evidence": "Desk 2026-12-30, data/history.csv 1997-05-30 to 2026-12-30, live config (top 3, vol cap 22.3%, max 80%, band 10%, 10 bp). Full Sharpe CORE 0.746 / V1 0.719 / V2 0.746; CAGR 9.86 / 9.54 / 9.79%; worst fall -17.6 / -17.9 / -16.8%; 2008 +17.7 / +15.7 / +15.5%, 2020 +9.7 / +8.0 / +8.7%, 2022 -6.9 / -8.0 / -6.2%; 122 of 355 month-ends (34%) differ by >10 points of weight. 2 variants.",
    "updated": "2026-12-30",
    "variants": 2
+  },
+  {
+   "id": "H-109",
+   "idea": "Price-only ranking for CORE: score and size the assets on raw closes that ignore fund distributions, instead of total-return levels",
+   "key": "assets closes core distributions for fund ignore instead levels only price ranking raw return score size that total",
+   "area": "long-term",
+   "rewrites": 0,
+   "created": "2026-12-31",
+   "status": "dead",
+   "why": "Killed by K5 (both variants) and K2 (V2): worst fall -20.2% vs CORE's -17.6% on the same 2007-2026 window, 2.6 points deeper than the 2-point limit; 2008 was +15.4% vs +20.3%. V2's last-30% Sharpe 0.859 < CORE's 0.861. Sharpe was higher in both halves (V1 0.585/0.773 vs 0.529/0.722) because ignoring payouts tilts the ranking away from high-yield funds, but that is not an edge worth a deeper worst fall; the test mainly shows that a missing distribution adjustment (DBC on 21 Dec 2026) changes CORE's picks at 18% of month-ends but not the 31 Dec 2026 signal.",
+   "evidence": "Desk 2026-12-31, data/history.csv, window 2007-02-01 to 2026-12-31 (first date with 12 months of price-only data for every asset), live config (top 3, vol cap 22.3%, max 80%, band 10%, 10 bp). Sharpe over T-bills full CORE 0.619 / V1 0.671 / V2 0.692; first half (to 12 Jan 2017) 0.529 / 0.585 / 0.582; second half 0.722 / 0.773 / 0.821; last 30% (from 6 Jan 2021) 0.861 / 0.861 / 0.859; 20 bp 0.573 / 0.629 / 0.645; CAGR 8.17 / 8.80 / 8.94%; worst fall -17.6 / -20.2 / -20.2%; 2008 +20.3 / +15.4 / +16.5%, 2020 +10.1 / +10.3 / +10.3%, 2022 -6.9 / -7.0 / -7.0%; picks differ at 44 (V1) and 45 (V2) of 238 month-ends; 31 Dec 2026 signal identical in all three (real estate 35.7%, commodities 31.0%, T-bills 33.3%). 2 variants.",
+   "updated": "2026-12-31",
+   "variants": 2
   }
  ]
 }

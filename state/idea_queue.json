@@ -161,6 +161,13 @@
    "why": "Inverse-vol ignores correlation; on 30 Dec 2026 commodities gave 63% of the portfolio's swings (Brain). Added by the research desk 2026-12-30 because both queued ideas need intraday data",
    "kill_if": "duplicate (<15% of month-ends with >10 pt weight difference); Sharpe below CORE in either half, the last 30% or at double costs; >2 pts worse in 2 of 2008/2020/2022; worst fall >2 pts deeper; 126-day version below CORE",
    "status": "H-108"
+  },
+  {
+   "idea": "Price-only ranking for CORE: score and size the assets on raw closes that ignore fund distributions, instead of total-return levels",
+   "data": "daily",
+   "why": "On 31 Dec 2026 data/history.csv shows DBC's adjusted close equal to its raw close after its $0.8643 distribution (ex 21 Dec); the test measures what ignoring payouts does to CORE (added by the research desk 2026-12-31)",
+   "kill_if": "Sharpe over T-bills below CORE's in either half, the last 30% or at double costs; worse than CORE by more than 2 points in 2 of 2008/2020/2022; worst fall more than 2 points deeper; picks differ at fewer than 10% of month-ends (duplicate)",
+   "status": "H-109"
   }
  ]
 }
