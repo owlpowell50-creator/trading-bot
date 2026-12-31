@@ -11,7 +11,7 @@ tags:
 
 # 00 - Financial Brain 39.0 Trading Learning Command Center
 
-Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 1003 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
+Paper money only. Every figure below comes from the bots' own records through the learning journal (`state/learn/journal.jsonl`, 1028 records, hash chain intact). Nothing here is a forecast of profit, and no lesson changes a rule without the owner's approval.
 
 > [!warning] Too early for performance verdicts
 > 23 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades). Process numbers (mistakes, rule compliance, lessons) are meaningful sooner and are kept separate.
@@ -20,7 +20,7 @@ Paper money only. Every figure below comes from the bots' own records through th
 
 | Bot | Since | Result | Worst fall | Notes |
 |---|---|---|---|---|
-| Long-term (CORE) | 2026-11-12 | **-2.91% counting the fund payouts the paper account never credited**; broker equity -8.96% on 2026-12-31 | -7.0% counting payouts; -9.2% broker (to 2026-12-30) | S&P 500 -3.43% to 2026-12-30 (price index) |
+| Long-term (CORE) | 2026-11-12 | **-2.91% counting the fund payouts the paper account never credited**; broker equity -8.96% on 2026-12-31 | -7.0% counting payouts; -9.2% broker (to 2026-12-31) | S&P 500 -4.40% to 2026-12-31 (price index) |
 | Day trader | 2026-11-17 | 23 closed trades, -$1,464, average +0.00R (95% range -0.60 to +0.61) | -3.2% | 57% winners |
 
 ## Strategies: champions, trials and challengers
@@ -128,8 +128,8 @@ Groups below 20 trades show no verdict. The regime classification is described i
 
 ## Forecasts and skipped candidates
 
-- Time machine forecasts: 202 registered, 195 scored - worse than the base rates
-- Skipped skill-pack candidates replayed: 214 (211 with an outcome) - too few outcomes to judge the filter
+- Time machine forecasts: 205 registered, 202 scored - worse than the base rates
+- Skipped skill-pack candidates replayed: 222 (219 with an outcome) - too few outcomes to judge the filter
 - Long-term forecasts: none were registered before 4 Dec 2026, so forecast evaluation is unavailable for that bot.
 
 Details: [[Forecasts and Missed Opportunities]]
@@ -163,9 +163,9 @@ Details: [[Forecasts and Missed Opportunities]]
 | challengers evaluated | 4 |
 | challengers rejected | 4 |
 | challengers recommended | 0 |
-| forecasts registered | 202 |
-| forecasts scored | 195 |
-| skipped candidates replayed | 214 |
+| forecasts registered | 205 |
+| forecasts scored | 202 |
+| skipped candidates replayed | 222 |
 
 Process measures (mistakes, compliance, lessons) can improve without any change in returns; they are reported separately and neither is used to claim the other.
 

@@ -2,7 +2,7 @@
 type: scoreboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-30
+updated: 2026-12-31
 generated: tools/scoreboard.py
 tags:
   - trading-bot
@@ -23,8 +23,8 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Long-term bot
 
-- Since 2026-11-12: **-3.1%** with fund payouts counted (to 2026-12-30), worst fall -7.0%; S&P 500 -3.4%, Nasdaq -2.5%, Dow -4.4%
-- The broker's own figure is -9.2%, worst fall -9.2%. It leaves out $6,048 of fund payouts (`state/distributions.json`): Alpaca's paper accounts do not pay dividends; a real account would. Risk limits and the old checklist below use this lower figure.
+- Since 2026-11-12: **-2.9%** with fund payouts counted (to 2026-12-31), worst fall -7.0%; S&P 500 -4.4%, Nasdaq -3.5%, Dow -5.4%
+- The broker's own figure is -9.0%, worst fall -9.2%. It leaves out $6,048 of fund payouts (`state/distributions.json`): Alpaca's paper accounts do not pay dividends; a real account would. Risk limits and the old checklist below use this lower figure.
 
 ## Real trading costs
 
@@ -32,7 +32,7 @@ Is each bot doing what its research said it would, and is it ready for real mone
 
 ## Both bots together
 
-- Combined equity $189,146, -4.2% from the combined peak (limit -10%). Long-term bot in US stocks: 0%.
+- Combined equity $189,303, -4.1% from the combined peak (limit -10%). Long-term bot in US stocks: 0%.
 
 ## Real money
 
@@ -44,14 +44,14 @@ The checks that decide it: [[00 - Go-Live Check]]
 
 It counted a fixed quarter from a date on the calendar. You replaced that rule on 14 Dec 2026, so nothing here decides anything.
 
-- ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 20 trading days so far
+- ⏳ A full quarter of paper trading: 2026-12-01 to 2027-02-26; review on 2027-03-01; 21 trading days so far
 - ❌ Both bots ran every trading day (2 missed days at most): day trader missed 7 (2026-12-17, 2026-12-18, 2026-12-21, 2026-12-24); long-term bot missed 10 (2026-12-16, 2026-12-17, 2026-12-18, 2026-12-21)
 - ⏳ Kill switch never tripped: never tripped
 - ⏳ Day trader not worse than its backtest: too early: 9 trades under the current rules; a verdict needs 30+, a firm one about 250
 - ⏳ Day trader made money over the quarter, after costs: 7 trades, +2.7R
 - ⏳ Real trading costs within the double-cost test (4 bp a round trip): measured 2.54 bp
 - ⏳ Long-term bot's worst fall inside its backtest's worst (-17.6%): worst fall so far -9.2%
-- ⏳ Both bots together never 10% below their combined peak: now -4.2% from the combined peak
+- ⏳ Both bots together never 10% below their combined peak: now -4.1% from the combined peak
 
 Passing means 'safe to try small', not 'proven': a quarter is about 55 day trades, far short of the thousands needed to prove the edge. The owner decides; no agent ever switches on real money.
 

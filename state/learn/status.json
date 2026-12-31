@@ -1,5 +1,5 @@
 {
- "journal_records": 1003,
+ "journal_records": 1028,
  "journal_chain_ok": true,
  "lessons": 12,
  "strategy_versions": 10,
@@ -55,9 +55,9 @@
    "challengers_evaluated": 4,
    "challengers_rejected": 4,
    "challengers_recommended": 0,
-   "forecasts_registered": 202,
-   "forecasts_scored": 195,
-   "skipped_candidates_replayed": 214
+   "forecasts_registered": 205,
+   "forecasts_scored": 202,
+   "skipped_candidates_replayed": 222
   },
   "performance": {
    "day_trades": 23,
@@ -106,35 +106,35 @@
    "note": "23 trades: far too few to tell skill from luck (a +0.03R edge needs thousands of trades)"
   },
   "forecasts": {
-   "registered": 202,
-   "scored": 195,
+   "registered": 205,
+   "scored": 202,
    "min_to_judge": 30,
-   "brier": 0.5139,
-   "brier_reference": 0.499,
-   "log_loss": 0.9419,
-   "skill_score": -0.03,
+   "brier": 0.5016,
+   "brier_reference": 0.488,
+   "log_loss": 0.9214,
+   "skill_score": -0.028,
    "base_rates": {
-    "target": 0.097,
-    "stop": 0.656,
-    "neither": 0.246
+    "target": 0.094,
+    "stop": 0.668,
+    "neither": 0.238
    },
    "calibration": [
     {
      "p_target": "0.00-0.25",
-     "n": 122,
-     "mean_forecast": 0.125,
-     "observed_target_first": 0.09
+     "n": 125,
+     "mean_forecast": 0.126,
+     "observed_target_first": 0.088
     },
     {
      "p_target": "0.25-0.30",
-     "n": 41,
-     "mean_forecast": 0.274,
-     "observed_target_first": 0.146
+     "n": 43,
+     "mean_forecast": 0.275,
+     "observed_target_first": 0.14
     },
     {
      "p_target": "0.30-0.35",
-     "n": 23,
-     "mean_forecast": 0.325,
+     "n": 25,
+     "mean_forecast": 0.323,
      "observed_target_first": 0.0
     },
     {
@@ -150,17 +150,17 @@
      "observed_target_first": 0.0
     }
    ],
-   "p_not_better": 0.695,
+   "p_not_better": 0.679,
    "verdict": "worse than the base rates"
   },
   "opportunities": {
-   "skipped_replayed": 214,
-   "skipped_with_outcome": 211,
+   "skipped_replayed": 222,
+   "skipped_with_outcome": 219,
    "unknown": 3,
-   "skipped_avg_r": -0.317,
+   "skipped_avg_r": -0.345,
    "skipped_ci95": [
-    -0.464,
-    -0.17
+    -0.487,
+    -0.202
    ],
    "taken_n": 2,
    "taken_avg_r": 0.4,
@@ -170,12 +170,12 @@
    ],
    "by_reason": {
     "news": {
-     "n": 21,
-     "avg_r": 0.15
+     "n": 22,
+     "avg_r": 0.098
     },
     "time machine": {
-     "n": 190,
-     "avg_r": -0.369
+     "n": 197,
+     "avg_r": -0.394
     }
    },
    "min_to_judge": 30,

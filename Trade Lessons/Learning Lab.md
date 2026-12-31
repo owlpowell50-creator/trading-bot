@@ -2,7 +2,7 @@
 categories:
   - "[[Trades]]"
 type: learning-lab
-updated: 2026-12-30
+updated: 2026-12-31
 tags:
   - trading-bot
   - learning
@@ -17,18 +17,18 @@ Small trades made to learn from, kept apart from the long-term bot, the SPY/QQQ 
 
 ## The day trader's learning trades
 
-On. 20 finished trades, -$194 in all.
+On. 27 finished trades, -$253 in all.
 
 | Idea | Trades | Won | Average result | Total | What it does now |
 |---|---|---|---|---|---|
 | Bet against the opening gap | 1 | 1 | +0.42x risk | +$18 | Still being measured (1 of 20) |
 | Follow the opening gap | 1 | 0 | -0.67x risk | -$32 | Still being measured (1 of 20) |
-| Follow a break of the opening range | 3 | 1 | +0.01x risk | +$2 | Still being measured (3 of 20) |
-| Follow the strongest mover against the market | 3 | 1 | -0.60x risk | -$84 | Still being measured (3 of 20) |
-| Bet on a stretched price coming back | 3 | 1 | -0.34x risk | -$50 | Still being measured (3 of 20) |
-| Coin flip (the yardstick) | 5 | 3 | -0.19x risk | -$41 | Stays the same, to compare with |
-| Follow the day's big move into the close | 2 | 1 | -0.15x risk | -$12 | Still being measured (2 of 20) |
-| Bet against the day's big move into the close | 2 | 1 | +0.07x risk | +$6 | Still being measured (2 of 20) |
+| Follow a break of the opening range | 4 | 1 | -0.22x risk | -$35 | Still being measured (4 of 20) |
+| Follow the strongest mover against the market | 4 | 1 | -0.53x risk | -$100 | Still being measured (4 of 20) |
+| Bet on a stretched price coming back | 4 | 2 | -0.03x risk | -$7 | Still being measured (4 of 20) |
+| Coin flip (the yardstick) | 7 | 4 | -0.27x risk | -$88 | Stays the same, to compare with |
+| Follow the day's big move into the close | 3 | 2 | -0.07x risk | -$7 | Still being measured (3 of 20) |
+| Bet against the day's big move into the close | 3 | 1 | -0.00x risk | -$1 | Still being measured (3 of 20) |
 
 **Lessons in use**
 
@@ -38,6 +38,13 @@ On. 20 finished trades, -$194 in all.
 
 | Day | Trade | Why | Expected | What happened |
 |---|---|---|---|---|
+| 2026-12-31 | Shorted MA | MA is down 1.6% today, a big day for it. The idea: the move carries on into the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$5, +0.1 times the risk. |
+| 2026-12-31 | Shorted LLY | No reason, on purpose: a random pick of LLY and a coin flip for down. | To lose more often than not (48% wins) and average -0.04 times its risk, going by 5 earlier trades | It was closed before the bell, short of both its target and its stop: +$2, +0.0 times the risk. That is about what was expected. |
+| 2026-12-31 | Bought V | V is down 1.9% today, a big day for it. The idea: some of it is given back before the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$7, -0.1 times the risk. |
+| 2026-12-31 | Bought CRM | No reason, on purpose: a random pick of CRM and a coin flip for up. | To lose more often than not (48% wins) and average -0.04 times its risk, going by 5 earlier trades | It hit its stop: -$49, -1.0 times the risk. That is worse than was expected. |
+| 2026-12-31 | Shorted QCOM | QCOM is 0.5% above the average price paid today, the most stretched of the stocks watched. The idea: it comes back towards that average. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$43, +0.9 times the risk. |
+| 2026-12-31 | Shorted XOM | XOM is 0.5% behind the market since the open, the biggest difference of the stocks watched. The idea: today's strength or weakness lasts. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$15, -0.3 times the risk. |
+| 2026-12-31 | Bought MU | MU just closed above its first 15 minutes' range for the first time today. The idea: a first break keeps going. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It hit its stop: -$37, -0.9 times the risk. |
 | 2026-12-30 | Bought GOOGL | No reason, on purpose: a random pick of GOOGL and a coin flip for up. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$22, +0.4 times the risk. |
 | 2026-12-30 | Bought AAPL | AAPL is down 1.4% today, a big day for it. The idea: some of it is given back before the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$29, +0.6 times the risk. |
 | 2026-12-30 | Shorted META | META is down 2.9% today, a big day for it. The idea: the move carries on into the close. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$23, -0.5 times the risk. |
@@ -56,8 +63,6 @@ On. 20 finished trades, -$194 in all.
 | 2026-12-28 | Bought META | META just closed above its first 15 minutes' range for the first time today. The idea: a first break keeps going. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$11, -0.2 times the risk. |
 | 2026-12-28 | Shorted ORCL | ORCL opened 2.4% lower and has kept going past its first 15 minutes. The idea: news that strong takes all day to be priced. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$32, -0.7 times the risk. |
 | 2026-12-28 | Bought MU | MU opened 4.5% below yesterday's close and most of that gap is still open. The idea: it gives part of it back today. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$18, +0.4 times the risk. |
-| 2026-12-28 | Shorted V | No reason, on purpose: a random pick of V and a coin flip for down. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: +$17, +0.4 times the risk. |
-| 2026-12-28 | Bought AAPL | AAPL is 0.4% below the average price paid today, the most stretched of the stocks watched. The idea: it comes back towards that average. | Nothing yet: this is one of its first trades, so it is treated as a coin flip | It was closed before the bell, short of both its target and its stop: -$2, -0.1 times the risk. |
 
 ## The theme account's learning trades (held 3 days)
 
