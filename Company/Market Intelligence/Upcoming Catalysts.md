@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-31 01:46 UTC (20:46 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-31 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -19,6 +19,7 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-31 01
 | 2027-01-08 08:30 | Employment Situation | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-13 08:30 | Consumer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-13 08:30 | Real Earnings | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
+| 2027-01-14 08:30 | Producer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 
 ## News today on symbols the bots trade
 
@@ -30,8 +31,13 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-31 01
 - UBER: Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95 (LOW)
 - MSFT: Oracle Secures Financing for OpenAI AI Chips (LOW)
 - INTC: Intel CEO Hints at Potential Acquisition of Startup Chip Firm (LOW)
-- UBER: Darden Restaurants Expands Food Delivery Partnership with Uber (pending)
-- UNH: [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of Texas, Inc.]] (pending)
+- UBER: Darden Restaurants Expands Food Delivery Partnership with Uber (LOW)
+- UNH: [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of Texas, Inc.]] (MEDIUM)
+- TSLA: Tesla and SpaceX Lose Access to Anthropic AI Models (pending)
+- JPM: Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350 (pending)
+- JPM: JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co. (pending)
+- META: Meta Platforms Reaches Settlement with Michigan Attorney General Regarding Child-Safety Re (pending)
+- META: Meta Platforms Insider Executes Stock Sale (pending)
 
 ## Results dates announced by companies (19)
 

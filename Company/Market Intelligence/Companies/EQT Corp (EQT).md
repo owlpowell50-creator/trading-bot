@@ -26,6 +26,7 @@ tags:
 
 ## Market intelligence events
 
+- 2026-12-31 [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (MEDIUM, INSUFFICIENT EVIDENCE)
 - 2026-12-18 [[EV-20261218-EQT-merger-or-acquisition-ee106e|EQT Corporation Agrees to Acquire Range Resources Corporation for $13.6 Billion]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

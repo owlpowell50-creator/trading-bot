@@ -39,7 +39,7 @@ NCR Atleos to be Removed from S&P SmallCap 600. Classified **INSUFFICIENT EVIDEN
 
 ## AFFECTED MARKETS
 
-- NCR Atleos Corp (NATL): CIK 1974138, NYSE, sector Information Technology (SIC 3578 Calculating & Accounting Machines (No Electronic Computers), approximate mapping)
+- [[NCR Atleos Corp (NATL)|NCR Atleos Corp (NATL)]]: CIK 1974138, NYSE, sector Information Technology (SIC 3578 Calculating & Accounting Machines (No Electronic Computers), approximate mapping)
 - Instruments: NATL, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ NCR Atleos to be Removed from S&P SmallCap 600. Classified **INSUFFICIENT EVIDEN
 
 - 2026-12-31T01:46:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T01:46:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · NCR Atleos Corp (NATL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[NCR Atleos Corp (NATL)]] · [[00 - Trading Opportunity Agent]]

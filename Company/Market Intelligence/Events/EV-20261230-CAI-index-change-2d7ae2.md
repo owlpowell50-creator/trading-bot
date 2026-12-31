@@ -39,7 +39,7 @@ Caris Life Sciences to Join S&P SmallCap 600 Index. Classified **INSUFFICIENT EV
 
 ## AFFECTED MARKETS
 
-- Caris Life Sciences, Inc. (CAI): CIK 2019410, Nasdaq, sector Health Care (SIC 8071 Services-Medical Laboratories, approximate mapping)
+- [[Caris Life Sciences, Inc. (CAI)|Caris Life Sciences, Inc. (CAI)]]: CIK 2019410, Nasdaq, sector Health Care (SIC 8071 Services-Medical Laboratories, approximate mapping)
 - Instruments: CAI, XLV
 - Countries: —
 
@@ -126,4 +126,4 @@ Caris Life Sciences to Join S&P SmallCap 600 Index. Classified **INSUFFICIENT EV
 
 - 2026-12-31T01:46:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T01:46:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Caris Life Sciences, Inc. (CAI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Caris Life Sciences, Inc. (CAI)]] · [[00 - Trading Opportunity Agent]]

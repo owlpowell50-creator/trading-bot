@@ -39,7 +39,7 @@ Corebridge Financial and Equitable Holdings Announce $22 Billion Merger. Classif
 
 ## AFFECTED MARKETS
 
-- Corebridge Financial, Inc. (CRBG): CIK 1889539, NYSE, sector Financials (SIC 6311 Life Insurance, approximate mapping)
+- [[Corebridge Financial, Inc. (CRBG)|Corebridge Financial, Inc. (CRBG)]]: CIK 1889539, NYSE, sector Financials (SIC 6311 Life Insurance, approximate mapping)
 - Instruments: CRBG, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Corebridge Financial and Equitable Holdings Announce $22 Billion Merger. Classif
 
 - 2026-12-31T01:46:38+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T01:46:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Corebridge Financial, Inc. (CRBG) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Corebridge Financial, Inc. (CRBG)]] · [[00 - Trading Opportunity Agent]]

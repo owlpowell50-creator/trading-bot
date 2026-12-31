@@ -45,7 +45,7 @@ Official text (excerpt): Filed:  2026-12-30  AccNo:  0001213900-26-134057  Size:
 
 ## AFFECTED MARKETS
 
-- VARONIS SYSTEMS INC (VRNS): CIK 1361113, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
+- [[VARONIS SYSTEMS INC (VRNS)|VARONIS SYSTEMS INC (VRNS)]]: CIK 1361113, Nasdaq, sector Information Technology (SIC 7372 Services-Prepackaged Software, approximate mapping)
 - Instruments: VRNS, XLK
 - Countries: United States
 
@@ -132,4 +132,4 @@ Official text (excerpt): Filed:  2026-12-30  AccNo:  0001213900-26-134057  Size:
 
 - 2026-12-31T01:46:38+00:00: materiality pending -> HIGH (analysis 2026-12-31T01:46:38+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · VARONIS SYSTEMS INC (VRNS) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[VARONIS SYSTEMS INC (VRNS)]] · [[00 - Trading Opportunity Agent]]
