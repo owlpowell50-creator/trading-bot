@@ -2,7 +2,7 @@
 type: registry
 categories:
   - "[[Research]]"
-updated: 2026-12-30
+updated: 2026-12-31
 tags:
   - financial-brain-39
   - learning
