@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T02:42:47Z",
+ "built": "2026-12-31T02:39:35Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -34063,25 +34063,6 @@
    }
   },
   {
-   "id": "CO-AVXL-2026-12-29",
-   "at": "2026-12-29T12:00:00+00:00",
-   "date_only": true,
-   "name": "ANAVEX LIFE SCIENCES CORP. results",
-   "publisher": "ANAVEX LIFE SCIENCES CORP.",
-   "kind": "earnings announcement",
-   "major": false,
-   "symbol": "AVXL",
-   "status": "historical",
-   "basis": "the company's own press release giving the date (time of day not stated)",
-   "links": {
-    "bots": [],
-    "events": [
-     "EV-20261223-AVXL-earnings-date-f3ceb2"
-    ]
-   },
-   "url": "https://www.morningstar.com/news/globe-newswire/9900959/anavex-life-sciences-to-report-fiscal-fourth-quarter-and-full-year-2026-results-and-host-conference-call-on-tuesday-december-29-2026"
-  },
-  {
    "id": "UST-2026-12-29-912797WB9",
    "at": "2026-12-29T16:30:00+00:00",
    "name": "Treasury 6-Week Bill auction (reopening)",
@@ -34173,7 +34154,7 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "kind": "economic release",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "basis": "official release calendar (iCalendar)",
    "links": {
     "bots": [],
@@ -34190,9 +34171,9 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797XU6",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-30T16:45:00+00:00",
    "links": {
     "instruments": [],
@@ -34201,7 +34182,24 @@
      "00 - Daily Market Intelligence"
     ]
    },
-   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261230_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.43,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 3.15,
+    "indirect_share": 0.5280852313129398,
+    "direct_share": 0.05325205535443066,
+    "dealer_share": 0.41866271333262955,
+    "allocation_pct": null,
+    "offering_amount": 75000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.18166666666666664,
+    "indirect_share_vs_baseline": -0.11239715740573042,
+    "demand": "stronger than recent auctions"
+   }
   },
   {
    "id": "UST-2026-12-31-912797WS2",
@@ -34464,6 +34462,25 @@
    "url": "https://www.morningstar.com/news/business-wire"
   },
   {
+   "id": "CO-FUL-2027-01-13",
+   "at": "2027-01-13T12:00:00+00:00",
+   "date_only": true,
+   "name": "FULLER H B CO results",
+   "publisher": "FULLER H B CO",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "FUL",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261230-FUL-earnings-date-d4db40"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom/subject/earnings"
+  },
+  {
    "id": "MACRO-2027-01-13T13:30-9d5e0a",
    "at": "2027-01-13T13:30:00+00:00",
    "name": "Consumer Price Index",
@@ -34717,6 +34734,25 @@
    "url": "https://www.morningstar.com/news/pr-newswire/20261229cn27269/new-oriental-to-report-second-quarter-2027-financial-results-on-january-27-2027"
   },
   {
+   "id": "CO-SYF-2027-01-27",
+   "at": "2027-01-27T12:00:00+00:00",
+   "date_only": true,
+   "name": "Synchrony Financial results",
+   "publisher": "Synchrony Financial",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "SYF",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261230-SYF-earnings-date-ac17a6"
+    ]
+   },
+   "url": "https://www.prnewswire.com/news-releases/synchrony-to-announce-fourth-quarter-2026-financial-results-on-january-27-2027-302972813.html"
+  },
+  {
    "id": "MACRO-2027-01-27T15:00-7e74e6",
    "at": "2027-01-27T15:00:00+00:00",
    "name": "Quarterly Data Series on Business Employment Dynamics",
@@ -34785,6 +34821,25 @@
     ]
    },
    "url": "https://www.businesswire.com/newsroom/industry/professional-services/banking"
+  },
+  {
+   "id": "CO-MKC-2027-01-28",
+   "at": "2027-01-28T12:00:00+00:00",
+   "date_only": true,
+   "name": "MCCORMICK & CO INC results",
+   "publisher": "MCCORMICK & CO INC",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "MKC",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261230-MKC-earnings-date-121c7a"
+    ]
+   },
+   "url": "https://www.morningstar.com/news/pr-newswire/20261230ph27625/mccormick-company-to-report-2026-fourth-quarter-financial-results-on-january-28-2027"
   },
   {
    "id": "MACRO-2027-01-28T13:30-55ea53",
@@ -35054,6 +35109,25 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "CO-EPRT-2027-02-10",
+   "at": "2027-02-10T12:00:00+00:00",
+   "date_only": true,
+   "name": "ESSENTIAL PROPERTIES REALTY TRUST, INC. results",
+   "publisher": "ESSENTIAL PROPERTIES REALTY TRUST, INC.",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "EPRT",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261230-EPRT-earnings-date-aa098a"
+    ]
+   },
+   "url": "https://www.businesswire.com/newsroom/industry/construction-property/commercial-real-estate"
   },
   {
    "id": "MACRO-2027-02-11T13:30-9d5e0a",
@@ -38283,8 +38357,8 @@
   }
  ],
  "counts": {
-  "historical": 1671,
-  "confirmed": 216,
+  "historical": 1672,
+  "confirmed": 218,
   "tentative": 11,
   "scheduled": 0
  },

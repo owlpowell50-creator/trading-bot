@@ -1,8 +1,8 @@
 {
- "checked_at": "2026-12-30T02:40:06Z",
+ "checked_at": "2026-12-31T02:37:32Z",
  "accounts": {
   "long-term": {
-   "transactions": 24,
+   "transactions": 25,
    "reconciliation": {
     "ok": false,
     "checks": [
@@ -49,7 +49,7 @@
      {
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
-      "detail": "ledger 91,610.69, broker 91,606.77, difference -3.92"
+      "detail": "ledger 90,830.38, broker 90,826.46, difference -3.92"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -71,13 +71,13 @@
    },
    "value": {
     "cash": 1423.7862356768637,
-    "market_value": 90186.9044179061,
-    "nav_broker_view": 91610.69065358296,
-    "nav_economic": 97659.15065358297,
+    "market_value": 89406.59004697196,
+    "nav_broker_view": 90830.37628264882,
+    "nav_economic": 96878.83628264883,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 90186.9044179061,
-    "net_exposure": 90186.9044179061,
-    "unrealized": -66.84856344867023,
+    "gross_exposure": 89406.59004697196,
+    "net_exposure": 89406.59004697196,
+    "unrealized": -847.1629343828031,
     "realized": -8322.46078296837,
     "fees": 0,
     "dividends": 6048.46,
@@ -101,31 +101,31 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.9109849185718,
-     "PDBC": -1543.5562573095976,
-     "VNQ": 1222.9329194585061,
-     "SGOV": 186.97740396445892
+     "PDBC": -2070.9615595072382,
+     "VNQ": 965.3300084889079,
+     "SGOV": 191.67124619756447
     },
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.9109849185718,
-     "commodities": -1543.5562573095976,
-     "real estate": 1222.9329194585061,
-     "T-bills (cash fund)": 186.97740396445892
+     "commodities": -2070.9615595072382,
+     "real estate": 965.3300084889079,
+     "T-bills (cash fund)": 191.67124619756447
     },
     "by_strategy": {
-     "core@v1": -2340.8493464170406
+     "core@v1": -3121.1637173511735
     },
     "fees": 0,
     "dividends": 6048.46,
-    "max_weight": 0.3411115324082754,
+    "max_weight": 0.3412000070451397,
     "weights": {
-     "PDBC": 0.2808244340723344,
-     "SGOV": 0.30155050472389144,
-     "VNQ": 0.3411115324082754
+     "PDBC": 0.2776423772639501,
+     "SGOV": 0.30402780568910326,
+     "VNQ": 0.3412000070451397
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-29T15:33:34+00:00",
+   "broker_as_of": "2026-12-30T15:35:46+00:00",
    "broker_source": "state/alpaca_snapshot.json",
    "notes": [],
    "errors": []
@@ -178,7 +178,7 @@
      {
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
-      "detail": "ledger 91,136.23, broker 91,136.24, difference +0.01"
+      "detail": "ledger 90,559.19, broker 90,559.20, difference +0.01"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -200,13 +200,13 @@
    },
    "value": {
     "cash": 1419.8662085186513,
-    "market_value": 89716.36530277066,
-    "nav_broker_view": 91136.23151128931,
-    "nav_economic": 97184.69151128932,
+    "market_value": 89139.32829991487,
+    "nav_broker_view": 90559.19450843352,
+    "nav_economic": 96607.65450843352,
     "receivable_dividends": 6048.46,
-    "gross_exposure": 89716.36530277066,
-    "net_exposure": 89716.36530277066,
-    "unrealized": -537.3876785841117,
+    "gross_exposure": 89139.32829991487,
+    "net_exposure": 89139.32829991487,
+    "unrealized": -1114.4246814399044,
     "realized": -8322.460810126571,
     "fees": 3.92,
     "dividends": 6048.46,
@@ -230,33 +230,33 @@
     "by_security": {
      "IEFA": -1092.2924276118363,
      "VOO": -1114.91101207679,
-     "PDBC": -1955.1896639028773,
-     "VNQ": 1156.3997172875438,
-     "SGOV": 194.60489759327749,
+     "PDBC": -2083.8251034632785,
+     "VNQ": 699.1971998050826,
+     "SGOV": 203.4058517803478,
      "account": -3.92
     },
     "by_asset_class": {
      "international equity": -1092.2924276118363,
      "US equity": -1114.91101207679,
-     "commodities": -1955.1896639028773,
-     "real estate": 1156.3997172875438,
-     "T-bills (cash fund)": 194.60489759327749,
+     "commodities": -2083.8251034632785,
+     "real estate": 699.1971998050826,
+     "T-bills (cash fund)": 203.4058517803478,
      "broker fees (REG, CAT)": -3.92
     },
     "by_strategy": {
-     "core@v1": -2811.3884887106824
+     "core@v1": -3388.425491566474
     },
     "fees": 3.92,
     "dividends": 6048.46,
-    "max_weight": 0.3420922453316772,
+    "max_weight": 0.3394029901700857,
     "weights": {
-     "PDBC": 0.27795985033863096,
-     "SGOV": 0.3031011695983157,
-     "VNQ": 0.3420922453316772
+     "PDBC": 0.27828857873551466,
+     "SGOV": 0.30500269122813783,
+     "VNQ": 0.3394029901700857
     },
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-30T02:40:04Z",
+   "broker_as_of": "2026-12-31T02:37:31Z",
    "broker_source": "state/reality/broker_long-term.json",
    "notes": [],
    "errors": []
@@ -274,7 +274,7 @@
      {
       "check": "cash matches the broker after the documented differences",
       "ok": false,
-      "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76, documented -21.78 (21 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)"
+      "detail": "ledger 98,299.12, broker 98,281.36, difference -17.76, documented -22.41 (23 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)"
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
@@ -288,7 +288,7 @@
      }
     ],
     "errors": [
-     "cash matches the broker after the documented differences: ledger 98,299.12, broker 98,281.36, difference -17.76, documented -21.78 (21 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)",
+     "cash matches the broker after the documented differences: ledger 98,299.12, broker 98,281.36, difference -17.76, documented -22.41 (23 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)",
      "NAV (broker view) matches the broker's equity: ledger 98,299.12, broker 98,281.36, difference -17.76"
     ],
     "warnings": [],
@@ -297,7 +297,7 @@
    "performance": {
     "status": "WITHHELD",
     "why": [
-     "cash matches the broker after the documented differences: ledger 98,299.12, broker 98,281.36, difference -17.76, documented -21.78 (21 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)",
+     "cash matches the broker after the documented differences: ledger 98,299.12, broker 98,281.36, difference -17.76, documented -22.41 (23 broker fee activities (CAT fee, REG fee) not itemised in the bots' fill records)",
      "NAV (broker view) matches the broker's equity: ledger 98,299.12, broker 98,281.36, difference -17.76"
     ]
    },
@@ -343,24 +343,24 @@
    "errors": []
   },
   "day-trader (broker history)": {
-   "transactions": 208,
+   "transactions": 247,
    "reconciliation": {
     "ok": true,
     "checks": [
      {
       "check": "ledger cash = independently recomputed cash",
       "ok": true,
-      "detail": "98,408.30 vs 98,408.30"
+      "detail": "98,319.61 vs 98,319.61"
      },
      {
       "check": "cash matches the broker",
       "ok": true,
-      "detail": "ledger 98,408.30, broker 98,408.30, difference -0.00"
+      "detail": "ledger 98,319.61, broker 98,319.61, difference -0.00"
      },
      {
       "check": "NAV (broker view) matches the broker's equity",
       "ok": true,
-      "detail": "ledger 98,408.30, broker 98,408.30, difference -0.00"
+      "detail": "ledger 98,319.61, broker 98,319.61, difference -0.00"
      },
      {
       "check": "every dividend due on the shares held at its ex-date is recorded",
@@ -374,22 +374,22 @@
    },
    "performance": {
     "status": "RECONCILED",
-    "account_change": -1591.6999999999098,
-    "account_change_economic": -1591.6999999999098,
+    "account_change": -1680.389999999883,
+    "account_change_economic": -1680.389999999883,
     "documented_differences": {},
     "note": "cash plus marked positions minus deposits, at the broker report's time; a time-weighted return needs dated valuations"
    },
    "value": {
-    "cash": 98408.30000000009,
+    "cash": 98319.61000000012,
     "market_value": 0.0,
-    "nav_broker_view": 98408.30000000009,
-    "nav_economic": 98408.30000000009,
+    "nav_broker_view": 98319.61000000012,
+    "nav_economic": 98319.61000000012,
     "receivable_dividends": 0.0,
     "gross_exposure": 0.0,
     "net_exposure": 0.0,
     "unrealized": 0.0,
-    "realized": -1569.9199999999935,
-    "fees": 21.779999999999998,
+    "realized": -1657.979999999995,
+    "fees": 22.41,
     "dividends": 0,
     "missing_marks": []
    },
@@ -398,39 +398,42 @@
     "by_security": {
      "SPY": -1256.899999999994,
      "QQQ": -461.02999999998974,
-     "V": 742.3200000000022,
+     "V": 692.9000000000015,
      "COST": -470.800000000012,
      "TSLA": -35.1699999999999,
      "MU": -21.050000000000068,
-     "AAPL": -2.460000000001628,
-     "META": -11.069999999999823,
-     "ORCL": -32.339999999999975,
+     "AAPL": 26.939999999998804,
+     "META": -33.779999999999404,
+     "ORCL": -79.59000000000027,
      "ADBE": 3.939999999999827,
      "QCOM": -20.45999999999981,
      "UBER": 10.79000000000012,
      "DIS": 2.0300000000015643,
      "WMT": 6.0799999999997425,
      "NFLX": -23.800000000000097,
-     "account": -21.779999999999998
+     "PLTR": -53.11999999999989,
+     "GOOGL": 21.719999999998947,
+     "UNH": 33.319999999999936,
+     "account": -22.41
     },
     "by_asset_class": {
      "US equity": -1717.9299999999837,
-     "US single stocks": 271.5199999999902,
-     "unclassified": -123.51000000000005,
-     "broker fees (REG, CAT)": -21.779999999999998
+     "US single stocks": 222.09999999998945,
+     "unclassified": -162.15000000000046,
+     "broker fees (REG, CAT)": -22.41
     },
     "by_strategy": {
      "ORB": -1717.929999999984,
      "Skill pack": 254.23999999998955,
-     "learning-lab@v1": -106.2299999999994
+     "learning-lab@v1": -194.2900000000006
     },
-    "fees": 21.779999999999998,
+    "fees": 22.41,
     "dividends": 0,
     "max_weight": 0.0,
     "weights": {},
     "note": "accounting P&L from the ledger, not a strategy's modelled expectation"
    },
-   "broker_as_of": "2026-12-30T02:40:05Z",
+   "broker_as_of": "2026-12-31T02:37:31Z",
    "broker_source": "state/reality/broker_day-trader.json",
    "notes": [],
    "errors": []
