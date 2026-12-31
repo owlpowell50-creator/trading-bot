@@ -16,21 +16,21 @@ tags:
 
 | Item | Value |
 |---|---|
-| Agent | operational · records 4628 · hash chain intact |
+| Agent | operational · records 4681 · hash chain intact |
 | Market-data provider | Alpaca Market Data v2 (daily SIP, intraday IEX) through the GitHub workflow *Opportunity scan*; keys exist only as GitHub secrets |
 | Fundamentals | SEC warehouse (sec-data branch), latest 10-K values, not point in time |
-| Last completed scan | 2026-12-30T19:00:28Z · `index:sp500` · swing · NO QUALIFYING SETUPS: staying in cash is the recommendation |
-| Data freshness | 501 of 503 securities had session 2026-12-29 |
+| Last completed scan | 2026-12-31T13:30:38Z · `index:sp500` · swing · NO QUALIFYING SETUPS: staying in cash is the recommendation |
+| Data freshness | 501 of 503 securities had session 2026-12-30 |
 | Scheduler | GitHub Actions workflow present; schedules run only from the main branch |
 | Language model | none configured: deterministic rules only; interpretation PENDING |
 
 ## Latest scan
 
-Universe `index:sp500` (503 securities) · setups found 61 · rejected 61 · research candidates 0 · qualified for paper 0
+Universe `index:sp500` (503 securities) · setups found 52 · rejected 52 · research candidates 0 · qualified for paper 0
 
 NO QUALIFYING SETUPS in the latest scan: staying in cash.
 
-Rejected, by first reason: no earnings in the holding window 59; reward-to-risk correct and above the threshold 58; transaction costs reasonable 4; price is fresh 2; instrument identified 2; levels valid 1
+Rejected, by first reason: reward-to-risk correct and above the threshold 51; no earnings in the holding window 32; levels valid 12; transaction costs reasonable 4; price is fresh 2; instrument identified 2
 
 ## Pending setups
 
