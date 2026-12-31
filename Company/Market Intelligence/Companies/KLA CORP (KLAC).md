@@ -26,6 +26,6 @@ tags:
 
 ## Market intelligence events
 
-- 2026-12-04 [[EV-20261204-KLAC-credit-rating-83083a|S&P Upgrades KLA Corporation Credit Rating to 'A']] (LOW, NO ACTION)
+- 2026-12-30 [[EV-20261230-KLAC-geopolitics-or-trade-d23e05|KLA Corporation Faces Potential Impact from New Semiconductor Export Control Legislation]] (MEDIUM, INSUFFICIENT EVIDENCE)
 
 Identity from the SEC's official ticker file and EDGAR submissions; tickers are taken only from the provider's tags and checked against it, never guessed from text.

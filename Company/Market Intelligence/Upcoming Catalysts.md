@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2026-12-30
+updated: 2026-12-31
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-30 19:56 UTC (14:56 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-31 01:46 UTC (20:46 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -22,24 +22,18 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-30 19
 
 ## News today on symbols the bots trade
 
-- CRM: Salesforce CEO Marc Benioff Uses AI Agent to Unfollow Accounts on X (LOW)
-- XOM: TD Cowen Adjusts Price Target on Exxon Mobil (LOW)
-- UBER: [[EV-20261229-UBER-merger-or-acquisition-3fb2d1|Kingdom Holding Company Divests Stake in Uber Technologies, Inc.]] (MEDIUM)
-- TSLA: Judge Closes Tesla-Musk SEC Settlement Fund (LOW)
-- NVDA: Digi Power X Secures $21.4 Million Customer Deposit for NVIDIA GPU Deployment (LOW)
-- COST: TRIP Calming Drinks Launches Nationally at Costco (LOW)
-- QCOM: Qualcomm Faces New Export Restrictions Under Export Controls Modernization Act of 2026 (LOW)
-- PLTR: [[EV-20261229-PLTR-merger-or-acquisition-2c21e6|Surf Air Mobility to Acquire Tuvoli, Expanding SurfOS Capabilities Powered by Palantir]] (MEDIUM)
 - AAPL: Yorkville Ives Reiterates Outperform Rating on Apple (LOW)
 - COST: Federal Court Injunction Impacts Perpetual Stock Contracts Including Costco (LOW)
 - ORCL: Oracle Arranges Up to $15.7 Billion Loan From Broadcom for OpenAI AI Chips (LOW)
 - NVDA: Itau BBA Adjusts Price Target on NVIDIA Corporation (LOW)
 - BAC: Citigroup Adjusts Price Target on Bank of America (LOW)
 - UBER: Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95 (LOW)
-- MSFT: Oracle Secures Financing for OpenAI AI Chips (pending)
-- INTC: Intel CEO Hints at Potential Acquisition of Startup Chip Firm (pending)
+- MSFT: Oracle Secures Financing for OpenAI AI Chips (LOW)
+- INTC: Intel CEO Hints at Potential Acquisition of Startup Chip Firm (LOW)
+- UBER: Darden Restaurants Expands Food Delivery Partnership with Uber (pending)
+- UNH: [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of Texas, Inc.]] (pending)
 
-## Results dates announced by companies (17)
+## Results dates announced by companies (19)
 
 Taken only from a company's own announcement on the news wire whose headline states the date (no time of day unless the company gives one). Companies that have not announced a date are not listed: no authorized source here publishes estimated earnings dates. Past results dates come from SEC 8-K item 2.02 filings.
 
@@ -49,6 +43,7 @@ Taken only from a company's own announcement on the news wire whose headline sta
 - 2027-01-06: UNIFIRST CORP (UNF), [announcement](https://www.globenewswire.com/news-release/2026/12/16/3422597/33488/en/unifirst-corporation-plans-to-announce-first-quarter-results-on-january-6-2027.html) published 2026-12-16
 - 2027-01-07: Lamb Weston Holdings, Inc. (LW), [announcement](https://www.businesswire.com/newsroom/subject/earnings) published 2026-12-10
 - 2027-01-11: Limoneira CO (LMNR), [announcement](https://www.morningstar.com/news/business-wire) published 2026-12-29
+- 2027-01-13: FULLER H B CO (FUL), [announcement](https://www.businesswire.com/newsroom/subject/earnings) published 2026-12-30
 - 2027-01-19: HORTON D R INC /DE/ (DHI), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14
 - 2027-01-19: Forestar Group Inc. (FOR), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate) published 2026-12-14
 - 2027-01-22: REGIONS FINANCIAL CORP (RF), [announcement](https://www.businesswire.com/newsroom) published 2026-12-18
@@ -60,5 +55,6 @@ Taken only from a company's own announcement on the news wire whose headline sta
 - 2027-02-02: BRISTOL MYERS SQUIBB CO (BMY), [announcement](https://www.businesswire.com/newsroom/industry/health/pharmaceutical) published 2026-12-17
 - 2027-02-02: INTERNATIONAL PAPER CO /NEW/ (IP), [announcement](https://www.morningstar.com/news/pr-newswire/20261215cl21147/international-paper-to-release-fourth-quarter-and-full-year-2026-earnings-on-february-2-2027) published 2026-12-15
 - 2027-02-02: Marathon Petroleum Corp (MPC), [announcement](https://www.prnewswire.com/news-releases/energy-latest-news/oil-energy-list/) published 2026-12-17
+- 2027-02-10: ESSENTIAL PROPERTIES REALTY TRUST, INC. (EPRT), [announcement](https://www.businesswire.com/newsroom/industry/construction-property/commercial-real-estate) published 2026-12-30
 
 Related: [[00 - Daily Market Intelligence]]

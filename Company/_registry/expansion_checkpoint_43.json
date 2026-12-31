@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-30T19:56:09+00:00",
+ "updated": "2026-12-31T01:46:38+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 49,
-   "newest": "2026-12-30T19:32:16+00:00",
-   "checked": "2026-12-30T19:56:09+00:00"
+   "items": 125,
+   "newest": "2026-12-31T01:02:12+00:00",
+   "checked": "2026-12-31T01:46:38+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 2,
    "newest": "2026-12-30T19:00:00+00:00",
-   "checked": "2026-12-30T19:56:09+00:00"
+   "checked": "2026-12-31T01:46:38+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 52,
-   "newest": "2026-12-30T19:55:28+00:00",
-   "checked": "2026-12-30T19:56:09+00:00"
+   "items": 100,
+   "newest": "2026-12-30T22:29:53+00:00",
+   "checked": "2026-12-31T01:46:38+00:00"
   }
  },
- "last_refresh": "2026-12-30T19:56:09+00:00",
+ "last_refresh": "2026-12-31T01:46:38+00:00",
  "totals": {
-  "processed": 29792,
-  "no_event_type": 12517,
-  "new_events": 14513,
-  "linked_follow_ups": 600,
+  "processed": 30183,
+  "no_event_type": 12614,
+  "new_events": 14655,
+  "linked_follow_ups": 603,
   "duplicates_removed": 116,
-  "already_known": 2046,
-  "pruned": 7877
+  "already_known": 2195,
+  "pruned": 8137
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 6756,
- "material_events": 290,
+ "events_stored": 6638,
+ "material_events": 297,
  "materiality_counts": {
-  "HIGH": 43,
-  "MEDIUM": 247,
-  "LOW": 6466,
+  "HIGH": 44,
+  "MEDIUM": 253,
+  "LOW": 6341,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261230-SNAP-enforcement-or-litigation-13d6cf",
- "assessments": 749,
+ "latest_material_event": "EV-20261230-CAI-index-change-2d7ae2",
+ "assessments": 768,
  "outcomes": 1384,
  "chain_intact": true,
  "interfaces": {

@@ -39,7 +39,7 @@ Snap Inc. Reaches $500 Million Settlement with US Attorneys General Over Teen Sa
 
 ## AFFECTED MARKETS
 
-- Snap Inc (SNAP): CIK 1564408, NYSE, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
+- [[Snap Inc (SNAP)|Snap Inc (SNAP)]]: CIK 1564408, NYSE, sector Information Technology (SIC 7370 Services-Computer Programming, Data Processing, Etc., approximate mapping)
 - Instruments: SNAP, XLK
 - Countries: —
 
@@ -126,4 +126,4 @@ Snap Inc. Reaches $500 Million Settlement with US Attorneys General Over Teen Sa
 
 - 2026-12-30T19:56:09+00:00: materiality pending -> MEDIUM (analysis 2026-12-30T19:56:09+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Snap Inc (SNAP) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Snap Inc (SNAP)]] · [[00 - Trading Opportunity Agent]]
