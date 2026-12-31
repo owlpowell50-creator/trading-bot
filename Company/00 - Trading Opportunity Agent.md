@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/opportunity
-updated: 2026-12-30
+updated: 2026-12-31
 tags:
   - opportunity-agent
 ---
