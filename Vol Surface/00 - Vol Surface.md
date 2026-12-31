@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [volatility, options, research-only]
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Implied volatility surface (SPY, QQQ)
@@ -10,12 +10,12 @@ updated: 2026-12-29
 > [!info] Context only, research only
 > Built every weekday after the close from the free Alpaca indicative options feed (delayed 15 minutes, quotes modified), by inverting Black-Scholes on out-of-the-money mid prices. It trades nothing and no bot reads it. Code: `tools/volsurface` (PLAYBOOK section 45). Part B findings: [[Volatility Premium Findings]].
 
-## Latest: 2026-12-29
+## Latest: 2026-12-30
 
 | | Spot | ATM vol 30d | ATM vol 1y | Put skew 30d (90% minus ATM) | Term slope (1y minus 30d) | Expiries | Contracts used | Matches Alpaca's own IV (median gap) |
 |---|---|---|---|---|---|---|---|---|
-| SPY | 736.11 | 12.6% | 17.3% | +9.4 pts | +4.7 pts | 27 | 3257 of 8860 | +0.13 pts |
-| QQQ | 674.23 | 18.7% | 23.2% | +8.3 pts | +4.5 pts | 24 | 2639 of 7110 | +0.32 pts |
+| SPY | 729.65 | 13.8% | 17.7% | +9.5 pts | +3.9 pts | 27 | 3234 of 8808 | +0.17 pts |
+| QQQ | 669.61 | 20.1% | 23.5% | +8.3 pts | +3.4 pts | 24 | 2662 of 7042 | +0.08 pts |
 
 Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%20Surface.html)
 
@@ -39,8 +39,6 @@ Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%2
 
 | Date | | ATM 30d | ATM 1y | Put skew 30d | Slope |
 |---|---|---|---|---|---|
-| 2026-12-16 | QQQ | 27.3% | 25.8% | +7.0 pts | -1.5 pts |
-| 2026-12-16 | SPY | 20.3% | 20.2% | +8.1 pts | -0.0 pts |
 | 2026-12-17 | QQQ | 23.9% | 24.7% | +8.4 pts | +0.8 pts |
 | 2026-12-17 | SPY | 17.0% | 19.4% | +8.7 pts | +2.4 pts |
 | 2026-12-18 | QQQ | 20.2% | 24.3% | +8.7 pts | +4.1 pts |
@@ -59,10 +57,12 @@ Drag-to-rotate 3D view with hover values and table views: [IV Surface.html](IV%2
 | 2026-12-28 | SPY | 12.4% | 17.4% | +9.8 pts | +5.1 pts |
 | 2026-12-29 | QQQ | 18.7% | 23.2% | +8.3 pts | +4.5 pts |
 | 2026-12-29 | SPY | 12.6% | 17.3% | +9.4 pts | +4.7 pts |
+| 2026-12-30 | QQQ | 20.1% | 23.5% | +8.3 pts | +3.4 pts |
+| 2026-12-30 | SPY | 13.8% | 17.7% | +9.5 pts | +3.9 pts |
 
 ## Options level of the paper accounts
 
-Checked 2026-12-30T01:59:45Z (read only, GET /v2/account; only the options fields are kept).
+Checked 2026-12-31T01:47:44Z (read only, GET /v2/account; only the options fields are kept).
 
 | Account | Approved level | Trading level | Meaning |
 |---|---|---|---|
