@@ -1,0 +1,67 @@
+{
+"date": "2026-12-31",
+"checks": [
+{
+"at": "2026-12-31T13:30:37Z",
+"accounts": {
+"long-term": {
+"change": 0.0022,
+"holdings": 3,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": null,
+"moves": [
+[
+"PDBC",
+0.0086
+],
+[
+"VNQ",
+-0.0015
+],
+[
+"SGOV",
+0.0004
+]
+]
+},
+"day-trader": {
+"change": 0.0,
+"holdings": 0,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": "2026-12-30T20:55:49Z",
+"moves": []
+},
+"themes": {
+"change": 0.0136,
+"holdings": 49,
+"open_orders": 0,
+"trades_today": 0,
+"last_trade": "2026-12-30T15:30:54Z",
+"moves": [
+[
+"SQM",
+0.0624
+],
+[
+"SATS",
+0.0291
+],
+[
+"MU",
+-0.0214
+]
+]
+}
+},
+"market": {},
+"news": {},
+"flags": [
+"SUPN looks like it moved to a new company number, so the research sets it aside until that is confirmed",
+"PBT looks like it moved to a new company number, so the research sets it aside until that is confirmed"
+],
+"started_today": []
+}
+]
+}
