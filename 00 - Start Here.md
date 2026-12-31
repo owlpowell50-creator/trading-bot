@@ -2,7 +2,7 @@
 type: dashboard
 categories:
   - "[[Bot docs]]"
-updated: 2026-12-30
+updated: 2026-12-31
 generated: tools/front_page.py
 tags:
   - trading-bot
@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 30 Dec 2026 at 9:02 PM Chicago time. Paper money only.
+The one page to open first. Written 31 Dec 2026 at 9:29 AM Chicago time. Paper money only.
 
 ## The latest day: 30 Dec 2026
 
