@@ -40,7 +40,7 @@ US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraf
 
 ## AFFECTED MARKETS
 
-- DELTA AIR LINES, INC. (DAL): CIK 27904, NYSE, sector Industrials (SIC 4512 Air Transportation, Scheduled, approximate mapping)
+- [[DELTA AIR LINES, INC. (DAL)|DELTA AIR LINES, INC. (DAL)]]: CIK 27904, NYSE, sector Industrials (SIC 4512 Air Transportation, Scheduled, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: —
 
@@ -157,4 +157,4 @@ US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraf
 
 - 2026-12-31T13:30:44+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T13:30:44+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · DELTA AIR LINES, INC. (DAL) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[DELTA AIR LINES, INC. (DAL)]] · [[00 - Trading Opportunity Agent]]

@@ -1,50 +1,50 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2026-12-31T13:30:44+00:00",
+ "updated": "2026-12-31T20:15:40+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 236,
-   "newest": "2026-12-31T13:02:30+00:00",
-   "checked": "2026-12-31T13:30:44+00:00"
+   "items": 4,
+   "newest": "2026-12-31T20:02:00+00:00",
+   "checked": "2026-12-31T20:15:40+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 2,
+   "items": 1,
    "newest": "2026-12-30T19:00:00+00:00",
-   "checked": "2026-12-31T13:30:44+00:00"
+   "checked": "2026-12-31T20:15:40+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 100,
-   "newest": "2026-12-31T13:29:01+00:00",
-   "checked": "2026-12-31T13:30:44+00:00"
+   "items": 32,
+   "newest": "2026-12-31T20:00:23+00:00",
+   "checked": "2026-12-31T20:15:40+00:00"
   }
  },
- "last_refresh": "2026-12-31T13:30:44+00:00",
+ "last_refresh": "2026-12-31T20:15:40+00:00",
  "totals": {
-  "processed": 30521,
-  "no_event_type": 12750,
-  "new_events": 14780,
-  "linked_follow_ups": 605,
-  "duplicates_removed": 116,
-  "already_known": 2270,
-  "pruned": 8487
+  "processed": 30997,
+  "no_event_type": 12926,
+  "new_events": 14964,
+  "linked_follow_ups": 609,
+  "duplicates_removed": 119,
+  "already_known": 2379,
+  "pruned": 9002
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 6413,
+ "events_stored": 6082,
  "material_events": 302,
  "materiality_counts": {
   "HIGH": 44,
   "MEDIUM": 258,
-  "LOW": 6111,
+  "LOW": 5780,
   "INSUFFICIENT EVIDENCE": 0
  },
  "latest_material_event": "EV-20261231-EQT-merger-or-acquisition-d56db4",
  "assessments": 784,
- "outcomes": 1384,
+ "outcomes": 1436,
  "chain_intact": true,
  "interfaces": {
   "day trader / FB41": "state/news/catalysts.json",

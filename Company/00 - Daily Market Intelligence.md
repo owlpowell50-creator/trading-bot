@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-31 · **Last successful refresh:** 2026-12-31 13:30 UTC (08:30 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2026-12-31 · **Last successful refresh:** 2026-12-31 20:15 UTC (15:15 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,11 +20,11 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 236 | 2026-12-31 13:02 UTC (08:02 New York) |
-| fed_press | working | 2 | 2026-12-30 19:00 UTC (14:00 New York) |
-| sec_8k | working | 100 | 2026-12-31 13:29 UTC (08:29 New York) |
+| alpaca_news | working | 4 | 2026-12-31 20:02 UTC (15:02 New York) |
+| fed_press | working | 1 | 2026-12-30 19:00 UTC (14:00 New York) |
+| sec_8k | working | 32 | 2026-12-31 20:00 UTC (15:00 New York) |
 
-Last run: 338 items processed, 125 new events, 0 duplicate copies linked instead of re-reported, 2 follow-ups linked.
+Last run: 37 items processed, 1 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
@@ -113,7 +113,6 @@ Last run: 338 items processed, 125 new events, 0 duplicate copies linked instead
 
 - 2026-12-31 01:46 UTC: [[EV-20261230-VRNS-merger-or-acquisition-18a01b|VARONIS SYSTEMS INC: 8-K Item 1.01 material agreement; Item 1.02 termination of a material]] (filing)
 - 2026-12-29 03:46 UTC: [[EV-20261228-PSX-commodity-supply-377bb8|Phillips 66 Awarded Strategic Petroleum Reserve Oil Loan]] (portfolio)
-- 2026-12-24 13:30 UTC: [[EV-20261224-BOOT-credit-event-c2e163|Henry Boot PLC Secures Interest Cover Covenant Waiver]] (credit)
 
 ## Upcoming catalysts
 

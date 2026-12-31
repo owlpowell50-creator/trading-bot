@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2026-12-31 13:30 UTC (08:30 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2026-12-31 20:15 UTC (15:15 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -23,21 +23,13 @@ Scheduled releases and meetings from official calendars, refreshed 2026-12-31 13
 
 ## News today on symbols the bots trade
 
-- AAPL: Yorkville Ives Reiterates Outperform Rating on Apple (LOW)
-- COST: Federal Court Injunction Impacts Perpetual Stock Contracts Including Costco (LOW)
-- ORCL: Oracle Arranges Up to $15.7 Billion Loan From Broadcom for OpenAI AI Chips (LOW)
-- NVDA: Itau BBA Adjusts Price Target on NVIDIA Corporation (LOW)
-- BAC: Citigroup Adjusts Price Target on Bank of America (LOW)
-- UBER: Rosenblatt Adjusts Price Target on Uber Technologies to $90 From $95 (LOW)
-- MSFT: Oracle Secures Financing for OpenAI AI Chips (LOW)
-- INTC: Intel CEO Hints at Potential Acquisition of Startup Chip Firm (LOW)
-- UBER: Darden Restaurants Expands Food Delivery Partnership with Uber (LOW)
-- UNH: [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of Texas, Inc.]] (MEDIUM)
-- TSLA: Tesla and SpaceX Lose Access to Anthropic AI Models (pending)
-- JPM: Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350 (pending)
-- JPM: JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co. (pending)
-- META: Meta Platforms Reaches Settlement with Michigan Attorney General Regarding Child-Safety Re (pending)
-- META: Meta Platforms Insider Executes Stock Sale (pending)
+- TSLA: Tesla and SpaceX Lose Access to Anthropic AI Models (LOW)
+- JPM: Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350 (LOW)
+- JPM: JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co. (LOW)
+- META: Meta Platforms Reaches Settlement with Michigan Attorney General Regarding Child-Safety Re (LOW)
+- META: Meta Platforms Insider Executes Stock Sale (LOW)
+- JPM: J.P. Morgan Asset Management Announces Final December 2026 Distributions for JPMorgan ETFs (pending)
+- TSLA: Tesla Cybercab Order Agreement Includes Resale and Buyback Restrictions (pending)
 
 ## Results dates announced by companies (19)
 

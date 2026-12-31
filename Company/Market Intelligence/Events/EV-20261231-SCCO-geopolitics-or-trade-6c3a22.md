@@ -40,7 +40,7 @@ President Trump Announces 15% Tariff on Refined Copper Imports. Classified **INS
 
 ## AFFECTED MARKETS
 
-- SOUTHERN COPPER CORP/ (SCCO): CIK 1001838, NYSE, sector Materials (SIC 1000 Metal Mining, approximate mapping)
+- [[SOUTHERN COPPER CORP (SCCO)|SOUTHERN COPPER CORP/ (SCCO)]]: CIK 1001838, NYSE, sector Materials (SIC 1000 Metal Mining, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: —
 
@@ -157,4 +157,4 @@ President Trump Announces 15% Tariff on Refined Copper Imports. Classified **INS
 
 - 2026-12-31T13:30:44+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T13:30:44+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · SOUTHERN COPPER CORP (SCCO) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[SOUTHERN COPPER CORP (SCCO)]] · [[00 - Trading Opportunity Agent]]

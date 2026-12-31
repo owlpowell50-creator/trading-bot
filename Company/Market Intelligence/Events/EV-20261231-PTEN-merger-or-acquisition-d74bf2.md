@@ -39,7 +39,7 @@ Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling
 
 ## AFFECTED MARKETS
 
-- PATTERSON UTI ENERGY INC (PTEN): CIK 889900, Nasdaq, sector Energy (SIC 1381 Drilling Oil & Gas Wells, approximate mapping)
+- [[PATTERSON UTI ENERGY INC (PTEN)|PATTERSON UTI ENERGY INC (PTEN)]]: CIK 889900, Nasdaq, sector Energy (SIC 1381 Drilling Oil & Gas Wells, approximate mapping)
 - Instruments: PTEN, XLE
 - Countries: —
 
@@ -126,4 +126,4 @@ Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling
 
 - 2026-12-31T13:30:44+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T13:30:44+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · PATTERSON UTI ENERGY INC (PTEN) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[PATTERSON UTI ENERGY INC (PTEN)]] · [[00 - Trading Opportunity Agent]]

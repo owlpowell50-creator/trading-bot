@@ -39,7 +39,7 @@ Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts
 
 ## AFFECTED MARKETS
 
-- Cigna Group (CI): CIK 1739940, NYSE, sector Financials (SIC 6324 Hospital & Medical Service Plans, approximate mapping)
+- [[Cigna Group (CI)|Cigna Group (CI)]]: CIK 1739940, NYSE, sector Financials (SIC 6324 Hospital & Medical Service Plans, approximate mapping)
 - Instruments: CI, XLF
 - Countries: —
 
@@ -126,4 +126,4 @@ Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts
 
 - 2026-12-31T13:30:44+00:00: materiality pending -> MEDIUM (analysis 2026-12-31T13:30:44+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Cigna Group (CI) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Cigna Group (CI)]] · [[00 - Trading Opportunity Agent]]
