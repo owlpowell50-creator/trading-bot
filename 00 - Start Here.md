@@ -10,7 +10,7 @@ tags:
 
 # 00 - Start Here
 
-The one page to open first. Written 31 Dec 2026 at 8:14 PM Chicago time. Paper money only.
+The one page to open first. Written 31 Dec 2026 at 9:10 PM Chicago time. Paper money only.
 
 ## The latest day: 31 Dec 2026
 
@@ -26,11 +26,11 @@ Each one started with $100,000.
 
 | Account | Worth now | Since it started | On |
 |---|---|---|---|
-| Long-term bot | **$96,846** | **-3.2%** | 31 Dec 2026 |
+| Long-term bot | **$96,817** | **-3.2%** | 31 Dec 2026 |
 | Day trader | **$98,261** | **-1.7%** | 31 Dec 2026 |
-| Theme baskets | **$102,870** | **+2.9%** | 31 Dec 2026 |
+| Theme baskets | **$102,947** | **+2.9%** | 31 Dec 2026 |
 
-The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $90,798, or -9.2%. The loss limits use that lower figure.
+The long-term bot's figure counts $6,048 of fund payouts. The paper broker doesn't pay them, but a real one would. Without them the broker shows $90,768, or -9.2%. The loss limits use that lower figure.
 
 Payouts on the theme baskets aren't recorded, so their real result is slightly better than shown.
 
@@ -53,7 +53,7 @@ The details: [[00 - Go-Live Check]]
 | [[23 - Paper Performance]] | Each account against the stock market | 31 Dec 2026 |
 | [[19 - Scoreboard]] | Is each bot doing what its research said it would? | 31 Dec 2026 |
 | [[16 - Bot Brain]] | What the day trader has learned | 31 Dec 2026 |
-| [[28 - Estimated Days]] | The days the bots missed, estimated | 31 Dec 2026 |
+| [[28 - Estimated Days]] | The days the bots missed, estimated | 1 Jan 2027 |
 | [[00 - Go-Live Check]] | The checks before any real money | 31 Dec 2026 |
 | [[00 - Firm Dashboard]] | The research firm's daily page | 1 Jan 2027 |
 | [[03 - Quarter Scorecard]] | The research firm's 13-week review | 1 Jan 2027 |
