@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T02:39:35Z",
+ "built": "2027-01-01T02:47:22Z",
  "events": [
   {
    "id": "8K-COST-0000912057-94-002516-5",
@@ -34208,10 +34208,84 @@
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
-   "status": "confirmed",
+   "status": "historical",
    "cusip": "912797WS2",
-   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
    "result_known_from": "2026-12-31T15:15:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261231_1.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.18,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.99,
+    "indirect_share": 0.6633068143320987,
+    "direct_share": 0.027542244321904618,
+    "dealer_share": 0.30915094134599663,
+    "allocation_pct": null,
+    "offering_amount": 90000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": 0.020000000000000462,
+    "indirect_share_vs_baseline": 0.04179661406709423,
+    "demand": "stronger than recent auctions"
+   }
+  },
+  {
+   "id": "UST-2026-12-31-912797XB8",
+   "at": "2026-12-31T15:00:00+00:00",
+   "name": "Treasury 8-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "historical",
+   "cusip": "912797XB8",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement; result published",
+   "result_known_from": "2026-12-31T15:15:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2026/R_20261231_2.pdf",
+   "result": {
+    "high_yield_pct": null,
+    "high_discount_rate_pct": 4.29,
+    "high_discount_margin_pct": null,
+    "bid_to_cover": 2.73,
+    "indirect_share": 0.642532100812762,
+    "direct_share": 0.05705661372745705,
+    "dealer_share": 0.3004112854597809,
+    "allocation_pct": null,
+    "offering_amount": 95000000000.0
+   },
+   "vs_baseline": {
+    "against": "model baseline (recent auctions), not the market's expectation",
+    "bid_to_cover_vs_baseline": -0.23999999999999977,
+    "indirect_share_vs_baseline": 0.021021900547757544,
+    "demand": "weaker than recent auctions"
+   }
+  },
+  {
+   "id": "UST-2027-01-04-912797VQ7",
+   "at": "2027-01-04T16:30:00+00:00",
+   "name": "Treasury 26-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797VQ7",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2027-01-04T16:45:00+00:00",
    "links": {
     "instruments": [],
     "bots": [],
@@ -34222,16 +34296,16 @@
    "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
-   "id": "UST-2026-12-31-912797XB8",
-   "at": "2026-12-31T15:00:00+00:00",
-   "name": "Treasury 8-Week Bill auction (reopening)",
+   "id": "UST-2027-01-04-912797WU7",
+   "at": "2027-01-04T16:30:00+00:00",
+   "name": "Treasury 13-Week Bill auction (reopening)",
    "publisher": "U.S. Department of the Treasury",
    "kind": "Treasury auction",
    "major": false,
    "status": "confirmed",
-   "cusip": "912797XB8",
+   "cusip": "912797WU7",
    "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
-   "result_known_from": "2026-12-31T15:15:00+00:00",
+   "result_known_from": "2027-01-04T16:45:00+00:00",
    "links": {
     "instruments": [],
     "bots": [],
@@ -34294,6 +34368,26 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "UST-2027-01-05-912797TV9",
+   "at": "2027-01-05T16:30:00+00:00",
+   "name": "Treasury 6-Week Bill auction (reopening)",
+   "publisher": "U.S. Department of the Treasury",
+   "kind": "Treasury auction",
+   "major": false,
+   "status": "confirmed",
+   "cusip": "912797TV9",
+   "basis": "TreasuryDirect: auction date and competitive close from Treasury's announcement",
+   "result_known_from": "2027-01-05T16:45:00+00:00",
+   "links": {
+    "instruments": [],
+    "bots": [],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.treasurydirect.gov/auctions/upcoming/"
   },
   {
    "id": "UST-projected-10-Year-2027-01-05",
@@ -34608,6 +34702,25 @@
     ]
    },
    "url": "https://www.bls.gov/schedule/"
+  },
+  {
+   "id": "CO-ASB-2027-01-21",
+   "at": "2027-01-21T12:00:00+00:00",
+   "date_only": true,
+   "name": "ASSOCIATED BANC-CORP results",
+   "publisher": "ASSOCIATED BANC-CORP",
+   "kind": "earnings announcement",
+   "major": false,
+   "symbol": "ASB",
+   "status": "confirmed",
+   "basis": "the company's own press release giving the date (time of day not stated)",
+   "links": {
+    "bots": [],
+    "events": [
+     "EV-20261231-ASB-earnings-date-9918b6"
+    ]
+   },
+   "url": "https://www.morningstar.com/news/pr-newswire/20261231cg28481/associated-banc-corp-to-announce-fourth-quarter-2026-earnings-and-hold-conference-call-on-january-21-2027"
   },
   {
    "id": "CO-RF-2027-01-22",
@@ -38357,8 +38470,8 @@
   }
  ],
  "counts": {
-  "historical": 1672,
-  "confirmed": 218,
+  "historical": 1674,
+  "confirmed": 220,
   "tentative": 11,
   "scheduled": 0
  },
