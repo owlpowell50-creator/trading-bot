@@ -168,6 +168,13 @@
    "why": "On 31 Dec 2026 data/history.csv shows DBC's adjusted close equal to its raw close after its $0.8643 distribution (ex 21 Dec); the test measures what ignoring payouts does to CORE (added by the research desk 2026-12-31)",
    "kill_if": "Sharpe over T-bills below CORE's in either half, the last 30% or at double costs; worse than CORE by more than 2 points in 2 of 2008/2020/2022; worst fall more than 2 points deeper; picks differ at fewer than 10% of month-ends (duplicate)",
    "status": "H-109"
+  },
+  {
+   "idea": "Four-tranche CORE: split the book into four equal sleeves, each rebalanced on the CORE signal once a month on its own trading-day offset (month-end, +5, +10, +15 trading days), to cut rebalance-timing luck",
+   "data": "daily",
+   "why": "Skeptic angle, desk 2027-01-01: a single rebalance day is a lottery ticket; spreading it should keep the return and cut the worst fall (added by the research desk 2027-01-01)",
+   "kill_if": "Sharpe over T-bills below CORE's in either half, the last 30% or at double costs; worse than CORE by more than 2 points in 2 of 2008/2020/2022; worst fall more than 2 points deeper; no gain in worst fall (1 point) or Sharpe",
+   "status": "H-110"
   }
  ]
 }
