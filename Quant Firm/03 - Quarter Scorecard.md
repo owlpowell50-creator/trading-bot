@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2026-12-31
+date: 2027-01-01
 tags: [firm, scorecard]
 ---
 # Quant Firm 13-week review
@@ -22,13 +22,13 @@ The firm's own 13-week review runs 2026-12-09 to 2027-03-10. It isn't the real-m
 
 | Book | Return | vs S&P 500 | Worst drawdown | Days |
 |---|---|---|---|---|
-| Long-term account (Alpaca paper) | -0.88% | -2.52 pts | -1.18% | 6 |
-| Day-trader account (Alpaca paper) | +0.04% | -1.60 pts | -0.16% | 9 |
-| Shadow book F1-faber-10m | +1.64% | +0.00 pts | -4.99% | 15 |
-| Shadow book F2-dual-momentum | -1.26% | -2.90 pts | -5.44% | 15 |
-| Shadow book F3-rotation-top3 | +0.22% | -1.42 pts | 0.00% | 15 |
-| Shadow book F4-monthly-breakout | +0.22% | -1.42 pts | 0.00% | 15 |
-| Benchmark S&P 500 (SPY) | +1.64% |  | -4.99% | 15 |
+| Long-term account (Alpaca paper) | -0.64% | -0.92 pts | -1.18% | 7 |
+| Day-trader account (Alpaca paper) | -0.02% | -0.30 pts | -0.22% | 10 |
+| Shadow book F1-faber-10m | +0.28% | -0.00 pts | -4.99% | 16 |
+| Shadow book F2-dual-momentum | -2.05% | -2.33 pts | -5.44% | 16 |
+| Shadow book F3-rotation-top3 | +0.27% | -0.00 pts | 0.00% | 16 |
+| Shadow book F4-monthly-breakout | +0.27% | -0.00 pts | 0.00% | 16 |
+| Benchmark S&P 500 (SPY) | +0.28% |  | -4.99% | 16 |
 
 > [!warning] What this cannot show
 > Thirteen weeks is too short to prove an edge. Passing Part 1 means the firm runs safely on paper.
