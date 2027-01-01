@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2027-01-01T01:56:57+00:00",
+ "updated": "2027-01-01T20:32:41+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 69,
-   "newest": "2027-01-01T01:02:34+00:00",
-   "checked": "2027-01-01T01:56:57+00:00"
+   "items": 149,
+   "newest": "2027-01-01T20:02:06+00:00",
+   "checked": "2027-01-01T20:32:41+00:00"
   },
   "fed_press": {
    "ok": true,
    "items": 1,
    "newest": "2026-12-30T19:00:00+00:00",
-   "checked": "2027-01-01T01:56:57+00:00"
+   "checked": "2027-01-01T20:32:41+00:00"
   },
   "sec_8k": {
    "ok": true,
    "items": 100,
    "newest": "2026-12-31T22:28:55+00:00",
-   "checked": "2027-01-01T01:56:57+00:00"
+   "checked": "2027-01-01T20:32:41+00:00"
   }
  },
- "last_refresh": "2027-01-01T01:56:57+00:00",
+ "last_refresh": "2027-01-01T20:32:41+00:00",
  "totals": {
-  "processed": 31278,
-  "no_event_type": 12966,
-  "new_events": 15110,
-  "linked_follow_ups": 614,
-  "duplicates_removed": 120,
-  "already_known": 2468,
-  "pruned": 9250
+  "processed": 31528,
+  "no_event_type": 13046,
+  "new_events": 15179,
+  "linked_follow_ups": 615,
+  "duplicates_removed": 121,
+  "already_known": 2567,
+  "pruned": 10002
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 5980,
- "material_events": 304,
+ "events_stored": 5297,
+ "material_events": 307,
  "materiality_counts": {
   "HIGH": 44,
-  "MEDIUM": 260,
-  "LOW": 5676,
+  "MEDIUM": 263,
+  "LOW": 4990,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20261231-WTRG-merger-or-acquisition-28db2d",
- "assessments": 788,
+ "latest_material_event": "EV-20270101-TM-geopolitics-or-trade-1deb65",
+ "assessments": 797,
  "outcomes": 1436,
  "chain_intact": true,
  "interfaces": {

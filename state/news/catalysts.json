@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-01T01:56:57+00:00",
- "for_session": "2026-12-31",
+ "generated": "2027-01-01T20:32:41+00:00",
+ "for_session": "2027-01-01",
  "upcoming": [
   {
    "at": "2027-01-05T15:00:00+00:00",
@@ -49,96 +49,40 @@
    "publisher": "U.S. Bureau of Labor Statistics",
    "note": "08:30 New York, before the open: gaps at the open are common",
    "major": true
+  },
+  {
+   "at": "2027-01-15T13:30:00+00:00",
+   "at_ny": "2027-01-15T08:30:00-05:00",
+   "name": "U.S. Import and Export Price Indexes",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "note": "scheduled release",
+   "major": false
   }
  ],
  "watch_news": [
   {
    "symbol": "TSLA",
-   "event_id": "EV-20261231-TSLA-technology-or-product-8a2aee",
-   "headline": "Tesla and SpaceX Lose Access to Anthropic AI Models",
+   "event_id": "EV-20270101-h32a490-technology-or-product-b49cd7",
+   "headline": "SpaceXSI Launches Grok 5 Beta AI Model",
    "category": "technology or product",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T11:31:13+00:00"
+   "materiality": "pending",
+   "published_at": "2027-01-01T12:31:37+00:00"
   },
   {
-   "symbol": "JPM",
-   "event_id": "EV-20261231-JPM-analyst-action-5ea470",
-   "headline": "Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350",
+   "symbol": "BAC",
+   "event_id": "EV-20270101-hc0cb3b-analyst-action-bc9c5b",
+   "headline": "Bank of America Analysts Adjust Price Target for One97 Communications",
    "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T11:31:43+00:00"
+   "materiality": "pending",
+   "published_at": "2027-01-01T12:31:38+00:00"
   },
   {
    "symbol": "JPM",
-   "event_id": "EV-20261231-hde9f31-analyst-action-4cf6f5",
-   "headline": "JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co.",
-   "category": "analyst action",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T13:01:53+00:00"
-  },
-  {
-   "symbol": "META",
-   "event_id": "EV-20261231-META-regulatory-or-legal-update-55337d",
-   "headline": "Meta Platforms Reaches Settlement with Michigan Attorney General Regarding Child-Safety Reforms",
-   "category": "regulatory or legal update",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T13:02:21+00:00"
-  },
-  {
-   "symbol": "META",
-   "event_id": "EV-20261231-META-insider-transaction-4a63a2",
-   "headline": "Meta Platforms Insider Executes Stock Sale",
-   "category": "insider transaction",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T13:02:21+00:00"
-  },
-  {
-   "symbol": "JPM",
-   "event_id": "EV-20261231-JPM-capital-return-723773",
-   "headline": "J.P. Morgan Asset Management Announces Final December 2026 Distributions for JPMorgan ETFs",
-   "category": "capital return",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T16:01:37+00:00"
-  },
-  {
-   "symbol": "TSLA",
-   "event_id": "EV-20261231-TSLA-capital-return-a7d7e6",
-   "headline": "Tesla Cybercab Order Agreement Includes Resale and Buyback Restrictions",
-   "category": "capital return",
-   "materiality": "LOW",
-   "published_at": "2026-12-31T20:01:35+00:00"
-  },
-  {
-   "symbol": "INTC",
-   "event_id": "EV-20261231-INTC-management-change-a44205",
-   "headline": "INTEL CORP: 8-K Item 5.02 director or officer change",
-   "category": "management change",
+   "event_id": "EV-20270101-JPM-holdings-disclosure-d232dc",
+   "headline": "JPMorgan Chase & Co. Reports Change in Voting Rights in Siltronic AG",
+   "category": "holdings disclosure",
    "materiality": "pending",
-   "published_at": "2026-12-31T21:07:53+00:00"
-  },
-  {
-   "symbol": "NVDA",
-   "event_id": "EV-20261231-NVDA-law-firm-solicitation-476a17",
-   "headline": "Securities Class Action Lawsuit Filed Against NVIDIA Corporation",
-   "category": "law-firm solicitation",
-   "materiality": "pending",
-   "published_at": "2026-12-31T21:31:24+00:00"
-  },
-  {
-   "symbol": "DIS",
-   "event_id": "EV-20261231-h90a024-merger-or-acquisition-633aa3",
-   "headline": "JioStar Agrees to Divest Seven Television Channels",
-   "category": "merger or acquisition",
-   "materiality": "pending",
-   "published_at": "2026-12-31T21:31:27+00:00"
-  },
-  {
-   "symbol": "NVDA",
-   "event_id": "EV-20261231-NVDA-regulatory-or-legal-update-9aa3f5",
-   "headline": "Nvidia-Backed Starcloud Receives FCC Approval for Orbital Data Centers",
-   "category": "regulatory or legal update",
-   "materiality": "pending",
-   "published_at": "2026-12-31T22:32:24+00:00"
+   "published_at": "2027-01-01T19:01:33+00:00"
   }
  ],
  "company_dates": [

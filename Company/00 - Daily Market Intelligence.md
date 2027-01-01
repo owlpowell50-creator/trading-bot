@@ -3,7 +3,7 @@ type: dashboard
 categories:
   - "[[Research]]"
   - "[[Bot docs]]"
-updated: 2026-12-31
+updated: 2027-01-01
 tags:
   - market-intelligence
   - financial-brain-43
@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2026-12-31 · **Last successful refresh:** 2027-01-01 01:56 UTC (20:56 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2027-01-01 · **Last successful refresh:** 2027-01-01 20:32 UTC (15:32 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,47 +20,45 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 69 | 2027-01-01 01:02 UTC (20:02 New York) |
+| alpaca_news | working | 149 | 2027-01-01 20:02 UTC (15:02 New York) |
 | fed_press | working | 1 | 2026-12-30 19:00 UTC (14:00 New York) |
 | sec_8k | working | 100 | 2026-12-31 22:28 UTC (17:28 New York) |
 
-Last run: 170 items processed, 56 new events, 1 duplicate copies linked instead of re-reported, 4 follow-ups linked.
+Last run: 250 items processed, 69 new events, 1 duplicate copies linked instead of re-reported, 1 follow-ups linked.
 
 ## Most important developments
 
-- **HIGH** [[EV-20261230-VRNS-merger-or-acquisition-18a01b|VARONIS SYSTEMS INC: 8-K Item 1.01 material agreement; Item 1.02 termination of a material agreement; Item 2.0]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-30 21:15 UTC)
-- **MEDIUM** [[EV-20261230-SNAP-enforcement-or-litigation-13d6cf|Snap Inc. Reaches $500 Million Settlement with US Attorneys General Over Teen Safety]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-30 19:01 UTC)
-- **MEDIUM** [[EV-20261230-CB-credit-rating-889e50|AM Best Places Credit Ratings of ASSA Compañía de Seguros S.A. Under Review Following Chubb Acquisition Announ]] (credit rating; INSUFFICIENT EVIDENCE; 2026-12-30 21:01 UTC)
-- **MEDIUM** [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of Texas, Inc.]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-30 22:31 UTC)
-- **MEDIUM** [[EV-20261230-KLAC-geopolitics-or-trade-d23e05|KLA Corporation Faces Potential Impact from New Semiconductor Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-30 22:31 UTC)
-- **MEDIUM** [[EV-20261230-CRBG-merger-or-acquisition-997e3f|Corebridge Financial and Equitable Holdings Announce $22 Billion Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-30 23:01 UTC)
-- **MEDIUM** [[EV-20261230-NATL-index-change-0c7695|NCR Atleos to be Removed from S&P SmallCap 600]] (index change; INSUFFICIENT EVIDENCE; 2026-12-30 23:01 UTC)
-- **MEDIUM** [[EV-20261230-CAI-index-change-2d7ae2|Caris Life Sciences to Join S&P SmallCap 600 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-30 23:02 UTC)
 - **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
 - **MEDIUM** [[EV-20261231-CI-enforcement-or-litigation-fa17cf|Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
 - **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
 - **MEDIUM** [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 12:32 UTC)
+- **MEDIUM** [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 13:02 UTC)
+- **MEDIUM** [[EV-20261231-EXPE-merger-or-acquisition-12e4fb|Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
+- **MEDIUM** [[EV-20261231-WTRG-merger-or-acquisition-28db2d|American Water and Essential Utilities Merger Receives North Carolina Regulatory Approval]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
+- **MEDIUM** [[EV-20270101-NIO-results-14f765|NIO Inc. Reports December, Fourth Quarter and Full Year 2026 Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
+- **MEDIUM** [[EV-20270101-XPEV-results-bf7e78|XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
+- **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
 
 ## Equities
 
-- **HIGH** [[EV-20261230-VRNS-merger-or-acquisition-18a01b|VARONIS SYSTEMS INC: 8-K Item 1.01 material agreement; Item 1.02 termination of a material agreement; Item 2.0]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-30 21:15 UTC)
-- **MEDIUM** [[EV-20261230-SNAP-enforcement-or-litigation-13d6cf|Snap Inc. Reaches $500 Million Settlement with US Attorneys General Over Teen Safety]] (enforcement or litigation; BEARISH SCENARIO; 2026-12-30 19:01 UTC)
-- **MEDIUM** [[EV-20261230-CB-credit-rating-889e50|AM Best Places Credit Ratings of ASSA Compañía de Seguros S.A. Under Review Following Chubb Acquisition Announ]] (credit rating; INSUFFICIENT EVIDENCE; 2026-12-30 21:01 UTC)
-- **MEDIUM** [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of Texas, Inc.]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-30 22:31 UTC)
-- **MEDIUM** [[EV-20261230-KLAC-geopolitics-or-trade-d23e05|KLA Corporation Faces Potential Impact from New Semiconductor Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-30 22:31 UTC)
-- **MEDIUM** [[EV-20261230-CRBG-merger-or-acquisition-997e3f|Corebridge Financial and Equitable Holdings Announce $22 Billion Merger]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-30 23:01 UTC)
-- **MEDIUM** [[EV-20261230-NATL-index-change-0c7695|NCR Atleos to be Removed from S&P SmallCap 600]] (index change; INSUFFICIENT EVIDENCE; 2026-12-30 23:01 UTC)
-- **MEDIUM** [[EV-20261230-CAI-index-change-2d7ae2|Caris Life Sciences to Join S&P SmallCap 600 Index]] (index change; INSUFFICIENT EVIDENCE; 2026-12-30 23:02 UTC)
+- **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
+- **MEDIUM** [[EV-20261231-CI-enforcement-or-litigation-fa17cf|Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
+- **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
+- **MEDIUM** [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 12:32 UTC)
+- **MEDIUM** [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 13:02 UTC)
+- **MEDIUM** [[EV-20261231-EXPE-merger-or-acquisition-12e4fb|Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
+- **MEDIUM** [[EV-20261231-WTRG-merger-or-acquisition-28db2d|American Water and Essential Utilities Merger Receives North Carolina Regulatory Approval]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
+- **MEDIUM** [[EV-20270101-NIO-results-14f765|NIO Inc. Reports December, Fourth Quarter and Full Year 2026 Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261230-KLAC-geopolitics-or-trade-d23e05|KLA Corporation Faces Potential Impact from New Semiconductor Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-30 22:31 UTC)
 - **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
 - **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
+- **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
 
 ## Credit
 
-- **MEDIUM** [[EV-20261230-CB-credit-rating-889e50|AM Best Places Credit Ratings of ASSA Compañía de Seguros S.A. Under Review Following Chubb Acquisition Announ]] (credit rating; INSUFFICIENT EVIDENCE; 2026-12-30 21:01 UTC)
+- nothing material in the window
 
 ## Macroeconomics
 
@@ -72,35 +70,33 @@ Last run: 170 items processed, 56 new events, 1 duplicate copies linked instead 
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261230-KLAC-geopolitics-or-trade-d23e05|KLA Corporation Faces Potential Impact from New Semiconductor Export Control Legislation]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-30 22:31 UTC)
 - **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
 - **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
 - **MEDIUM** [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 12:32 UTC)
 - **MEDIUM** [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 13:02 UTC)
+- **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
 
 ## Sector implications
 
+- Consumer Discretionary: NIO, TM, XPEV
 - Energy: EQT, PTEN
-- Financials: CB, CI, CRBG, UNH
-- Health Care: CAI
+- Financials: CI
 - Industrials: DAL, EXPE
-- Information Technology: NATL, SNAP, VRNS
 - Materials: SCCO
 - Utilities: WTRG
-- unmapped (SIC 3827): KLAC
 
 ## Trading implications
 
-- [[EV-20261230-VRNS-merger-or-acquisition-18a01b|VARONIS SYSTEMS INC: 8-K Item 1.01 material agreement; Item 1.02 termination of ]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261230-SNAP-enforcement-or-litigation-13d6cf|Snap Inc. Reaches $500 Million Settlement with US Attorneys General Over Teen Sa]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
-- [[EV-20261230-CB-credit-rating-889e50|AM Best Places Credit Ratings of ASSA Compañía de Seguros S.A. Under Review Foll]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261230-UNH-enforcement-or-litigation-01c08c|Texas Business Court Rules in MD Anderson Cancer Center v. UnitedHealthcare of T]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261230-KLAC-geopolitics-or-trade-d23e05|KLA Corporation Faces Potential Impact from New Semiconductor Export Control Leg]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261230-CRBG-merger-or-acquisition-997e3f|Corebridge Financial and Equitable Holdings Announce $22 Billion Merger]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261230-NATL-index-change-0c7695|NCR Atleos to be Removed from S&P SmallCap 600]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261230-CAI-index-change-2d7ae2|Caris Life Sciences to Join S&P SmallCap 600 Index]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261231-CI-enforcement-or-litigation-fa17cf|Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraf]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261231-EXPE-merger-or-acquisition-12e4fb|Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20261231-WTRG-merger-or-acquisition-28db2d|American Water and Essential Utilities Merger Receives North Carolina Regulatory]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20270101-NIO-results-14f765|NIO Inc. Reports December, Fourth Quarter and Full Year 2026 Delivery Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20270101-XPEV-results-bf7e78|XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
+- [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 
@@ -108,7 +104,7 @@ Last run: 170 items processed, 56 new events, 1 duplicate copies linked instead 
 
 ## Portfolio risks
 
-- PDBC (Commodities): [[EV-20261228-PSX-commodity-supply-377bb8]] (MEDIUM)
+- no material event touches the bots' current paper holdings
 
 ## Alerts (last 7 days)
 
@@ -123,6 +119,7 @@ Last run: 170 items processed, 56 new events, 1 duplicate copies linked instead 
 - 2027-01-13 08:30 New York: Consumer Price Index
 - 2027-01-13 08:30 New York: Real Earnings
 - 2027-01-14 08:30 New York: Producer Price Index
+- 2027-01-15 08:30 New York: U.S. Import and Export Price Indexes
 - Full list: [[Upcoming Catalysts]]
 
 ## Important unknowns
@@ -152,4 +149,4 @@ python -m bot.news probe          # which sources work right now
 
 Network commands run in GitHub (Actions -> "Market intelligence (news agent)" -> Run workflow), where the keys are.
 
-Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2026-12-31]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]
+Related: [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Briefing 2027-01-01]] · [[12 - Live Day Trading]] · [[00 - Bot Dashboard]] · [[00 - Financial Brain 40.0 Strategy Optimization]]

@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2027-01-01 01:56 UTC (20:56 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2027-01-01 20:32 UTC (15:32 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -20,20 +20,13 @@ Scheduled releases and meetings from official calendars, refreshed 2027-01-01 01
 | 2027-01-13 08:30 | Consumer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-13 08:30 | Real Earnings | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
 | 2027-01-14 08:30 | Producer Price Index | U.S. Bureau of Labor Statistics | 08:30 New York, before the open: gaps at the open are common |
+| 2027-01-15 08:30 | U.S. Import and Export Price Indexes | U.S. Bureau of Labor Statistics | scheduled release |
 
 ## News today on symbols the bots trade
 
-- TSLA: Tesla and SpaceX Lose Access to Anthropic AI Models (LOW)
-- JPM: Citigroup Adjusts Price Target on JPMorgan Chase & Co. to $332 from $350 (LOW)
-- JPM: JPMorgan Chase & Co. Issues Buy Rating for Southwest Airlines Co. (LOW)
-- META: Meta Platforms Reaches Settlement with Michigan Attorney General Regarding Child-Safety Re (LOW)
-- META: Meta Platforms Insider Executes Stock Sale (LOW)
-- JPM: J.P. Morgan Asset Management Announces Final December 2026 Distributions for JPMorgan ETFs (LOW)
-- TSLA: Tesla Cybercab Order Agreement Includes Resale and Buyback Restrictions (LOW)
-- INTC: INTEL CORP: 8-K Item 5.02 director or officer change (pending)
-- NVDA: Securities Class Action Lawsuit Filed Against NVIDIA Corporation (pending)
-- DIS: JioStar Agrees to Divest Seven Television Channels (pending)
-- NVDA: Nvidia-Backed Starcloud Receives FCC Approval for Orbital Data Centers (pending)
+- TSLA: SpaceXSI Launches Grok 5 Beta AI Model (pending)
+- BAC: Bank of America Analysts Adjust Price Target for One97 Communications (pending)
+- JPM: JPMorgan Chase & Co. Reports Change in Voting Rights in Siltronic AG (pending)
 
 ## Results dates announced by companies (20)
 

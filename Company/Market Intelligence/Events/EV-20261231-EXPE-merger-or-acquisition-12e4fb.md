@@ -39,7 +39,7 @@ Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com. 
 
 ## AFFECTED MARKETS
 
-- Expedia Group, Inc. (EXPE): CIK 1324424, Nasdaq, sector Industrials (SIC 4700 Transportation Services, approximate mapping)
+- [[Expedia Group, Inc. (EXPE)|Expedia Group, Inc. (EXPE)]]: CIK 1324424, Nasdaq, sector Industrials (SIC 4700 Transportation Services, approximate mapping)
 - Instruments: EXPE, XLI
 - Countries: —
 
@@ -126,4 +126,4 @@ Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com. 
 
 - 2027-01-01T01:56:57+00:00: materiality pending -> MEDIUM (analysis 2027-01-01T01:56:57+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · Expedia Group, Inc. (EXPE) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[Expedia Group, Inc. (EXPE)]] · [[00 - Trading Opportunity Agent]]
