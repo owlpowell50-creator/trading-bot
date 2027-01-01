@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: dashboard
 generated: bot/technical
-updated: 2026-12-31
+updated: 2027-01-01
 tags:
   - technical-analysis
 ---
