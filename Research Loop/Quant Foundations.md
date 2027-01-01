@@ -2,7 +2,7 @@
 categories:
   - "[[Research]]"
 tags: [research-loop, quant-foundations]
-generated: 2026-12-23T12:50:58Z
+generated: 2027-01-01T14:17:58Z
 ---
 
 # Quant foundations: error bars, autocorrelation, drag and Kelly
@@ -148,7 +148,7 @@ Window 2007-07-02 to 2025-11-28, daily returns net of costs, Sharpe over cash (B
 | risk_parity v1 | 7.47 | 1.58 to 14.21 | 3.73 | 1.87 | 1.00 | +5.3% | 56% |
 | seasonality v2 | 3.62 | 0.54 to 7.58 | 1.81 | 0.91 | 0.91 | +6.7% | 56% |
 | sector_mom_ma v1 | 4.90 | 1.68 to 8.62 | 2.45 | 1.22 | 1.00 | +8.6% | 56% |
-| term_spread v1 | 6.22 | -6.28 to 19.61 | 3.11 | 1.55 | 1.00 | +1.9% | 56% |
+| term_spread v1 | 6.22 | -6.28 to 19.60 | 3.11 | 1.55 | 1.00 | +1.9% | 56% |
 | three_ma v1 | 7.21 | 1.68 to 13.13 | 3.61 | 1.80 | 1.00 | +5.5% | 56% |
 | trend_broad v2 | 15.77 | 4.16 to 29.29 | 7.89 | 3.94 | 1.00 | +3.7% | 56% |
 | tsmom v1 | 6.57 | 1.56 to 11.67 | 3.28 | 1.64 | 1.00 | +5.7% | 56% |

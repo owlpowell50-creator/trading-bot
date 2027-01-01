@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T13:48:02Z",
+ "generated": "2027-01-01T14:13:30Z",
  "rule": "research only: the audit judges evidence, it chooses and trades nothing",
  "settings": {
   "draws_per_kind": 20,
@@ -40,9 +40,9 @@
   }
  ],
  "tries": {
-  "repository": 247746,
+  "repository": 247748,
   "extra_looks": 21,
-  "total": 247767,
+  "total": 247769,
   "complete": true
  },
  "loop_wide": {
@@ -190,7 +190,7 @@
     "extra_looks": 0,
     "total": 12
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -446,7 +446,7 @@
      "value": 0.895
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.048
     },
     "recorded": {
@@ -606,14 +606,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.05 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.05 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "9da60211f959fb17",
-   "audited_at": "2026-12-31T13:47:23Z"
+   "record": "ddc9b322282a6801",
+   "audited_at": "2027-01-01T14:12:57Z"
   },
   "loop:bll_ma": {
    "family": "loop:bll_ma",
@@ -626,7 +626,7 @@
     "extra_looks": 0,
     "total": 12
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -837,8 +837,8 @@
        37,
        50,
        27,
-       12,
-       5,
+       13,
+       4,
        2,
        0,
        0,
@@ -882,7 +882,7 @@
      "value": 0.835
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.026
     },
     "recorded": {
@@ -1037,14 +1037,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.03 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.03 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "1a4f0e7b1ea868f3",
-   "audited_at": "2026-12-31T13:47:24Z"
+   "record": "5da0cdf2e04ee188",
+   "audited_at": "2027-01-01T14:12:57Z"
   },
   "loop:country_mom": {
    "family": "loop:country_mom",
@@ -1057,7 +1057,7 @@
     "extra_looks": 3,
     "total": 51
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 4,
     "used": true,
@@ -1257,9 +1257,9 @@
        105,
        199,
        211,
-       183,
-       107,
-       41,
+       182,
+       106,
+       43,
        15,
        2,
        0,
@@ -1376,7 +1376,7 @@
      "value": 0.085
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.0
     },
     "recorded": {
@@ -1541,8 +1541,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -1552,8 +1552,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "5dfaaec92d6933f6",
-   "audited_at": "2026-12-31T13:47:25Z"
+   "record": "fc8518c0c3a5c29b",
+   "audited_at": "2027-01-01T14:12:57Z"
   },
   "loop:country_reversal": {
    "family": "loop:country_reversal",
@@ -1566,7 +1566,7 @@
     "extra_looks": 1,
     "total": 17
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -1835,7 +1835,7 @@
      "value": 0.272
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.0
     },
     "recorded": {
@@ -1990,8 +1990,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -2001,8 +2001,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "9de69bc2f814aadd",
-   "audited_at": "2026-12-31T13:47:25Z"
+   "record": "ea991a23bfce1fd3",
+   "audited_at": "2027-01-01T14:12:58Z"
   },
   "loop:credit_lead": {
    "family": "loop:credit_lead",
@@ -2015,7 +2015,7 @@
     "extra_looks": 0,
     "total": 9
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -2155,8 +2155,8 @@
        2,
        2,
        19,
-       15,
-       24,
+       16,
+       23,
        36,
        31,
        16,
@@ -2226,8 +2226,8 @@
        0,
        7,
        14,
-       18,
-       25,
+       19,
+       24,
        26,
        25,
        17,
@@ -2276,7 +2276,7 @@
      "value": 0.642
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.003
     },
     "recorded": {
@@ -2431,8 +2431,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -2442,8 +2442,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "42e803806355524f",
-   "audited_at": "2026-12-31T13:47:25Z"
+   "record": "3d3ab70f39f6327c",
+   "audited_at": "2027-01-01T14:12:58Z"
   },
   "loop:donchian": {
    "family": "loop:donchian",
@@ -2456,7 +2456,7 @@
     "extra_looks": 0,
     "total": 12
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -2563,7 +2563,7 @@
        0.631,
        0.817,
        0.48,
-       0.558,
+       0.555,
        0.436,
        0.508
       ],
@@ -2585,10 +2585,10 @@
        0,
        0,
        0,
+       1,
        0,
-       1,
-       1,
-       4,
+       2,
+       3,
        7,
        14,
        26,
@@ -2634,7 +2634,7 @@
        1.086,
        0.651,
        0.52,
-       0.702,
+       0.701,
        0.731
       ],
       "p": 0.5714,
@@ -2712,7 +2712,7 @@
      "value": 0.715
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.009
     },
     "recorded": {
@@ -2867,14 +2867,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "322f4f39c984f367",
-   "audited_at": "2026-12-31T13:47:28Z"
+   "record": "41c5e8f628e42569",
+   "audited_at": "2027-01-01T14:13:01Z"
   },
   "loop:gross_profit": {
    "family": "loop:gross_profit",
@@ -2887,7 +2887,7 @@
     "extra_looks": 0,
     "total": 12
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -3143,7 +3143,7 @@
      "value": 0.962
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.126
     },
     "recorded": {
@@ -3298,14 +3298,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.13 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.13 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "c43f14998b4b64e3",
-   "audited_at": "2026-12-31T13:47:36Z"
+   "record": "5b419fb1e41f01e1",
+   "audited_at": "2027-01-01T14:13:08Z"
   },
   "loop:halloween": {
    "family": "loop:halloween",
@@ -3318,7 +3318,7 @@
     "extra_looks": 0,
     "total": 1
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -3555,7 +3555,7 @@
      "value": 0.967
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.003
     },
     "recorded": {
@@ -3710,14 +3710,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "3662fced944e75a7",
-   "audited_at": "2026-12-31T13:47:36Z"
+   "record": "d1f4de69c5138b10",
+   "audited_at": "2027-01-01T14:13:08Z"
   },
   "loop:high52": {
    "family": "loop:high52",
@@ -3730,7 +3730,7 @@
     "extra_looks": 1,
     "total": 17
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -3999,7 +3999,7 @@
      "value": 0.688
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.012
     },
     "recorded": {
@@ -4154,8 +4154,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -4165,8 +4165,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "18ad047448059114",
-   "audited_at": "2026-12-31T13:47:37Z"
+   "record": "5f254861c61924bc",
+   "audited_at": "2027-01-01T14:13:09Z"
   },
   "loop:ibs": {
    "family": "loop:ibs",
@@ -4179,7 +4179,7 @@
     "extra_looks": 0,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -4317,14 +4317,14 @@
        1,
        3,
        8,
-       14,
-       17,
-       30,
+       13,
+       18,
+       31,
        25,
-       34,
+       33,
        23,
-       29,
-       23,
+       30,
+       22,
        19,
        6,
        5,
@@ -4388,10 +4388,10 @@
        5,
        11,
        4,
-       17,
-       24,
+       16,
        23,
-       37,
+       24,
+       38,
        25,
        28,
        14,
@@ -4444,7 +4444,7 @@
      "value": 0.941
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.094
     },
     "recorded": {
@@ -4594,8 +4594,8 @@
    "flags": [
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.09 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.09 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -4603,10 +4603,10 @@
      "text": "2 looks at the 2023-2025 holdout (1 informal): not out of sample any more"
     }
    ],
-   "verdict": "not significant after 247767 tries",
+   "verdict": "not significant after 247769 tries",
    "passed": false,
-   "record": "8635ebc885d43bb1",
-   "audited_at": "2026-12-31T13:47:37Z"
+   "record": "e485dde4c7336598",
+   "audited_at": "2027-01-01T14:13:09Z"
   },
   "loop:industry_lead": {
    "family": "loop:industry_lead",
@@ -4619,7 +4619,7 @@
     "extra_looks": 2,
     "total": 20
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -4899,7 +4899,7 @@
      "value": 0.863
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.056
     },
     "recorded": {
@@ -5059,8 +5059,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.06 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.06 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -5070,8 +5070,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "fb6d751d9f7409c0",
-   "audited_at": "2026-12-31T13:47:39Z"
+   "record": "2ca212f2e703b9e1",
+   "audited_at": "2027-01-01T14:13:10Z"
   },
   "loop:intermediate_mom": {
    "family": "loop:intermediate_mom",
@@ -5084,7 +5084,7 @@
     "extra_looks": 1,
     "total": 10
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -5346,7 +5346,7 @@
      "value": 0.376
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.0
     },
     "recorded": {
@@ -5506,8 +5506,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -5517,8 +5517,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "a9cffaa2d562d64d",
-   "audited_at": "2026-12-31T13:47:39Z"
+   "record": "4c3b649a743990bd",
+   "audited_at": "2027-01-01T14:13:11Z"
   },
   "loop:low_beta_sectors": {
    "family": "loop:low_beta_sectors",
@@ -5531,7 +5531,7 @@
     "extra_looks": 1,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -5714,7 +5714,7 @@
        0.981,
        0.607,
        0.63,
-       0.931,
+       0.932,
        0.551,
        1.091,
        0.785,
@@ -5796,7 +5796,7 @@
      "value": 0.749
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.014
     },
     "recorded": {
@@ -5956,8 +5956,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -5967,8 +5967,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "dce129f81ff17f96",
-   "audited_at": "2026-12-31T13:47:42Z"
+   "record": "b3662f7e2f521869",
+   "audited_at": "2027-01-01T14:13:13Z"
   },
   "loop:min_var": {
    "family": "loop:min_var",
@@ -5981,7 +5981,7 @@
     "extra_looks": 3,
     "total": 39
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 4,
     "used": true,
@@ -6165,17 +6165,17 @@
        0,
        0,
        0,
-       1,
+       3,
        7,
        28,
-       51,
+       49,
        51,
        76,
        54,
-       56,
+       57,
        68,
        59,
-       67,
+       66,
        65,
        72,
        59,
@@ -6288,7 +6288,7 @@
      "value": 0.466
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.006
     },
     "recorded": {
@@ -6448,8 +6448,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -6459,8 +6459,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "dbf4382b9bff1471",
-   "audited_at": "2026-12-31T13:47:44Z"
+   "record": "9b4780368b555252",
+   "audited_at": "2027-01-01T14:13:14Z"
   },
   "loop:oil_signal": {
    "family": "loop:oil_signal",
@@ -6473,7 +6473,7 @@
     "extra_looks": 1,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -6738,7 +6738,7 @@
      "value": 0.749
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.014
     },
     "recorded": {
@@ -6893,8 +6893,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -6904,8 +6904,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "a7c6554f60cd530b",
-   "audited_at": "2026-12-31T13:47:44Z"
+   "record": "873a5e8eff694003",
+   "audited_at": "2027-01-01T14:13:15Z"
   },
   "loop:pead": {
    "family": "loop:pead",
@@ -6918,7 +6918,7 @@
     "extra_looks": 0,
     "total": 9
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -7171,7 +7171,7 @@
      "value": 0.761
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.009
     },
     "recorded": {
@@ -7326,14 +7326,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "5039bb2ed57eec49",
-   "audited_at": "2026-12-31T13:47:54Z"
+   "record": "289e4ef4ee8c134e",
+   "audited_at": "2027-01-01T14:13:24Z"
   },
   "loop:polaris_rotation": {
    "family": "loop:polaris_rotation",
@@ -7346,7 +7346,7 @@
     "extra_looks": 0,
     "total": 17
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -7462,7 +7462,7 @@
        0.706,
        0.679,
        0.482,
-       0.619,
+       0.638,
        0.717,
        0.489,
        0.535,
@@ -7615,7 +7615,7 @@
      "value": 0.649
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.009
     },
     "recorded": {
@@ -7775,8 +7775,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -7786,8 +7786,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "9c8250e0bd4ffbbc",
-   "audited_at": "2026-12-31T13:47:55Z"
+   "record": "a7d87c00d5575de6",
+   "audited_at": "2027-01-01T14:13:25Z"
   },
   "loop:polaris_tactical": {
    "family": "loop:polaris_tactical",
@@ -7800,7 +7800,7 @@
     "extra_looks": 0,
     "total": 27
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 4,
     "used": true,
@@ -8095,7 +8095,7 @@
      "value": 0.781
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.038
     },
     "recorded": {
@@ -8245,8 +8245,8 @@
    "flags": [
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.04 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.04 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -8254,10 +8254,10 @@
      "text": "4 looks at the 2023-2025 holdout (0 informal): not out of sample any more"
     }
    ],
-   "verdict": "not significant after 247767 tries",
+   "verdict": "not significant after 247769 tries",
    "passed": false,
-   "record": "6067fad5e6f3832b",
-   "audited_at": "2026-12-31T13:47:55Z"
+   "record": "3ad968e1694f7e6c",
+   "audited_at": "2027-01-01T14:13:25Z"
   },
   "loop:risk_parity": {
    "family": "loop:risk_parity",
@@ -8270,7 +8270,7 @@
     "extra_looks": 0,
     "total": 8
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -8303,8 +8303,8 @@
      "v1|vol_days=21,rebalance_months=3": 0.722,
      "v1|vol_days=63,rebalance_months=1": 0.697,
      "v1|vol_days=252,rebalance_months=3": 0.673,
-     "v1|vol_days=126,rebalance_months=1": 0.669,
      "v1|vol_days=126,rebalance_months=3": 0.669,
+     "v1|vol_days=126,rebalance_months=1": 0.669,
      "v1|vol_days=63,rebalance_months=3": 0.656,
      "v1|vol_days=252,rebalance_months=1": 0.633
     },
@@ -8522,7 +8522,7 @@
      "value": 0.831
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.015
     },
     "recorded": {
@@ -8682,14 +8682,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.02 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.02 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "4528a469c955332f",
-   "audited_at": "2026-12-31T13:47:56Z"
+   "record": "1f69579caba56bcb",
+   "audited_at": "2027-01-01T14:13:25Z"
   },
   "loop:seasonality": {
    "family": "loop:seasonality",
@@ -8702,7 +8702,7 @@
     "extra_looks": 2,
     "total": 26
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -8899,7 +8899,7 @@
        0.267,
        0.362,
        0.498,
-       0.88,
+       0.881,
        0.303,
        0.262,
        0.342,
@@ -8988,7 +8988,7 @@
      "value": 0.547
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.007
     },
     "recorded": {
@@ -9148,8 +9148,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -9159,8 +9159,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "848b4a6193f496f9",
-   "audited_at": "2026-12-31T13:47:56Z"
+   "record": "cabe210bd0e80d67",
+   "audited_at": "2027-01-01T14:13:26Z"
   },
   "loop:sector_mom_ma": {
    "family": "loop:sector_mom_ma",
@@ -9173,7 +9173,7 @@
     "extra_looks": 1,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -9438,7 +9438,7 @@
      "value": 0.834
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.028
     },
     "recorded": {
@@ -9598,8 +9598,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.03 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.03 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -9609,8 +9609,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "cd908adb3a92f904",
-   "audited_at": "2026-12-31T13:47:56Z"
+   "record": "c5b9497963d8995f",
+   "audited_at": "2027-01-01T14:13:26Z"
   },
   "loop:term_spread": {
    "family": "loop:term_spread",
@@ -9623,7 +9623,7 @@
     "extra_looks": 1,
     "total": 9
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -9884,7 +9884,7 @@
      "value": 0.258
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.0
     },
     "recorded": {
@@ -10044,8 +10044,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -10055,8 +10055,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "1faaa9fdbf00cb09",
-   "audited_at": "2026-12-31T13:47:57Z"
+   "record": "5933f93ca5f8a918",
+   "audited_at": "2027-01-01T14:13:26Z"
   },
   "loop:three_ma": {
    "family": "loop:three_ma",
@@ -10069,7 +10069,7 @@
     "extra_looks": 0,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -10214,8 +10214,8 @@
        17,
        29,
        38,
-       49,
-       42,
+       50,
+       41,
        22,
        12,
        12,
@@ -10282,8 +10282,8 @@
        2,
        7,
        10,
-       12,
-       29,
+       11,
+       30,
        29,
        15,
        29,
@@ -10334,7 +10334,7 @@
      "value": 0.766
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.016
     },
     "recorded": {
@@ -10489,8 +10489,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.02 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.02 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -10500,8 +10500,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "ecb61f67ec372cba",
-   "audited_at": "2026-12-31T13:47:57Z"
+   "record": "68c69b2698fbb76c",
+   "audited_at": "2027-01-01T14:13:27Z"
   },
   "loop:trend_broad": {
    "family": "loop:trend_broad",
@@ -10514,7 +10514,7 @@
     "extra_looks": 2,
     "total": 26
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -10579,7 +10579,7 @@
      "v1|lookback_months=6,vol_days=63": 0.622,
      "v2|lookback_months=6,vol_days=63": 0.597,
      "v2|lookback_months=6,vol_days=126": 0.595,
-     "v2|lookback_months=1,vol_days=21": 0.44,
+     "v2|lookback_months=1,vol_days=21": 0.439,
      "v1|lookback_months=1,vol_days=21": 0.421,
      "v2|lookback_months=1,vol_days=63": 0.382,
      "v2|lookback_months=1,vol_days=126": 0.375,
@@ -10639,7 +10639,7 @@
        0.729,
        0.541,
        0.593,
-       0.663,
+       0.667,
        0.672,
        0.5,
        0.758,
@@ -10800,7 +10800,7 @@
      "value": 0.733
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.026
     },
     "recorded": {
@@ -10955,8 +10955,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.03 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.03 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -10966,8 +10966,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "feb059c5c8405025",
-   "audited_at": "2026-12-31T13:47:59Z"
+   "record": "9bb51e93a6101bfd",
+   "audited_at": "2027-01-01T14:13:28Z"
   },
   "loop:tsmom": {
    "family": "loop:tsmom",
@@ -10980,7 +10980,7 @@
     "extra_looks": 0,
     "total": 15
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -11239,7 +11239,7 @@
      "value": 0.731
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.014
     },
     "recorded": {
@@ -11394,14 +11394,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.01 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.01 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "d91b77e6588c1303",
-   "audited_at": "2026-12-31T13:47:59Z"
+   "record": "2bb539f1149d5e19",
+   "audited_at": "2027-01-01T14:13:29Z"
   },
   "loop:user_e_956e9d7d": {
    "family": "loop:user_e_956e9d7d",
@@ -11414,7 +11414,7 @@
     "extra_looks": 0,
     "total": 1
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 1,
     "used": true,
@@ -11511,7 +11511,7 @@
        0.106,
        -0.164,
        -0.061,
-       0.257,
+       0.256,
        0.113
       ],
       "p": 0.619,
@@ -11649,7 +11649,7 @@
      "value": 0.593
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.0
     },
     "recorded": {
@@ -11804,14 +11804,14 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     }
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "25d14e0c217ee83c",
-   "audited_at": "2026-12-31T13:48:00Z"
+   "record": "ceb229c56008a745",
+   "audited_at": "2027-01-01T14:13:29Z"
   },
   "loop:vix_reversal": {
    "family": "loop:vix_reversal",
@@ -11824,7 +11824,7 @@
     "extra_looks": 0,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -12089,7 +12089,7 @@
      "value": 0.244
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.0
     },
     "recorded": {
@@ -12249,8 +12249,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -12260,8 +12260,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "58ddaa5e6c97e2ac",
-   "audited_at": "2026-12-31T13:48:00Z"
+   "record": "3dbe13a2f03a1712",
+   "audited_at": "2027-01-01T14:13:29Z"
   },
   "loop:vix_ts": {
    "family": "loop:vix_ts",
@@ -12274,7 +12274,7 @@
     "extra_looks": 0,
     "total": 13
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 2,
     "used": true,
@@ -12486,8 +12486,8 @@
        5,
        14,
        23,
-       20,
-       23,
+       21,
+       22,
        27,
        25,
        15,
@@ -12539,7 +12539,7 @@
      "value": 0.601
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.004
     },
     "recorded": {
@@ -12699,8 +12699,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.00 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.00 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -12710,8 +12710,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "c59d9c91b79640ce",
-   "audited_at": "2026-12-31T13:48:01Z"
+   "record": "420900b421460943",
+   "audited_at": "2027-01-01T14:13:30Z"
   },
   "loop:volmanaged": {
    "family": "loop:volmanaged",
@@ -12724,7 +12724,7 @@
     "extra_looks": 2,
     "total": 62
    },
-   "tries_global": 247767,
+   "tries_global": 247769,
    "holdout": {
     "looks": 3,
     "used": true,
@@ -12828,8 +12828,8 @@
      "v1|var_days=63,target_vol=0.18": 0.544,
      "v3|var_days=42,target_vol=0.1": 0.539,
      "v1|var_days=42,target_vol=0.15": 0.538,
-     "v1|var_days=63,target_vol=0.1": 0.525,
      "v1|var_days=63,target_vol=0.12": 0.523,
+     "v1|var_days=63,target_vol=0.1": 0.523,
      "v1|var_days=63,target_vol=0.15": 0.505
     },
     "winner": "v2|var_days=21,target_vol=0.18",
@@ -13046,7 +13046,7 @@
      "value": 0.643
     },
     "global": {
-     "tries": 247767,
+     "tries": 247769,
      "value": 0.031
     },
     "recorded": {
@@ -13206,8 +13206,8 @@
     },
     {
      "kind": "dsr",
-     "headline": "not significant after 247767 tries",
-     "text": "deflated Sharpe 0.03 at 247767 tries; the bar is 0.95"
+     "headline": "not significant after 247769 tries",
+     "text": "deflated Sharpe 0.03 at 247769 tries; the bar is 0.95"
     },
     {
      "kind": "holdout",
@@ -13217,8 +13217,8 @@
    ],
    "verdict": "looks like noise",
    "passed": false,
-   "record": "a7a32bfc2add23ca",
-   "audited_at": "2026-12-31T13:48:01Z"
+   "record": "c5e26f3f076c1a61",
+   "audited_at": "2027-01-01T14:13:30Z"
   }
  }
 }
