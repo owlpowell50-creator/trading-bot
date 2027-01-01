@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-31T03:08:21Z",
+ "generated": "2027-01-01T03:18:48Z",
  "strategies": [
   {
    "strategy": "long-term bot",
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-12",
-    "2026-12-30"
+    "2026-12-31"
    ],
-   "observations": 24,
-   "status": "DISCREPANCY FOUND",
+   "observations": 25,
+   "status": "VERIFIED WITH LIMITATIONS",
    "checks": [
     {
      "item": "fill PDBC buy 2026-11-12: quantity",
@@ -313,10 +313,10 @@
      "source": "net of broker orders vs broker positions"
     },
     {
-     "item": "equity at the snapshot (2026-12-30T15:35)",
-     "claimed": 90826.46,
-     "reproduced": 90830.376283,
-     "difference": 3.916283,
+     "item": "equity at the snapshot (2026-12-31T15:33)",
+     "claimed": 91042.19,
+     "reproduced": 91046.103145,
+     "difference": 3.913145,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -358,9 +358,9 @@
     },
     {
      "item": "return since start",
-     "claimed": -0.0917,
-     "reproduced": -0.091735,
-     "difference": -3.5e-05,
+     "claimed": -0.0896,
+     "reproduced": -0.089574,
+     "difference": 2.6e-05,
      "tolerance": 0.0005,
      "unit": "fraction",
      "result": "MATCH",
@@ -378,12 +378,12 @@
     },
     {
      "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0343,
-     "reproduced": -0.027047,
-     "difference": 0.007253,
+     "claimed": -0.044,
+     "reproduced": -0.040097,
+     "difference": 0.003903,
      "tolerance": 0.005,
      "unit": "fraction",
-     "result": "DISCREPANCY",
+     "result": "MATCH",
      "source": "data/history.csv SPY adjclose vs the claim's index level"
     },
     {
@@ -397,19 +397,8 @@
      "source": "PDBC drop beyond DBC's move on the ex-date x shares held (an estimate: the fund's notice is not in the repo)"
     }
    ],
-   "matches": 32,
-   "discrepancies": [
-    {
-     "item": "S&P 500 benchmark over the same dates (SPY total return, independent source)",
-     "claimed": -0.0343,
-     "reproduced": -0.027047,
-     "difference": 0.007253,
-     "tolerance": 0.005,
-     "unit": "fraction",
-     "result": "DISCREPANCY",
-     "source": "data/history.csv SPY adjclose vs the claim's index level"
-    }
-   ],
+   "matches": 33,
+   "discrepancies": [],
    "immaterial": [
     {
      "item": "cash after all fills",
@@ -423,10 +412,10 @@
      "note": "SEC and FINRA (REG/CAT) fees on the 1 Dec sells, which the fill file does not record; REALITY's broker-history ledger itemises them"
     },
     {
-     "item": "equity at the snapshot (2026-12-30T15:35)",
-     "claimed": 90826.46,
-     "reproduced": 90830.376283,
-     "difference": 3.916283,
+     "item": "equity at the snapshot (2026-12-31T15:33)",
+     "claimed": 91042.19,
+     "reproduced": 91046.103145,
+     "difference": 3.913145,
      "tolerance": 2.0,
      "unit": "USD",
      "result": "IMMATERIAL DIFFERENCE",
@@ -469,7 +458,7 @@
    ],
    "not_reproducible": 0,
    "limitations": [
-    "equity not reproducible on 21 of 24 days: no repo price file for IEFA, PDBC, SGOV, VOO"
+    "equity not reproducible on 22 of 25 days: no repo price file for IEFA, PDBC, SGOV, VOO"
    ],
    "reproduced": {
     "cash": 1423.79,
@@ -479,12 +468,12 @@
      "VNQ": 341.195909
     },
     "realized_pnl": -8314.92,
-    "unrealized_pnl_broker": -854.7,
-    "return": -0.0917,
+    "unrealized_pnl_broker": -638.97,
+    "return": -0.0896,
     "worst_fall": -0.0917,
-    "spy_total_return": -0.027,
-    "turnover_x_avg_equity": 5.01,
-    "annualized_vol_daily": 0.2416,
+    "spy_total_return": -0.0401,
+    "turnover_x_avg_equity": 5.017,
+    "annualized_vol_daily": 0.2372,
     "distribution": {
      "ex_date": "2026-12-03",
      "pdbc_move": -0.2546,
@@ -494,7 +483,7 @@
      "implied_total": 5753.74
     }
    },
-   "statistical_uncertainty": "23 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
+   "statistical_uncertainty": "24 daily returns: far too few to estimate a Sharpe ratio or to separate skill from luck",
    "costs": "Alpaca paper fills: no commission; slippage is inside the fill prices"
   },
   {
@@ -502,7 +491,7 @@
    "category": "PROSPECTIVE PAPER",
    "period": [
     "2026-11-17",
-    "2026-12-30"
+    "2026-12-31"
    ],
    "observations": 23,
    "status": "DISCREPANCY FOUND",
@@ -1289,7 +1278,7 @@
      -0.5655,
      0.5725
     ],
-    "unexplained_equity_change_usd": -22.41,
+    "unexplained_equity_change_usd": -23.12,
     "daily": [
      {
       "date": "2026-11-17",
@@ -1403,6 +1392,12 @@
       "equity_change": -88.69,
       "trades_pnl_closed_that_day": 0.0,
       "learning_lab_pnl": -88.06
+     },
+     {
+      "date": "2026-12-31",
+      "equity_change": -59.0,
+      "trades_pnl_closed_that_day": 0.0,
+      "learning_lab_pnl": -58.29
      }
     ]
    },
@@ -1412,7 +1407,7 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2026-12-31T02:37:32Z",
+  "checked_at": "2027-01-01T02:43:21Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1432,11 +1427,11 @@
    },
    {
     "item": "day trader: account change, REALITY ledger vs Titan's trade P&L",
-    "claimed": -1680.39,
+    "claimed": -1739.39,
     "reproduced": -1463.69,
-    "difference": 216.7,
+    "difference": 275.7,
     "result": "EXPLAINED",
-    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them; -194.29 USD is the learning lab's, kept in its own record",
+    "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them; -252.58 USD is the learning lab's, kept in its own record",
     "source": "state/reality/accounting.json"
    }
   ],
@@ -1490,7 +1485,6 @@
   ],
   "found": [
    "cash after all fills",
-   "S&P 500 benchmark over the same dates (SPY total return, independent source)",
    "P&L 2026-12-28 QQQ LONG",
    "scoreboard P&L since 2026-11-30",
    "ledger total vs broker total",
