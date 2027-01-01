@@ -1,0 +1,84 @@
+{
+ "friday": "2027-01-01",
+ "week": [
+  "2026-12-28",
+  "2027-01-01"
+ ],
+ "generated": "2027-01-01",
+ "accounts": [
+  {
+   "bot": "long-term",
+   "mode": "paper",
+   "active": [
+    "core@v1"
+   ],
+   "last_record": "2026-12-31",
+   "week": {
+    "return": -0.009418329929376745,
+    "pnl": -865.6219350000028,
+    "benchmarks": {
+     "S&P 500": -0.023240698001461557,
+     "Nasdaq": -0.02793130624147644,
+     "Dow": -0.021280927756007095
+    },
+    "trades": 0
+   },
+   "quarter": null,
+   "drawdown_now": -0.08947524187862144,
+   "targets": [],
+   "clock": [
+    "core@v1 trades on paper since 2026-12-09, but it is not an approved strategy (core@v1 is on the approval list as 'grandfathered', not approved through the evidence pipeline): the clock does not run"
+   ],
+   "rules": {
+    "checked": 0,
+    "compliant": 0,
+    "overrides": 0,
+    "skipped": 0,
+    "rule": 0,
+    "unverifiable": 0,
+    "violations": []
+   }
+  },
+  {
+   "bot": "day-trader",
+   "mode": "paper",
+   "active": [
+    "orb-pair@v1",
+    "learning-lab@v1"
+   ],
+   "last_record": "2026-12-31",
+   "week": {
+    "return": -0.00021112853953175748,
+    "pnl": -20.75,
+    "benchmarks": {
+     "S&P 500": -0.023240698001461557,
+     "Nasdaq": -0.02793130624147644,
+     "Dow": -0.021280927756007095
+    },
+    "trades": 2
+   },
+   "quarter": null,
+   "drawdown_now": -0.023869937288056087,
+   "targets": [],
+   "clock": [
+    "orb-pair@v1 trades on paper since 2026-12-23, but it is not an approved strategy (orb-pair@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run",
+    "learning-lab@v1 trades on paper since 2026-12-23, but it is not an approved strategy (learning-lab@v1 is on the approval list as 'owner-exception', not approved through the evidence pipeline): the clock does not run"
+   ],
+   "rules": {
+    "checked": 2,
+    "compliant": 2,
+    "overrides": 0,
+    "skipped": 0,
+    "rule": 0,
+    "unverifiable": 0,
+    "violations": []
+   }
+  }
+ ],
+ "earliest_review": {
+  "if_first_trade_on": "2027-01-04",
+  "quarter_end": "2027-04-05",
+  "review_on": "2027-04-06"
+ },
+ "thresholds_all_approved": false
+}
