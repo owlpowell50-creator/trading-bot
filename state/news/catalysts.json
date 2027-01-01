@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T20:15:40+00:00",
+ "generated": "2027-01-01T01:56:57+00:00",
  "for_session": "2026-12-31",
  "upcoming": [
   {
@@ -97,7 +97,7 @@
    "event_id": "EV-20261231-JPM-capital-return-723773",
    "headline": "J.P. Morgan Asset Management Announces Final December 2026 Distributions for JPMorgan ETFs",
    "category": "capital return",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-31T16:01:37+00:00"
   },
   {
@@ -105,8 +105,40 @@
    "event_id": "EV-20261231-TSLA-capital-return-a7d7e6",
    "headline": "Tesla Cybercab Order Agreement Includes Resale and Buyback Restrictions",
    "category": "capital return",
-   "materiality": "pending",
+   "materiality": "LOW",
    "published_at": "2026-12-31T20:01:35+00:00"
+  },
+  {
+   "symbol": "INTC",
+   "event_id": "EV-20261231-INTC-management-change-a44205",
+   "headline": "INTEL CORP: 8-K Item 5.02 director or officer change",
+   "category": "management change",
+   "materiality": "pending",
+   "published_at": "2026-12-31T21:07:53+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261231-NVDA-law-firm-solicitation-476a17",
+   "headline": "Securities Class Action Lawsuit Filed Against NVIDIA Corporation",
+   "category": "law-firm solicitation",
+   "materiality": "pending",
+   "published_at": "2026-12-31T21:31:24+00:00"
+  },
+  {
+   "symbol": "DIS",
+   "event_id": "EV-20261231-h90a024-merger-or-acquisition-633aa3",
+   "headline": "JioStar Agrees to Divest Seven Television Channels",
+   "category": "merger or acquisition",
+   "materiality": "pending",
+   "published_at": "2026-12-31T21:31:27+00:00"
+  },
+  {
+   "symbol": "NVDA",
+   "event_id": "EV-20261231-NVDA-regulatory-or-legal-update-9aa3f5",
+   "headline": "Nvidia-Backed Starcloud Receives FCC Approval for Orbital Data Centers",
+   "category": "regulatory or legal update",
+   "materiality": "pending",
+   "published_at": "2026-12-31T22:32:24+00:00"
   }
  ],
  "company_dates": [
@@ -206,6 +238,17 @@
    "headline": "Forestar Group Inc. to Release 2027 First Quarter Earnings on January 19, 2027",
    "url": "https://www.businesswire.com/newsroom/industry/construction-property/residential-real-estate",
    "published_at": "2026-12-14T22:31:41+00:00",
+   "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
+   "bots_symbol": false
+  },
+  {
+   "date": "2027-01-21",
+   "symbol": "ASB",
+   "name": "ASSOCIATED BANC-CORP",
+   "event_id": "EV-20261231-ASB-earnings-date-9918b6",
+   "headline": "Associated Banc-Corp to Announce Fourth Quarter 2026 Earnings and Hold Conference Call on January 21, 2027",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261231cg28481/associated-banc-corp-to-announce-fourth-quarter-2026-earnings-and-hold-conference-call-on-january-21-2027",
+   "published_at": "2026-12-31T23:01:47+00:00",
    "source": "the company's own announcement, carried by the licensed news wire (date written in the headline)",
    "bots_symbol": false
   },
