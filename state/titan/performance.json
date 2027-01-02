@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T03:18:48Z",
+ "generated": "2027-01-02T02:58:58Z",
  "strategies": [
   {
    "strategy": "long-term bot",
@@ -1407,7 +1407,7 @@
  ],
  "reality_crosscheck": {
   "available": true,
-  "checked_at": "2027-01-01T02:43:21Z",
+  "checked_at": "2027-01-02T02:41:11Z",
   "rows": [
    {
     "item": "long-term cash: Titan vs REALITY ledger from the same records",
@@ -1427,9 +1427,9 @@
    },
    {
     "item": "day trader: account change, REALITY ledger vs Titan's trade P&L",
-    "claimed": -1739.39,
+    "claimed": -1740.12,
     "reproduced": -1463.69,
-    "difference": 275.7,
+    "difference": 276.43,
     "result": "EXPLAINED",
     "detail": "the difference is the broker's regulatory fees (REALITY itemises 19 REG/CAT fees, 17.77 USD); trade P&L excludes them; -252.58 USD is the learning lab's, kept in its own record",
     "source": "state/reality/accounting.json"
