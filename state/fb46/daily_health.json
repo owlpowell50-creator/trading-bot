@@ -1,10 +1,10 @@
 {
- "checked": "2027-01-01T02:43:46+00:00",
- "since": "2026-12-31T02:39:12+00:00",
+ "checked": "2027-01-02T02:41:53+00:00",
+ "since": "2027-01-01T02:43:46+00:00",
  "attention": false,
  "summary": {
-  "HEALTHY": 12,
-  "DEGRADED": 3,
+  "HEALTHY": 11,
+  "DEGRADED": 4,
   "UNKNOWN": 2
  },
  "components": [
@@ -17,13 +17,13 @@
   {
    "component": "Macro data (FRED)",
    "status": "DEGRADED",
-   "detail": "generated 2026-12-31T03:03 (1.0 days ago), errors none; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
+   "detail": "generated 2027-01-01T03:12 (1.0 days ago), errors {'T10Y3M': 'Refused: HTTP 404 Not Found'}; paused, no source allows an automatic download: ICSA, BAMLH0A0HYM2, NFCI",
    "evidence": "state/macro.json"
   },
   {
    "component": "News intelligence (FB43)",
    "status": "HEALTHY",
-   "detail": "source probe 2027-01-01T01:56; failing sources: none",
+   "detail": "source probe 2027-01-02T02:02; failing sources: none",
    "evidence": "state/news/status.json"
   },
   {
@@ -65,13 +65,13 @@
   {
    "component": "Self-tests and playbook checks (Checks workflow)",
    "status": "HEALTHY",
-   "detail": "2026-12-31T22:20 push success",
+   "detail": "2027-01-01T22:05 push success",
    "evidence": "GitHub Actions"
   },
   {
    "component": "Scheduled jobs",
-   "status": "HEALTHY",
-   "detail": "every scheduled job's last run succeeded",
+   "status": "DEGRADED",
+   "detail": "Heartbeat: FAILED (2027-01-01T03:49 schedule failure); Macro data: FAILED (2027-01-01T03:12 schedule failure)",
    "evidence": "job registry"
   },
   {
@@ -138,7 +138,7 @@
   },
   {
    "file": "state/fb46/health_log.jsonl",
-   "entries": 28,
+   "entries": 29,
    "intact": true,
    "detail": "intact"
   },
@@ -172,14 +172,14 @@
     "data_max_age_days": "4"
    }
   },
-  "checked": "2027-01-01T02:43:46+00:00"
+  "checked": "2027-01-02T02:41:53+00:00"
  },
  "gates": {
-  "since": "2026-12-31T02:39:12+00:00",
+  "since": "2027-01-01T02:43:46+00:00",
   "bots": {
    "day-trader": {
-    "reviewed": 7,
-    "approved": 7,
+    "reviewed": 0,
+    "approved": 0,
     "rejected": 0,
     "rejections": []
    },
@@ -192,7 +192,7 @@
   }
  },
  "data": {
-  "reference_market_day": "2026-12-31",
+  "reference_market_day": "2027-01-01",
   "counts": {
    "OK": 10,
    "WARN": 47,
@@ -260,7 +260,7 @@
    "name": "Checks",
    "file": "checks.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T22:20 push success",
+   "last_run": "2027-01-01T22:05 push success",
    "next_run_utc": "manual / on push",
    "owner": "claude-1"
   },
@@ -278,8 +278,8 @@
    "name": "Trading bot daily run",
    "file": "daily.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T01:27 schedule success",
-   "next_run_utc": "2027-01-01 03:23",
+   "last_run": "2027-01-01T22:20 schedule success",
+   "next_run_utc": "2027-01-03 20:23",
    "owner": "claude-1"
   },
   {
@@ -287,8 +287,8 @@
    "name": "Daily report",
    "file": "day_report.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:12 schedule success",
-   "next_run_utc": "2027-01-01 06:53",
+   "last_run": "2027-01-02T02:16 schedule success",
+   "next_run_utc": "2027-01-04 06:53",
    "owner": "claude-1"
   },
   {
@@ -296,8 +296,8 @@
    "name": "Morning research",
    "file": "day_research.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T23:52 schedule success",
-   "next_run_utc": "2027-01-01 03:41",
+   "last_run": "2027-01-01T16:02 schedule success",
+   "next_run_utc": "2027-01-03 18:41",
    "owner": "claude-1"
   },
   {
@@ -305,16 +305,16 @@
    "name": "Day trader",
    "file": "daytrade.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T01:39 schedule success",
-   "next_run_utc": "2027-01-01 03:43",
+   "last_run": "2027-01-01T22:26 schedule success",
+   "next_run_utc": "2027-01-03 20:43",
    "owner": "claude-1"
   },
   {
    "id": "JOB-09",
    "name": "Day-trading research data",
    "file": "daytrade_kernels.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-28T03:14 schedule success",
+   "status": "UNKNOWN",
+   "last_run": "no run in the last 100 on main",
    "next_run_utc": "2027-01-03 23:40",
    "owner": "claude-1"
   },
@@ -341,8 +341,8 @@
    "name": "Estimated days",
    "file": "estimates.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T02:59 schedule success",
-   "next_run_utc": "2027-01-01 22:40",
+   "last_run": "2027-01-01T03:09 schedule success",
+   "next_run_utc": "2027-01-04 22:40",
    "owner": "claude-1"
   },
   {
@@ -386,8 +386,8 @@
    "name": "FB46 daily health check",
    "file": "fb46_health.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:43 schedule in_progress",
-   "next_run_utc": "2027-01-01 22:13",
+   "last_run": "2027-01-02T02:41 schedule in_progress",
+   "next_run_utc": "2027-01-02 22:13",
    "owner": "claude-3"
   },
   {
@@ -466,8 +466,8 @@
    "id": "JOB-26",
    "name": "Quant Firm stock research",
    "file": "firm-equities.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-26T15:24 schedule success",
+   "status": "UNKNOWN",
+   "last_run": "no run in the last 100 on main",
    "next_run_utc": "2027-01-02 09:00",
    "owner": "claude-1"
   },
@@ -476,8 +476,8 @@
    "name": "Quant Firm theme baskets (experimental, paper)",
    "file": "firm-themes.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T01:36 schedule success",
-   "next_run_utc": "2027-01-01 03:33",
+   "last_run": "2027-01-01T22:23 schedule success",
+   "next_run_utc": "2027-01-03 20:33",
    "owner": "claude-1"
   },
   {
@@ -485,8 +485,8 @@
    "name": "Quant Firm daily",
    "file": "firm.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:01 schedule success",
-   "next_run_utc": "2027-01-01 21:30",
+   "last_run": "2027-01-02T02:09 schedule success",
+   "next_run_utc": "2027-01-04 21:30",
    "owner": "claude-1"
   },
   {
@@ -494,8 +494,8 @@
    "name": "Front page",
    "file": "front_page.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:14 workflow_run success",
-   "next_run_utc": "2027-01-01 11:47",
+   "last_run": "2027-01-02T02:18 workflow_run success",
+   "next_run_utc": "2027-01-02 11:47",
    "owner": "claude-1"
   },
   {
@@ -512,26 +512,26 @@
    "name": "Go-live check",
    "file": "golive.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T03:01 schedule success",
-   "next_run_utc": "2027-01-01 22:40",
+   "last_run": "2027-01-01T03:12 schedule success",
+   "next_run_utc": "2027-01-04 22:40",
    "owner": "claude-1"
   },
   {
    "id": "JOB-32",
    "name": "H-051 shadow log",
    "file": "h051.yml",
-   "status": "UNKNOWN",
-   "last_run": "no run in the last 100 on main",
-   "next_run_utc": "2027-01-01 07:15",
+   "status": "HEALTHY",
+   "last_run": "2027-01-01T08:19 schedule success",
+   "next_run_utc": "2027-02-01 07:15",
    "owner": "claude-1"
   },
   {
    "id": "JOB-33",
    "name": "Heartbeat",
    "file": "heartbeat.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-31T03:42 schedule success",
-   "next_run_utc": "2027-01-01 23:20",
+   "status": "FAILED",
+   "last_run": "2027-01-01T03:49 schedule failure",
+   "next_run_utc": "2027-01-04 23:20",
    "owner": "claude-1"
   },
   {
@@ -565,8 +565,8 @@
    "id": "JOB-37",
    "name": "Research loop data",
    "file": "loop_data.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-28T13:58 schedule success",
+   "status": "UNKNOWN",
+   "last_run": "no run in the last 100 on main",
    "next_run_utc": "2027-01-04 05:05",
    "owner": "claude-1"
   },
@@ -583,9 +583,9 @@
    "id": "JOB-39",
    "name": "Macro data",
    "file": "macro.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-31T03:02 schedule success",
-   "next_run_utc": "2027-01-01 22:37",
+   "status": "FAILED",
+   "last_run": "2027-01-01T03:12 schedule failure",
+   "next_run_utc": "2027-01-04 22:37",
    "owner": "claude-1"
   },
   {
@@ -602,8 +602,8 @@
    "name": "Market intelligence (news agent)",
    "file": "news.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T01:56 schedule success",
-   "next_run_utc": "2027-01-01 12:47",
+   "last_run": "2027-01-02T02:01 schedule success",
+   "next_run_utc": "2027-01-04 12:47",
    "owner": "claude-1"
   },
   {
@@ -620,16 +620,16 @@
    "name": "Opportunity scan",
    "file": "opportunity.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:06 schedule success",
-   "next_run_utc": "2027-01-01 12:40",
+   "last_run": "2027-01-02T02:11 schedule success",
+   "next_run_utc": "2027-01-04 12:40",
    "owner": "claude-1"
   },
   {
    "id": "JOB-44",
    "name": "Day trader research",
    "file": "orb_research.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-28T02:51 schedule success",
+   "status": "UNKNOWN",
+   "last_run": "no run in the last 100 on main",
    "next_run_utc": "2027-01-03 23:15",
    "owner": "claude-1"
   },
@@ -656,8 +656,8 @@
    "name": "Pre-market briefing",
    "file": "premarket.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T19:57 schedule success",
-   "next_run_utc": "2027-01-01 12:20",
+   "last_run": "2027-01-01T19:59 schedule success",
+   "next_run_utc": "2027-01-04 12:20",
    "owner": "claude-1"
   },
   {
@@ -665,8 +665,8 @@
    "name": "Reality checks (accounting, point-in-time, replay)",
    "file": "reality.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:42 schedule in_progress",
-   "next_run_utc": "2027-01-01 22:10",
+   "last_run": "2027-01-02T02:40 schedule in_progress",
+   "next_run_utc": "2027-01-04 22:10",
    "owner": "claude-1"
   },
   {
@@ -674,8 +674,8 @@
    "name": "Market regime",
    "file": "regime.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T02:55 schedule success",
-   "next_run_utc": "2027-01-01 22:30",
+   "last_run": "2027-01-01T03:00 schedule success",
+   "next_run_utc": "2027-01-04 22:30",
    "owner": "claude-1"
   },
   {
@@ -683,8 +683,8 @@
    "name": "Research loop",
    "file": "research_loop.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T13:14 schedule cancelled",
-   "next_run_utc": "2027-01-01 05:20",
+   "last_run": "2027-01-01T13:45 schedule success",
+   "next_run_utc": "2027-01-04 05:20",
    "owner": "claude-1"
   },
   {
@@ -719,8 +719,8 @@
    "name": "Risk scorecard",
    "file": "risk_scorecard.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:14 schedule success",
-   "next_run_utc": "2027-01-01 21:50",
+   "last_run": "2027-01-02T02:17 schedule success",
+   "next_run_utc": "2027-01-04 21:50",
    "owner": "claude-1"
   },
   {
@@ -764,8 +764,8 @@
    "name": "Technical analysis",
    "file": "technical.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T02:39 schedule success",
-   "next_run_utc": "2027-01-01 21:10",
+   "last_run": "2027-01-02T02:39 schedule success",
+   "next_run_utc": "2027-01-04 21:10",
    "owner": "claude-1"
   },
   {
@@ -773,16 +773,16 @@
    "name": "Titan",
    "file": "titan.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T03:05 schedule success",
-   "next_run_utc": "2027-01-01 22:47",
+   "last_run": "2027-01-01T03:15 schedule success",
+   "next_run_utc": "2027-01-04 22:47",
    "owner": "claude-1"
   },
   {
    "id": "JOB-61",
    "name": "Trade lessons",
    "file": "trade_lessons.yml",
-   "status": "HEALTHY",
-   "last_run": "2026-12-26T14:55 schedule success",
+   "status": "UNKNOWN",
+   "last_run": "no run in the last 100 on main",
    "next_run_utc": "2027-01-02 08:20",
    "owner": "claude-1"
   },
@@ -791,8 +791,8 @@
    "name": "Trading desk",
    "file": "tradedesk.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T12:47 schedule success",
-   "next_run_utc": "2027-01-01 05:00",
+   "last_run": "2027-01-01T13:17 schedule success",
+   "next_run_utc": "2027-01-04 05:00",
    "owner": "claude-1"
   },
   {
@@ -800,8 +800,8 @@
    "name": "Version gate",
    "file": "version_gate.yml",
    "status": "HEALTHY",
-   "last_run": "2026-12-31T12:48 schedule success",
-   "next_run_utc": "2027-01-01 05:00",
+   "last_run": "2027-01-01T13:18 schedule success",
+   "next_run_utc": "2027-01-04 05:00",
    "owner": "claude-1"
   },
   {
@@ -809,8 +809,8 @@
    "name": "Vol surface",
    "file": "volsurface.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T01:57 schedule success",
-   "next_run_utc": "2027-01-01 21:30",
+   "last_run": "2027-01-02T02:04 schedule success",
+   "next_run_utc": "2027-01-04 21:30",
    "owner": "claude-1"
   },
   {
@@ -818,8 +818,8 @@
    "name": "Watch the accounts",
    "file": "watch.yml",
    "status": "HEALTHY",
-   "last_run": "2027-01-01T01:23 schedule success",
-   "next_run_utc": "2027-01-01 03:13",
+   "last_run": "2027-01-01T22:12 schedule success",
+   "next_run_utc": "2027-01-03 20:13",
    "owner": "claude-1"
   },
   {
@@ -832,5 +832,5 @@
    "owner": "claude-1"
   }
  ],
- "actions_minutes_7d": 36321.1
+ "actions_minutes_7d": 28194.0
 }
