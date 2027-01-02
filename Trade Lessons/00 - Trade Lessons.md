@@ -3,7 +3,7 @@ categories:
   - "[[Research]]"
 type: trade-lessons
 generated: tools/tradelearn/note.py (never edit by hand)
-updated: 2026-12-26T14:56:32Z
+updated: 2027-01-02T15:23:52Z
 tags:
   - trade-lessons
 ---
@@ -15,6 +15,7 @@ tags:
 
 ## Weekly notes
 
+- [[2026-W53 Trade Lessons]]
 - [[2026-W52 Trade Lessons]]
 - [[2026-W51 Trade Lessons]]
 - [[2026-W50 Trade Lessons]]
