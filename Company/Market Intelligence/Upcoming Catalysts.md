@@ -2,7 +2,7 @@
 type: market-catalysts
 categories:
   - "[[Research]]"
-updated: 2027-01-01
+updated: 2027-01-02
 tags:
   - market-intelligence
   - financial-brain-43
@@ -10,7 +10,7 @@ tags:
 
 # Upcoming Catalysts
 
-Scheduled releases and meetings from official calendars, refreshed 2027-01-01 20:32 UTC (15:32 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
+Scheduled releases and meetings from official calendars, refreshed 2027-01-02 02:02 UTC (21:02 New York). The day trader and the Trading Opportunity Agent (FB41) read the same list from `state/news/catalysts.json`.
 
 | When (New York) | What | Source | Why it matters to the bots |
 |---|---|---|---|
@@ -24,9 +24,10 @@ Scheduled releases and meetings from official calendars, refreshed 2027-01-01 20
 
 ## News today on symbols the bots trade
 
-- TSLA: SpaceXSI Launches Grok 5 Beta AI Model (pending)
-- BAC: Bank of America Analysts Adjust Price Target for One97 Communications (pending)
-- JPM: JPMorgan Chase & Co. Reports Change in Voting Rights in Siltronic AG (pending)
+- TSLA: SpaceXSI Launches Grok 5 Beta AI Model (LOW)
+- BAC: Bank of America Analysts Adjust Price Target for One97 Communications (LOW)
+- JPM: JPMorgan Chase & Co. Reports Change in Voting Rights in Siltronic AG (LOW)
+- TSLA: Tesla Unveils Optimus Gen 3 Humanoid Robot Videos (pending)
 
 ## Results dates announced by companies (20)
 

@@ -39,7 +39,7 @@ XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results. Class
 
 ## AFFECTED MARKETS
 
-- XPENG INC. (XPEV): CIK 1810997, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
+- [[XPENG INC. (XPEV)|XPENG INC. (XPEV)]]: CIK 1810997, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
 - Instruments: XLY, XPEV
 - Countries: —
 
@@ -127,4 +127,4 @@ XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results. Class
 
 - 2027-01-01T20:32:41+00:00: materiality pending -> MEDIUM (analysis 2027-01-01T20:32:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · XPENG INC. (XPEV) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[XPENG INC. (XPEV)]] · [[00 - Trading Opportunity Agent]]

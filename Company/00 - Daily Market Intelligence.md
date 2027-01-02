@@ -11,7 +11,7 @@ tags:
 
 # 00 - Daily Market Intelligence
 
-**Date:** 2027-01-01 · **Last successful refresh:** 2027-01-01 20:32 UTC (15:32 New York) · **Window:** events first reported in the 36 hours before it
+**Date:** 2027-01-01 · **Last successful refresh:** 2027-01-02 02:02 UTC (21:02 New York) · **Window:** events first reported in the 36 hours before it
 
 > [!info] Financial Brain 43.0: research only
 > Verified sources, observed reactions and clearly labelled scenarios. No orders, no rule changes, no headline turned into a trade: every trading idea here is NOT QUALIFIED until it passes a pre-registered test.
@@ -20,41 +20,34 @@ tags:
 
 | Source | Status | Items last run | Newest item |
 |---|---|---|---|
-| alpaca_news | working | 149 | 2027-01-01 20:02 UTC (15:02 New York) |
-| fed_press | working | 1 | 2026-12-30 19:00 UTC (14:00 New York) |
-| sec_8k | working | 100 | 2026-12-31 22:28 UTC (17:28 New York) |
+| alpaca_news | working | 37 | 2027-01-02 02:01 UTC (21:01 New York) |
+| fed_press | working | 0 | — |
+| sec_8k | working | 0 | — |
 
-Last run: 250 items processed, 69 new events, 1 duplicate copies linked instead of re-reported, 1 follow-ups linked.
+Last run: 37 items processed, 25 new events, 0 duplicate copies linked instead of re-reported, 0 follow-ups linked.
 
 ## Most important developments
 
-- **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
-- **MEDIUM** [[EV-20261231-CI-enforcement-or-litigation-fa17cf|Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
-- **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
-- **MEDIUM** [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 12:32 UTC)
-- **MEDIUM** [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 13:02 UTC)
 - **MEDIUM** [[EV-20261231-EXPE-merger-or-acquisition-12e4fb|Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
 - **MEDIUM** [[EV-20261231-WTRG-merger-or-acquisition-28db2d|American Water and Essential Utilities Merger Receives North Carolina Regulatory Approval]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
 - **MEDIUM** [[EV-20270101-NIO-results-14f765|NIO Inc. Reports December, Fourth Quarter and Full Year 2026 Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
 - **MEDIUM** [[EV-20270101-XPEV-results-bf7e78|XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
 - **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
+- **MEDIUM** [[EV-20270101-SCCO-geopolitics-or-trade-135673|US Imposes 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2027-01-01 21:31 UTC)
 
 ## Equities
 
-- **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
-- **MEDIUM** [[EV-20261231-CI-enforcement-or-litigation-fa17cf|Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts]] (enforcement or litigation; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
-- **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
-- **MEDIUM** [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 12:32 UTC)
-- **MEDIUM** [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 13:02 UTC)
 - **MEDIUM** [[EV-20261231-EXPE-merger-or-acquisition-12e4fb|Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
 - **MEDIUM** [[EV-20261231-WTRG-merger-or-acquisition-28db2d|American Water and Essential Utilities Merger Receives North Carolina Regulatory Approval]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 23:01 UTC)
 - **MEDIUM** [[EV-20270101-NIO-results-14f765|NIO Inc. Reports December, Fourth Quarter and Full Year 2026 Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
+- **MEDIUM** [[EV-20270101-XPEV-results-bf7e78|XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results]] (results; INSUFFICIENT EVIDENCE; 2027-01-01 10:01 UTC)
+- **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
+- **MEDIUM** [[EV-20270101-SCCO-geopolitics-or-trade-135673|US Imposes 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2027-01-01 21:31 UTC)
 
 ## Fixed income
 
-- **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
-- **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
 - **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
+- **MEDIUM** [[EV-20270101-SCCO-geopolitics-or-trade-135673|US Imposes 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2027-01-01 21:31 UTC)
 
 ## Credit
 
@@ -70,33 +63,24 @@ Last run: 250 items processed, 69 new events, 1 duplicate copies linked instead 
 
 ## Commodities
 
-- **MEDIUM** [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:31 UTC)
-- **MEDIUM** [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraft]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2026-12-31 11:32 UTC)
-- **MEDIUM** [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling Business]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 12:32 UTC)
-- **MEDIUM** [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]] (merger or acquisition; INSUFFICIENT EVIDENCE; 2026-12-31 13:02 UTC)
 - **MEDIUM** [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]] (geopolitics or trade; BEARISH SCENARIO; 2027-01-01 11:01 UTC)
+- **MEDIUM** [[EV-20270101-SCCO-geopolitics-or-trade-135673|US Imposes 15% Tariff on Refined Copper Imports]] (geopolitics or trade; INSUFFICIENT EVIDENCE; 2027-01-01 21:31 UTC)
 
 ## Sector implications
 
 - Consumer Discretionary: NIO, TM, XPEV
-- Energy: EQT, PTEN
-- Financials: CI
-- Industrials: DAL, EXPE
+- Industrials: EXPE
 - Materials: SCCO
 - Utilities: WTRG
 
 ## Trading implications
 
-- [[EV-20261231-SCCO-geopolitics-or-trade-6c3a22|President Trump Announces 15% Tariff on Refined Copper Imports]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261231-CI-enforcement-or-litigation-fa17cf|Plumbers' Welfare Fund Files Lawsuit Against The Cigna Group and Express Scripts]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261231-DAL-geopolitics-or-trade-4d9f3f|US Air Carriers Urge Administration to Drop Proposed Tariff on Brazilian Aircraf]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261231-PTEN-merger-or-acquisition-d74bf2|Patterson-UTI Energy, Inc. to Acquire Ensign Energy Services' Argentina Drilling]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
-- [[EV-20261231-EQT-merger-or-acquisition-d56db4|EQT's OX2 Agrees to Sell Ready-to-build Romanian Onshore Wind Project]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261231-EXPE-merger-or-acquisition-12e4fb|Expedia Group, Inc. Files for Merger Control Regarding Acquisition of Kiwi.com]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20261231-WTRG-merger-or-acquisition-28db2d|American Water and Essential Utilities Merger Receives North Carolina Regulatory]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20270101-NIO-results-14f765|NIO Inc. Reports December, Fourth Quarter and Full Year 2026 Delivery Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20270101-XPEV-results-bf7e78|XPeng Inc. Announces December and Full Year 2026 Vehicle Delivery Results]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 - [[EV-20270101-TM-geopolitics-or-trade-1deb65|Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports]]: BEARISH SCENARIO, NOT QUALIFIED (research only)
+- [[EV-20270101-SCCO-geopolitics-or-trade-135673|US Imposes 15% Tariff on Refined Copper Imports]]: INSUFFICIENT EVIDENCE, NOT QUALIFIED (research only)
 
 ## Long-term investment implications
 

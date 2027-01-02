@@ -40,7 +40,7 @@ Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports. Classified
 
 ## AFFECTED MARKETS
 
-- TOYOTA MOTOR CORP/ (TM): CIK 1094517, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
+- [[TOYOTA MOTOR CORP (TM)|TOYOTA MOTOR CORP/ (TM)]]: CIK 1094517, NYSE, sector Consumer Discretionary (SIC 3711 Motor Vehicles & Passenger Car Bodies, approximate mapping)
 - Instruments: GLD, IEF, SPY, XLE
 - Countries: Canada
 
@@ -157,4 +157,4 @@ Toyota Warns Against Proposed 35% Tariff on Canadian Vehicle Imports. Classified
 
 - 2027-01-01T20:32:41+00:00: materiality pending -> MEDIUM (analysis 2027-01-01T20:32:41+00:00)
 
-Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · TOYOTA MOTOR CORP (TM) · [[00 - Trading Opportunity Agent]]
+Related: [[00 - Daily Market Intelligence]] · [[Upcoming Catalysts]] · [[Forecast Evaluation]] · [[TOYOTA MOTOR CORP (TM)]] · [[00 - Trading Opportunity Agent]]

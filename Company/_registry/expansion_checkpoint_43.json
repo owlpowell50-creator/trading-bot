@@ -1,49 +1,49 @@
 {
  "version": "43.0",
  "name": "Global Market Intelligence Analyst",
- "updated": "2027-01-01T20:32:41+00:00",
+ "updated": "2027-01-02T02:02:03+00:00",
  "status": "operational in GitHub Actions (scheduled weekdays 12:47 and 21:23 UTC); research only",
  "providers": {
   "alpaca_news": {
    "ok": true,
-   "items": 149,
-   "newest": "2027-01-01T20:02:06+00:00",
-   "checked": "2027-01-01T20:32:41+00:00"
+   "items": 37,
+   "newest": "2027-01-02T02:01:46+00:00",
+   "checked": "2027-01-02T02:02:03+00:00"
   },
   "fed_press": {
    "ok": true,
-   "items": 1,
-   "newest": "2026-12-30T19:00:00+00:00",
-   "checked": "2027-01-01T20:32:41+00:00"
+   "items": 0,
+   "newest": null,
+   "checked": "2027-01-02T02:02:03+00:00"
   },
   "sec_8k": {
    "ok": true,
-   "items": 100,
-   "newest": "2026-12-31T22:28:55+00:00",
-   "checked": "2027-01-01T20:32:41+00:00"
+   "items": 0,
+   "newest": null,
+   "checked": "2027-01-02T02:02:03+00:00"
   }
  },
- "last_refresh": "2027-01-01T20:32:41+00:00",
+ "last_refresh": "2027-01-02T02:02:03+00:00",
  "totals": {
-  "processed": 31528,
-  "no_event_type": 13046,
-  "new_events": 15179,
+  "processed": 31565,
+  "no_event_type": 13058,
+  "new_events": 15204,
   "linked_follow_ups": 615,
   "duplicates_removed": 121,
   "already_known": 2567,
-  "pruned": 10002
+  "pruned": 10224
  },
  "event_type_rules": "2026-12-05f",
- "events_stored": 5297,
- "material_events": 307,
+ "events_stored": 5100,
+ "material_events": 308,
  "materiality_counts": {
   "HIGH": 44,
-  "MEDIUM": 263,
-  "LOW": 4990,
+  "MEDIUM": 264,
+  "LOW": 4792,
   "INSUFFICIENT EVIDENCE": 0
  },
- "latest_material_event": "EV-20270101-TM-geopolitics-or-trade-1deb65",
- "assessments": 797,
+ "latest_material_event": "EV-20270101-SCCO-geopolitics-or-trade-135673",
+ "assessments": 802,
  "outcomes": 1436,
  "chain_intact": true,
  "interfaces": {
