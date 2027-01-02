@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T02:47:22Z",
+ "built": "2027-01-02T02:45:05Z",
  "window_days": 7,
  "upcoming": [
   {
@@ -55,6 +55,26 @@
     ],
     "bots": []
    }
+  },
+  {
+   "id": "MACRO-2027-01-08T13:30-8f3d92",
+   "at": "2027-01-08T13:30:00+00:00",
+   "name": "Employment Situation",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "kind": "economic release",
+   "major": true,
+   "status": "confirmed",
+   "basis": "official release calendar (iCalendar)",
+   "links": {
+    "bots": [
+     "day trader",
+     "long-term"
+    ],
+    "notes": [
+     "00 - Daily Market Intelligence"
+    ]
+   },
+   "url": "https://www.bls.gov/schedule/"
   }
  ],
  "note": "information for the bots' operators and the risk officer; not a trading rule or a restriction"

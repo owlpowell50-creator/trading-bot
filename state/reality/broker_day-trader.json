@@ -1,12 +1,12 @@
 {
- "fetched_at": "2027-01-01T02:43:19Z",
+ "fetched_at": "2027-01-02T02:41:09Z",
  "account": {
   "status": "ACTIVE",
   "currency": "USD",
-  "cash": "98260.61",
-  "equity": "98260.61",
-  "last_equity": "98318.9",
-  "portfolio_value": "98260.61",
+  "cash": "98259.88",
+  "equity": "98259.88",
+  "last_equity": "98259.88",
+  "portfolio_value": "98259.88",
   "long_market_value": "0",
   "short_market_value": "0",
   "created_at": "2026-11-16T22:02:38.081649Z"
@@ -3867,6 +3867,28 @@
    }
   },
   {
+   "at": "2026-12-31T21:00:00Z",
+   "source_id": "20261231000000000::acec489e-d39f-4123-8ca7-d53de094eb41",
+   "meta": {
+    "activity_type": "FEE",
+    "description": "REG fee for proceed of $34509.27 on 2026-12-31"
+   },
+   "type": "FEE",
+   "symbol": null,
+   "amount": 0.72
+  },
+  {
+   "at": "2026-12-31T21:00:00Z",
+   "source_id": "20261231000000000::c6f16962-8cab-432d-b48f-2ba670557024",
+   "meta": {
+    "activity_type": "FEE",
+    "description": "CAT fee for proceed of 28 trades on 2026-12-31"
+   },
+   "type": "FEE",
+   "symbol": null,
+   "amount": 0.01
+  },
+  {
    "type": "FILL",
    "at": "2026-12-31T15:00:30.782718Z",
    "symbol": "MU",
@@ -4318,9 +4340,9 @@
  "unmapped": [],
  "activity_counts": {
   "JNLC": 1,
-  "FEE": 25,
+  "FEE": 27,
   "FILL": 251
  },
- "activities": 277,
+ "activities": 279,
  "source": "Alpaca paper API, read-only (GET /v2/account, /v2/positions, /v2/account/activities)"
 }
