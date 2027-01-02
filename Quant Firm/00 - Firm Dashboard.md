@@ -1,12 +1,12 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2027-01-01
+date: 2027-01-02
 tags: [firm, dashboard]
 ---
 # Quant Firm dashboard (paper only)
 
-Updated 2027-01-01. Benchmark S&P 500 (SPY adjusted close).
+Updated 2027-01-02. Benchmark S&P 500 (SPY adjusted close).
 
 The firm's own 13-week review runs 2026-12-09 to 2027-03-10. It isn't the real-money quarter: [[00 - Go-Live Check]] says where that stands.
 

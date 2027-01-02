@@ -1,7 +1,7 @@
 ---
 categories:
   - "[[Bot docs]]"
-date: 2027-01-01
+date: 2027-01-02
 tags: [firm, scorecard]
 ---
 # Quant Firm 13-week review
